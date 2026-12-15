@@ -219,3 +219,6 @@ The separate `schemas/production-release-authorization.schema.json` and `researc
 ## Automated assertion decision binding added (2026-12-15)
 
 The implementation now requires every assertion selected for a candidate package to map to: (1) an accepted linguistic/editorial decision by a linguistic or editorial reviewer; (2) a separate accepted audience decision by an audience reviewer; and (3) a cleared exact-scope rights decision by a qualified rights reviewer. Both human decisions must match the exact source dataset/version/file/locator/hash, and the linguistic and audience reviewer references must be distinct. The product owner must then separately allowlist the exact assertion revision for one named package. These automated checks do not replace the human decisions themselves. No real approvals have been entered.
+
+
+The private human-review validator's duplicate identity now includes reviewer role, so a linguistic decision and an audience decision can coexist for one exact source row without being misclassified as duplicates. Duplicate decisions within the same role and policy scope remain rejected. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49516538897, alongside the mapping suite at https://github.com/Bukoooooo/Boku/actions/runs/49516537869.

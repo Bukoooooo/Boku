@@ -23,6 +23,16 @@ class PrivateEtymologyReviewPublisherTests(unittest.TestCase):
         self.assertNotIn("source_record", serialized)
         self.assertEqual(manifest["review_policy"].startswith("All rows are unapproved"), True)
 
+    def test_manifest_supports_a_single_private_source_audit_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            name = "etymology-db-english-candidate-review-queue.csv"
+            (root / name).write_text("word,relation\\nprivateword,derivation\\n", encoding="utf-8")
+            manifest = publisher.build_manifest(root, filenames=(name,))
+        self.assertEqual(manifest["summary"]["file_count"], 1)
+        self.assertEqual(manifest["files"][0]["filename"], name)
+        self.assertNotIn("privateword", json.dumps(manifest))
+
     def test_manifest_fails_closed_when_a_required_file_is_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(FileNotFoundError):

@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v154/);
+  assert.match(serviceWorker, /boku-dictionary-v155/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -163,4 +163,18 @@ test('theme presentation is extracted without changing its cascade position', ()
   assert.ok(desktopHeaderRefinements.includes('body.layout-hybrid'));
   assert.ok(serviceWorker.includes("'./styles/desktop-shell-refinements.css'"));
   assert.ok(serviceWorker.includes("'./styles/desktop-header-refinements.css'"));
+  const ownedStyles = {
+    dashboard: ['dashboard.css', '#cryptoDashboardRail'],
+    audio: ['audio-controls.css', '.word-listen'],
+    wordcard: ['wordcard-controls.css', '.word-icon-button'],
+    mobileShell: ['mobile-shell-refinements.css', '.header-search-row'],
+    mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-layout-101-active'],
+    browse: ['browse-refinements.css', '#wordBrowsePanel .browse-heading']
+  };
+  for (const [name, [file, selector]] of Object.entries(ownedStyles)) {
+    const css = fs.readFileSync(path.join(root, 'styles', file), 'utf8');
+    assert.ok(css.includes(selector), name + ' rules live in their feature-owned stylesheet');
+    assert.ok(html.includes('./styles/' + file), name + ' stylesheet is linked');
+    assert.ok(serviceWorker.includes("'./styles/" + file + "'"), name + ' stylesheet is precached');
+  }
 });

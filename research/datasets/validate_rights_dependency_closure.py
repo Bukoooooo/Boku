@@ -95,7 +95,8 @@ def validate(decisions, attestations, rights_schema, attestation_schema):
                 errors["conflicting_no_dependency_attestations"] += 1
             elif attestations_for_scope[0]["reviewer_role"] != "qualified_lineage_reviewer":
                 errors["no_dependency_claim_not_qualified"] += 1
-            checked_scopes.add(key)
+            else:
+                checked_scopes.add(key)
             continue
 
         dependency_keys = set()

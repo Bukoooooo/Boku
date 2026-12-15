@@ -150,3 +150,6 @@ Added `data/research/lineage_dependency_requirements_2026-12-15.json`, generated
 ## Sanitized public export draft builder (2026-12-15)
 
 Added `research/datasets/build_public_export_draft.py` and nine synthetic tests. It requires a structurally inspected private candidate package, constructs a strict field-allowlisted public draft, replaces private assertion/review identifiers with deterministic sequential IDs, preserves attribution/licence conditions/source references, omits source-row locators and hashes, and runs the public privacy scanner before retaining the output. The draft is written only under `BOKU_PUBLIC_DRAFT_ROOT`, outside the repository. It explicitly remains `release_ready=false`, `source_notices_reviewed=false`, `independent_privacy_review_complete=false`, and `production_authorized=false`. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49518542139 (commit `af5a55680324a4bc3040c008b2be67da5df1237c`). No real public draft was built or published.
+
+
+The inventory distinguishes upstream dependency requirements from non-dependency review conditions. Only the 12 upstream dependencies are lineage-attestation requirements; the 19 licence/attribution/lineage/scope conditions are retained for rights/editorial review through the source notices. Attribution and share-alike clauses are not treated as upstream datasets.

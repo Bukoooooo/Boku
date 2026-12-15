@@ -226,7 +226,7 @@ The private human-review validator's duplicate identity now includes reviewer ro
 
 ## Manifest-derived dependency coverage added
 
-A generated inventory now captures 28 upstream requirements across the eight source datasets from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped attestation for every requirement. Missing or unresolved requirements block owner allowlisting and private package construction. The inventory and coverage validator are CI-tested. This covers declared register entries only; reviewers must still investigate upstream sources that the registers may omit. The 28 entries are requirements for review, not rights clearances.
+A generated inventory now captures 12 upstream dependency requirements plus 19 separate rights/lineage review conditions across the eight source datasets from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped attestation for every requirement. Missing or unresolved requirements block owner allowlisting and private package construction. The inventory and coverage validator are CI-tested. This covers declared register entries only; reviewers must still investigate upstream sources that the registers may omit. The 28 entries are requirements for review, not rights clearances.
 
 
 ## Sanitized public export draft builder implemented

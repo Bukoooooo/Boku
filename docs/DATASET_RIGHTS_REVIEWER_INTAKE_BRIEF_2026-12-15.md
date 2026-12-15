@@ -168,9 +168,14 @@ The interim safe state remains internal, controlled research under the applicabl
 
 ## Supplemental source dependency and notice-condition inventory (2026-12-15)
 
-The generated inventory at `data/research/lineage_dependency_requirements_2026-12-15.json` separates **12 actual upstream dependency requirements** from **19 licence, attribution, lineage-independence and scope-review conditions** across the eight source datasets. Only the 12 upstream dependencies require exact-scope lineage attestations. The 19 review conditions are carried into source-partition notices by condition ID and must be addressed during rights/editorial review. Attribution and share-alike clauses are obligations, not separate upstream datasets. The inventory is generated from the pinned source manifest and source licence register; its `--check` workflow verifies it remains current.
+The generated inventory at `data/research/lineage_dependency_requirements_2026-12-15.json` separates **12 actual upstream dependency requirements** from **43 source-register review conditions covering licence, attribution, lineage-independence and scope** across the eight source datasets. Only the 12 upstream dependencies require exact-scope lineage attestations. All 43 review conditions are carried into source-partition notices by condition ID and must be addressed during rights/editorial review. Attribution and share-alike clauses are obligations, not separate upstream datasets. The inventory is generated from the pinned source manifest and source licence register; its `--check` workflow verifies it remains current.
 
 No reviewer decisions have been entered. The inventory is a review aid, not clearance. For every upstream requirement, record the exact source, version, partition and evidence or explicitly mark it unresolved. For every notice condition, verify the actual licence/attribution wording and distribution scope before approving the notice.
 
 
-The assignment-ready matrix is in `docs/DATASET_LINEAGE_REVIEW_ASSIGNMENT_MATRIX_2026-12-15.md`. It lists all 12 upstream dependency requirements and 19 separate review conditions by source, with no decisions pre-filled.
+The assignment-ready matrix is in `docs/DATASET_LINEAGE_REVIEW_ASSIGNMENT_MATRIX_2026-12-15.md`. It lists all 12 upstream dependency requirements and 43 separate review conditions by source, with no decisions pre-filled.
+
+
+## Inventory completeness correction (2026-12-15)
+
+A completeness audit found that the earlier keyword-filtered inventory omitted source-register conditions that did not match its keyword list, and two source-register key mappings were incorrect for MorphoSeg-English and Open-English-WordNet. The generator and notice builder mappings have been corrected. The inventory now preserves **all 43 conditions** across the eight source-register entries, while retaining **12 upstream dependency requirements** as the separate lineage-attestation workload. The generated inventory freshness check and full CI suite must pass before relying on this corrected matrix. The worklist has been regenerated; all dispositions remain unreviewed.

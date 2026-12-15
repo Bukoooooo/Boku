@@ -5,7 +5,6 @@ This directory is being established as the layout ownership boundary. The large 
 ## Current ownership
 
 - `desktop-shell-base.css`: canonical desktop workspace grid. Desktop root selectors must be scoped under `body.layout-hybrid`.
-- `desktop-browse.css`: desktop Browse feature presentation. Keep its selectors scoped to Browse elements and its desktop rules behind the 601px breakpoint.
 - `reading-library.css`: Reading Library feature presentation.
 - `collections.css`: collection creation and list-management presentation.
 - `collection-study.css`: the dedicated full-page collection study view.
@@ -17,7 +16,7 @@ This directory is being established as the layout ownership boundary. The large 
 - `mobile-settings.css`: full-screen mobile Settings page and its responsive controls. Keep this mobile-only; desktop Control Panel layout remains in `control-panel.css`.
 - `mobile-shell-presentation.css`: mobile history, header, and bottom-navigation presentation. This is mobile-only and must not be used to style desktop navigation.
 - `navigation.css`: shared header navigation component presentation. Keep its base component styling separate from mobile shell sizing and desktop workspace geometry.
-- `browse-shared.css`: shared Browse search and alphabet presentation. Desktop Browse card layout and mobile Browse list layout remain in their respective stylesheets.
+- `browse-shared.css`: shared Browse search, alphabet, and desktop word-tile presentation. Mobile Browse list layout remains in `mobile-browse.css`.
 - `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.
 

@@ -19,7 +19,7 @@ SCOPE_FIELDS = (
     "jurisdiction",
 )
 SOURCE_FIELDS = (
-    "dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash",
+    "dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash", "source_snapshot_sha256",
 )
 LINGUISTIC_ROLES = {"linguistic_reviewer", "editorial_reviewer"}
 
@@ -181,6 +181,9 @@ def validate(assertions, decisions, mappings, human_decisions,
             continue
         if source_identity["source_file"] != scope["source_partition"]:
             errors["assertion_source_partition_scope_mismatch"] += 1
+            continue
+        if source_identity["source_snapshot_sha256"] != scope["source_snapshot_sha256"]:
+            errors["assertion_source_snapshot_scope_mismatch"] += 1
             continue
         valid_mappings += 1
 

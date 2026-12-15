@@ -13,9 +13,9 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 LICENSE_REGISTER_KEYS = {
     "catvar": "CatVar",
@@ -51,6 +51,7 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
         raise ValueError("lineage requirement and review-condition inventory does not match the pinned source registers")
     source_index = {source["id"]: source for source in manifest.get("sources", [])}
     snapshot_digests = build_snapshot_digest_index(manifest)
+    dataset_versions = build_dataset_version_index(manifest)
     register = license_register.get("datasets", {})
     review_condition_index = {
         row["dataset_id"]: row.get("review_condition_ids", [])
@@ -74,6 +75,8 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
             raise ValueError("assertion source version or partition is missing")
         if source.get("source_snapshot_sha256") != snapshot_digests.get(dataset_id):
             raise ValueError("assertion snapshot digest does not match pinned source manifest")
+        if source.get("dataset_version") != dataset_versions.get(dataset_id):
+            raise ValueError("assertion dataset version does not match pinned source manifest")
         groups[(dataset_id, source["dataset_version"], source["source_file"], source["source_snapshot_sha256"])].add(
             (source["licence_id"], source["attribution_id"])
         )

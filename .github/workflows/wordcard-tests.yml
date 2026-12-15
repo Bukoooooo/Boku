@@ -8,6 +8,7 @@ on:
       - 'manifest.webmanifest'
       - 'Bokupng.png'
       - 'desktop-browse.js'
+      - 'browse-topics.js'
       - 'word-card.js'
       - 'novel-library.js'
       - 'novel-glossaries.json'
@@ -53,7 +54,7 @@ jobs:
       - name: Install browser test environment
         run: npm install --no-save --no-package-lock jsdom@26 playwright@1.55.0
       - name: Install Chromium for layout tests
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Run WordCard tests
         run: node --test tests/*.test.js
       - name: Upload layout visual baselines

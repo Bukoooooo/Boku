@@ -23,6 +23,8 @@ PACKAGE_MANIFEST = {
         "cautions": [],
         "upstream_data_dependencies": [],
         "upstream_dependencies": [],
+        "upstream_release": "synthetic-release-1.0",
+        "upstream_commit": "b" * 40,
     }]
 }
 PACKAGE_LICENSE_REGISTER = {"datasets": {"MorphyNet": {"conditions": [], "integration_status": "review_required"}}}

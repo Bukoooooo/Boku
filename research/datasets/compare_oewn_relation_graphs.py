@@ -79,11 +79,6 @@ def main():
     for level_report in diff.get("levels", {}).values():
         level_report.pop("sample_removed_edge_hashes", None)
         level_report.pop("sample_added_edge_hashes", None)
-    for overlap_report in (
-        relation_source_overlap(private_entries,official_entries,"exemplifies"),
-        relation_source_overlap(private_entries,official_entries,"exemplifies",words),
-    ):
-        overlap_report.pop("sample_changed_source_locator_hashes", None)
     all_overlap = relation_source_overlap(private_entries,official_entries,"exemplifies")
     boku_overlap = relation_source_overlap(private_entries,official_entries,"exemplifies",words)
     all_overlap.pop("sample_changed_source_locator_hashes", None)

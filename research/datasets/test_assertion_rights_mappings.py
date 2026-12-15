@@ -110,7 +110,7 @@ class AssertionRightsMappingTests(unittest.TestCase):
     def test_dataset_version_scope_mismatch_fails(self):
         item = assertion()
         item["source"]["dataset_version"] = "other-version"
-        summary = run(rows=[item])
+        summary = run(rows=[item], mappings=[mapping(row=item)])
         self.assertEqual(summary["error_categories"]["assertion_dataset_scope_mismatch"], 1)
 
     def test_duplicate_assertion_mapping_fails(self):
@@ -124,7 +124,7 @@ class AssertionRightsMappingTests(unittest.TestCase):
         rights = decision()
         rights["reviewer_role"] = "project_owner"
         summary = run(decisions=[rights], mappings=[mapping(rights=rights)])
-        self.assertEqual(summary["error_categories"]["rights_decision_invalid"], 1)
+        self.assertEqual(summary["error_categories"]["rights_decision_reviewer_not_qualified"], 1)
 
 
 if __name__ == "__main__":

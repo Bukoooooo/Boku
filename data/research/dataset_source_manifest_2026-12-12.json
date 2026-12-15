@@ -221,7 +221,9 @@
         "Clue audit (source revision 7251b0194967b607fb8126efce2d09b7c068e7ca): core covers 10,893 Boku target words and full 10,992; one target word is absent from both. Core has 1,528 duplicate (word,meaning) keys (3,083 rows), full 5,952 (12,168 rows), all with differing clue payloads. Thirteen target words have no usable clue cells. Forty-four rows have short-hint outliers, including a 758-word clue_E3 cell and a 709-word clue_EX cell; all duplicates/outliers remain locator/hash-only review items.",
         "Family-count reconciliation: the independent core target-anchor audit counts 169,704 raw anchor-relative edges, including 524 self-relations. The normalizer excludes those 524 self-relations, so it emits 169,180 Linguabase family_candidate assertions. The counts reconcile exactly; no unexplained loss.",
         "Target-scoped definition audit found 1,307 core duplicate word-key groups (1,289 with multiple distinct definitions, 18 exact repeated-text groups) and 57 full-fallback duplicate groups (all multi-definition); distinct definition rows should be preserved separately pending sense review.",
-        "All 1,307 core definition duplicate word keys exactly overlap the 1,307 duplicate word keys in vocabulary.core by canonical normalized key hash; this suggests shared multi-record structure but does not establish row or sense pairing."
+        "All 1,307 core definition duplicate word keys exactly overlap the 1,307 duplicate word keys in vocabulary.core by canonical normalized key hash; this suggests shared multi-record structure but does not establish row or sense pairing.",
+        "The upstream CC0 1.0 text, section 4(c), disclaims responsibility for clearing rights of other persons; CC0 does not establish that third-party inputs named in the README are cleared.",
+        "The v1.1 README names WordNet, Roget's Thesaurus, NASA Thesaurus and Library of Congress classifications as historical inputs but does not map them to tables or rows. Do not treat Linguabase relation tables as independently sourced or rights-cleared without table-level provenance."
       ],
       "normalization_coverage": {
         "normalized_features": [
@@ -472,7 +474,12 @@
         "v1_1_only": 12,
         "neither_release_or_modified": 40,
         "verification_scope": "File-level SHA-256 for Git LFS objects and Git blob SHA-1 for ordinary files. The private snapshot is not a byte-identical copy of either pinned release."
-      }
+      },
+      "upstream_data_dependencies": [
+        "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs.",
+        "The publisher does not map those inputs to individual tables or rows; third-party rights and row-level provenance for word_families and other relation-bearing tables remain unresolved."
+      ],
+      "lineage_status": "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved"
     },
     {
       "id": "morphoseg",

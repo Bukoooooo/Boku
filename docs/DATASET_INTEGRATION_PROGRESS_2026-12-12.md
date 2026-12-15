@@ -1582,3 +1582,20 @@ The targeted configuration count is now twelve. Two long-running normalization w
 Historical derivation relation artifact retention check:
 - The pre-change artifact from run `49040927886` is `16645415837`, expires 2027-01-11, and is not expired. It was the locator/hash-only source queue used by the old preflight workflow. It contains no plaintext lexical forms, but it is a public linkage artifact and is superseded by the private-HF queue flow verified in run `49445485112`.
 - Like the earlier OEWN hash-sample artifact, this historical artifact has not been deleted because the available connector exposes artifact listing/download but no delete action. The repository owner can remove it from the run's Artifacts section for immediate cleanup.
+
+
+## Critical Etymology-DB public artifact exposure and remediation (2026-12-15)
+
+The expanded audit found that `.github/workflows/etymology-db-acquisition-audit.yml` uploaded eleven source-bearing CSV review files to public GitHub Actions artifacts. Inspection of artifact `16744957235` confirmed candidate terms, related terms, source words, candidate words, and source/relation metadata in the CSVs. This was not merely a hash/locator exposure. The artifact archive was about 19.3 MB compressed, with large uncompressed CSVs. Three historical artifacts from this workflow remain unexpired:
+- `16744957235`, run `49275341448`, expires 2026-12-28.
+- `16744577439`, run `49275532446`, expires 2026-12-28.
+- `16733069189`, run `49250328327`, expires 2026-12-28.
+
+Corrective changes on the research branch:
+- Added `research/datasets/publish_private_etymology_review_materials.py` with metadata-only manifest generation, immutable/idempotent private uploads, and post-upload byte verification.
+- Added `research/datasets/test_publish_private_etymology_review_materials.py` to verify manifest privacy and fail-closed behavior.
+- Updated `.github/workflows/etymology-db-acquisition-audit.yml` to publish the eleven source-bearing CSVs to private Hugging Face storage and restrict the public artifact to aggregate JSON summaries, a public language-code mapping, and source checksum metadata.
+- Updated `.github/workflows/etymology-db-source-audit.yml` to send its candidate queue to the private Hugging Face repository and publish only the metadata summary publicly.
+- The private destination is `Gwizdo/Boku-Datasets`, branch `research-etymology-db-review-2026-12-15`; the source-audit workflow uses a separate private folder so its packet cannot overwrite the acquisition-audit packet.
+
+The corrected acquisition workflow run is still in progress; the private upload and artifact manifest must be verified before this fix is marked complete. The three historical public artifacts have not been deleted by this audit because the available GitHub connector does not expose artifact deletion. They remain accessible until their expiry dates unless the repository owner deletes them manually from each workflow run's Artifacts section. Immediate manual deletion is recommended.

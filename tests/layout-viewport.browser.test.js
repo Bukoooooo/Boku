@@ -111,7 +111,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
       } else {
         assert.equal(metrics.mobileActive, false, width + 'px does not activate the mobile shell');
         assert.equal(metrics.desktopActive, true, width + 'px uses the desktop workspace');
-        assert.equal(metrics.mobileShell.visible, false, width + 'px does not keep a mobile shell wrapper');
+        assert.equal(metrics.mobileShell, false, width + 'px does not keep a mobile shell wrapper');
         assert.equal(metrics.headerDirect, true, width + 'px header returns to the desktop body grid');
         assert.equal(metrics.mainDirect, true, width + 'px main returns to the desktop body grid');
         assert.equal(metrics.collectionDirect, true, width + 'px collection study view returns to the desktop body grid');

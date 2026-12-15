@@ -1,0 +1,28 @@
+name: Source partition notice tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "data/research/dataset_source_manifest_2026-12-12.json"
+      - "research/datasets/source_license_register.json"
+      - "research/datasets/build_source_partition_notices.py"
+      - "research/datasets/test_source_partition_notices.py"
+      - ".github/workflows/source-partition-notice-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check notice generator CLI
+        run: python research/datasets/build_source_partition_notices.py --help
+      - name: Run synthetic notice tests
+        run: python -m unittest research.datasets.test_source_partition_notices -v

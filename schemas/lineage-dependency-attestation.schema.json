@@ -19,7 +19,12 @@
   "allOf": [
     {
       "if": {"properties": {"dependency_status": {"const": "resolved_dependency"}}, "required": ["dependency_status"]},
-      "then": {"required": ["dependency_scope"]}
+      "then": {
+        "required": ["dependency_scope"],
+        "properties": {
+          "reviewer_role": {"enum": ["qualified_lineage_reviewer", "source_maintainer"]}
+        }
+      }
     },
     {
       "if": {"properties": {"dependency_status": {"enum": ["unresolved_dependency", "no_dependencies_confirmed"]}}, "required": ["dependency_status"]},

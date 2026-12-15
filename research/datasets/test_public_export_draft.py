@@ -113,6 +113,19 @@ class PublicExportDraftTests(unittest.TestCase):
                 build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
+    def test_public_draft_uses_independent_identity_not_private_package_id(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        private_id = package['package_id']
+        private_version = package['package_version']
+        with tempfile.TemporaryDirectory() as public_tmp:
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, 'public-draft.json', LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
+            draft_text = (Path(public_tmp) / 'public-draft.json').read_text(encoding='utf-8')
+            draft = json.loads(draft_text)
+            self.assertNotEqual(draft['package_id'], private_id)
+            self.assertEqual(draft['package_version'], 'draft-1')
+            self.assertNotIn(private_id, draft_text)
+            self.assertNotEqual(draft['package_version'], private_version)
     def test_public_draft_is_byte_deterministic(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)

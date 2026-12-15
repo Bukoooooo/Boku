@@ -25,6 +25,12 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('mobile shell stylesheet is loaded independently', () => {
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/mobile-shell\.css">/);
+  const mobileShellCss = fs.readFileSync(path.join(root, 'styles', 'mobile-shell.css'), 'utf8');
+  assert.match(mobileShellCss, /#mobileAppShell/);
+});
+
 test('mobile navigation stylesheet is loaded independently', () => {
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/mobile-navigation\.css">/);
   const mobileNavigationCss = fs.readFileSync(path.join(root, 'styles', 'mobile-navigation.css'), 'utf8');
@@ -32,9 +38,10 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v140/);
+  assert.match(serviceWorker, /spelling-trainer-v141/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);

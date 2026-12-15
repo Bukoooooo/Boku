@@ -1599,3 +1599,12 @@ Corrective changes on the research branch:
 - The private destination is `Gwizdo/Boku-Datasets`, branch `research-etymology-db-review-2026-12-15`; the source-audit workflow uses a separate private folder so its packet cannot overwrite the acquisition-audit packet.
 
 The corrected acquisition workflow run is still in progress; the private upload and artifact manifest must be verified before this fix is marked complete. The three historical public artifacts have not been deleted by this audit because the available GitHub connector does not expose artifact deletion. They remain accessible until their expiry dates unless the repository owner deletes them manually from each workflow run's Artifacts section. Immediate manual deletion is recommended.
+
+
+Etymology-DB remediation verification:
+- Corrected acquisition workflow run [49446883887](https://github.com/Bukoooooo/Boku/actions/runs/49446883887) passed all steps, including publisher tests, private upload, and aggregate artifact upload.
+- The private Hugging Face publisher uploaded 11 CSVs totaling 308,118,544 bytes and 419,421 data rows to `Gwizdo/Boku-Datasets`, branch `research-etymology-db-review-2026-12-15`, path `review-queues/etymology-db-source-review-2026-12-15`. Each file was downloaded again and SHA-256 verified. No review decisions were made.
+- Public artifact `16836451697` was downloaded and inspected. It contains exactly 12 aggregate/metadata files; none of the eleven source-bearing CSV review files are present.
+- The focused source-audit publisher mode is covered by unit tests and uses a separate private destination folder.
+
+The three older public CSV-bearing artifacts listed above still require manual deletion by the repository owner. They are not altered by the successful new run.

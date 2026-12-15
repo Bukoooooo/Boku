@@ -1961,3 +1961,8 @@ Added `docs/DATASET_IMPLEMENTATION_READINESS_AUDIT_2026-12-15.md` after a static
 A fail-closed correction was made to `research/datasets/validate_dataset_assertions.py`: candidate JSONL now rejects embedded `accepted` or `rejected` statuses so human dispositions must remain in the separate decision ledger. The self-test covers both blocked dispositions. The workflow that runs this self-test is manual-dispatch only; no workflow run was triggered in this audit, so runtime CI verification remains pending. Static code changes are committed, but do not treat them as runtime-tested.
 
 No source or record was approved, no licence was cleared, no production data was changed, and `main` remains untouched. Next engineering work can safely proceed with a dedicated rights-decision schema and exact-scope validator, using synthetic fixtures only.
+
+
+## Exact-scope rights decision controls (2026-12-15)
+
+Added a dedicated JSON Schema for rights decisions, a validator and synthetic negative/positive tests. Scope binds dataset ID/version, source snapshot SHA-256, source partition, transformation ID, output channel, distribution model, commercial-use assumption and jurisdiction. Clearance requires a qualified rights reviewer, a decided distribution model and known commercial-use assumption. Conditional decisions require conditions; mismatched scopes and duplicate decision IDs fail closed. The implementation-readiness audit and handoff now document the control and its limits. These tests have not yet been run in a runtime; no source is cleared and no production release is authorized.

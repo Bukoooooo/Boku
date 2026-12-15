@@ -209,3 +209,8 @@ The 71,493 Linguabase core-tier new forms remain candidate forms, not approved d
 ## Completion rule
 
 A milestone is complete only when its scope, evidence, reviewer, decision, conditions and downstream effect are recorded. If any required human reviewer or owner decision is unavailable, stop at that gate and report the exact blocker. Continue only with independent, non-blocked preparation work; do not manufacture an approval to keep the pipeline moving.
+
+
+## Automated production authorization record
+
+The separate `schemas/production-release-authorization.schema.json` and `research/datasets/validate_production_release_authorization.py` enforce an explicit, package-digest-bound production decision. An authorized record requires all nine gate results, matching target/output channel and distribution assumptions, and four distinct approvals: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. Synthetic CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514739088. This validator does not deploy or publish; no real authorization record exists. All production actions remain blocked until a complete human authorization is supplied.

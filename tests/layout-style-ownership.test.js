@@ -25,6 +25,13 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('shared Browse search and alphabet styles have their own stylesheet', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/browse-shared.css">'));
+  const browseCss = fs.readFileSync(path.join(root, 'styles', 'browse-shared.css'), 'utf8');
+  assert.match(browseCss, /browse-alphabet/);
+  assert.match(browseCss, /wordList/);
+});
+
 test('shared header navigation presentation has its own stylesheet', () => {
   assert.ok(html.includes('<link rel="stylesheet" href="./styles/navigation.css">'));
   const navigationCss = fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
@@ -90,7 +97,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v149/);
+  assert.match(serviceWorker, /spelling-trainer-v150/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
@@ -104,6 +111,7 @@ test('mobile stylesheets are included in the offline app cache', () => {
   assert.match(serviceWorker, /'\.\/styles\/mobile-settings\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell-presentation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/navigation\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/browse-shared\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);

@@ -81,4 +81,10 @@ jobs:
             dataset-audit/normalization-preview.json
             dataset-audit/normalization-preview.md
           if-no-files-found: error
+      - name: Remove private normalization staging and cache
+        if: always()
+        shell: bash
+        run: |
+          rm -rf dataset-audit
+          rm -rf "$HOME/.cache/huggingface"
           retention-days: 30

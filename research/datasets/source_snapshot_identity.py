@@ -7,6 +7,7 @@ It is a manifest-descriptor hash, not a hash of the raw source file or a source 
 from __future__ import annotations
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -17,6 +18,9 @@ def canonical_json(value):
 def build_snapshot_digest_index(manifest):
     if not isinstance(manifest, dict) or not isinstance(manifest.get("snapshot"), dict):
         raise ValueError("source manifest must contain its pinned snapshot descriptor")
+    revision = manifest["snapshot"].get("revision")
+    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("source manifest snapshot revision must be a lowercase 40-character Git SHA")
     sources = manifest.get("sources")
     if not isinstance(sources, list):
         raise ValueError("source manifest sources must be an array")
@@ -44,8 +48,8 @@ def build_dataset_version_index(manifest):
     if not isinstance(manifest, dict) or not isinstance(manifest.get("snapshot"), dict):
         raise ValueError("source manifest must contain its pinned snapshot descriptor")
     revision = manifest["snapshot"].get("revision")
-    if not isinstance(revision, str) or not revision:
-        raise ValueError("pinned source manifest revision is missing")
+    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("pinned source manifest revision must be a lowercase 40-character Git SHA")
     sources = manifest.get("sources")
     if not isinstance(sources, list):
         raise ValueError("source manifest sources must be an array")
@@ -62,6 +66,8 @@ def build_dataset_version_index(manifest):
         dataset_id = source["id"]
         if dataset_id == "etymology_db":
             version = source.get("upstream_commit")
+            if not isinstance(version, str) or not re.fullmatch(r"[0-9a-f]{40}", version):
+                raise ValueError("Etymology-DB upstream commit must be a lowercase 40-character Git SHA")
         elif dataset_id == "open_english_wordnet":
             version = source.get("version")
         else:

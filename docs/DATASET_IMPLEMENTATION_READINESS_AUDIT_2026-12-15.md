@@ -113,3 +113,8 @@ Added `research/datasets/build_source_partition_notices.py` and eight synthetic 
 ## Public-package privacy scanner (2026-12-15)
 
 Added `research/datasets/scan_public_package_privacy.py` and nine synthetic tests. It scans supported text formats recursively, rejects unsupported file types and symlinks, detects private review/source-row field names, row locators, the private Hugging Face repository name and 64-character digests, and emits aggregate-only findings without paths or matched values. A private candidate package is expected to fail this public scan because it retains private provenance; it must never be copied to a public location. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514200898 (commit `8c2efac3fcb09ad72ff3f5aa593c6d9730d52a68`). This is a baseline scanner, not a guarantee against every form of sensitive-data leakage; independent inspection remains required.
+
+
+## Independent private candidate inspection (2026-12-15)
+
+Added `research/datasets/inspect_private_candidate_package.py` and seven synthetic tests. The inspector separately checks assertion schemas and content digests, duplicate IDs, deterministic record order, rights-scope/source consistency, package distribution context, source-notice coverage, and all candidate-only/unreviewed/not-authorized flags. It emits aggregate-only findings. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514454394 (commit `3e1e0f53b2033823532efefe6c68c7f453a5bb48`). This is automated structural inspection, not independent human review, legal clearance, privacy approval or production authorization.

@@ -272,6 +272,11 @@ A historical reference branch, `recovery/historical-design-baseline-2026-12-14`,
 
 The later desktop Browse rebuild was introduced by PR #149 on 14 December and revised again in PR #154 on 15 December. The recovery branch is restoring the earlier Browse structure, but intentionally retains the later requirement that desktop Browse is a word-only index and clicking a word opens the full WordCard. The independent mobile Browse renderer and its three-column compact list remain untouched.
 
+
+## Earlier Browse structure restored on the recovery branch
+
+The original Browse panel markup has been restored from the 14 December baseline: search, category selector, A–Z alphabet, selection tools, summary, and pagination are back in their earlier arrangement. The renderer is adapted to that markup rather than restoring embedded WordCards: desktop results remain word-only tiles with collection checkboxes, and opening a tile navigates to the universal WordCard. The mobile renderer remains separate and retains the requested three-column list.
+
 ## Current status
 
 - [x] Audit branch created from current main.

@@ -17,6 +17,11 @@ except ModuleNotFoundError:
     from validate_rights_dependency_closure import validate as validate_dependency_closure
     from validate_lineage_requirement_coverage import validate_coverage as validate_requirement_coverage
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 
 def reject_duplicate_keys(pairs):
     result = {}
@@ -46,7 +51,8 @@ def assertion_digest(assertion):
 
 
 def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions, lineage_requirements,
-            assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema):
+            assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema,
+            snapshot_digest_index=None):
     errors = Counter()
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     owner_validator = Draft202012Validator(owner_schema, format_checker=FormatChecker())
@@ -64,7 +70,7 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
 
     mapping_summary = validate_mappings(
         assertions, rights_decisions, mappings, human_decisions,
-        mapping_schema, assertion_schema, rights_schema, human_schema
+        mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index
     )
     closure_summary = validate_dependency_closure(
         rights_decisions, attestations, rights_schema, attestation_schema
@@ -168,6 +174,7 @@ def main():
     parser.add_argument("--owner-decisions", type=Path, required=True)
     parser.add_argument("--human-decisions", type=Path, required=True)
     parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
     parser.add_argument("--mapping-schema", type=Path, default=Path("schemas/assertion-rights-mapping.schema.json"))
@@ -183,6 +190,8 @@ def main():
         for schema in schemas:
             Draft202012Validator.check_schema(schema)
         lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+        snapshot_digest_index = build_snapshot_digest_index(source_manifest)
         inputs = [args.assertions, args.rights_decisions, args.mappings,
                   args.attestations, args.owner_decisions, args.human_decisions]
         records, parse_errors = [], 0
@@ -190,7 +199,7 @@ def main():
             rows, count = read_jsonl(path)
             records.append(rows)
             parse_errors += count
-        summary = resolve(*records, lineage_requirements, *schemas)
+        summary = resolve(*records, lineage_requirements, *schemas, snapshot_digest_index)
         summary["invalid_json_lines"] = parse_errors
         summary["global_gate_error_count"] += parse_errors
         if parse_errors:

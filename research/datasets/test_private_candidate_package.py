@@ -109,8 +109,9 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             maps[0]["scope"]["dataset_version"] = "unapproved-version"
             ling = human[0]
             aud = human[1]
-            ling["source_identity"]["dataset_version"] = "unapproved-version"
-            aud["source_identity"]["dataset_version"] = "unapproved-version"
+            ling["dataset_version"] = "unapproved-version"
+            aud["dataset_version"] = "unapproved-version"
+            maps[0] = mapping(row=rows[0], rights=rights[0], linguistic=ling, audience=aud)
             from research.datasets.resolve_owner_allowlist import assertion_digest
             owners[0]["assertion_content_sha256"] = assertion_digest(rows[0])
             with self.assertRaisesRegex(ValueError, "approval gates failed"):

@@ -2658,14 +2658,45 @@ body.layout-hybrid > .layout-side-panel {
 }
 @media (max-width:600px){#temporaryLayoutEditor{display:none!important}}
 </style>
+<style id="persistent-desktop-control-panel">
+@media (min-width:601px){
+ body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
+ #headerControls{position:relative!important;inset:auto!important;z-index:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ #headerControls.hidden{display:grid!important}
+ #settingsBackdrop{display:none!important}
+ body.settings-open{overflow:auto!important}
+ #headerControls .settings-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+ #headerControls .settings-modal-heading strong{display:block;font-size:18px}
+ #headerControls .control-panel-intro{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+ #headerControls #settingsClose{display:none!important}
+ #headerControls .control-section-title{margin:3px 0 -3px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+ #headerControls .field{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+ #headerControls .field select,#headerControls .field input[type=range]{width:100%;max-width:100%;min-width:0}
+ #headerControls .setting-check{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #headerControls .layout-editor{display:grid;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+ #headerControls .layout-editor-heading{display:flex;flex-direction:column;gap:2px}
+ #headerControls .layout-editor-heading small,#headerControls .layout-editor>small{color:var(--muted);font-size:11px}
+ #headerControls .layout-editor-control label{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:12px}
+ #headerControls .layout-editor-control output{flex:0 0 auto;color:var(--accent);font-variant-numeric:tabular-nums}
+ #headerControls .layout-editor input[type=range]{width:100%;max-width:none}
+ #headerControls #layoutEditorReset{justify-self:start;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:12px}
+ #headerControls .layout-editor-control input{padding:0}
+ .layout-side-panel>.side-panel-heading{margin-top:2px}
+ .word-card .word{font-size:var(--boku-wordcard-font-size,26px)!important}
+ .word-card .chunks{font-size:var(--boku-wordcard-chunk-size,19px)!important}
+ .word-card{padding:var(--boku-wordcard-padding,18px)!important}
+}
+@media(max-width:600px){#headerControls .control-panel-intro{display:none}}
+</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
-<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
- <div class="settings-modal-heading"><strong>Settings</strong><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Controls</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
+ <div class="settings-modal-heading"><div><strong>Control Panel</strong><small class="control-panel-intro">Adjust Boku while keeping your workspace in view.</small></div><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+ <div class="control-section-title">General</div>
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="layout">Layout</label><select id="layout" aria-label="Workspace layout"><option value="hybrid">Hybrid workspace</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
+ <div class="field"><label for="theme">Theme</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
 
  <div class="layout-editor" id="temporaryLayoutEditor" aria-label="Temporary layout adjustments">
@@ -2674,9 +2705,13 @@ body.layout-hybrid > .layout-side-panel {
   <div class="layout-editor-control"><label for="layoutRightWidth">Right panel <output id="layoutRightWidthValue">340 px</output></label><input id="layoutRightWidth" type="range" min="200" max="460" step="5" value="340"></div>
   <div class="layout-editor-control"><label for="layoutWordCardWidth">WordCard area <output id="layoutWordCardWidthValue">920 px</output></label><input id="layoutWordCardWidth" type="range" min="560" max="1500" step="10" value="920"></div>
   <div class="layout-editor-control"><label for="layoutSidePanelHeight">Side panel height <output id="layoutSidePanelHeightValue">100%</output></label><input id="layoutSidePanelHeight" type="range" min="50" max="100" step="5" value="100"></div>
+  <div class="layout-editor-control"><label for="layoutWordFontSize">WordCard word size <output id="layoutWordFontSizeValue">26 px</output></label><input id="layoutWordFontSize" type="range" min="18" max="36" step="1" value="26"></div>
+  <div class="layout-editor-control"><label for="layoutChunkFontSize">WordCard chunk size <output id="layoutChunkFontSizeValue">19 px</output></label><input id="layoutChunkFontSize" type="range" min="14" max="28" step="1" value="19"></div>
+  <div class="layout-editor-control"><label for="layoutCardPadding">WordCard inner spacing <output id="layoutCardPaddingValue">18 px</output></label><input id="layoutCardPadding" type="range" min="10" max="30" step="1" value="18"></div>
   <button type="button" id="layoutEditorReset">Reset layout adjustments</button>
   <small>Changes are saved on this device while this temporary editor is available.</small>
  </div>
+ <div class="control-section-title">WordCard</div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabCollectionsHeader" type="button">My Collections</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
 <div class="header-search-row">
@@ -5512,11 +5547,28 @@ function check(id,card){
 function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
 $('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';showWordBrowse()});
-function setSettingsOpen(opening){const panel=$('headerControls'),backdrop=$('settingsBackdrop');panel.classList.toggle('hidden',!opening);backdrop.classList.toggle('hidden',!opening);document.body.classList.toggle('settings-open',opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));}
-$('settingsToggle').onclick=()=>setSettingsOpen($('headerControls').classList.contains('hidden'));
+function setSettingsOpen(opening){
+ const panel=$('headerControls'),backdrop=$('settingsBackdrop'),isDesktop=window.matchMedia?window.matchMedia('(min-width: 601px)').matches:window.innerWidth>600;
+ if(isDesktop){
+  panel.classList.remove('hidden');backdrop.classList.add('hidden');document.body.classList.remove('settings-open');
+  $('settingsToggle').setAttribute('aria-expanded','true');
+  if(opening)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  return;
+ }
+ panel.classList.toggle('hidden',!opening);backdrop.classList.toggle('hidden',!opening);document.body.classList.toggle('settings-open',opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));
+}
+$('settingsToggle').onclick=()=>setSettingsOpen(true);
 $('settingsClose').onclick=()=>setSettingsOpen(false);
 $('settingsBackdrop').onclick=()=>setSettingsOpen(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('headerControls').classList.contains('hidden'))setSettingsOpen(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('headerControls').classList.contains('hidden')&&window.innerWidth<=600)setSettingsOpen(false);});
+const controlPanelAnchor=document.createComment('Boku desktop control panel position');
+$('headerControls').parentNode.insertBefore(controlPanelAnchor,$('headerControls'));
+function syncControlPanelPlacement(){
+ const panel=$('headerControls'),side=$('layoutSidePanel'),desktop=window.matchMedia?window.matchMedia('(min-width: 601px)').matches:window.innerWidth>600;
+ if(desktop&&side){side.insertBefore(panel,side.firstChild);panel.classList.remove('hidden');$('settingsBackdrop').classList.add('hidden');document.body.classList.remove('settings-open');$('settingsToggle').setAttribute('aria-expanded','true');}
+ else if(!desktop&&controlPanelAnchor.parentNode){controlPanelAnchor.parentNode.insertBefore(panel,controlPanelAnchor.nextSibling);panel.classList.add('hidden');$('settingsBackdrop').classList.add('hidden');$('settingsToggle').setAttribute('aria-expanded','false');}
+}
+syncControlPanelPlacement();window.addEventListener('resize',syncControlPanelPlacement);
 document.querySelectorAll('[data-side-action]').forEach(button=>button.addEventListener('click',()=>{
  const action=button.dataset.sideAction;
  if(action==='search'){$('headerWordSearch').focus();$('headerWordSearch').scrollIntoView({behavior:'smooth',block:'center'});}
@@ -5990,12 +6042,12 @@ if ('serviceWorker' in navigator) {
 
 <script id="temporary-layout-editor-script">
 (function(){
- const ids=['layoutLeftWidth','layoutRightWidth','layoutWordCardWidth','layoutSidePanelHeight'];
- const defaults={layoutLeftWidth:340,layoutRightWidth:340,layoutWordCardWidth:920,layoutSidePanelHeight:100};
- const keys={layoutLeftWidth:'--workspace-left-width',layoutRightWidth:'--workspace-right-width',layoutWordCardWidth:'--workspace-wordcard-width',layoutSidePanelHeight:'--workspace-side-height'};
- const units={layoutLeftWidth:' px',layoutRightWidth:' px',layoutWordCardWidth:' px',layoutSidePanelHeight:'%'};
+ const ids=['layoutLeftWidth','layoutRightWidth','layoutWordCardWidth','layoutSidePanelHeight','layoutWordFontSize','layoutChunkFontSize','layoutCardPadding'];
+ const defaults={layoutLeftWidth:340,layoutRightWidth:340,layoutWordCardWidth:920,layoutSidePanelHeight:100,layoutWordFontSize:26,layoutChunkFontSize:19,layoutCardPadding:18};
+ const keys={layoutLeftWidth:'--workspace-left-width',layoutRightWidth:'--workspace-right-width',layoutWordCardWidth:'--workspace-wordcard-width',layoutSidePanelHeight:'--workspace-side-height',layoutWordFontSize:'--boku-wordcard-font-size',layoutChunkFontSize:'--boku-wordcard-chunk-size',layoutCardPadding:'--boku-wordcard-padding'};
+ const units={layoutLeftWidth:' px',layoutRightWidth:' px',layoutWordCardWidth:' px',layoutSidePanelHeight:'%',layoutWordFontSize:' px',layoutChunkFontSize:' px',layoutCardPadding:' px'};
  function apply(id,value){
-  const n=Number(value),unit=id==='layoutSidePanelHeight'?'vh':'px';
+  const n=Number(value),unit=id==='layoutSidePanelHeight'?'vh':(id==='layoutLeftWidth'||id==='layoutRightWidth'||id==='layoutWordCardWidth'||id==='layoutWordFontSize'||id==='layoutChunkFontSize'||id==='layoutCardPadding'?'px':'px');
   document.body.style.setProperty(keys[id],n+unit);
   const output=document.getElementById(id+'Value');if(output)output.textContent=n+units[id];
   try{localStorage.setItem('boku-temporary-layout-'+id,String(n))}catch(e){}

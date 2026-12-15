@@ -1821,3 +1821,16 @@ The report records 190 files across the eight source collections, 5.628 GiB tota
 Coverage against the 10,927 vocabulary words: CatVar 10,514 (96.22%), Fixie 2,844 (26.03%), MorphoSeg current splits 8,733 (79.92%), MorphyNet 10,342 (94.65%), OEWN 10,204 (93.38%), UniMorph inflection 9,986 (91.39%), and UniMorph segmentation 9,984 (91.37%). UniMorph derivation has exactly 100% directed-pair overlap with MorphyNet (222,638 shared pairs, one additional MorphyNet pair), so those derivation datasets are not independent corroboration. Linguabase family relations cover all 10,927 vocabulary words and all 254 curated family words, but this is coverage only, not evidence that its family edges are correct or independently sourced.
 
 MorphoSeg's current split sets show 21,828 unique-word overlaps between train and the historical `val` split; that historical split remains separately identified and is not silently treated as current validation data. The full split-integrity and annotation-overlap report remains review-only.
+
+
+## Historical word-bearing artifact availability recheck (2026-12-15)
+
+Two previously downloaded historical public artifacts were inspected locally because they were no longer present in the current first-page artifact inventory:
+- MorphyNet family review artifact `16739560191` contained word-bearing CSVs, including source/target/candidate words, POS, morphemes, and an OEWN-definition-enriched shortlist. It was a historical public review package, not an aggregate-only artifact.
+- Etymology-DB acquisition/reconciliation artifact `16744957235` contained term/related-term/candidate fields and word-bearing family-review CSVs, including OEWN sense evidence and Linguabase enrichment.
+
+A fresh download attempt for each exact artifact ID returned GitHub API 404 (not found). They are therefore not currently downloadable through the artifact endpoint. This check cannot establish whether they expired under repository retention or were deleted by an administrator, and it does not prove that no external copies were made while they were available.
+
+The current research-branch workflows have since been constrained: `morphynet-family-queue-build.yml` uploads aggregate summary JSON files only and publishes the source-bearing review material to private Hugging Face; `etymology-db-acquisition-audit.yml` likewise publishes source-bearing CSVs privately and uploads aggregate summaries only. The separate `etymology-db-source-audit.yml` publishes metadata-only output. These current workflow definitions were inspected, but no assumption is made that historical copies are recoverable or that all historical artifacts across every workflow have been exhausted.
+
+Two additional historical artifacts were also inspected: MorphoSeg/Fixie role queue (`16747055641`, 1,786 items) and MorphyNet/UniMorph relation-lineage queue (`16734120504`, 4,606 items). Their queue payloads contain only pair hashes, source row locators, source-record hashes, reason codes, and review statuses; they contain no lexical forms or segmentations. They are not the word-bearing exposures described above.

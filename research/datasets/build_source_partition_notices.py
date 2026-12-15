@@ -15,7 +15,7 @@ except ModuleNotFoundError:
 try:
     from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
 LICENSE_REGISTER_KEYS = {
     "catvar": "CatVar",
@@ -41,6 +41,27 @@ def source_references(source):
         value = source.get(key)
         if isinstance(value, str) and value.strip():
             references.append({"label": key, "value": value})
+    return references
+
+
+def upstream_dependency_references(register_entry):
+    dependencies = register_entry.get("upstream_dependencies", {})
+    if not isinstance(dependencies, dict):
+        return []
+    references = []
+    for name, dependency in sorted(dependencies.items()):
+        if not isinstance(dependency, dict):
+            continue
+        reference = {
+            "name": name,
+            "version": dependency.get("version"),
+            "license_display": dependency.get("license"),
+            "licence_url": dependency.get("license_url"),
+            "source_url": dependency.get("repository"),
+            "role": dependency.get("role"),
+            "exact_release_status": dependency.get("exact_historical_release_used_by_morphynet"),
+        }
+        references.append({key: value for key, value in reference.items() if value is not None})
     return references
 
 
@@ -93,6 +114,8 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
         register_entry = register.get(register_key) if register_key else None
         if not isinstance(register_entry, dict):
             raise ValueError("source has no matching source-license-register entry")
+        if not (register_entry.get("license_url") or register_entry.get("data_license_url")):
+            raise ValueError("source has no canonical data licence URL in the source-license register")
         identity = "|".join((dataset_id, version, source_file, snapshot_sha256, transformation_id, licence_id, attribution))
         notice_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:32]
         notices.append({
@@ -105,8 +128,11 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
             "transformation_id": transformation_id,
             "licence_id": licence_id,
             "licence_display": source["licence"],
+            "licence_url": register_entry.get("license_url") or register_entry.get("data_license_url"),
+            "source_notice_url": register_entry.get("source_notice_url") or source.get("license_url"),
             "attribution": attribution,
             "source_references": source_references(source),
+            "upstream_dependency_references": upstream_dependency_references(register_entry),
             "review_condition_ids": review_condition_index.get(dataset_id, []),
             "licence_conditions": register_entry.get("conditions", []),
             "integration_status": register_entry.get("integration_status", source.get("status", "review_required")),

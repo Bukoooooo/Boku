@@ -2075,3 +2075,12 @@ The corrected end-to-end suite passed: **143 tests in 1.775 seconds**, including
 The standalone notice generator now verifies the complete inventory against the supplied manifest and licence register before producing any notice. The inventory generator rejects malformed/duplicate source manifest IDs, missing source-register mappings and missing register entries. The mapping test checks all eight source datasets against both generator and notice-builder register mappings. Classification of lineage-independence and provenance conditions was refined.
 
 The consolidated end-to-end suite now passes **149 tests in 1.744 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49523573273 (commit `f7d39c09854f9023d9a67cb6a2d27fb9db5e545e`). The inventory has 12 upstream dependency requirements and 43 complete source-register review conditions. This remains synthetic engineering verification only. Human dispositions are still zero; no real candidate package or public export draft has been built.
+
+
+## Exact source-snapshot descriptor binding (2026-12-15)
+
+Every normalized assertion and private review resource now carries `source_snapshot_sha256`, calculated from the canonical pinned top-level snapshot descriptor plus the exact source entry in the source manifest. This is a manifest-descriptor identity, not a raw file/row hash. Rights mappings must match it exactly to the rights decision scope. Human decisions, private review queues and batches are bound to the same digest; package inspection verifies it again. Public export sanitization strips it.
+
+Previously prepared private review queues without this field must be regenerated before use. No human decisions or candidate package were entered.
+
+The full expanded CI suite passed **257 tests in 1.340 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49526131041 (commit `208e6869dc594cb602874333ea376af40011cedf`). It now includes snapshot helper tests, normalizer metadata tests, source/resource schemas, private review-batch tests and all release-control tests.

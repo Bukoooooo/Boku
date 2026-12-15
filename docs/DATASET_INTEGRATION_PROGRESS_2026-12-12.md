@@ -1640,3 +1640,10 @@ Verified workflow results:
 All 55,489 Linguabase queue rows remain pending human review. No automatic deduplication, acceptance, rejection, or production import occurred. No historical artifacts from these three workflows were present before the corrected runs.
 
 The targeted pass now covers eighteen artifact-producing workflow configurations. Two report generators were additionally sanitized: the dataset inventory no longer exports documentation excerpt text, and the Linguabase semantic documentation audit now exports headings and character counts only. The private preflight workflow was also adapted to retrieve its relation queue directly from private Hugging Face storage.
+
+
+## Documentation excerpt minimization verification (2026-12-15)
+
+- The Linguabase semantic documentation report now contains only README paths, document/section character counts, and section headings. It no longer exports README body text or content hashes.
+- Workflow [49449091433](https://github.com/Bukoooooo/Boku/actions/runs/49449091433) passed. Artifact `16837272376` was inspected: it contains only `linguabase-semantic-docs.json` and `linguabase-semantic-docs.md`; the JSON schema has only `path`, `character_count`, and `sections`, with section `heading` and `character_count` fields.
+- The broader dataset inventory report generator now records counts of licence-relevant documentation lines instead of exporting those lines. Its verification run [49448607280](https://github.com/Bukoooooo/Boku/actions/runs/49448607280) is still running; artifact inspection remains pending.

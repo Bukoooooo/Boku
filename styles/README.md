@@ -10,6 +10,7 @@ This directory is being established as the layout ownership boundary. The large 
 - `collections.css`: collection creation and list-management presentation.
 - `collection-study.css`: the dedicated full-page collection study view.
 - `practice.css`: Prefix and Suffix practice feature presentation. Keep it shared across shells unless a specific layout rule belongs to one shell.
+- `wordcard.css`: universal WordCard, history, and Add Word presentation. Shared feature rules belong here; shell-specific geometry must stay in the desktop or mobile shell styles.
 - `desktop-shell-proportions.css`: desktop side-panel sizing, desktop navigation placement, and desktop WordCard-column geometry. Shell geometry must be scoped under `body.layout-hybrid`.
 - `mobile-navigation.css`: phone navigation geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `mobile-shell.css`: width and containment rules for the dynamically created `#mobileAppShell`, which owns the mobile header, main feature workspace, and collection study view.

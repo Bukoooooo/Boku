@@ -58,7 +58,7 @@
         "dataset_version": {"type": "string", "minLength": 1, "maxLength": 256},
         "source_snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "source_partition": {"type": "string", "minLength": 1, "maxLength": 256},
-        "transformation_id": {"type": "string", "minLength": 1, "maxLength": 256},
+        "transformation_id": {"type": "string", "const": "boku-dataset-assertion-normalization-v1"},
         "output_channel": {"enum": ["private_research", "public_repository", "web_application", "mobile_application", "public_download", "internal_service"]},
         "distribution_model": {"enum": ["noncommercial", "commercial", "mixed", "undecided"]},
         "commercial_use": {"enum": ["yes", "no", "unknown"]},

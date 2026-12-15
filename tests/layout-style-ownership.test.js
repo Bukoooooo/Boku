@@ -176,7 +176,7 @@ test('theme presentation is extracted without changing its cascade position', ()
     assert.ok(css.includes(selector), name + ' rules live in their feature-owned stylesheet');
     if (name === 'mobileShell') {
       assert.ok(css.includes('body.mobile-layout-101-active #mobileAppShell>header'), 'mobile header refinements target the actual mobile shell');
-      assert.doesNotMatch(css, /body\\.layout-hybrid/, 'mobile shell refinements do not depend on the desktop shell class');
+      assert.ok(!css.includes('body.layout-hybrid'), 'mobile shell refinements do not depend on the desktop shell class');
     }
     assert.ok(html.includes('./styles/' + file), name + ' stylesheet is linked');
     assert.ok(serviceWorker.includes("'./styles/" + file + "'"), name + ' stylesheet is precached');

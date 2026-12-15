@@ -1,10 +1,12 @@
 """Synthetic-only tests for sanitized public export draft construction."""
+import copy
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from jsonschema import Draft202012Validator
 
-from research.datasets.build_public_export_draft import build_public_draft
+from research.datasets.build_public_export_draft import build_public_draft, public_record
 from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.scan_public_package_privacy import scan_tree
 from research.datasets.build_private_candidate_package import load_schema
@@ -15,6 +17,8 @@ from research.datasets.test_private_candidate_package import (
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
+PUBLIC_SCHEMA = load_schema(ROOT / "schemas/public-export-draft.schema.json")
+PUBLIC_VALIDATOR = Draft202012Validator(PUBLIC_SCHEMA)
 
 
 class PublicExportDraftTests(unittest.TestCase):
@@ -32,6 +36,7 @@ class PublicExportDraftTests(unittest.TestCase):
             self.assertFalse(draft["release_ready"])
             self.assertFalse(draft["production_authorized"])
             self.assertTrue(scan_tree(public_tmp)["public_package_privacy_pass"])
+            self.assertEqual(list(PUBLIC_VALIDATOR.iter_errors(draft)), [])
 
     def test_private_provenance_and_decision_ids_are_stripped(self):
         private_tmp, package = candidate()
@@ -135,6 +140,28 @@ class PublicExportDraftTests(unittest.TestCase):
             self.assertNotIn('package_id', draft['package_scope'])
             self.assertNotIn('package_version', draft['package_scope'])
             self.assertNotEqual(draft['package_version'], private_version)
+    def test_public_schema_rejects_private_snapshot_metadata(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, 'public-draft.json', LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
+            draft = json.loads((Path(public_tmp) / 'public-draft.json').read_text(encoding='utf-8'))
+            draft['source_notices'][0]['dataset_version'] = 'private-snapshot-revision'
+            self.assertTrue(list(PUBLIC_VALIDATOR.iter_errors(draft)))
+
+    def test_nested_segmentation_source_roles_are_not_exported(self):
+        source_assertion = {
+            'assertion_kind': 'segmentation',
+            'subject': {'form': 'unhappy', 'normalized_form': 'unhappy', 'language': 'en'},
+            'segmentation': {'surface_segments': [
+                {'form': 'un', 'normalized_form': 'un', 'role': 'prefix', 'source_role': 'private-source-label'}
+            ]},
+        }
+        record = public_record(source_assertion, 'notice-0001')
+        self.assertEqual(record['segmentation']['surface_segments'][0], {
+            'form': 'un', 'normalized_form': 'un', 'role': 'prefix'
+        })
+        self.assertNotIn('source_role', json.dumps(record))
     def test_public_draft_is_byte_deterministic(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)

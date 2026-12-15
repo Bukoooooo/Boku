@@ -256,7 +256,7 @@ test('Browse renders the compact three-column mobile list and separate desktop w
         assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
         assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');
-        assert.equal(browse.wordFontSize, '11px', 'mobile Browse uses compact word text');
+        assert.equal(browse.wordFontSize, '12px', 'mobile Browse uses compact word text');
         assert.equal(browse.wordWrap, 'break-word', 'mobile Browse only breaks long words when needed');
         const firstWord = await page.locator('#wordList .browse-word-entry button[data-open-word]').first().getAttribute('data-open-word');
         await page.locator('#wordList .browse-word-entry button[data-open-word]').first().click();

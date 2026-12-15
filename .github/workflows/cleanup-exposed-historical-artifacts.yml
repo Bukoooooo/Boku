@@ -49,6 +49,14 @@ jobs:
               "boku-etymology-db-normalization-preview",
               "boku-linguabase-semantic-normalization-preview",
               "boku-linguabase-clue-bundle-preview",
+              "boku-linguabase-duplicate-payload-audit",
+              "boku-linguabase-grouping-audit",
+              "linguabase-definition-duplicate-audit",
+              "boku-linguabase-duplicate-audit",
+              "boku-linguabase-clue-audit",
+              "boku-etymology-db-release-audit",
+              "boku-oewn-release-comparison",
+              "boku-dataset-integration-audit",
           }
 
           def request(path, method="GET"):
@@ -71,7 +79,10 @@ jobs:
               artifacts = payload["artifacts"]
               selected.extend(
                   item for item in artifacts
-                  if item["name"] in targets and item["size_in_bytes"] > 100_000
+                  if (
+                      (item["name"] in targets and item["size_in_bytes"] > 100_000)
+                      or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
+                  )
               )
               if len(artifacts) < 100:
                   break

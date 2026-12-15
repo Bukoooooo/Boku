@@ -13,6 +13,8 @@ on:
       - "research/datasets/test_assertion_rights_mappings.py"
       - "research/datasets/test_owner_allowlist.py"
       - "research/datasets/inspect_private_candidate_package.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "research/datasets/test_private_candidate_package_inspector.py"
       - "research/datasets/build_private_candidate_package.py"
       - "research/datasets/test_private_candidate_package.py"

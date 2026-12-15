@@ -178,3 +178,8 @@ Existing private review queues/batches lacking this field are stale and must be 
 
 
 Normalizer version and file-pin checks also confirm the runtime source versions match the pinned manifest. The generic normalizer fails closed if an environment override changes its revision. Consolidated CI: 259 tests passed.
+
+
+## Snapshot binding now covers private notices and review queues (2026-12-15)
+
+Private source notices are keyed by exact snapshot descriptor digest and partition; the independent inspector verifies notice-to-assertion scope. The public export builder uses the private digest to resolve the notice, then removes it from public output. Private review batch preparation and decision validation also compare the digest to the canonical manifest index. Full CI passed 265 tests at https://github.com/Bukoooooo/Boku/actions/runs/49528381787.

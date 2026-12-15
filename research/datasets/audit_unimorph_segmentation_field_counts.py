@@ -67,9 +67,9 @@ out.mkdir(parents=True,exist_ok=True)
 (out/"field-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 md=["# UniMorph segmentation field-count audit","",
     f"Source revision: `{REVISION}`","",
-    "| Row | Field count | Classification | Empty positions | Expected hash matches | Safe to trim |",
+    "| Review case | Field count | Classification | Empty positions | Expected hash matches | Safe to trim |",
     "|---|---:|---|---|---|---|"]
-for row in rows:
-    md.append(f"| {row['row_locator']} | {row['field_count']} | {row['classification']} | {row['empty_field_positions']} | {row['expected_hash_matches']} | {row['safe_to_trim']} |")
+for index, row in enumerate(rows, 1):
+    md.append(f"| Case {index} | {row['field_count']} | {row['classification']} | {row['empty_field_positions']} | {row['expected_hash_matches']} | {row['safe_to_trim']} |")
 (out/"field-audit.md").write_text("\n".join(md)+"\n",encoding="utf-8")
 print(json.dumps(report,indent=2))

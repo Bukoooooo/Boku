@@ -62,6 +62,7 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
     def test_normalizer_versions_match_pinned_manifest_snapshots(self):
         generic = literal_assignments(DATASET_NORMALIZER)
         self.assertEqual(generic["PINNED_DATASET_REVISION"], self.manifest["snapshot"]["revision"])
+        self.assertEqual(generic["OEWN_RELEASE_TAG"], self.sources["open_english_wordnet"]["version"])
         etym = literal_assignments(ETYM_NORMALIZER)
         self.assertEqual(etym["UPSTREAM_COMMIT"], self.sources["etymology_db"]["upstream_commit"])
         self.assertEqual(etym["EXPECTED_SHA256"], self.sources["etymology_db"]["upstream_parquet_sha256"])

@@ -1,4 +1,5 @@
 """Static safety tests for the manual-only private human-decision intake workflow."""
+import ast
 from pathlib import Path
 import unittest
 import yaml
@@ -39,6 +40,13 @@ class PrivateReviewDecisionIntakeWorkflowTests(unittest.TestCase):
         self.assertIn('HF_HUB_DISABLE_PROGRESS_BARS: "1"', self.text)
         self.assertIn("Unable to resolve or download a pinned private review input.", self.text)
         self.assertNotIn("print(os.environ", self.text)
+
+
+    def test_embedded_download_script_is_valid_python(self):
+        steps = self.workflow["jobs"]["validate-private-decisions"]["steps"]
+        download = next(step for step in steps if step.get("name") == "Download pinned private decision ledger and source queue")
+        script = download["run"].split("python - <<'PY'\\n", 1)[1].split("\\nPY", 1)[0]
+        ast.parse(script)
 
     def test_only_aggregate_summary_is_uploaded(self):
         steps = self.workflow["jobs"]["validate-private-decisions"]["steps"]

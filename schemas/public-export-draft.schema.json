@@ -75,9 +75,12 @@
         "dataset_name",
         "source_partition",
         "licence_id",
+        "licence_url",
+        "source_notice_url",
         "licence_display",
         "attribution",
         "source_references",
+        "upstream_dependency_references",
         "review_condition_ids",
         "licence_conditions",
         "integration_status",
@@ -95,9 +98,28 @@
         "dataset_name": {"type": "string", "minLength": 1, "maxLength": 256},
         "source_partition": {"type": "string", "minLength": 1, "maxLength": 1024},
         "licence_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "licence_url": {"type": "string", "format": "uri", "maxLength": 2048},
+        "source_notice_url": {"type": ["string", "null"], "format": "uri", "maxLength": 2048},
         "licence_display": {"type": "string", "minLength": 1, "maxLength": 256},
         "attribution": {"type": "string", "minLength": 1, "maxLength": 2048},
         "source_references": {"type": "array", "items": {"$ref": "#/$defs/sourceReference"}},
+        "upstream_dependency_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 256},
+              "version": {"type": "string", "maxLength": 256},
+              "license_display": {"type": "string", "maxLength": 256},
+              "licence_url": {"type": "string", "format": "uri", "maxLength": 2048},
+              "source_url": {"type": "string", "format": "uri", "maxLength": 2048},
+              "role": {"type": "string", "maxLength": 512},
+              "exact_release_status": {"type": "string", "maxLength": 2048}
+            }
+          }
+        },
         "review_condition_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
         "licence_conditions": {"type": "array", "items": {"type": "string", "maxLength": 2048}},
         "integration_status": {"type": "string", "minLength": 1, "maxLength": 128},

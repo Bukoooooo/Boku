@@ -174,4 +174,7 @@ The standalone source-notice generator now independently recomputes and verifies
 
 A new helper computes a SHA-256 digest over canonical JSON containing the pinned top-level snapshot descriptor and the exact source-manifest entry for each dataset. The digest is deliberately documented as a manifest-descriptor identity, not a raw file or row hash. Generic, Etymology-DB and all Linguabase assertion/resource normalizers attach it. Assertion mappings and human-review decisions require it; review-batch preparation validates and retains it; rights-scope mapping and independent package inspection require exact equality. The public export sanitizer strips the private digest.
 
-Existing private review queues/batches lacking this field are stale and must be regenerated before any review. The expanded suite passed 257 tests at https://github.com/Bukoooooo/Boku/actions/runs/49526131041. No real approvals or package builds occurred.
+Existing private review queues/batches lacking this field are stale and must be regenerated before any review. The expanded suite passed 259 tests at https://github.com/Bukoooooo/Boku/actions/runs/49526571511. No real approvals or package builds occurred.
+
+
+Normalizer version and file-pin checks also confirm the runtime source versions match the pinned manifest. The generic normalizer fails closed if an environment override changes its revision. Consolidated CI: 259 tests passed.

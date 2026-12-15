@@ -2087,3 +2087,10 @@ The full expanded CI suite passed **259 tests in 1.814 seconds** at https://gith
 
 
 A final normalizer-version check now ensures all assertion/resource normalizers use the exact revision and upstream file pins recorded in the manifest. The generic normalizer refuses an environment override that differs from the pinned revision. The consolidated suite passed 259 tests in 1.814 seconds.
+
+
+## Snapshot-bound private notices and review queue validation (2026-12-15)
+
+The snapshot descriptor now scopes source-partition notices as well as assertion mappings and review decisions. Private notices include the digest; independent inspection checks notice-to-assertion snapshot agreement. The public export builder resolves the correct private notice using the digest but strips the digest from public output. Private review-batch preparation and decision validation compare queue digests to the pinned manifest.
+
+Consolidated CI passed **265 tests in 2.108 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49528381787. No real review decisions, package or public export draft were created.

@@ -14,7 +14,7 @@ def canonical_digest(value):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def inspect_package(package, assertion_schema):
+def inspect_package(package, assertion_schema, lineage_requirements):
     validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     errors = Counter()
     if not isinstance(package, dict):
@@ -43,6 +43,23 @@ def inspect_package(package, assertion_schema):
         errors["source_notices_not_array"] += 1
     if package.get("assertion_count") != len(records):
         errors["assertion_count_mismatch"] += 1
+
+    expected_conditions = {}
+    inventory_sources = lineage_requirements.get("sources", []) if isinstance(lineage_requirements, dict) else []
+    for source_row in inventory_sources:
+        if not isinstance(source_row, dict) or not isinstance(source_row.get("dataset_id"), str):
+            errors["lineage_inventory_source_invalid"] += 1
+            continue
+        dataset_id = source_row["dataset_id"]
+        if dataset_id in expected_conditions:
+            errors["lineage_inventory_dataset_duplicated"] += 1
+            continue
+        ids = source_row.get("review_condition_ids")
+        if (not isinstance(ids, list) or any(not isinstance(item, str) for item in ids)
+                or len(ids) != len(set(ids))):
+            errors["lineage_inventory_condition_ids_invalid"] += 1
+            continue
+        expected_conditions[dataset_id] = ids
 
     assertion_ids, expected_notices = set(), set()
     record_order = []
@@ -105,6 +122,10 @@ def inspect_package(package, assertion_schema):
                 or any(not isinstance(item, str) for item in review_ids)
                 or len(review_ids) != len(set(review_ids))):
             errors["notice_review_condition_references_invalid"] += 1
+        elif notice.get("dataset_id") not in expected_conditions:
+            errors["notice_dataset_missing_from_lineage_inventory"] += 1
+        elif review_ids != expected_conditions[notice["dataset_id"]]:
+            errors["notice_review_condition_inventory_mismatch"] += 1
     if notice_keys != expected_notices:
         errors["source_notice_coverage_mismatch"] += 1
 
@@ -128,12 +149,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
+    parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     args = parser.parse_args()
     try:
         package = json.loads(args.package.read_text(encoding="utf-8"))
         schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
+        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        summary = inspect_package(package, schema)
+        summary = inspect_package(package, schema, lineage_requirements)
         print(json.dumps(summary, indent=2))
         return 0 if summary["private_candidate_package_valid"] else 1
     except (OSError, ValueError, json.JSONDecodeError):

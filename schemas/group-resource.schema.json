@@ -202,6 +202,7 @@
         "source_record_locator",
         "source_record_hash",
         "source_snapshot_sha256",
+        "transformation_id",
         "licence_id",
         "attribution_id",
         "lineage_group"
@@ -230,6 +231,10 @@
         "source_snapshot_sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
+        },
+        "transformation_id": {
+          "type": "string",
+          "const": "boku-dataset-assertion-normalization-v1"
         },
         "licence_id": {
           "type": "string",

@@ -1740,3 +1740,14 @@ A second, repository-wide paginated cleanup reviewed the following historical ar
 - OEWN relation graph diffs: 3
 
 The removed artifacts included raw lexical candidate/relation data, segmentation outputs, and hash/locator review queues. The cleanup intentionally preserved small, current aggregate-only reports. It did not target the separate legacy `boku-word-family-research` artifacts from the earlier manual research stage; those remain outside this targeted cleanup and require a separate retention decision. Other artifact families, including normalization previews and older inventory reports, are still being sampled before any further cleanup.
+
+
+## Historical normalization hash-queue artifacts removed (2026-12-15)
+
+The next artifact sample found four older normalization-preview families that bundled large row-level hash/locator review queues and hash arrays, despite having aggregate-only preview reports. These are now private-only outputs. Cleanup run [49454496471](https://github.com/Bukoooooo/Boku/actions/runs/49454496471) completed successfully and verified all 24 selected artifacts absent from a fresh paginated listing:
+- Linguabase semantic normalization previews: 6
+- Linguabase clue-bundle previews: 3
+- General dataset normalization previews: 6
+- Etymology-DB normalization previews: 9
+
+The current small aggregate-only previews were preserved by the exact-name plus 100,000-byte threshold. No words or raw source records were imported into production. The legacy word-family research artifacts and older dataset-inventory artifacts remain separate retention-review items.

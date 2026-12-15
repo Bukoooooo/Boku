@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Validate private assertion-to-rights-decision mappings; emit aggregate-only output."""
+"""Validate private assertion mappings to accepted linguistic, audience and rights decisions."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -15,6 +16,7 @@ SCOPE_FIELDS = (
 SOURCE_FIELDS = (
     "dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash",
 )
+LINGUISTIC_ROLES = {"linguistic_reviewer", "editorial_reviewer"}
 
 
 def reject_duplicate_keys(pairs):
@@ -39,17 +41,28 @@ def read_jsonl(path):
     return records, parse_errors
 
 
+def record_digest(record):
+    payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def identity_from_assertion(assertion):
     source = assertion.get("source", {})
     return {field: source.get(field) for field in SOURCE_FIELDS}
 
 
-def validate(assertions, decisions, mappings, mapping_schema, assertion_schema, rights_schema):
+def identity_from_human_decision(decision):
+    return {field: decision.get(field) for field in SOURCE_FIELDS}
+
+
+def validate(assertions, decisions, mappings, human_decisions,
+             mapping_schema, assertion_schema, rights_schema, human_schema):
     mapping_validator = Draft202012Validator(mapping_schema, format_checker=FormatChecker())
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     rights_validator = Draft202012Validator(rights_schema, format_checker=FormatChecker())
+    human_validator = Draft202012Validator(human_schema, format_checker=FormatChecker())
     errors = Counter()
-    assertion_index, decision_index = {}, {}
+    assertion_index, rights_index, human_index = {}, {}, {}
 
     for item in assertions:
         if not isinstance(item, dict) or list(assertion_validator.iter_errors(item)):
@@ -66,10 +79,20 @@ def validate(assertions, decisions, mappings, mapping_schema, assertion_schema, 
             errors["rights_decision_invalid"] += 1
             continue
         key = item["decision_id"]
-        if key in decision_index:
+        if key in rights_index:
             errors["duplicate_rights_decision_id"] += 1
         else:
-            decision_index[key] = item
+            rights_index[key] = item
+
+    for item in human_decisions:
+        if not isinstance(item, dict) or list(human_validator.iter_errors(item)):
+            errors["human_review_decision_invalid"] += 1
+            continue
+        key = record_digest(item)
+        if key in human_index:
+            errors["duplicate_human_review_decision"] += 1
+        else:
+            human_index[key] = item
 
     seen_mapping_ids, seen_assertion_ids = set(), set()
     valid_mappings = 0
@@ -92,11 +115,39 @@ def validate(assertions, decisions, mappings, mapping_schema, assertion_schema, 
         if assertion is None:
             errors["assertion_not_found"] += 1
             continue
-        if mapping["assertion_source_identity"] != identity_from_assertion(assertion):
+        source_identity = identity_from_assertion(assertion)
+        if mapping["assertion_source_identity"] != source_identity:
             errors["assertion_source_identity_mismatch"] += 1
             continue
 
-        decision = decision_index.get(mapping["rights_decision_id"])
+        linguistic = human_index.get(mapping["linguistic_decision_sha256"])
+        audience = human_index.get(mapping["audience_decision_sha256"])
+        if linguistic is None:
+            errors["linguistic_decision_not_found"] += 1
+            continue
+        if audience is None:
+            errors["audience_decision_not_found"] += 1
+            continue
+        if linguistic["status"] != "accepted":
+            errors["linguistic_decision_not_accepted"] += 1
+            continue
+        if linguistic["reviewer_role"] not in LINGUISTIC_ROLES:
+            errors["linguistic_reviewer_role_invalid"] += 1
+            continue
+        if audience["status"] != "accepted":
+            errors["audience_decision_not_accepted"] += 1
+            continue
+        if audience["reviewer_role"] != "audience_reviewer":
+            errors["audience_reviewer_role_invalid"] += 1
+            continue
+        if identity_from_human_decision(linguistic) != source_identity:
+            errors["linguistic_decision_source_mismatch"] += 1
+            continue
+        if identity_from_human_decision(audience) != source_identity:
+            errors["audience_decision_source_mismatch"] += 1
+            continue
+
+        decision = rights_index.get(mapping["rights_decision_id"])
         if decision is None:
             errors["rights_decision_not_found"] += 1
             continue
@@ -113,8 +164,7 @@ def validate(assertions, decisions, mappings, mapping_schema, assertion_schema, 
         if scope["distribution_model"] == "undecided" or scope["commercial_use"] == "unknown":
             errors["rights_scope_incomplete"] += 1
             continue
-        source = assertion["source"]
-        if source["dataset_id"] != scope["dataset_id"] or source["dataset_version"] != scope["dataset_version"]:
+        if source_identity["dataset_id"] != scope["dataset_id"] or source_identity["dataset_version"] != scope["dataset_version"]:
             errors["assertion_dataset_scope_mismatch"] += 1
             continue
         valid_mappings += 1
@@ -122,14 +172,17 @@ def validate(assertions, decisions, mappings, mapping_schema, assertion_schema, 
     summary = {
         "assertions_seen": len(assertions),
         "rights_decisions_seen": len(decisions),
+        "human_review_decisions_seen": len(human_decisions),
         "mapping_records_seen": len(mappings),
         "valid_assertions_indexed": len(assertion_index),
-        "valid_rights_decisions_indexed": len(decision_index),
+        "valid_rights_decisions_indexed": len(rights_index),
+        "valid_human_decisions_indexed": len(human_index),
         "valid_mappings": valid_mappings,
         "unmapped_valid_assertions": max(0, len(assertion_index) - valid_mappings),
         "error_count": sum(errors.values()),
         "error_categories": dict(sorted(errors.items())),
         "raw_assertions_exported": False,
+        "human_decisions_exported": False,
         "rights_decisions_exported": False,
         "source_locators_exported": False,
         "source_hashes_exported": False,
@@ -142,23 +195,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assertions", type=Path, required=True)
     parser.add_argument("--rights-decisions", type=Path, required=True)
+    parser.add_argument("--human-decisions", type=Path, required=True)
     parser.add_argument("--mappings", type=Path, required=True)
     parser.add_argument("--schema", type=Path, default=Path("schemas/assertion-rights-mapping.schema.json"))
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
+    parser.add_argument("--human-schema", type=Path, default=Path("schemas/human-review-decision.schema.json"))
     args = parser.parse_args()
     try:
         schemas = [
             json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
-            for path in (args.schema, args.assertion_schema, args.rights_schema)
+            for path in (args.schema, args.assertion_schema, args.rights_schema, args.human_schema)
         ]
         for schema in schemas:
             Draft202012Validator.check_schema(schema)
         assertions, a_errors = read_jsonl(args.assertions)
         decisions, d_errors = read_jsonl(args.rights_decisions)
+        human_decisions, h_errors = read_jsonl(args.human_decisions)
         mappings, m_errors = read_jsonl(args.mappings)
-        summary = validate(assertions, decisions, mappings, *schemas)
-        parse_errors = a_errors + d_errors + m_errors
+        summary = validate(assertions, decisions, mappings, human_decisions, *schemas)
+        parse_errors = a_errors + d_errors + h_errors + m_errors
         summary["invalid_json_lines"] = parse_errors
         summary["error_count"] += parse_errors
         if parse_errors:

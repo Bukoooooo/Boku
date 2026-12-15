@@ -124,6 +124,15 @@ class PrivateCandidatePackageTests(unittest.TestCase):
                 (Path(right) / "candidate.json").read_bytes(),
             )
 
+
+    def test_tampered_review_condition_inventory_blocks_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lineage = copy.deepcopy(LINEAGE_REQUIREMENTS)
+            lineage["sources"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
+            with self.assertRaisesRegex(ValueError, "does not match the pinned source registers"):
+                build(tmp, lineage=lineage)
+            self.assertFalse((Path(tmp) / "candidate.json").exists())
+
     def test_multiple_package_scopes_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             rows, rights, maps, lineage, owners, human = fixture()

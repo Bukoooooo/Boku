@@ -145,6 +145,24 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertFalse(notice["rights_cleared"])
         self.assertFalse(notice["production_authorized"])
 
+    def test_pinned_oewn_notice_preserves_exact_underlying_license_notice(self):
+        versions = build_dataset_version_index(PINNED_MANIFEST)
+        digests = build_snapshot_digest_index(PINNED_MANIFEST)
+        source_meta = next(row for row in PINNED_MANIFEST['sources'] if row['id'] == 'open_english_wordnet')
+        row = {'source': {
+            'dataset_id': 'open_english_wordnet',
+            'dataset_version': versions['open_english_wordnet'],
+            'source_file': 'dict/index.noun',
+            'source_snapshot_sha256': digests['open_english_wordnet'],
+            'transformation_id': TRANSFORMATION_ID,
+            'licence_id': source_meta['licence_id'],
+            'attribution_id': source_meta['attribution'],
+        }}
+        requirements = build_requirements(PINNED_MANIFEST, PINNED_REGISTER)
+        notice = build_notices([row], PINNED_MANIFEST, PINNED_REGISTER, requirements)[0]
+        self.assertEqual(notice['licence_url'], 'https://creativecommons.org/licenses/by/4.0/')
+        self.assertEqual(notice['source_notice_url'], PINNED_REGISTER['datasets']['Open-English-WordNet']['source_notice_url'])
+        self.assertIn('WNDB_License.txt', notice['source_notice_url'])
     def test_pinned_morphynet_notice_preserves_cognet_license_reference(self):
         versions = build_dataset_version_index(PINNED_MANIFEST)
         digests = build_snapshot_digest_index(PINNED_MANIFEST)

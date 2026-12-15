@@ -45,7 +45,7 @@ class PrivateReviewDecisionIntakeWorkflowTests(unittest.TestCase):
     def test_embedded_download_script_is_valid_python(self):
         steps = self.workflow["jobs"]["validate-private-decisions"]["steps"]
         download = next(step for step in steps if step.get("name") == "Download pinned private decision ledger and source queue")
-        script = download["run"].split("python - <<'PY'\\n", 1)[1].split("\\nPY", 1)[0]
+        script = download["run"].split("python - <<'PY'", 1)[1].rsplit("PY", 1)[0]
         ast.parse(script)
 
     def test_only_aggregate_summary_is_uploaded(self):

@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from research.datasets.build_lineage_dependency_requirements import build_requirements
+from research.datasets.build_lineage_dependency_requirements import build_requirements, condition_type
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "data/research/dataset_source_manifest_2026-12-12.json"
@@ -80,6 +80,17 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for row in result["requirements"]:
             self.assertTrue(row["requirement_id"].startswith(f"req:{row['dependent_dataset_id']}:"))
+
+
+    def test_lineage_independence_and_provenance_conditions_are_classified(self):
+        self.assertEqual(
+            condition_type("MorphoSeg and MorphyNet share Wiktionary-derived lineage."),
+            "lineage_independence_caution",
+        )
+        self.assertEqual(
+            condition_type("Verify provenance of the derivations export separately."),
+            "provenance_or_scope_caution",
+        )
 
     def test_inventory_never_claims_clearance(self):
         result = build_requirements(self.manifest, self.license_register)

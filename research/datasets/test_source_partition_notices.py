@@ -5,8 +5,10 @@ from pathlib import Path
 
 from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
 from research.datasets.build_lineage_dependency_requirements import build_requirements, SOURCE_REGISTER_KEYS
+from research.datasets.source_snapshot_identity import build_snapshot_digest_index
 
 MANIFEST = {
+    "snapshot": {"repository": "synthetic-fixture", "revision": "a" * 40},
     "sources": [{
         "id": "morphynet",
         "name": "Synthetic MorphyNet source",
@@ -34,6 +36,7 @@ LICENSE_REGISTER = {
     }
 }
 REQUIREMENTS = build_requirements(MANIFEST, LICENSE_REGISTER)
+SNAPSHOT_DIGEST = build_snapshot_digest_index(MANIFEST)["morphynet"]
 
 
 def assertion(source_file="english.tsv"):
@@ -45,6 +48,7 @@ def assertion(source_file="english.tsv"):
             "source_file": source_file,
             "source_record_locator": "row:17",
             "source_record_hash": "a" * 64,
+            "source_snapshot_sha256": SNAPSHOT_DIGEST,
             "licence_id": "CC-BY-SA-3.0",
             "attribution_id": "Synthetic attribution",
         },
@@ -59,6 +63,13 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             register_key = LICENSE_REGISTER_KEYS[dataset_id]
             self.assertEqual(register_key, SOURCE_REGISTER_KEYS[dataset_id])
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
+
+    def test_snapshot_digest_mismatch_blocks_notice_generation(self):
+        row = assertion()
+        row["source"]["source_snapshot_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "does not match pinned source manifest"):
+            build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
+
     def test_tampered_condition_inventory_is_rejected(self):
         forged = json.loads(json.dumps(REQUIREMENTS))
         forged["sources"][0]["review_condition_ids"] = []

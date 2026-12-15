@@ -51,8 +51,8 @@ def public_record(assertion, notice_ref):
     return result
 
 
-def build_public_draft(private_package, assertion_schema, public_root, output_name, lineage_requirements):
-    inspection = inspect_package(private_package, assertion_schema, lineage_requirements)
+def build_public_draft(private_package, assertion_schema, public_root, output_name, lineage_requirements, source_manifest, license_register):
+    inspection = inspect_package(private_package, assertion_schema, lineage_requirements, source_manifest, license_register)
     if not inspection["private_candidate_package_valid"]:
         raise ValueError("private candidate package failed structural inspection")
 
@@ -165,6 +165,8 @@ def main():
     parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PUBLIC_DRAFT_ROOT")
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
+    parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
     args = parser.parse_args()
     public_root = os.environ.get("BOKU_PUBLIC_DRAFT_ROOT")
     if not public_root:
@@ -173,8 +175,13 @@ def main():
         private_package = json.loads(args.private_package.read_text(encoding="utf-8"))
         schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
         lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        result = build_public_draft(private_package, schema, public_root, args.output_name, lineage_requirements)
+        result = build_public_draft(
+            private_package, schema, public_root, args.output_name,
+            lineage_requirements, source_manifest, license_register,
+        )
         print(json.dumps({"public_draft_built": True, **result,
                           "raw_private_provenance_exported": False}, indent=2))
         return 0

@@ -18,9 +18,9 @@ except ModuleNotFoundError:
     from semantic_review_policy import semantic_review_status
 
 try:
-    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import load_snapshot_digest_index
+    from source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -83,7 +83,7 @@ def target_key_counts(path,key_columns,target_column=None):
 def review_item(path,row_no,raw,reason,record_hash=None):
     return {"dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
       "source_record_locator":f"row:{row_no}","source_record_hash":record_hash or row_hash(raw),
-      "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
+      "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,
       "reason":reason,"status":"needs_review"}
 
 def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
@@ -98,7 +98,7 @@ def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
       "assertion_kind":kind,
       "source":{
         "dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
-        "source_record_locator":f"row:{row_no}","source_record_hash":rh,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
+        "source_record_locator":f"row:{row_no}","source_record_hash":rh,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,
         "licence_id":LICENCE,"attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,
         "source_url":SOURCE_URL
       },

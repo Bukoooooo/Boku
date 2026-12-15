@@ -39,14 +39,14 @@ def strict_json_loads(value: str) -> Any:
 
 
 def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
-                       source_rows: set[tuple[str, str, str, str, str]] | None = None
+                       source_rows: set[tuple[str, str, str, str, str, str]] | None = None
                        ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     statuses: Counter[str] = Counter()
     reasons: Counter[str] = Counter()
     datasets: Counter[str] = Counter()
     source_files: set[tuple[str, str, str]] = set()
-    identities: set[tuple[str, str, str, str, str, str]] = set()
+    identities: set[tuple[str, str, str, str, str, str, str]] = set()
     errors: list[dict[str, Any]] = []
     duplicate_identities = 0
     source_queue_matches = 0
@@ -68,6 +68,7 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
         source_identity = (
             record["dataset_id"], record["dataset_version"], record["source_file"],
             record["source_record_locator"], record["source_record_hash"],
+            record["source_snapshot_sha256"],
         )
         if source_rows is not None and source_identity not in source_rows:
             errors.append({"line_number": line_number, "category": "source_row_not_in_queue"})
@@ -80,6 +81,7 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
             record["dataset_version"],
             record["source_file"],
             record["source_record_locator"],
+            record["source_snapshot_sha256"],
             record["reviewer_role"],
             record["policy_version"],
         )

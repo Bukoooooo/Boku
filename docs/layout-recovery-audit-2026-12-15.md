@@ -248,12 +248,12 @@ The base header navigation component styles were moved into `styles/navigation.c
 
 ## Measured stylesheet extraction progress
 
-At the latest branch snapshot after the foundation, WordCard metadata, and navigation extraction:
-- `index.html` is 267,593 characters, down from 435,279 on the original main snapshot.
-- Inline CSS is 9,094 characters in 1 remaining style block, down from approximately 178,925 across 10 style blocks.
-- The extracted stylesheet directory now contains 31 CSS files plus its ownership guide.
+At the latest branch snapshot after the global base stylesheet extraction:
+- `index.html` is 258,532 characters, down from 435,279 on the original main snapshot.
+- No inline `<style>` blocks remain in `index.html`; the original approximately 178,925 characters of inline CSS are now external stylesheets.
+- The extracted stylesheet directory now contains 32 CSS files plus its ownership guide.
 
-This is a structural reduction of about 168,000 characters from the main HTML file and about 170,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is now the shared global base layer; the feature and shell refinements have dedicated stylesheet owners.
+This is a structural reduction of about 177,000 characters from the main HTML file. The reduction is stylesheet extraction, not removal of app features. All page CSS is now organized into external files, with the shared global foundation and feature/shell refinements separated by ownership.
 
 
 ## Latest regression milestone
@@ -295,6 +295,7 @@ The original Browse panel markup has been restored from the 14 December baseline
 - [x] Extract Darkroom, Multiverse, Hyperspace Graphite, and Blue Graphite theme styles at their original cascade positions.
 - [x] Extract the remaining Hybrid desktop workspace and header refinement rules into desktop-owned stylesheets.
 - [x] Extract Word-building, shared responsive foundation, WordCard metadata, and compact navigation refinements into owned stylesheets.
+- [x] Extract the final global base stylesheet; the HTML document now has no inline style blocks.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
 - [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
@@ -328,3 +329,7 @@ The extracted mobile search rules still referenced `body.layout-hybrid`, even th
 ## Word-building, responsive foundation, WordCard metadata, and navigation extracted
 
 The Word-building classroom rules were moved into `styles/word-building.css`; the iPhone-first shared responsive block was moved into `styles/responsive-foundation.css`; the WordCard metadata overrides were moved into `styles/wordcard-meta.css`; and the compact header navigation refinements were moved into `styles/navigation-refinements.css`. Each link replaces its original style block or section in the same order. The service-worker cache was advanced to `boku-dictionary-v157`, and the browser test verifies that all extracted files are precached.
+
+## Global base stylesheet extracted
+
+The final inline stylesheet block was moved unchanged into `styles/base.css`, and its stylesheet link occupies the original first style position in the document. `index.html` now contains no inline `<style>` blocks. The service-worker cache was advanced to `boku-dictionary-v158`, and the static and browser tests verify that the base stylesheet is linked and available offline.

@@ -29,6 +29,8 @@ jobs:
       - name: Run complete dataset integration control tests
         run: |
           python -m unittest -v \
+            research.datasets.test_source_snapshot_identity \
+            research.datasets.test_normalizer_source_metadata \
             research.datasets.test_private_review_decisions \
             research.datasets.test_validate_rights_decisions \
             research.datasets.test_assertion_rights_mappings \

@@ -114,3 +114,8 @@ Implemented a public-package privacy scanner with nine synthetic tests. It flags
 ## Independent candidate inspection milestone (2026-12-15)
 
 Added a separate private candidate package inspector and seven synthetic tests. It verifies assertion schema and content digests, duplicate IDs, deterministic ordering, exact source/right scope consistency, package context, source-notice coverage and non-production flags. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49514454394 (commit `3e1e0f53b2033823532efefe6c68c7f453a5bb48`). Automated inspection does not replace independent human inspection or privacy/legal review. No real package was inspected.
+
+
+## Production authorization gate (2026-12-15)
+
+A separate production authorization schema and validator are now in place. A valid authorization must bind exact package and inspection digests, target environment, distribution scope and rollback plan; contain project-owner, qualified-rights, independent-privacy and technical-release approvals; and confirm every release gate. The validator does not perform deployment. Seven synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49514739088 (commit `1889a507c5939a9937d69c96cefdfaa0d5ccec1b`). No real authorization exists. Production import, publication and deployment remain unauthorized.

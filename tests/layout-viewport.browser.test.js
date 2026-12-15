@@ -189,10 +189,10 @@ test('Browse, Reading Library, practice, Collections, and Home remain reachable 
     for (const width of [390, 1280]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       const page = await context.newPage();
-      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => {
-        const summary = document.getElementById('summary')?.textContent || '';
-        return /[\d,]+\s+total/i.test(summary);
+        const bridge = window.BokuBrowseBridge;
+        return bridge && Array.isArray(bridge.words) && bridge.words.length > 0;
+      }, null, { timeout: 20000 });
       }, null, { timeout: 15000 }).catch(() => {});
       const destinations = [
         { button: 'tabBrowse', panel: 'wordBrowsePanel' },

@@ -5,6 +5,7 @@ This directory is being established as the layout ownership boundary. The large 
 ## Current ownership
 
 - `desktop-shell-base.css`: canonical desktop workspace grid. Desktop root selectors must be scoped under `body.layout-hybrid`.
+- `desktop-browse.css`: desktop Browse feature presentation. Keep its selectors scoped to Browse elements and its desktop rules behind the 601px breakpoint.
 - `desktop-shell-proportions.css`: desktop side-panel sizing, desktop navigation placement, and desktop WordCard-column geometry. Shell geometry must be scoped under `body.layout-hybrid`.
 - `mobile-navigation.css`: phone navigation geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `mobile-shell.css`: width and containment rules for the dynamically created `#mobileAppShell`, which owns the mobile header, main feature workspace, and collection study view.

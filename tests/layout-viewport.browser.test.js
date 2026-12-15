@@ -11,7 +11,8 @@ const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
-  '.webmanifest': 'application/manifest+json'
+  '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png'
 };
 
 function startServer() {
@@ -323,6 +324,37 @@ test('desktop Browse filters by letter and search, paginates, and opens full Wor
       return home && !home.classList.contains('hidden') && card && card.textContent.includes(word);
     }, selectedWord, { timeout: 5000 });
     assert.deepEqual(pageErrors, [], 'desktop Browse interactions produce no uncaught browser errors');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('the installable app service worker successfully precaches every release asset', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'allow' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.register('./sw.js');
+      await navigator.serviceWorker.ready;
+    });
+    const cached = await page.evaluate(async () => {
+      const cache = await caches.open('boku-dictionary-v152');
+      const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
+      return {
+        logo: await has('./Bokupng.png'),
+        page: await has('./index.html'),
+        manifest: await has('./manifest.webmanifest'),
+        mobileBrowse: await has('./styles/mobile-browse.css')
+      };
+    });
+    assert.deepEqual(cached, { logo: true, page: true, manifest: true, mobileBrowse: true },
+      'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
     await browser.close();

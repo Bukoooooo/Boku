@@ -222,3 +222,8 @@ The implementation now requires every assertion selected for a candidate package
 
 
 The private human-review validator's duplicate identity now includes reviewer role, so a linguistic decision and an audience decision can coexist for one exact source row without being misclassified as duplicates. Duplicate decisions within the same role and policy scope remain rejected. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49516538897, alongside the mapping suite at https://github.com/Bukoooooo/Boku/actions/runs/49516537869.
+
+
+## Manifest-derived dependency coverage added
+
+A generated inventory now captures 28 upstream requirements across the eight source datasets from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped attestation for every requirement. Missing or unresolved requirements block owner allowlisting and private package construction. The inventory and coverage validator are CI-tested. This covers declared register entries only; reviewers must still investigate upstream sources that the registers may omit. The 28 entries are requirements for review, not rights clearances.

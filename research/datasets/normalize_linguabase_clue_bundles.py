@@ -65,7 +65,7 @@ def clue_value(field,value):
 def source_record(path,row_no,raw):
     return {"dataset_id":"linguabase","dataset_version":REVISION,
       "source_file":path,"source_record_locator":f"row:{row_no}",
-      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"licence_id":LICENCE,
+      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"licence_id":LICENCE,
       "attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,"source_url":SOURCE_URL}
 
 def build_bundle(path,row_no,raw,tier,duplicate_key=False):
@@ -190,7 +190,7 @@ def main():
                 bundle,reasons=build_bundle(path,row_no,raw,tier,duplicate)
                 if bundle is None:
                     review.append({"tier":tier,"source_file":path,
-                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),
+                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
                       "reasons":reasons,"status":"needs_review"})
                     counts["invalid_rows_skipped"]+=1
                     continue
@@ -199,7 +199,7 @@ def main():
                     counts["schema_failures"]+=1
                     report["schema_failures"]+=1
                     review.append({"tier":tier,"source_file":path,
-                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),
+                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
                       "reason":"clue_bundle_schema_failure","schema_path":list(errors[0].absolute_schema_path),
                       "status":"needs_review"})
                     continue
@@ -215,7 +215,7 @@ def main():
                 if output: output.write(json.dumps(bundle,ensure_ascii=False)+"\n")
                 if row_review_reasons:
                     review.append({"tier":tier,"source_file":path,
-                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),
+                      "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
                       "reasons":sorted(set(row_review_reasons)),"status":"needs_review"})
         report["tiers"][tier]={
           "source_rows":pf.metadata.num_rows,"target_rows":sum(keys.values()),

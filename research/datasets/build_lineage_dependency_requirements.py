@@ -31,9 +31,10 @@ def condition_type(label):
     lower = label.casefold()
     if any(term in lower for term in ("credit", "attribution", "share alike", "share adapted", "licence", "license", "non-commercial", "noncommercial", "cc by-sa", "cc-by-sa", "osl 1.1", "preserve notices")):
         return "attribution_or_license_obligation"
-    if "do not treat" in lower or "independent evidence" in lower or "shared lineage" in lower:
+    if ("do not treat" in lower or "independent evidence" in lower or "shared lineage" in lower
+            or ("lineage" in lower and "share" in lower)):
         return "lineage_independence_caution"
-    if any(term in lower for term in ("not proven", "does not map", "row-level", "3%", "do not describe", "not byte-identical", "historical inputs")):
+    if any(term in lower for term in ("not proven", "does not map", "row-level", "3%", "do not describe", "not byte-identical", "historical inputs", "verify provenance", "provenance separately")):
         return "provenance_or_scope_caution"
     return "rights_or_scope_hold"
 

@@ -44,7 +44,7 @@ This correction does not create or imply any positive decision. It only prevents
 
 ## Remaining implementation gaps
 
-1. **Manifest-derived dependency completeness:** the closure validator enforces the attestations supplied to it, but does not automatically convert every upstream dependency declaration in the pinned source manifest into a mandatory requirement. A missing attestation could therefore reflect an omitted dependency. Build a machine-readable dependency requirement manifest and enforce full coverage.
+1. **Unlisted upstream lineage:** a machine-readable inventory now captures dependency declarations from the pinned source manifest and source licence register, and the release gate requires every listed item to have a scoped disposition. It cannot discover dependencies omitted from those public registers. Review the source papers, repositories and licence evidence for undeclared or hidden upstream inputs, and extend the inventory when new evidence appears.
 2. **Real rights and lineage decisions:** no qualified reviewer has supplied real, exact-scope decisions for each source partition and distribution model. Unresolved historical inputs, especially mixed or poorly attributed lineage, remain holds.
 3. **Linguistic and audience review:** no real candidate assertion or relation has been accepted for Boku. Human review must cover spelling, POS, derivation versus inflection, semantic relation quality, age/audience suitability and editorial fit.
 4. **Actual owner allowlist:** the resolver exists, but no real project-owner decisions have been supplied. Only explicit assertion-level approvals for one named package can be included.
@@ -71,7 +71,7 @@ This correction does not create or imply any positive decision. It only prevents
 
 ## Recommended next implementation sequence
 
-1. Generate a machine-readable, source-manifest-derived dependency requirements inventory and require every declared upstream dependency to be resolved or explicitly held.
+1. Complete qualified lineage decisions for every generated requirement across the eight source datasets. The inventory contains 28 declared requirements; each must be resolved to exact upstream scopes or explicitly held, and unresolved items block the candidate gate.
 2. Complete qualified rights and lineage review using private, exact-scope decision ledgers.
 3. Complete linguistic/editorial and audience review for candidate assertions and relations.
 4. Supply explicit project-owner allowlist decisions for a single named package scope.
@@ -140,3 +140,8 @@ Added `research/datasets/inspect_private_candidate_package.py` and seven synthet
 ## Explicit production authorization control (2026-12-15)
 
 Added `schemas/production-release-authorization.schema.json` and `research/datasets/validate_production_release_authorization.py`, with seven synthetic tests and CI. An authorization binds the exact package and inspection-report digests, target environment, output/distribution context and rollback plan. It requires four distinct approval roles: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. All nine gates must be true, distribution assumptions must agree, and the target environment must match the output channel. The validator only validates a decision record; it does not deploy or publish. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514739088 (commit `1889a507c5939a9937d69c96cefdfaa0d5ccec1b`). No authorization record was created and production remains unauthorized.
+
+
+## Manifest-derived dependency coverage implemented (2026-12-15)
+
+Added `data/research/lineage_dependency_requirements_2026-12-15.json`, generated from the pinned source manifest and source licence register. It records **28 dependency requirements across all eight source datasets**, including ambiguous or unresolved upstream descriptions. The generator's `--check` mode detects stale inventories. Lineage attestations now bind one or more generated requirement IDs, and `validate_lineage_requirement_coverage.py` requires every listed dependency to have a scoped disposition for each cleared rights scope. The dependency closure CLI, owner allowlist resolver and private candidate builder all enforce this coverage gate. Synthetic inventory/coverage CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49517422545; downstream closure CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49517819557, owner CI at https://github.com/Bukoooooo/Boku/actions/runs/49517751542, package CI at https://github.com/Bukoooooo/Boku/actions/runs/49517758037, and inspection CI at https://github.com/Bukoooooo/Boku/actions/runs/49517765172. This proves coverage of declarations in the pinned registers, not discovery of undeclared upstream sources or actual rights clearance. No real attestations were entered.

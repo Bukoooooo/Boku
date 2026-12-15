@@ -5,12 +5,17 @@ from pathlib import Path
 
 from research.datasets.prepare_private_review_batches import prepare_batches, write_batches_atomically
 from research.datasets.verify_private_review_batches import verify_batch_directory
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
+
+
+SNAPSHOT_DIGEST = load_snapshot_digest_index()["linguabase"]
+DATASET_VERSION = build_dataset_version_index(json.loads(Path("data/research/dataset_source_manifest_2026-12-12.json").read_text()))["linguabase"]
 
 
 def item(i, reason="duplicate"):
-    return {"dataset_id":"linguabase","dataset_version":"rev-a","source_file":"a.jsonl",
+    return {"dataset_id":"linguabase","dataset_version":DATASET_VERSION,"source_file":"a.jsonl",
             "source_record_locator":f"row:{i}","source_record_hash":f"{i:064x}",
-            "source_snapshot_sha256":"a"*64,"reason":reason,"status":"needs_review"}
+            "source_snapshot_sha256":SNAPSHOT_DIGEST,"reason":reason,"status":"needs_review"}
 
 
 class VerifyPrivateBatchesTests(unittest.TestCase):
@@ -21,6 +26,23 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
         batches, manifest = prepare_batches(records if records is not None else [item(i) for i in range(3)], 2)
         write_batches_atomically(output, queue, batches, manifest)
         return output
+
+
+    def test_batch_verifier_checks_pinned_snapshot_and_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            report = verify_batch_directory(
+                directory,
+                snapshot_digest_index={"linguabase": SNAPSHOT_DIGEST},
+                dataset_version_index={"linguabase": DATASET_VERSION},
+            )
+            self.assertTrue(report["verified"])
+            with self.assertRaisesRegex(ValueError, "snapshot does not match"):
+                verify_batch_directory(
+                    directory,
+                    snapshot_digest_index={"linguabase": "f" * 64},
+                    dataset_version_index={"linguabase": DATASET_VERSION},
+                )
 
     def test_valid_batches_verify_with_aggregate_only_report(self):
         with tempfile.TemporaryDirectory() as tmp:

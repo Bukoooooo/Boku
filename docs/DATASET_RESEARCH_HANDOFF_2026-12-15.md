@@ -285,3 +285,17 @@ Source-notice, private package, inspection and public export tests passed. The c
 ## Source-specific licence notice coverage expanded (2026-12-15)
 
 Added focused checks that the OEWN notice carries its exact underlying `WNDB_License.txt` link, Etymology-DB notices use the data licence rather than the separate code licence, and CatVar notices preserve the OSL 1.1 legal-text link. The source-notice generator also validates the source licence register's versioned root structure, primary licence URLs and nested dependency references. The consolidated suite passed **344 tests in 2.214 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49537461858 (commit `5178a70455a9f7559ff6408eb6f18e6e92a4d075`). No source has been legally cleared.
+
+
+## Current gate summary (2026-12-15)
+
+- Research and structural audit: 10/10 gates passed.
+- Automated release-control engineering: 11/11 planned components complete; 344 consolidated tests pass.
+- Human source rights/lineage decisions: zero approved; 12 dependency requirements and 43 source-register conditions remain for qualified review.
+- Linguistic/audience review decisions: zero entered.
+- Product-owner release allowlist: zero approvals.
+- Independent privacy review: not started because no real public draft exists.
+- Production authorization: not issued.
+- Integration: research branch remains diverged from `main`; no port or merge attempted.
+
+A manual-only, explicit-opt-in workflow can persist the verified locator/hash-only relation review batches to the private Hugging Face repository. It has not been run. The 344-test consolidated suite passed at https://github.com/Bukoooooo/Boku/actions/runs/49537687829.

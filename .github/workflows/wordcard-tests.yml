@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'README.md'
+      - 'manifest.webmanifest'
+      - 'Bokupng.png'
       - 'desktop-browse.js'
       - 'word-card.js'
       - 'novel-library.js'

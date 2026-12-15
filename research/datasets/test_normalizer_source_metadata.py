@@ -109,6 +109,8 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
         for path in (DATASET_NORMALIZER, ETYM_NORMALIZER, *LINGUABASE_NORMALIZERS):
             text = path.read_text(encoding="utf-8")
             self.assertIn("source_snapshot_sha256", text, str(path))
+            self.assertIn("TRANSFORMATION_ID", text, str(path))
+            self.assertIn("transformation_id", text, str(path))
             self.assertIn("load_snapshot_digest_index", text, str(path))
 
     def test_all_linguabase_normalizers_match_reviewed_manifest(self):

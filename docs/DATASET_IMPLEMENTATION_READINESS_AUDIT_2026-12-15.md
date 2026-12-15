@@ -1,0 +1,73 @@
+# Boku dataset implementation-readiness audit
+
+Date: 2026-12-15  
+Branch: `research/dataset-integration-2026-12-12`  
+Status: static repository audit plus one fail-closed validator improvement. No release builder, production data, `main`, or deployment was changed.
+
+## Executive finding
+
+The research branch already contains substantial foundations for a controlled pipeline: a versioned assertion schema, private human-decision schema, source-license register, source-manifest validation, private batch verification, output-path protection, source-specific export policy, and aggregate-only research workflows.
+
+It does **not** yet contain a complete release builder, rights-decision ledger with distribution-scope enforcement, owner allowlist resolver, package inspector, or production authorization/deployment gate. The branch is not ready to produce a release candidate from real source data.
+
+## Existing components verified
+
+| Requirement | Existing component | Audit result |
+|---|---|---|
+| Typed, provenance-bearing candidate records | `schemas/dataset-assertion.schema.json`, `research/datasets/normalize_dataset_assertions.py` | Present; schema version 1.1.0 |
+| Separate human review records | `schemas/human-review-decision.schema.json`, `validate_private_review_decisions.py` | Present; strict locator/hash matching and aggregate-only summary |
+| Candidate schema validation | `validate_dataset_assertions.py` | Present; strengthened in this audit to reject embedded accepted/rejected dispositions in candidate JSONL |
+| Source export allowlists | `source_export_policy.py` | Present for selected dataset/assertion-kind pairs; this is not a release rights clearance |
+| Source licence register | `source_license_register.json`, related validator/tests | Present; source-specific review states remain binding |
+| Source snapshot and manifest validation | `validate_source_manifest.py`, `upstream_file_integrity.py` | Present for audited inventory/manifest controls |
+| Private review batch integrity | `prepare_private_review_batches.py`, `verify_private_review_batches.py` | Present; private locator/hash records are handled in runner-local workflows |
+| Output path collision protection | `safe_output_path.py` | Present for selected research exports |
+| Aggregate-only normalization preview | `.github/workflows/dataset-normalization-preview.yml` | Present; uploads only aggregate JSON/Markdown preview |
+| Human decision validation workflow | `.github/workflows/private-review-decision-tests.yml` and related tests | Present as test coverage, not an authorization process |
+
+## Gap found and correction made
+
+The assertion schema allows the `validation.status` values `accepted` and `rejected`. Those values are useful as a broad legacy schema vocabulary, but allowing them inside a candidate assertion stream blurs the required separation between source assertions and independent human decisions.
+
+Updated `research/datasets/validate_dataset_assertions.py` so candidate JSONL validation fails if an otherwise schema-valid assertion embeds either disposition. The validator self-test now checks both cases. Human decisions must instead be represented by the separate, scoped decision records validated against `schemas/human-review-decision.schema.json`.
+
+This correction does not create or imply any positive decision. It only prevents one invalid route to acceptance.
+
+## Remaining implementation gaps
+
+1. **Canonical decision model:** current human review decisions bind to a source row, but the release design also requires decisions to bind to exact normalized assertion IDs or immutable group membership snapshots. A mapping layer is still needed.
+2. **Rights decision records:** the source register and rights audits document source-level conditions, but a machine-enforced decision record is still needed for exact source revision, transformation, output type, distribution model, commercial-use assumption, jurisdiction, conditions and reviewer evidence.
+3. **Owner allowlist:** no verified release resolver currently requires every included assertion to have all applicable positive decisions and explicit owner selection.
+4. **Deterministic release builder:** current normalizers and graph builders are research tools, not a release package builder. There is no verified byte-for-byte release build contract.
+5. **Partition-level notice generation:** source attribution exists in research metadata, but a complete release-specific notice assembler with upstream obligations and fail-closed validation remains to be built.
+6. **Public artifact privacy scanner:** existing export policies and workflow discipline are useful but do not replace a package-wide scan for raw payloads, locators, hashes, secrets, reviewer identifiers and prohibited source partitions.
+7. **Independent package inspection:** no release-candidate inspection report currently binds a reviewer to exact artifact checksums.
+8. **Production authorization:** no release authorization record or protected production workflow should be added until the preceding gates and owner decisions exist.
+9. **Branch integration:** the current research branch is substantially diverged from `main`; selectively port approved code to a clean branch based on then-current `main`. Do not merge or rebase the research branch wholesale.
+
+## Workflow and privacy observations
+
+- The normalization preview workflow has `contents: read`, obtains the private Hugging Face token from Actions secrets, and uploads only aggregate preview JSON/Markdown. Keep record-level JSONL and source-derived review material out of that artifact.
+- The private review preflight downloads locator/hash-only materials to runner-local temporary storage, emits aggregate counts, and removes temporary directories in an `always()` cleanup step. This is a research preflight, not a release approval.
+- The existence of a GitHub Actions workflow or passing schema test must never be interpreted as rights clearance, linguistic approval, product approval or deployment authorization.
+- Workflow review must be repeated on the clean integration branch. The present research branch contains many specialized workflows and is not safe to integrate wholesale.
+
+## Recommended next implementation sequence
+
+1. Add a dedicated rights-decision schema and validator with exact scope matching.
+2. Add a normalized-assertion decision mapping that requires immutable assertion IDs and exact source snapshot/adapter versions.
+3. Build a read-only allowlist resolver that fails closed and has no default approvals.
+4. Add synthetic-only deterministic package builder tests.
+5. Add source-partition notice generation and package-wide privacy scans.
+6. Add negative fixtures for every gate, including scope mismatch, stale decisions, hidden upstream lineage, missing notices and artifact tampering.
+7. Run only against synthetic fixtures until the owner/reviewers explicitly clear real records and source partitions.
+8. Perform a clean-branch integration review and require separate explicit production approvals.
+
+## Current safety status
+
+- No normalized assertion is newly accepted.
+- No source licence is newly cleared.
+- No new word or relation is approved for Boku.
+- No production dataset or live website is changed.
+- No changes are made to `main`.
+- This audit is engineering process guidance, not a legal opinion.

@@ -26,6 +26,6 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
 });
 
 test('mobile Browse stylesheet is included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v137/);
+  assert.match(serviceWorker, /spelling-trainer-v138/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
 });

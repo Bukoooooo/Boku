@@ -98,6 +98,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
 
       assert.ok(metrics.documentWidth <= width + 1, width + 'px viewport has no document horizontal overflow: ' + JSON.stringify(metrics));
       assert.ok(metrics.bodyWidth <= width + 1, width + 'px viewport has no body horizontal overflow: ' + JSON.stringify(metrics));
+      assert.deepEqual(pageErrors, [], width + 'px viewport loads without uncaught browser errors');
 
       if (width <= 600) {
         assert.equal(metrics.mobileActive, true, width + 'px uses the mobile shell');

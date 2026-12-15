@@ -1751,3 +1751,20 @@ The next artifact sample found four older normalization-preview families that bu
 - Etymology-DB normalization previews: 9
 
 The current small aggregate-only previews were preserved by the exact-name plus 100,000-byte threshold. No words or raw source records were imported into production. The legacy word-family research artifacts and older dataset-inventory artifacts remain separate retention-review items.
+
+
+## Historical Linguabase and inventory artifacts cleaned (2026-12-15)
+
+The sampled historical Linguabase artifacts also bundled row-level locator/hash review queues even when their Markdown/JSON summaries described the output as aggregate-only. The old Etymology-DB release audits likewise bundled graph row queues. Older dataset-inventory artifacts exported licence-relevant README lines. Those historical artifacts were removed; corrected aggregate-only outputs were retained.
+
+Cleanup run [49454855955](https://github.com/Bukoooooo/Boku/actions/runs/49454855955) completed successfully and verified 82 deletions against a fresh paginated listing:
+- Older dataset-integration inventory artifacts: 49 removed; current sanitized artifact `16835949220` preserved.
+- OEWN release-comparison hash/locator queue: 1 removed.
+- Etymology-DB release graph review queues: 4 removed.
+- Linguabase duplicate-payload review queues: 10 removed.
+- Linguabase definition-duplicate review queues: 6 removed.
+- Linguabase grouping review queues: 7 removed.
+- Linguabase duplicate-headword review queues: 3 removed.
+- Linguabase clue review queues: 2 removed.
+
+Across the three cleanup passes, **258 historical artifacts** have now been removed, with all selected IDs checked absent. Small aggregate-only artifacts were retained. The remaining large legacy `boku-word-family-research` artifacts are intentionally not deleted in this automated cleanup because they belong to the earlier manual-research stage and require a separate retention decision. The latest artifact inventory showed 1,083 such bundles; one inspected bundle contained full lexical graph/candidate JSON and WordNet-enriched review material. These artifacts are still publicly retained and remain a known legacy exposure/retention item, not part of the dataset-integration outputs.

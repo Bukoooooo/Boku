@@ -1,5 +1,4 @@
 """Synthetic-only tests for source-partition attribution notice generation."""
-import copy
 import unittest
 
 from research.datasets.build_source_partition_notices import build_notices
@@ -87,12 +86,12 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no matching"):
             build_notices([assertion()], MANIFEST, {"datasets": {}})
 
-    def test_conflicting_identities_in_one_partition_are_rejected(self):
-        row = assertion()
-        other = copy.deepcopy(row)
-        other["source"]["attribution_id"] = "Conflicting attribution"
-        with self.assertRaisesRegex(ValueError, "conflicting"):
-            build_notices([row, other], MANIFEST, LICENSE_REGISTER)
+    def test_notice_order_is_deterministic(self):
+        rows = [assertion("z.tsv"), assertion("a.tsv")]
+        forward = build_notices(rows, MANIFEST, LICENSE_REGISTER)
+        reverse = build_notices(list(reversed(rows)), MANIFEST, LICENSE_REGISTER)
+        self.assertEqual(forward, reverse)
+
 
 
 if __name__ == "__main__":

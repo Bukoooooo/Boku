@@ -1,0 +1,20 @@
+/* Top-level mobile shell container. Header, main feature workspace, and collection study view live together here only on mobile. */
+@media(max-width:600px){
+ body.mobile-layout-101-active #mobileAppShell{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+ }
+ body.mobile-layout-101-active #mobileAppShell>header,
+ body.mobile-layout-101-active #mobileAppShell>main,
+ body.mobile-layout-101-active #mobileAppShell>#collectionStudyPage{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+ }
+}

@@ -14,7 +14,7 @@ except ModuleNotFoundError:
     from validate_private_review_decisions import validate_decisions
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -24,7 +24,7 @@ SCOPE_FIELDS = (
     "jurisdiction",
 )
 SOURCE_FIELDS = (
-    "dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash", "source_snapshot_sha256",
+    "dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash", "source_snapshot_sha256", "transformation_id",
 )
 LINGUISTIC_ROLES = {"linguistic_reviewer", "editorial_reviewer"}
 
@@ -200,6 +200,9 @@ def validate(assertions, decisions, mappings, human_decisions,
             if expected_version is None or source_identity["dataset_version"] != expected_version:
                 errors["assertion_dataset_version_not_manifest_pinned"] += 1
                 continue
+        if source_identity["transformation_id"] != scope["transformation_id"] or source_identity["transformation_id"] != TRANSFORMATION_ID:
+            errors["assertion_transformation_scope_mismatch"] += 1
+            continue
         valid_mappings += 1
 
     summary = {

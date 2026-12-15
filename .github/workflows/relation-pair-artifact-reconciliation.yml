@@ -21,6 +21,8 @@ on:
       - "research/datasets/build_candidate_graph.py"
       - "research/datasets/audit_candidate_graph_aggregate.py"
       - "research/datasets/test_candidate_graph_aggregate.py"
+      - "research/datasets/inspect_repeated_payload_rows.py"
+      - "research/datasets/test_inspect_repeated_payload_rows.py"
       - "research/datasets/test_normalizer_jsonl_export_policy.py"
       - "research/datasets/test_normalizer_source_metadata.py"
       - "data/research/dataset_source_manifest_2026-12-12.json"
@@ -57,6 +59,7 @@ jobs:
           python -m unittest research.datasets.test_relation_pair_artifacts -v
           python -m unittest research.datasets.test_candidate_endpoint_hashes -v
           python -m unittest research.datasets.test_candidate_graph_aggregate -v
+          python -m unittest research.datasets.test_inspect_repeated_payload_rows -v
           python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
           python -m unittest research.datasets.test_normalizer_source_metadata -v
           python -m unittest research.datasets.test_safe_output_path -v
@@ -96,6 +99,17 @@ jobs:
             --excluded-assertion-kind "morpheme_entry" \
             --excluded-assertion-kind "sense_label" \
             --output candidate-graph-aggregate.json
+      - name: Build and publish private repeated-payload source-row sample
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/inspect_repeated_payload_rows.py \
+            --general-jsonl dataset-audit/normalized-assertions.jsonl \
+            --etymology-jsonl etymology-db-normalization/normalized-assertions.jsonl \
+            --output-dir private-repeated-payload-row-audit \
+            --max-groups-per-source 20
+      - name: Remove temporary normalized source assertions
+        run: |
           rm -f dataset-audit/normalized-assertions.jsonl
           rm -f etymology-db-normalization/normalized-assertions.jsonl
           rm -f dataset-audit/linguabase-semantic-assertions.jsonl
@@ -122,5 +136,7 @@ jobs:
             relation-pair-reconciliation.json
             candidate-endpoint-overlap.json
             candidate-graph-aggregate.json
+            private-repeated-payload-row-audit/summary.json
+            private-repeated-payload-row-audit/summary.md
           if-no-files-found: error
           retention-days: 7

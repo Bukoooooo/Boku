@@ -1810,3 +1810,14 @@ The cleanup workflow is now guarded to delete only matching artifacts whose orig
 A further sample of the old `boku-dataset-structural-audit` artifact exposed a hidden issue: its JSON included `first_row_or_columns` values from inspected source files, including sample lexical rows, despite the report saying raw payloads were not exported. The four historical artifacts were deleted and verified absent by cleanup run [49456817808](https://github.com/Bukoooooo/Boku/actions/runs/49456817808). The current inventory workflow does not emit those sample values; it exports structural counts and metadata only.
 
 The total number of historical artifacts removed by the targeted cleanup is now **262**. This still excludes the separate legacy word-family research artifacts, which remain subject to a retention decision.
+
+
+## Current private inventory and Boku target-scope reconciliation (2026-12-15)
+
+Private dataset inspection and coverage comparison completed successfully in workflow [49455212773](https://github.com/Bukoooooo/Boku/actions/runs/49455212773). The artifact `16840253718` was inspected and contains only schemas, row counts, licence indicators, byte-identity metadata, and aggregate coverage/overlap counts; no source rows, lexical samples, or raw review queues are present.
+
+The report records 190 files across the eight source collections, 5.628 GiB total, with no inspection errors. It also clarifies a scope-count distinction: Boku's current `vocabulary.json` has 10,927 unique words, while `word-families.json` contributes 254 unique family words. The normalizer's 10,993 target words are the **union** of those two sets, not a stale vocabulary count. Therefore 188 family words overlap the vocabulary and 66 are family-only anchors.
+
+Coverage against the 10,927 vocabulary words: CatVar 10,514 (96.22%), Fixie 2,844 (26.03%), MorphoSeg current splits 8,733 (79.92%), MorphyNet 10,342 (94.65%), OEWN 10,204 (93.38%), UniMorph inflection 9,986 (91.39%), and UniMorph segmentation 9,984 (91.37%). UniMorph derivation has exactly 100% directed-pair overlap with MorphyNet (222,638 shared pairs, one additional MorphyNet pair), so those derivation datasets are not independent corroboration. Linguabase family relations cover all 10,927 vocabulary words and all 254 curated family words, but this is coverage only, not evidence that its family edges are correct or independently sourced.
+
+MorphoSeg's current split sets show 21,828 unique-word overlaps between train and the historical `val` split; that historical split remains separately identified and is not silently treated as current validation data. The full split-integrity and annotation-overlap report remains review-only.

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 from research.datasets.prepare_private_review_batches import (
     prepare_batches, load_items, write_batches_atomically
 )
@@ -22,6 +22,7 @@ def queue_item(index, reason="duplicate_key", tier=None):
         "source_record_locator": f"row:{index}",
         "source_record_hash": f"{index:064x}",
         "source_snapshot_sha256": SNAPSHOT_DIGEST,
+        "transformation_id": TRANSFORMATION_ID,
         "reason": reason,
         "status": "needs_review",
         "word": "THIS_FIELD_MUST_NEVER_BE_EXPORTED",

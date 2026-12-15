@@ -117,22 +117,78 @@
     {
       "condition_id": "cond:catvar:001",
       "dataset_id": "catvar",
-      "condition": "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice.",
+      "condition": "Preserve notices and attribution.",
       "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
       "condition_id": "cond:catvar:002",
       "dataset_id": "catvar",
-      "condition": "CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation.",
-      "condition_type": "rights_or_scope_hold",
+      "condition": "OSL 1.1 section 1(c) requires distributed copies and derivative works to remain under OSL 1.1.",
+      "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
       "condition_id": "cond:catvar:003",
       "dataset_id": "catvar",
+      "condition": "OSL 1.1 section 5 treats external network deployment of a derivative work as distribution, which may be relevant to a deployed Boku application; obtain qualified legal review before any such use.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:004",
+      "dataset_id": "catvar",
+      "condition": "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:005",
+      "dataset_id": "catvar",
+      "condition": "CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:006",
+      "dataset_id": "catvar",
+      "condition": "Keep CatVar excluded from Boku imports and public deployment until both the OSL external-deployment issue and embedded-source rights are resolved.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:007",
+      "dataset_id": "catvar",
+      "condition": "CatVar 2.1's main database carries source signatures; preserve them as lineage metadata, not as proof of a licence grant or exclusive source attribution.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:008",
+      "dataset_id": "catvar",
       "condition": "The supplementary catvar2.prep.signed resource is an LCS-only verb-preposition database. The original CatVar paper explicitly keeps it separate because verb-preposition clusters are not typically morphological relations; do not import it as word-family or prefix/suffix evidence.",
       "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:catvar:009",
+      "dataset_id": "catvar",
+      "condition": "Keep main CatVar and the prep-verb supplement as separate source partitions. Do not conflate their cluster, pair, row or unique-word counts.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:etymology_db:001",
+      "dataset_id": "etymology_db",
+      "condition": "Data requires share-alike compliance and attribution.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:etymology_db:002",
+      "dataset_id": "etymology_db",
+      "condition": "Code license does not replace the data license.",
+      "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
@@ -145,19 +201,75 @@
     {
       "condition_id": "cond:fixie:002",
       "dataset_id": "fixie",
+      "condition": "Share adapted versions under CC BY-SA 3.0.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:fixie:003",
+      "dataset_id": "fixie",
       "condition": "Do not treat as independent evidence from MorphyNet or Wiktionary-derived derivation sources.",
       "condition_type": "lineage_independence_caution",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
-      "condition_id": "cond:fixie:003",
+      "condition_id": "cond:fixie:004",
       "dataset_id": "fixie",
       "condition": "The published dataset excludes MorphoLex-EN-only analyses because MorphoLex is under a non-commercial licence.",
       "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
+      "condition_id": "cond:fixie:005",
+      "dataset_id": "fixie",
+      "condition": "The structure field labels prefix, root and suffix; the root labels are English base forms, not a complete Latin/Greek etymological root dictionary.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
       "condition_id": "cond:linguabase:001",
+      "dataset_id": "linguabase",
+      "condition": "CC0 1.0 is the publisher's declared licence; preserve dataset attribution and source notes.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:002",
+      "dataset_id": "linguabase",
+      "condition": "The publisher warns that the dataset is not ground truth and contains noisy, low-familiarity, sensitive, and multi-word material.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:003",
+      "dataset_id": "linguabase",
+      "condition": "The private mirror is not byte-identical to either the pinned v1.0 or v1.1 release; do not label it as either release or assume file-level provenance until the modified files are explained.",
+      "condition_type": "provenance_or_scope_caution",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:004",
+      "dataset_id": "linguabase",
+      "condition": "The publisher withholds copyrighted literary usage quotes and third-party dictionary entries; preserve those exclusions.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:005",
+      "dataset_id": "linguabase",
+      "condition": "Do not import unreviewed family, sense, or semantic relation edges directly into Boku.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:006",
+      "dataset_id": "linguabase",
+      "condition": "The upstream CC0 1.0 text, section 4(c), expressly disclaims responsibility for clearing rights held by other persons. Treat CC0 as applying to rights the affirmer owns; do not assume it clears third-party source material named in the README.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:linguabase:007",
       "dataset_id": "linguabase",
       "condition": "The upstream README identifies WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications as historical inputs, but does not provide table-level or row-level source mapping. Keep family/semantic relation exports blocked until those inputs and rights are traced.",
       "condition_type": "provenance_or_scope_caution",
@@ -173,22 +285,36 @@
     {
       "condition_id": "cond:morphoseg:002",
       "dataset_id": "morphoseg",
-      "condition": "The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context.",
-      "condition_type": "rights_or_scope_hold",
+      "condition": "Share adapted versions under CC BY-SA 3.0.",
+      "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
       "condition_id": "cond:morphoseg:003",
       "dataset_id": "morphoseg",
-      "condition": "MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation.",
+      "condition": "The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context.",
       "condition_type": "rights_or_scope_hold",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
       "condition_id": "cond:morphoseg:004",
       "dataset_id": "morphoseg",
-      "condition": "Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented.",
+      "condition": "MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation.",
       "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:morphoseg:005",
+      "dataset_id": "morphoseg",
+      "condition": "Keep the historical val-00000-of-00001.parquet file separate from current train/validation/test splits; its upstream identity is separately verified and it is not a configured split.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:morphoseg:006",
+      "dataset_id": "morphoseg",
+      "condition": "Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented.",
+      "condition_type": "attribution_or_license_obligation",
       "review_status": "requires_rights_or_editorial_review"
     },
     {
@@ -246,6 +372,20 @@
       "condition": "The paper's 3% English enrichment effect is a paper-era aggregate increase, not the share of current English derivation rows known to depend on CogNet. The pinned snapshot has no row-level enrichment marker; do not estimate or label affected rows by multiplying current row counts by 3%.",
       "condition_type": "provenance_or_scope_caution",
       "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:unimorph:001",
+      "dataset_id": "unimorph",
+      "condition": "Preserve attribution and share-alike obligations.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:unimorph:002",
+      "dataset_id": "unimorph",
+      "condition": "Verify provenance of the derivations export separately from the standard inflection file.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
     }
   ],
   "sources": [
@@ -257,7 +397,13 @@
       "review_condition_ids": [
         "cond:catvar:001",
         "cond:catvar:002",
-        "cond:catvar:003"
+        "cond:catvar:003",
+        "cond:catvar:004",
+        "cond:catvar:005",
+        "cond:catvar:006",
+        "cond:catvar:007",
+        "cond:catvar:008",
+        "cond:catvar:009"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
@@ -267,7 +413,10 @@
       "requirement_ids": [
         "req:etymology_db:001"
       ],
-      "review_condition_ids": [],
+      "review_condition_ids": [
+        "cond:etymology_db:001",
+        "cond:etymology_db:002"
+      ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
     },
@@ -280,7 +429,9 @@
       "review_condition_ids": [
         "cond:fixie:001",
         "cond:fixie:002",
-        "cond:fixie:003"
+        "cond:fixie:003",
+        "cond:fixie:004",
+        "cond:fixie:005"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
@@ -292,7 +443,13 @@
         "req:linguabase:002"
       ],
       "review_condition_ids": [
-        "cond:linguabase:001"
+        "cond:linguabase:001",
+        "cond:linguabase:002",
+        "cond:linguabase:003",
+        "cond:linguabase:004",
+        "cond:linguabase:005",
+        "cond:linguabase:006",
+        "cond:linguabase:007"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
@@ -307,7 +464,9 @@
         "cond:morphoseg:001",
         "cond:morphoseg:002",
         "cond:morphoseg:003",
-        "cond:morphoseg:004"
+        "cond:morphoseg:004",
+        "cond:morphoseg:005",
+        "cond:morphoseg:006"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
@@ -345,7 +504,10 @@
       "requirement_ids": [
         "req:unimorph:001"
       ],
-      "review_condition_ids": [],
+      "review_condition_ids": [
+        "cond:unimorph:001",
+        "cond:unimorph:002"
+      ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
     }

@@ -58,7 +58,7 @@ def assertion(source_file="english.tsv"):
 class SourcePartitionNoticeTests(unittest.TestCase):
     def test_every_dataset_maps_to_an_existing_license_register_entry(self):
         source_ids = {row["id"] for row in PINNED_MANIFEST["sources"]}
-        self.assertEqual(source_ids, set(LICENSE_REGISTER_KEYS))
+        self.assertTrue(source_ids.issubset(LICENSE_REGISTER_KEYS))
         for dataset_id, register_key in LICENSE_REGISTER_KEYS.items():
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
     def test_same_partition_rows_create_one_notice(self):

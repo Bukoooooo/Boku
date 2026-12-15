@@ -2036,7 +2036,10 @@ Current synthetic coverage: **98 tests across 10 dedicated CI workflows**. No re
 
 The eleventh planned engineering control is complete. The public export draft builder takes an inspected private candidate package, emits only allowlisted lexical/relation fields, assigns sequential public record and notice references, preserves attribution, licence conditions and public source references, removes private locators/hashes/reviewer and decision identifiers, and runs the privacy scanner before retaining the draft. The output remains a non-publishable draft with notice review, independent privacy review and production authorization explicitly false. Nine synthetic tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49518542139.
 
-**Engineering-control milestone: 11/11 (100%).** Current synthetic coverage: **108 tests across 11 dedicated CI workflows**. This is not overall project completion. Real rights, lineage, linguistic, audience and owner decisions remain at zero; no real package or public draft has been built; production remains unauthorized.
+**Engineering-control milestone: 11/11 (100%).** Current synthetic coverage: **109 tests across 11 dedicated CI workflows**. This is not overall project completion. Real rights, lineage, linguistic, audience and owner decisions remain at zero; no real package or public draft has been built; production remains unauthorized.
 
 
 The assertion mapping gate also runs the canonical private human-decision ledger validator, rejecting conflicting duplicate decisions for the same source row and reviewer role/policy while allowing distinct linguistic and audience reviewers. Mapping, owner, package and inspection CI all passed after this integration.
+
+
+The production authorization validator also requires four distinct reviewers across the owner, rights, privacy and technical release roles. The added independence test passed in CI at https://github.com/Bukoooooo/Boku/actions/runs/49519383376.

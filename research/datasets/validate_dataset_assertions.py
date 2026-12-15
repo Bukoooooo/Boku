@@ -13,7 +13,7 @@ def sample():
         "source":{
             "dataset_id":"example-source","dataset_version":"test-revision",
             "source_file":"example.tsv","source_record_locator":"row:2",
-            "source_record_hash":"a"*64,"licence_id":"CC-BY-SA-3.0",
+            "source_record_hash":"a"*64,"source_snapshot_sha256":"b"*64,"licence_id":"CC-BY-SA-3.0",
             "attribution_id":"Example attribution","lineage_group":"example-lineage"
         },
         "subject":{"form":"create","normalized_form":"create","language":"en","boku_pos":[]},

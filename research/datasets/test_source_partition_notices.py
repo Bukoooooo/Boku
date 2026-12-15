@@ -1,0 +1,99 @@
+"""Synthetic-only tests for source-partition attribution notice generation."""
+import copy
+import unittest
+
+from research.datasets.build_source_partition_notices import build_notices
+
+MANIFEST = {
+    "sources": [{
+        "id": "morphynet",
+        "name": "Synthetic MorphyNet source",
+        "licence": "CC BY-SA 3.0",
+        "licence_id": "CC-BY-SA-3.0",
+        "attribution": "Synthetic attribution",
+        "status": "review_required",
+        "cautions": ["Synthetic caution."],
+        "upstream_data_dependencies": ["Wiktionary", "CogNet"],
+    }]
+}
+LICENSE_REGISTER = {
+    "datasets": {
+        "MorphyNet": {
+            "license": "CC BY-SA 3.0",
+            "conditions": ["Preserve attribution.", "Share adaptations alike."],
+            "integration_status": "review_required",
+        }
+    }
+}
+
+
+def assertion(source_file="english.tsv"):
+    return {
+        "assertion_id": "assertion:synthetic:0001",
+        "source": {
+            "dataset_id": "morphynet",
+            "dataset_version": "v1",
+            "source_file": source_file,
+            "source_record_locator": "row:17",
+            "source_record_hash": "a" * 64,
+            "licence_id": "CC-BY-SA-3.0",
+            "attribution_id": "Synthetic attribution",
+        },
+    }
+
+
+class SourcePartitionNoticeTests(unittest.TestCase):
+    def test_same_partition_rows_create_one_notice(self):
+        notices = build_notices([assertion(), assertion()], MANIFEST, LICENSE_REGISTER)
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0]["source_partition"], "english.tsv")
+
+    def test_different_source_files_create_separate_notices(self):
+        notices = build_notices(
+            [assertion("english.tsv"), assertion("segmentation.tsv")],
+            MANIFEST, LICENSE_REGISTER,
+        )
+        self.assertEqual(len(notices), 2)
+        self.assertNotEqual(notices[0]["notice_id"], notices[1]["notice_id"])
+
+    def test_notice_preserves_conditions_and_lineage_warnings(self):
+        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER)[0]
+        self.assertEqual(len(notice["licence_conditions"]), 2)
+        self.assertEqual(notice["upstream_dependency_notes"], ["Wiktionary", "CogNet"])
+        self.assertFalse(notice["rights_cleared"])
+        self.assertFalse(notice["production_authorized"])
+
+    def test_row_locators_and_hashes_are_not_exported(self):
+        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER)[0]
+        serialized = str(notice)
+        self.assertNotIn("row:17", serialized)
+        self.assertNotIn("a" * 64, serialized)
+        self.assertNotIn("source_record_locator", serialized)
+        self.assertNotIn("source_record_hash", serialized)
+
+    def test_mismatched_licence_is_rejected(self):
+        row = assertion()
+        row["source"]["licence_id"] = "MIT"
+        with self.assertRaisesRegex(ValueError, "licence ID"):
+            build_notices([row], MANIFEST, LICENSE_REGISTER)
+
+    def test_mismatched_attribution_is_rejected(self):
+        row = assertion()
+        row["source"]["attribution_id"] = "Other attribution"
+        with self.assertRaisesRegex(ValueError, "attribution"):
+            build_notices([row], MANIFEST, LICENSE_REGISTER)
+
+    def test_missing_license_register_entry_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "no matching"):
+            build_notices([assertion()], MANIFEST, {"datasets": {}})
+
+    def test_conflicting_identities_in_one_partition_are_rejected(self):
+        row = assertion()
+        other = copy.deepcopy(row)
+        other["source"]["attribution_id"] = "Conflicting attribution"
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            build_notices([row, other], MANIFEST, LICENSE_REGISTER)
+
+
+if __name__ == "__main__":
+    unittest.main()

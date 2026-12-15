@@ -29,8 +29,32 @@ jobs:
         with:
           name: boku-derivation-relation-audit
           path: ${{ runner.temp }}/relation-audit
-          run-id: 49040927886
+          run-id: 49445417537
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install private dataset client
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Download private locator/hash queue from Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import hf_hub_download
+
+          source = hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="review-queues/morphynet-unimorph-row-locator-queue-2026-12-14.json",
+              revision="research-relation-lineage-review-2026-12-14",
+              token=os.environ["HF_TOKEN"],
+              force_download=True,
+          )
+          destination = Path(os.environ["RUNNER_TEMP"]) / "relation-audit" / "relation-review-queue.json"
+          shutil.copyfile(source, destination)
+          print("Private locator/hash queue downloaded to runner-local storage.")
+          PY
       - name: Flatten, batch and verify in runner-local storage
         shell: bash
         run: |

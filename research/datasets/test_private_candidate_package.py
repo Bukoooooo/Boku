@@ -105,7 +105,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             second["assertion_content_sha256"] = __import__(
                 "research.datasets.resolve_owner_allowlist", fromlist=["assertion_digest"]
             ).assertion_digest(row2)
-            maps[-1]["mapping_id"] = "e" * 32
+            maps[-1]["mapping_id"] = "a" * 32
             with self.assertRaisesRegex(ValueError, "exactly one candidate package scope"):
                 build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners + [second])
 

@@ -179,6 +179,9 @@ def validate(assertions, decisions, mappings, human_decisions,
         if source_identity["dataset_id"] != scope["dataset_id"] or source_identity["dataset_version"] != scope["dataset_version"]:
             errors["assertion_dataset_scope_mismatch"] += 1
             continue
+        if source_identity["source_file"] != scope["source_partition"]:
+            errors["assertion_source_partition_scope_mismatch"] += 1
+            continue
         valid_mappings += 1
 
     summary = {

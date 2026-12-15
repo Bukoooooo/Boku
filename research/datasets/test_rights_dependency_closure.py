@@ -103,6 +103,16 @@ class RightsDependencyClosureTests(unittest.TestCase):
         )
         self.assertEqual(result["error_categories"]["dependency_distribution_context_mismatch"], 1)
 
+
+    def test_resolved_dependency_requires_qualified_lineage_reviewer(self):
+        parent, dep = scope("downstream", suffix="1"), scope("upstream", suffix="2")
+        result = run(
+            [decision(parent), decision(dep, did="b" * 32)],
+            [attestation(parent, status="resolved_dependency", dependency=dep, reviewer="technical_reviewer"),
+             attestation(dep)],
+        )
+        self.assertEqual(result["error_categories"]["attestation_invalid"], 1)
+
     def test_dependency_cycle_fails(self):
         a, b = scope("downstream", suffix="1"), scope("upstream", suffix="2")
         result = run(
@@ -115,7 +125,7 @@ class RightsDependencyClosureTests(unittest.TestCase):
     def test_dependency_free_claim_requires_qualified_reviewer(self):
         sc = scope()
         result = run([decision(sc)], [attestation(sc, reviewer="technical_reviewer")])
-        self.assertEqual(result["error_categories"]["no_dependency_claim_not_qualified"], 1)
+        self.assertEqual(result["error_categories"]["attestation_invalid"], 1)
 
 if __name__ == "__main__":
     unittest.main()

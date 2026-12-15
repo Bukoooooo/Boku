@@ -37,6 +37,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boku-linguabase-grouping-audit
-          path: linguabase-grouping-audit/
+          path: linguabase-grouping-audit/grouping-audit.md
           if-no-files-found: error
           retention-days: 30

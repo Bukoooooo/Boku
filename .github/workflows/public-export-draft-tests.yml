@@ -1,0 +1,37 @@
+name: Public export draft tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "schemas/dataset-assertion.schema.json"
+      - "research/datasets/build_public_export_draft.py"
+      - "research/datasets/test_public_export_draft.py"
+      - "research/datasets/inspect_private_candidate_package.py"
+      - "research/datasets/test_private_candidate_package_inspector.py"
+      - "research/datasets/build_private_candidate_package.py"
+      - "research/datasets/test_private_candidate_package.py"
+      - "research/datasets/resolve_owner_allowlist.py"
+      - "research/datasets/validate_lineage_requirement_coverage.py"
+      - "research/datasets/build_source_partition_notices.py"
+      - "research/datasets/scan_public_package_privacy.py"
+      - ".github/workflows/public-export-draft-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Check public export builder CLI
+        run: python research/datasets/build_public_export_draft.py --help
+      - name: Run synthetic public export tests
+        run: python -m unittest research.datasets.test_public_export_draft -v

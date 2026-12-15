@@ -7,6 +7,8 @@ on:
     paths:
       - "schemas/human-review-decision.schema.json"
       - "research/datasets/validate_private_review_decisions.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "research/datasets/test_private_review_decisions.py"
       - ".github/workflows/private-review-decision-tests.yml"
 

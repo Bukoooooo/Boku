@@ -11,6 +11,7 @@ Disposition: **exclude from Boku ingestion pending exact corpus-version and righ
 3. The original repository contains an MIT licence, and the downstream mirror also contains an MIT licence. Those notices cover the respective repository's own licensed material; they do not establish that the repository authors own or can relicense the WordNet corpus content embedded in generated records.
 4. The NLTK data index distinguishes the default `wordnet` package (version 3.0, Princeton University copyright 2006) from the separate `wordnet31` package (version 3.1, Princeton University copyright 2011). The generator imports the generic NLTK corpus alias and does not pin an NLTK data package, corpus version, download checksum or generation date. The precise WordNet corpus version used to create the Dropbox output therefore remains unverified.
 5. The Princeton WordNet licence requires its copyright notice and licence statements to accompany copies and distributions of the licensed database and documentation. Princeton also instructs users of WordNet-based software/interfaces to cite WordNet. The precise treatment of this transformed dictionary output, including whether all source notices have been preserved, requires qualified review.
+6. The original generator's `data_maker.py` has a single recorded commit (2019-03-04), and the repository does not pin the NLTK package or corpus archive used to generate the Dropbox data. The original maintainer's issue #2, asking whether the data source is compatible with MIT and suitable for commercial use, remains open with no maintainer response or comments as of this audit.
 
 ## Research decision
 
@@ -26,6 +27,7 @@ Disposition: **exclude from Boku ingestion pending exact corpus-version and righ
 - Original generator: https://github.com/tusharlock10/Dictionary/blob/master/data_maker.py (imports NLTK WordNet and extracts WordNet definitions, hypernyms, examples, synonyms and antonyms).
 - Original repository licence: https://github.com/tusharlock10/Dictionary/blob/master/LICENSE (MIT, copyright 2019 Tushar Jain).
 - NLTK corpus index: https://github.com/nltk/nltk_data/blob/gh-pages/index.xml (separate `wordnet` 3.0 and `wordnet31` 3.1 package entries).
+- Original maintainer's unresolved data/licence question: https://github.com/tusharlock10/Dictionary/issues/2 (opened 2023-05-16; still open with zero comments).
 - Princeton licence and commercial-use page: https://wordnet.princeton.edu/license-and-commercial-use
 - Princeton citation guidance: https://wordnet.princeton.edu/citing-wordnet
 

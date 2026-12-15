@@ -1,0 +1,30 @@
+# Boku stylesheet ownership
+
+This directory is being established as the layout ownership boundary. The large legacy style block in `index.html` still contains mixed rules and is not yet fully migrated. Do not assume the entire CSS architecture is isolated until the remaining migration is complete.
+
+## Current ownership
+
+- `desktop-shell-base.css`: canonical desktop workspace grid. Desktop root selectors must be scoped under `body.layout-hybrid`.
+- `desktop-shell-proportions.css`: desktop side-panel sizing, desktop navigation placement, and desktop WordCard-column geometry. Shell geometry must be scoped under `body.layout-hybrid`.
+- `mobile-navigation.css`: phone navigation geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
+- `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
+- `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.
+
+## Shell rules
+
+1. Desktop and mobile shell geometry must never be added to the same stylesheet.
+2. Desktop shell selectors must be rooted at `body.layout-hybrid`.
+3. Mobile shell selectors must be rooted at `body.mobile-layout-101-active`.
+4. Shared component styles may style the component itself, but must not define shell geometry or reposition desktop/mobile navigation.
+5. Preserve stylesheet order in `index.html`. The extracted links occupy the cascade positions of the original style blocks.
+6. Add new stylesheet files to `sw.js` and the CI path filters.
+7. Add ownership assertions to `tests/layout-style-ownership.test.js` and rendered viewport checks to `tests/layout-viewport.browser.test.js`.
+8. Do not append new layout overrides to the legacy global style block. Migrate the owning feature or shell rule into its designated stylesheet.
+
+## Current viewport contract
+
+- `max-width: 600px`: MobileLayOut101 is active.
+- `min-width: 601px`: desktop Hybrid shell is active, with tablet-specific panel behaviour where needed.
+- `min-width: 951px`: the persistent desktop Control Panel dock is eligible to appear in the right workspace panel.
+
+The browser regression suite covers both sides of these boundaries, tests horizontal overflow, checks desktop shell-region intersections, and resizes one browser session across shell states.

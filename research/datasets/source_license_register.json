@@ -154,7 +154,8 @@
       "upstream_data_dependencies": [
         "The v1.1 README identifies historical inputs including WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications.",
         "The release does not map those inputs to individual tables or rows; row-level source attribution for word_families and other relation-bearing tables remains unresolved."
-      ]
+      ],
+      "lineage_status": "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved"
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

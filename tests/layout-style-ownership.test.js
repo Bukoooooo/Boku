@@ -36,5 +36,6 @@ test('mobile stylesheets are included in the offline app cache', () => {
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
-  assert.match(serviceWorker, /'\.\/styles\/desktop-shell-controls\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);
 });

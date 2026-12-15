@@ -11,8 +11,11 @@ TEXT_EXTENSIONS = {".json", ".jsonl", ".md", ".txt", ".csv", ".tsv", ".yaml", ".
 FORBIDDEN_KEYS = {
     "source_record_locator", "source_record_hash", "row_hash", "pair_hash",
     "reviewer_ref", "evidence_ref", "evidence_refs", "private_huggingface_repository",
-    "assertion_content_sha256", "mapping_id", "approval_id", "rights_decision_id",
-    "attestation_id", "private_review_locator", "private_decision_id",
+    "assertion_content_sha256", "mapping_id", "approval_id", "owner_approval_id", "rights_decision_id",
+    "attestation_id", "private_review_locator", "private_decision_id", "decision_id",
+    "assertion_id", "dataset_version", "source_snapshot_sha256", "transformation_id",
+    "linguistic_decision_sha256", "audience_decision_sha256", "review_group_hash",
+    "reason_bucket", "batch_id", "notice_id",
 }
 PATTERNS = {
     "private_dataset_repository": re.compile(r"(?i)Gwizdo\s*/\s*Boku-Datasets"),
@@ -24,6 +27,10 @@ PATTERNS = {
 
 def inspect_json(value, findings):
     if isinstance(value, dict):
+        if str(value.get("package_type", "")).casefold() == "sanitized_public_export_draft":
+            scope = value.get("package_scope")
+            if isinstance(scope, dict) and any(key in scope for key in ("package_id", "package_version")):
+                findings["private_package_scope_identifiers"] += 1
         for key, child in value.items():
             if str(key).casefold() in FORBIDDEN_KEYS:
                 findings["forbidden_private_field"] += 1

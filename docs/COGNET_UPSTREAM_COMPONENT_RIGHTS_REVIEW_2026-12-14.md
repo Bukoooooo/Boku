@@ -126,3 +126,24 @@ The 2021 CogNet paper states that v2 uses UKC and PanLex as input lexical databa
 ## PanLex licence-layer caveat (2026-12-14)
 
 The current PanLex Database License page declares CC BY-NC-SA 4.0 for the database contents and organization and requires written permission for commercial use. The 2014 PanLex paper described monthly snapshots under CC0 1.0 but warned that source-level licence terms and ownership claims may limit reuse. PanLex's assimilation principles say assimilated data are made available under CC0, while source-registration documentation tracks individual source permissions. These statements may describe different layers; the exact 2021 PanLex snapshot and source IDs used by CogNet v2 are not known. Do not treat the current database-level licence as a definitive licence for every individual PanLex fact, and do not treat the 2014 CC0 statement as overriding source-level rights. LIC-15 remains open.
+
+
+## MorphyNet's explicit CogNet inference dependency (2026-12-16)
+
+A direct re-check of the MorphyNet primary paper clarifies an important distinction for the upstream review. MorphyNet is not described as a purely Wiktionary-extracted list. Its method explicitly uses CogNet cognate pairs to infer derivational relations in a language when a corresponding derivation is attested in another language. The paper formalizes this as a combination of (1) a cognate pair between source words, (2) a cognate pair between target words, (3) a cognate relationship between affixes, and (4) an observed derivation in the other language. The paper gives Portuguese *acusar/acusação* and English *accuse/accusation* as an example.
+
+The public MorphyNet README separately lists Wiktionary language sources and declares CC BY-SA 3.0 for the distributed resource. These statements are not contradictory: the README describes the resource's source collections and declared distribution licence, while the paper documents a cross-lingual inference mechanism that depends on CogNet. The inference method means the CogNet source chain remains relevant to a subset of MorphyNet derivations even where no CogNet row is reproduced verbatim.
+
+Important limits:
+- The paper does not establish that every MorphyNet derivation is CogNet-inferred. Directly attested derivations and inferred derivations must not be conflated.
+- The paper's method description alone does not identify which individual English TSV rows were inferred, nor quantify the inferred subset.
+- The public README's CC BY-SA 3.0 declaration is evidence of MorphyNet's own stated distribution terms, but it does not by itself resolve the legal effect, if any, of using CC BY-NC-SA 4.0 CogNet evidence to generate a subset of output relations.
+- The CogNet upstream chain documented above includes UKC, PanLex, Etymological WordNet and Wiktionary. Those upstream questions remain unresolved and are not automatically cleared by MorphyNet's README.
+- Do not apply a blanket legal conclusion to all 225,131 English derivational records. Obtain row-level inference provenance or author clarification, then have qualified rights review determine whether any inferred subset is restricted.
+
+Operational treatment for Boku remains unchanged: MorphyNet English derivations are research candidates only, not cleared production data. Preserve MorphyNet provenance and any available evidence type; if row-level direct/inferred status is unavailable, mark the relation's lineage as unresolved rather than asserting it is directly sourced from Wiktionary. No records are promoted or imported by this clarification.
+
+Primary sources:
+- MorphyNet paper (method and CogNet inference rule): https://aclanthology.org/2021.sigmorphon-1.5/ and https://iris.unitn.it/bitstream/11572/313146/1/MorphyNet_SIGMORPHON%282%29.pdf
+- MorphyNet repository README (source list and declared CC BY-SA 3.0): https://github.com/kbatsuren/MorphyNet
+- CogNet v2 upstream rights review: docs/COGNET_V2_UPSTREAM_SOURCE_RIGHTS_REVIEW_2026-12-14.md

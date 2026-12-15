@@ -1510,3 +1510,16 @@ Corrected on the research branch:
 The row-level queues remain local to their respective runner jobs and are not uploaded as public artifacts. This is a workflow configuration safeguard; individual workflow runs still need to complete and their resulting artifact manifests need verification. Historical artifacts created before these changes are not retroactively altered and require separate retention/deletion review if they remain accessible.
 
 Audit scope remains targeted rather than exhaustive. No production vocabulary, `main`, or live website was changed; no candidate was accepted, rejected, or imported.
+
+
+The same audit identified two more public artifact paths with row-level SHA-256 locator queues. Their queue files contain no plaintext word forms, but the hashes are linkable fingerprints and are unnecessary in public artifacts. Both workflows now upload only their aggregate report:
+- `.github/workflows/oewn-relation-graph-comparison.yml`: artifact restricted to `relation-diff.json`; excludes `boku-relation-edge-review-queue.json`. Commit `dff4c6396cce531240fbb3016c8deac17aa68e1e`.
+- `.github/workflows/linguabase-group-resource-preview.yml`: artifact excludes `group-resource-review-queue.json`; retains aggregate preview JSON. Commit `bea608869bc8638cab60ceba62aa42df344b1ba4`.
+
+Additional reviewed workflows:
+- `oewn-private-review-triage.yml` uploads only `aggregate-triage.json` and `aggregate-triage.md`; the detailed reviewer packet is uploaded to the private Hugging Face dataset repository, not the GitHub artifact.
+- `morphynet-family-queue-build.yml` uploads aggregate summaries and decision schema files only; its raw review materials are published to the private Hugging Face repository.
+- `linguabase-semantic-data-audit.yml` emits aggregate counts/distributions without row-level queues.
+- `oewn-2025-release-comparison.yml` emits aggregate comparison metrics and explicitly omits lexical forms and synset identifiers.
+
+The expanded audit is still not exhaustive. It covers selected artifact-producing workflows and their output-generation paths; historical artifact retention and the remaining workflows still need review.

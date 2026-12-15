@@ -64,7 +64,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertNotEqual(notices[0]["notice_id"], notices[1]["notice_id"])
 
     def test_notice_preserves_conditions_and_lineage_warnings(self):
-        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER)[0]
+        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)[0]
         self.assertEqual(len(notice["licence_conditions"]), 2)
         self.assertEqual(notice["upstream_dependency_notes"], ["Wiktionary", "CogNet"])
         self.assertEqual(len(notice["source_references"]), 2)
@@ -73,7 +73,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertFalse(notice["production_authorized"])
 
     def test_row_locators_and_hashes_are_not_exported(self):
-        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER)[0]
+        notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)[0]
         serialized = str(notice)
         self.assertNotIn("row:17", serialized)
         self.assertNotIn("a" * 64, serialized)
@@ -84,13 +84,13 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         row = assertion()
         row["source"]["licence_id"] = "MIT"
         with self.assertRaisesRegex(ValueError, "licence ID"):
-            build_notices([row], MANIFEST, LICENSE_REGISTER)
+            build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
 
     def test_mismatched_attribution_is_rejected(self):
         row = assertion()
         row["source"]["attribution_id"] = "Other attribution"
         with self.assertRaisesRegex(ValueError, "attribution"):
-            build_notices([row], MANIFEST, LICENSE_REGISTER)
+            build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
 
     def test_missing_license_register_entry_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "no matching"):
@@ -98,8 +98,8 @@ class SourcePartitionNoticeTests(unittest.TestCase):
 
     def test_notice_order_is_deterministic(self):
         rows = [assertion("z.tsv"), assertion("a.tsv")]
-        forward = build_notices(rows, MANIFEST, LICENSE_REGISTER)
-        reverse = build_notices(list(reversed(rows)), MANIFEST, LICENSE_REGISTER)
+        forward = build_notices(rows, MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
+        reverse = build_notices(list(reversed(rows)), MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
         self.assertEqual(forward, reverse)
 
 

@@ -2036,10 +2036,15 @@ Current synthetic coverage: **98 tests across 10 dedicated CI workflows**. No re
 
 The eleventh planned engineering control is complete. The public export draft builder takes an inspected private candidate package, emits only allowlisted lexical/relation fields, assigns sequential public record and notice references, preserves attribution, licence conditions and public source references, removes private locators/hashes/reviewer and decision identifiers, and runs the privacy scanner before retaining the draft. The output remains a non-publishable draft with notice review, independent privacy review and production authorization explicitly false. Nine synthetic tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49518542139.
 
-**Engineering-control milestone: 11/11 (100%).** Current synthetic coverage: **109 tests across 11 dedicated CI workflows**. This is not overall project completion. Real rights, lineage, linguistic, audience and owner decisions remain at zero; no real package or public draft has been built; production remains unauthorized.
+**Engineering-control milestone: 11/11 (100%).** Current synthetic coverage: **109 tests across 11 new control workflows**, plus 24 tests in the existing private-review decision suite. This is not overall project completion. Real rights, lineage, linguistic, audience and owner decisions remain at zero; no real package or public draft has been built; production remains unauthorized.
 
 
 The assertion mapping gate also runs the canonical private human-decision ledger validator, rejecting conflicting duplicate decisions for the same source row and reviewer role/policy while allowing distinct linguistic and audience reviewers. Mapping, owner, package and inspection CI all passed after this integration.
 
 
 The production authorization validator also requires four distinct reviewers across the owner, rights, privacy and technical release roles. The added independence test passed in CI at https://github.com/Bukoooooo/Boku/actions/runs/49519383376.
+
+
+## Consolidated end-to-end control suite passed (2026-12-15)
+
+Added a single CI workflow that verifies the generated lineage inventory and runs all 13 test modules together. The consolidated run passed: **133 tests in 1.034 seconds**, including private review decisions, rights decisions, assertion mapping, lineage closure/coverage, owner allowlisting, private/public package tooling, source notices, privacy scanning, package inspection and production authorization. Run: https://github.com/Bukoooooo/Boku/actions/runs/49519470009. This confirms the implemented automation is internally consistent on synthetic fixtures. It does not mean any real dataset has been approved or released.

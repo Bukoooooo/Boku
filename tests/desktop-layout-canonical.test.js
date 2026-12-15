@@ -55,3 +55,25 @@ test('desktop workspace structure has one canonical grid definition and responsi
   }
   assert.doesNotMatch(html, /html:has\(body\.layout-hybrid\)\s*\{\s*zoom:/, 'workspace layout must not force browser zoom');
 });
+
+
+test('first proportion pass keeps both side panels blank but preserves their sizing surfaces', () => {
+  const pass = html.match(/<style id="workspace-proportion-test-pass">([\\s\\S]*?)<\\/style>/);
+  assert.ok(pass, 'the isolated proportion test pass exists');
+  assert.match(pass[1], /--workspace-left-width:\\s*clamp\\(220px, 18vw, 300px\\)/);
+  assert.match(pass[1], /--workspace-right-width:\\s*clamp\\(220px, 18vw, 300px\\)/);
+  assert.match(pass[1], /\.layout-progress-panel > \\*/, 'left panel contents are visually blanked');
+  assert.match(pass[1], /\.layout-side-panel > \\*/, 'right panel contents are visually blanked');
+  assert.match(pass[1], /display:\\s*none\\s*!important/);
+});
+
+test('all desktop navigation destinations are visible in the top header', () => {
+  const pass = html.match(/<style id="workspace-proportion-test-pass">([\\s\\S]*?)<\\/style>/);
+  assert.ok(pass);
+  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
+    assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
+  }
+  assert.match(pass[1], /\.hybrid-hidden-nav-control\\s*\\{\\s*display:\\s*inline-flex\\s*!important/);
+  assert.match(pass[1], /flex-wrap:\\s*wrap/);
+  assert.match(pass[1], /justify-content:\\s*center/);
+});

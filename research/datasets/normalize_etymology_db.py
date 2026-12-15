@@ -21,9 +21,9 @@ except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
 
 try:
-    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import load_snapshot_digest_index
+    from source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 
 UPSTREAM_REPOSITORY = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
@@ -154,7 +154,7 @@ def build_assertion(row, row_no, row_hash, target_words, related_id_status):
             "source_file":SOURCE_FILE,
             "source_record_locator":f"row:{row_no}",
             "source_record_hash":row_hash,
-            "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
+            "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,
             "licence_id":LICENCE,
             "attribution_id":ATTRIBUTION,
             "lineage_group":LINEAGE,
@@ -284,7 +284,7 @@ def main():
                 counts["missing_subject_form_rows"] += 1
                 row_hash = sha256_text(json.dumps(record,ensure_ascii=False,default=str,sort_keys=True))
                 review.append({"source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
-                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"reason":"Boku English related endpoint has no source subject form.",
+                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,"reason":"Boku English related endpoint has no source subject form.",
                     "status":"needs_review"})
                 continue
             if subject_target and not str(related_term or "").strip() and not is_structural:
@@ -354,7 +354,7 @@ def main():
                 counts["endpoint_review_items"] += 1
                 review.append({
                     "source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
-                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"reason":assertion["validation"]["review_reason"],
+                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,"reason":assertion["validation"]["review_reason"],
                     "status":"needs_review"
                 })
             if jsonl:

@@ -156,7 +156,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         record = valid_record()
         source_row = (
             record["dataset_id"], record["dataset_version"], record["source_file"],
-            "row:another", record["source_record_hash"], record["source_snapshot_sha256"],
+            "row:another", record["source_record_hash"], record["source_snapshot_sha256"], record["transformation_id"],
         )
         summary, errors = validate_decisions([record], SCHEMA, {source_row})
         self.assertEqual(summary["valid_unique_decisions"], 0)

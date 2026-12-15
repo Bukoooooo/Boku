@@ -5,7 +5,7 @@ from pathlib import Path
 
 from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
 from research.datasets.build_lineage_dependency_requirements import build_requirements, SOURCE_REGISTER_KEYS
-from research.datasets.source_snapshot_identity import build_snapshot_digest_index, TRANSFORMATION_ID
+from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
 MANIFEST = {
     "snapshot": {"repository": "synthetic-fixture", "revision": "a" * 40},

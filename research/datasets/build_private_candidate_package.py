@@ -85,7 +85,7 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
             "rights_scope": mapping["scope"],
         })
     records.sort(key=lambda row: row["assertion"]["assertion_id"])
-    source_notices = build_notices([row["assertion"] for row in records], source_manifest, license_register)
+    source_notices = build_notices([row["assertion"] for row in records], source_manifest, license_register, lineage_requirements)
     package = {
         "package_schema_version": "1.0.0",
         "package_type": "private_research_candidate",

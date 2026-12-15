@@ -29,7 +29,7 @@ def load_schema(path):
 
 
 def build_package(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
-                  schemas, private_root, output_name, source_manifest, license_register):
+                  lineage_requirements, schemas, private_root, output_name, source_manifest, license_register):
     root = Path(private_root).expanduser().resolve()
     repository_root = Path(__file__).resolve().parents[2]
     if root == repository_root or repository_root in root.parents:
@@ -52,7 +52,7 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
 
     assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema = schemas
     summary = resolve(
-        assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
+        assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions, lineage_requirements,
         assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema,
     )
     if summary["global_gate_error_count"] or not summary["eligible_owner_approvals"]:
@@ -131,6 +131,7 @@ def main():
     parser.add_argument("--attestations", type=Path, required=True)
     parser.add_argument("--owner-decisions", type=Path, required=True)
     parser.add_argument("--human-decisions", type=Path, required=True)
+    parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PRIVATE_PACKAGE_ROOT")
     parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
@@ -157,9 +158,10 @@ def main():
             parse_errors += count
         if parse_errors:
             parser.error("input contains invalid JSONL records")
+        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
         source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
-        result = build_package(*rows, schemas, private_root, args.output_name,
+        result = build_package(*rows, lineage_requirements, schemas, private_root, args.output_name,
                                source_manifest, license_register)
         print(json.dumps({"package_built": True, **result,
                           "raw_package_contents_exported": False}, indent=2))

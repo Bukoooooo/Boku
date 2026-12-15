@@ -21,7 +21,7 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_path
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -44,14 +44,14 @@ def strict_json_loads(value: str) -> Any:
 
 
 def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
-                       source_rows: set[tuple[str, str, str, str, str, str]] | None = None
+                       source_rows: set[tuple[str, str, str, str, str, str, str]] | None = None
                        ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     statuses: Counter[str] = Counter()
     reasons: Counter[str] = Counter()
     datasets: Counter[str] = Counter()
     source_files: set[tuple[str, str, str]] = set()
-    identities: set[tuple[str, str, str, str, str, str, str]] = set()
+    identities: set[tuple[str, str, str, str, str, str, str, str]] = set()
     errors: list[dict[str, Any]] = []
     duplicate_identities = 0
     source_queue_matches = 0
@@ -73,7 +73,7 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
         source_identity = (
             record["dataset_id"], record["dataset_version"], record["source_file"],
             record["source_record_locator"], record["source_record_hash"],
-            record["source_snapshot_sha256"],
+            record["source_snapshot_sha256"], record["transformation_id"],
         )
         if source_rows is not None and source_identity not in source_rows:
             errors.append({"line_number": line_number, "category": "source_row_not_in_queue"})
@@ -87,6 +87,7 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
             record["source_file"],
             record["source_record_locator"],
             record["source_snapshot_sha256"],
+            record["transformation_id"],
             record["reviewer_role"],
             record["policy_version"],
         )
@@ -179,7 +180,7 @@ def main() -> int:
                 if locator_identity in seen_source_locators:
                     raise ValueError("duplicate source-row identity in original queue")
                 seen_source_locators.add(locator_identity)
-                source_rows.add((*locator_identity, item["source_record_hash"], item["source_snapshot_sha256"]))
+                source_rows.add((*locator_identity, item["source_record_hash"], item["source_snapshot_sha256"], item["transformation_id"]))
         except (OSError, ValueError) as exc:
             parser.error(f"invalid --source-queue: {exc}")
     summary, validation_errors = validate_decisions(records, schema, source_rows)

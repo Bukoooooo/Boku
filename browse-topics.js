@@ -47,7 +47,8 @@
 
  const mobileBrowseQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600};
  function initializeMobileBrowse(){
- if(!mobileBrowseQuery.matches||window.__bokuMobileBrowseInitialized)return;
+ if(!mobileBrowseQuery.matches)return;
+ if(window.__bokuMobileBrowseInitialized){if(window.BokuMobileBrowseRender)window.BokuMobileBrowseRender();return;}
  window.__bokuMobileBrowseInitialized=true;
  // Independent Browse renderer. It consumes the app's shared vocabulary and
  // collection state, but owns its own DOM, filtering, paging, and compact rows.
@@ -118,6 +119,7 @@
   updateCollectionSelection();
   renderPageNavigation(pageCount);
  }
+ window.BokuMobileBrowseRender=renderBrowse;
  listRoot.addEventListener('click',event=>{
   const button=event.target.closest('[data-open-word]');
   if(!button||!listRoot.contains(button))return;

@@ -75,20 +75,38 @@ jobs:
 
           print(f"Reviewed historical artifacts selected for removal: {len(selected)}")
           counts = {}
+          deleted_ids = set()
           for item in selected:
               artifact_id = item["id"]
               expected_name = item["name"]
               status, current = request(f"/actions/artifacts/{artifact_id}")
               if status == 404:
+                  deleted_ids.add(artifact_id)
                   continue
               if status != 200 or current["name"] != expected_name or current["size_in_bytes"] <= 100_000:
                   raise RuntimeError(f"Refusing to delete artifact {artifact_id}: metadata changed")
               delete_status, _ = request(f"/actions/artifacts/{artifact_id}", method="DELETE")
-              if delete_status not in (200, 204):
+              if delete_status not in (200, 202, 204):
                   raise RuntimeError(f"Delete failed for artifact {artifact_id}: HTTP {delete_status}")
-              verify_status, _ = request(f"/actions/artifacts/{artifact_id}")
-              if verify_status != 404:
-                  raise RuntimeError(f"Artifact {artifact_id} remains accessible after deletion")
+              deleted_ids.add(artifact_id)
               counts[expected_name] = counts.get(expected_name, 0) + 1
-          print(json.dumps({"deleted_by_name": counts, "total_deleted": sum(counts.values())}, indent=2))
+
+          # Verify against a fresh paginated listing rather than the single-item
+          # endpoint, which may briefly return stale metadata after deletion.
+          remaining = []
+          page = 1
+          while True:
+              status, payload = request(f"/actions/artifacts?per_page=100&page={page}")
+              if status != 200:
+                  raise RuntimeError(f"Verification listing failed on page {page}: HTTP {status}")
+              remaining.extend(
+                  item for item in payload["artifacts"]
+                  if item["id"] in deleted_ids
+              )
+              if len(payload["artifacts"]) < 100:
+                  break
+              page += 1
+          if remaining:
+              raise RuntimeError(f"Artifacts remain in repository listing: {[item['id'] for item in remaining]}")
+          print(json.dumps({"deleted_by_name": counts, "total_deleted": sum(counts.values()), "verified_absent": len(deleted_ids)}, indent=2))
           PY

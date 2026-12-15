@@ -248,12 +248,12 @@ The base header navigation component styles were moved into `styles/navigation.c
 
 ## Measured stylesheet extraction progress
 
-At the latest branch snapshot after the desktop shell refinement extraction:
-- `index.html` is 295,012 characters, down from 435,279 on the original main snapshot.
-- Inline CSS is 37,075 characters across 5 remaining style blocks, down from approximately 178,925 across 10 style blocks.
-- The extracted stylesheet directory now contains 20 CSS files plus its ownership guide.
+At the latest branch snapshot after the dashboard, audio, WordCard, mobile, and Browse refinement extraction:
+- `index.html` is 277,645 characters, down from 435,279 on the original main snapshot.
+- Inline CSS is 19,363 characters across 3 remaining style blocks, down from approximately 178,925 across 10 style blocks.
+- The extracted stylesheet directory now contains 27 CSS files plus its ownership guide.
 
-This is a structural reduction of about 140,000 characters from the main HTML file and about 142,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is now concentrated in the global base styles, compact header rules, dashboard rail, shared audio controls, and mixed responsive/Browse rules.
+This is a structural reduction of about 158,000 characters from the main HTML file and about 160,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is concentrated in the global base stylesheet, a compact WordCard metadata override, and a small header navigation refinement block.
 
 
 ## Latest regression milestone
@@ -315,3 +315,7 @@ The Darkroom, Multiverse, and Hyperspace Graphite theme rules were moved from th
 ## Desktop shell refinement styles extracted
 
 The remaining Hybrid desktop workspace and header refinement sections were moved into `styles/desktop-shell-refinements.css` and `styles/desktop-header-refinements.css`. Each link replaces the exact extracted prefix at its original position in the document, before the remaining dashboard, WordCard, mobile, and Browse rules. This keeps the desktop shell refinements in desktop-owned stylesheets without changing their declarations or their position in the cascade. The service-worker cache was advanced to `boku-dictionary-v154` and includes both files.
+
+## Dashboard, audio, WordCard, mobile, and Browse refinements extracted
+
+The remaining dashboard rail rules and shared speaker artwork were moved into `styles/dashboard.css` and `styles/audio-controls.css`. WordCard icon-control rules were moved into `styles/wordcard-controls.css`. The mobile safe-area and search refinements were moved into `styles/mobile-shell-refinements.css`, and mobile Browse pagination/list cleanup was moved into `styles/mobile-browse-refinements.css`. The later shared Browse refresh and search-control rules were moved into `styles/browse-refinements.css`. All six stylesheet links replace their original sections in the same order. The service-worker cache was advanced to `boku-dictionary-v155` and the browser test now checks that every new stylesheet is available offline.

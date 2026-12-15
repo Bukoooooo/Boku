@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
-from research.datasets.build_lineage_dependency_requirements import build_requirements
+from research.datasets.build_lineage_dependency_requirements import build_requirements, SOURCE_REGISTER_KEYS
 
 MANIFEST = {
     "sources": [{
@@ -55,7 +55,9 @@ class SourcePartitionNoticeTests(unittest.TestCase):
     def test_every_dataset_maps_to_an_existing_license_register_entry(self):
         source_ids = {row["id"] for row in PINNED_MANIFEST["sources"]}
         self.assertTrue(source_ids.issubset(LICENSE_REGISTER_KEYS))
-        for dataset_id, register_key in LICENSE_REGISTER_KEYS.items():
+        for dataset_id in source_ids:
+            register_key = LICENSE_REGISTER_KEYS[dataset_id]
+            self.assertEqual(register_key, SOURCE_REGISTER_KEYS[dataset_id])
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
     def test_tampered_condition_inventory_is_rejected(self):
         forged = json.loads(json.dumps(REQUIREMENTS))

@@ -17,7 +17,7 @@ except ModuleNotFoundError:
     from scan_public_package_privacy import scan_tree
 
 SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id", "synset_id")
-RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle")
+RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle", "semantic_label")
 NOTICE_FIELDS = (
     "dataset_name", "source_partition", "licence_id",
     "licence_display", "attribution", "source_references", "review_condition_ids", "licence_conditions", "integration_status",
@@ -45,6 +45,7 @@ def public_record(assertion, notice_ref):
         ("morpheme", ("role", "canonical_form")),
         ("segmentation", ("surface_segments", "underlying_segments")),
         ("definition", ("text", "language", "sense_id")),
+        ("etymology", ("language_code", "historical_form", "attested_period", "path", "etymology_note")),
         ("sense_label", ("label", "ordinal", "source_language")),
     ):
         if isinstance(assertion.get(field), dict):

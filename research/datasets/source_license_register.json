@@ -246,7 +246,23 @@
         "row_level_source_flag_available": false,
         "integration_gate": "Do not import the English derivation file into public or commercial Boku outputs until CogNet compatibility and Boku's non-commercial status are reviewed. The six-column derivation rows do not expose a documented per-row CogNet enrichment marker, so affected rows cannot currently be isolated."
       },
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "extractor_source_recovery": {
+        "status": "public_source_unavailable_private_author_offer_not_yet_pursued",
+        "public_issue": "https://github.com/kbatsuren/MorphyNet/issues/8",
+        "issue_title": "WiktConv deleted",
+        "issue_opened": "2024-09-20",
+        "issue_closed": "2024-09-30",
+        "maintainer_offer": "The MorphyNet maintainer offered to share the deleted Wiktionary conversion/extraction code privately by email.",
+        "public_replacement_search": "No public WiktConv replacement repository was found in the GitHub repository search performed on 2026-12-16.",
+        "unresolved_questions": [
+          "Exact WiktConv source/version used for the published MorphyNet release.",
+          "Corresponding Wiktionary dump date and extraction/enrichment configuration.",
+          "Whether a row-level marker or reproducible method distinguishes direct Wiktionary extractions from CogNet-assisted inferred derivations."
+        ],
+        "contact_status": "No email or other contact has been sent; owner authorization is required before outreach.",
+        "effect_on_clearance": "This is a possible evidence-recovery path only. It does not establish historical build inputs, row-level provenance, or licence clearance. MorphyNet and dependent derivation exports remain review_required."
+      }
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",

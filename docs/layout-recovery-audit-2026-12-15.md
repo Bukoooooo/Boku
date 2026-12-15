@@ -319,3 +319,7 @@ The remaining Hybrid desktop workspace and header refinement sections were moved
 ## Dashboard, audio, WordCard, mobile, and Browse refinements extracted
 
 The remaining dashboard rail rules and shared speaker artwork were moved into `styles/dashboard.css` and `styles/audio-controls.css`. WordCard icon-control rules were moved into `styles/wordcard-controls.css`. The mobile safe-area and search refinements were moved into `styles/mobile-shell-refinements.css`, and mobile Browse pagination/list cleanup was moved into `styles/mobile-browse-refinements.css`. The later shared Browse refresh and search-control rules were moved into `styles/browse-refinements.css`. All six stylesheet links replace their original sections in the same order. The service-worker cache was advanced to `boku-dictionary-v155` and the browser test now checks that every new stylesheet is available offline.
+
+## Mobile header search restored to the mobile shell
+
+The extracted mobile search rules still referenced `body.layout-hybrid`, even though the mobile shell explicitly removes that desktop class. Those rules therefore could not reliably affect the mobile header. They now target `body.mobile-layout-101-active #mobileAppShell>header`, and the top spacing uses the actual safe-area inset rather than a fixed extra offset. A Playwright regression test checks that the mobile search row, search input, and Add Word control are visible, centered, and contained within a 390px viewport.

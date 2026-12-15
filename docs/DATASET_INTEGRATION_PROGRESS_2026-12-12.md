@@ -1785,3 +1785,12 @@ A direct review of the immutable upstream v1.1 repository documentation clarifie
 - The [word_families table guide](https://github.com/michaeldouma/linguabase/blob/v1.1.0/word_families/README.md) describes inflections, derivatives, and compounds and notes an etymology audit, but does not provide row-level source attribution.
 
 The source-license register and dataset source manifest now explicitly record this unresolved third-party/table-level lineage. The local candidate preview remains research-only, and public family relation fingerprints remain blocked. Regression run [49455653278](https://github.com/Bukoooooo/Boku/actions/runs/49455653278) passed all 24 combined source-license and export-policy tests after the clarification. No legal clearance or production approval is implied.
+
+
+## Legacy manual-research artifact inventory (retention decision pending)
+
+A full paginated inventory of the remaining 1,264 GitHub Actions artifacts shows that nearly all remaining large storage is concentrated in the earlier `research/word-family-expansion-2026-12-09` branch:
+- `boku-word-family-research`: 1,083 artifacts, 157,959,814,271 bytes reported in total (about 157.96 GB decimal / 147.05 GiB), with the largest single artifact about 509 MB.
+- `boku-word-family-candidates`: 5 artifacts, 19,356,101 bytes in total.
+
+A representative run for these artifacts is [48272057865](https://github.com/Bukoooooo/Boku/actions/runs/48272057865), on the legacy manual-research branch. The inspected bundles contain lexical candidate graphs and source-enriched review material. They are not part of the current dataset-integration workflow and were deliberately excluded from the 258-artifact cleanup so historical research would not be erased without a separate retention decision. The current dataset-integration artifact families are now small aggregate-only outputs; no large row-level queues remain in the targeted current families.

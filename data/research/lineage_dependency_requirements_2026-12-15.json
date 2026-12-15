@@ -374,6 +374,34 @@
       "review_status": "requires_rights_or_editorial_review"
     },
     {
+      "condition_id": "cond:open_english_wordnet:001",
+      "dataset_id": "open_english_wordnet",
+      "condition": "Attribute both Princeton WordNet and the Open English WordNet team.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:open_english_wordnet:002",
+      "dataset_id": "open_english_wordnet",
+      "condition": "Preserve the applicable underlying WordNet license notice and the exact OEWN 2025-edition notice for the pinned snapshot.",
+      "condition_type": "attribution_or_license_obligation",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:open_english_wordnet:003",
+      "dataset_id": "open_english_wordnet",
+      "condition": "Do not describe the pinned private mirror as OEWN 2026; a 2026 upgrade requires a separate schema, graph-impact, and notice migration review.",
+      "condition_type": "provenance_or_scope_caution",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
+      "condition_id": "cond:open_english_wordnet:004",
+      "dataset_id": "open_english_wordnet",
+      "condition": "Keep source-derived content research-only until qualified review confirms redistribution treatment.",
+      "condition_type": "rights_or_scope_hold",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
       "condition_id": "cond:unimorph:001",
       "dataset_id": "unimorph",
       "condition": "Preserve attribution and share-alike obligations.",
@@ -495,7 +523,12 @@
       "requirement_ids": [
         "req:open_english_wordnet:001"
       ],
-      "review_condition_ids": [],
+      "review_condition_ids": [
+        "cond:open_english_wordnet:001",
+        "cond:open_english_wordnet:002",
+        "cond:open_english_wordnet:003",
+        "cond:open_english_wordnet:004"
+      ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false
     },

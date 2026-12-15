@@ -337,7 +337,7 @@ private_queue_payload = (json.dumps({
     "source_revision": revision,
     "items": queue,
     "note": "Private locator/hash queue. Resolve row locators only against the pinned private Hugging Face source files. Hashes are linkage identifiers, not anonymization.",
-}, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 private_queue_digest = hashlib.sha256(private_queue_payload).hexdigest()
 if api.file_exists(repo_id=REPO, repo_type="dataset", filename=PRIVATE_QUEUE_PATH, revision=PRIVATE_BRANCH):
     existing_queue = hf_hub_download(

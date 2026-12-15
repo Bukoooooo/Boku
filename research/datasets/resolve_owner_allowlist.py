@@ -18,9 +18,9 @@ except ModuleNotFoundError:
     from validate_lineage_requirement_coverage import validate_coverage as validate_requirement_coverage
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
 def reject_duplicate_keys(pairs):
@@ -52,7 +52,7 @@ def assertion_digest(assertion):
 
 def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions, lineage_requirements,
             assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema,
-            snapshot_digest_index=None):
+            snapshot_digest_index=None, dataset_version_index=None):
     errors = Counter()
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     owner_validator = Draft202012Validator(owner_schema, format_checker=FormatChecker())
@@ -70,7 +70,7 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
 
     mapping_summary = validate_mappings(
         assertions, rights_decisions, mappings, human_decisions,
-        mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index
+        mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index, dataset_version_index
     )
     closure_summary = validate_dependency_closure(
         rights_decisions, attestations, rights_schema, attestation_schema
@@ -192,6 +192,7 @@ def main():
         lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         snapshot_digest_index = build_snapshot_digest_index(source_manifest)
+        dataset_version_index = build_dataset_version_index(source_manifest)
         inputs = [args.assertions, args.rights_decisions, args.mappings,
                   args.attestations, args.owner_decisions, args.human_decisions]
         records, parse_errors = [], 0
@@ -199,7 +200,7 @@ def main():
             rows, count = read_jsonl(path)
             records.append(rows)
             parse_errors += count
-        summary = resolve(*records, lineage_requirements, *schemas, snapshot_digest_index)
+        summary = resolve(*records, lineage_requirements, *schemas, snapshot_digest_index, dataset_version_index)
         summary["invalid_json_lines"] = parse_errors
         summary["global_gate_error_count"] += parse_errors
         if parse_errors:

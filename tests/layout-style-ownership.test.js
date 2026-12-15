@@ -25,6 +25,22 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('desktop and mobile shell styles do not cross-own one another', () => {
+  const desktopShell = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-base.css'), 'utf8') +
+    fs.readFileSync(path.join(root, 'styles', 'desktop-shell-proportions.css'), 'utf8');
+  const mobileShell = [
+    'mobile-shell.css',
+    'mobile-shell-presentation.css',
+    'mobile-navigation.css',
+    'mobile-browse.css',
+    'mobile-settings.css'
+  ].map(name => fs.readFileSync(path.join(root, 'styles', name), 'utf8')).join('\n');
+  assert.match(desktopShell, /body\.layout-hybrid/);
+  assert.doesNotMatch(desktopShell, /mobile-layout-101-active/);
+  assert.match(mobileShell, /body\.mobile-layout-101-active/);
+  assert.doesNotMatch(mobileShell, /body\.layout-hybrid/);
+});
+
 test('shared Browse search and alphabet styles have their own stylesheet', () => {
   assert.ok(html.includes('<link rel="stylesheet" href="./styles/browse-shared.css">'));
   const browseCss = fs.readFileSync(path.join(root, 'styles', 'browse-shared.css'), 'utf8');

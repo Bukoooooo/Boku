@@ -64,7 +64,7 @@ test('Desktop Browse restores the earlier search, alphabet, pagination, and word
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);
-  assert.match(desktopBrowse, /getElementById\('wordList'\)/);
+  assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /class="browse-word-tile"/);
   assert.match(desktopBrowse, /data-desktop-word=/);
   assert.match(desktopBrowse, /data-collection-select=/);
@@ -119,7 +119,7 @@ test('mobile Browse and the full page keep the active theme background while scr
 // Mobile remains compact; desktop Browse stays a word-only index.
 test('Mobile Browse keeps its three-column compact list while desktop Browse stays word-only', () => {
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
-  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)!important/);
+  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
   assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
   assert.match(desktopBrowse, /browse-word-tile/);
   assert.match(desktopBrowse, /data-desktop-word/);

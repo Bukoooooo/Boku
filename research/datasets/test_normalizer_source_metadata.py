@@ -1,5 +1,6 @@
 import ast, json, unittest
 from pathlib import Path
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index
 
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 DATASET_NORMALIZER=Path("research/datasets/normalize_dataset_assertions.py")
@@ -26,6 +27,13 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sources={x["id"]:x for x in json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]}
+
+
+    def test_snapshot_digest_index_covers_all_manifest_sources(self):
+        digests = load_snapshot_digest_index(MANIFEST)
+        self.assertEqual(set(digests), set(self.sources))
+        self.assertTrue(all(len(value) == 64 and all(c in "0123456789abcdef" for c in value)
+                            for value in digests.values()))
 
     def test_general_normalizer_metadata_matches_reviewed_manifest(self):
         values=literal_assignments(DATASET_NORMALIZER)

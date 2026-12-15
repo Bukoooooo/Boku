@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inspect Linguabase semantic-source documentation without exporting lexical data."""
 from __future__ import annotations
-import hashlib, json, os, re
+import json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
 from huggingface_hub import hf_hub_download
@@ -38,7 +38,7 @@ def inspect(path):
         if current and current.casefold() not in SKIP:
             body = "\n".join(buf).strip()
             if body:
-                sections.append({"heading": current, "text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(), "character_count": len(body)})
+                sections.append({"heading": current, "character_count": len(body)})
     for line in text.splitlines():
         if line.strip().startswith("```"):
             in_fence = not in_fence
@@ -53,14 +53,13 @@ def inspect(path):
         elif current:
             buf.append(line)
     flush()
-    return {"path": path, "sha256": hashlib.sha256(raw).hexdigest(),
-            "sections": sections}
+    return {"path": path, "character_count": len(text), "sections": sections}
 
 docs = [inspect(path) for path in DOCS]
 report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "repository": REPO, "source_revision": revision,
-    "scope": "README section headings and content fingerprints only; no documentation text, lexical records or examples exported",
+    "scope": "README section headings and character counts only; no documentation text, lexical records or examples exported",
     "documents": docs
 }
 out = Path("linguabase-doc-audit")
@@ -69,11 +68,10 @@ out.mkdir(exist_ok=True)
     json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lines = ["# Linguabase semantic-source documentation audit", "",
          f"- Source revision: {revision}",
-         "- Scope: README headings and content fingerprints only; no documentation text or lexical records exported.", ""]
+         "- Scope: README headings and character counts only; no documentation text or lexical records exported.", ""]
 for doc in docs:
-    lines += [f"## {doc['path']}", f"- README SHA-256: {doc['sha256']}", ""]
+    lines += [f"## {doc['path']}", f"- README characters: {doc['character_count']:,}", ""]
     for section in doc["sections"]:
-        lines += [f"### {section['heading']}", f"- Section characters: {section['character_count']:,}", f"- Section SHA-256: {section['text_sha256']}", ""]
 (out / "linguabase-semantic-docs.md").write_text("\n".join(lines), encoding="utf-8")
 print(json.dumps({"source_revision": revision, "documents_inspected": len(docs),
                   "sections": {d["path"]: [s["heading"] for s in d["sections"]] for d in docs},

@@ -12,10 +12,11 @@ const responsiveOverrides = fs.readFileSync(path.join(root, 'styles', 'responsiv
 const readingLibraryStyles = fs.readFileSync(path.join(root, 'styles', 'reading-library.css'), 'utf8');
 const collectionStyles = fs.readFileSync(path.join(root, 'styles', 'collections.css'), 'utf8');
 const collectionStudyStyles = fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8');
+const practiceStyles = fs.readFileSync(path.join(root, 'styles', 'practice.css'), 'utf8');
 const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
   .map(match => match[1])
   .join('\n');
-const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel + '\n' + responsiveOverrides + '\n' + readingLibraryStyles + '\n' + collectionStyles + '\n' + collectionStudyStyles;
+const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel + '\n' + responsiveOverrides + '\n' + readingLibraryStyles + '\n' + collectionStyles + '\n' + collectionStudyStyles + '\n' + practiceStyles;
 
 test('Hybrid Workspace is the only selectable desktop layout', () => {
   const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);

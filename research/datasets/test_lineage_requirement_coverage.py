@@ -1,0 +1,113 @@
+"""Synthetic-only tests for complete coverage of source-manifest dependency requirements."""
+import unittest
+import json
+from pathlib import Path
+
+from research.datasets.validate_lineage_requirement_coverage import validate_coverage
+from research.datasets.test_rights_dependency_closure import scope, decision, attestation
+
+ROOT = Path(__file__).resolve().parents[2]
+RIGHTS_SCHEMA = json.loads((ROOT / "schemas/rights-decision.schema.json").read_text())
+ATTESTATION_SCHEMA = json.loads((ROOT / "schemas/lineage-dependency-attestation.schema.json").read_text())
+
+REQ1 = "req:downstream:001"
+REQ2 = "req:downstream:002"
+
+
+def requirements(ids=(REQ1, REQ2)):
+    rows = [{"requirement_id": rid, "dependent_dataset_id": "downstream",
+             "dependency_label": "Synthetic declared dependency", "declared_by": ["fixture"],
+             "review_status": "requires_lineage_review"} for rid in ids]
+    return {
+        "requirements": rows,
+        "sources": [
+            {"dataset_id": "downstream", "requirement_ids": list(ids),
+             "no_dependencies_declared_in_registers": False,
+             "human_no_dependency_confirmation_still_required": False},
+            {"dataset_id": "upstream", "requirement_ids": [],
+             "no_dependencies_declared_in_registers": True,
+             "human_no_dependency_confirmation_still_required": True},
+        ],
+        "requirements_are_clearance": False,
+        "production_authorized": False,
+    }
+
+
+def fixtures(requirement_ids=(REQ1, REQ2)):
+    parent, upstream = scope("downstream", suffix="1"), scope("upstream", suffix="2")
+    rights = [decision(parent), decision(upstream, did="b" * 32)]
+    attestations = [
+        attestation(parent, status="resolved_dependency", dependency=upstream,
+                    requirement_ids=list(requirement_ids)),
+        attestation(upstream),
+    ]
+    return rights, attestations
+
+
+def run(rights, attestations, inventory=None):
+    return validate_coverage(rights, attestations, inventory or requirements(),
+                             RIGHTS_SCHEMA, ATTESTATION_SCHEMA)
+
+
+class LineageRequirementCoverageTests(unittest.TestCase):
+    def test_complete_manifest_requirement_coverage_passes(self):
+        rights, attestations = fixtures()
+        result = run(rights, attestations)
+        self.assertEqual(result["error_count"], 0)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 2)
+
+    def test_missing_requirement_attestation_fails(self):
+        rights, attestations = fixtures([REQ1])
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
+
+    def test_unknown_requirement_reference_fails(self):
+        rights, attestations = fixtures()
+        attestations[0]["dependency_requirement_ids"] = [REQ1, "req:downstream:999"]
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["attestation_references_unknown_requirement"], 1)
+
+    def test_unresolved_manifest_dependency_blocks_coverage(self):
+        rights, attestations = fixtures()
+        attestations[0] = attestation(
+            rights[0]["scope"], status="unresolved_dependency",
+            reviewer="source_maintainer", requirement_ids=[REQ1, REQ2],
+        )
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["manifest_dependency_unresolved"], 1)
+
+    def test_no_dependency_source_requires_qualified_confirmation(self):
+        upstream = scope("upstream", suffix="2")
+        result = run([decision(upstream, did="b" * 32)], [attestation(upstream)],
+                     requirements(( )))
+        self.assertEqual(result["error_count"], 0)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
+
+    def test_no_dependency_claim_conflicts_with_declared_requirements(self):
+        rights, attestations = fixtures()
+        attestations[0] = attestation(rights[0]["scope"])
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["no_dependency_claim_conflicts_with_manifest"], 1)
+
+    def test_missing_no_dependency_confirmation_fails(self):
+        upstream = scope("upstream", suffix="2")
+        result = run([decision(upstream, did="b" * 32)], [], requirements(()))
+        self.assertEqual(result["error_categories"]["cleared_scope_missing_dependency_dispositions"], 1)
+
+    def test_duplicate_requirement_id_fails(self):
+        inventory = requirements()
+        inventory["requirements"].append(dict(inventory["requirements"][0]))
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertGreater(result["error_categories"]["duplicate_requirement_id"], 0)
+
+    def test_missing_source_inventory_entry_fails(self):
+        inventory = requirements()
+        inventory["sources"] = [row for row in inventory["sources"] if row["dataset_id"] != "downstream"]
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertEqual(result["error_categories"]["dataset_missing_from_requirements_inventory"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -145,6 +145,22 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertFalse(notice["rights_cleared"])
         self.assertFalse(notice["production_authorized"])
 
+    def test_catvar_notice_preserves_osl_1_1_license_reference(self):
+        versions = build_dataset_version_index(PINNED_MANIFEST)
+        digests = build_snapshot_digest_index(PINNED_MANIFEST)
+        source_meta = next(row for row in PINNED_MANIFEST['sources'] if row['id'] == 'catvar')
+        row = {'source': {
+            'dataset_id': 'catvar',
+            'dataset_version': versions['catvar'],
+            'source_file': 'catvar.tsv',
+            'source_snapshot_sha256': digests['catvar'],
+            'transformation_id': TRANSFORMATION_ID,
+            'licence_id': source_meta['licence_id'],
+            'attribution_id': source_meta['attribution'],
+        }}
+        requirements = build_requirements(PINNED_MANIFEST, PINNED_REGISTER)
+        notice = build_notices([row], PINNED_MANIFEST, PINNED_REGISTER, requirements)[0]
+        self.assertEqual(notice['licence_url'], 'https://spdx.org/licenses/OSL-1.1.html')
     def test_etymology_db_notice_uses_data_license_not_code_license(self):
         versions = build_dataset_version_index(PINNED_MANIFEST)
         digests = build_snapshot_digest_index(PINNED_MANIFEST)

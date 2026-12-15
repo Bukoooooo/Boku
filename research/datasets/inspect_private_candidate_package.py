@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Independently inspect private candidate package structure, provenance and notice coverage."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+
+
+def canonical_digest(value):
+    payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def inspect_package(package, assertion_schema):
+    validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
+    errors = Counter()
+    if not isinstance(package, dict):
+        return {"records_seen": 0, "notices_seen": 0, "error_count": 1,
+                "error_categories": {"package_not_object": 1},
+                "private_candidate_package_valid": False,
+                "production_authorized": False}
+    if package.get("package_type") != "private_research_candidate" or package.get("candidate_only") is not True:
+        errors["package_not_private_candidate"] += 1
+    if package.get("production_authorized") is not False:
+        errors["production_authorization_flag_must_be_false"] += 1
+    if package.get("source_notices_generated") is not True:
+        errors["source_notices_not_generated"] += 1
+    if package.get("source_notices_reviewed") is not False or package.get("source_notices_complete") is not False:
+        errors["source_notice_review_state_invalid"] += 1
+    if package.get("independent_privacy_inspection_complete") is not False:
+        errors["privacy_inspection_flag_must_remain_false"] += 1
+
+    records = package.get("records")
+    notices = package.get("source_notices")
+    if not isinstance(records, list):
+        records = []
+        errors["records_not_array"] += 1
+    if not isinstance(notices, list):
+        notices = []
+        errors["source_notices_not_array"] += 1
+    if package.get("assertion_count") != len(records):
+        errors["assertion_count_mismatch"] += 1
+
+    assertion_ids, expected_notices = set(), set()
+    record_order = []
+    for record in records:
+        if not isinstance(record, dict) or not isinstance(record.get("assertion"), dict):
+            errors["package_record_invalid"] += 1
+            continue
+        assertion = record["assertion"]
+        if list(validator.iter_errors(assertion)):
+            errors["assertion_schema_invalid"] += 1
+            continue
+        aid = assertion["assertion_id"]
+        record_order.append(aid)
+        if aid in assertion_ids:
+            errors["duplicate_assertion_id"] += 1
+        assertion_ids.add(aid)
+        if record.get("assertion_content_sha256") != canonical_digest(assertion):
+            errors["assertion_content_digest_mismatch"] += 1
+        if not isinstance(record.get("owner_approval_id"), str) or not isinstance(record.get("rights_decision_id"), str):
+            errors["approval_or_rights_reference_missing"] += 1
+        source = assertion["source"]
+        expected_notices.add((source["dataset_id"], source["dataset_version"], source["source_file"]))
+        scope = record.get("rights_scope")
+        if not isinstance(scope, dict):
+            errors["rights_scope_missing"] += 1
+            continue
+        if scope.get("dataset_id") != source["dataset_id"] or scope.get("dataset_version") != source["dataset_version"]:
+            errors["rights_scope_source_mismatch"] += 1
+        package_scope = package.get("package_scope", {})
+        for field in ("output_channel", "distribution_model", "commercial_use", "jurisdiction"):
+            if scope.get(field) != package_scope.get(field):
+                errors["rights_scope_package_context_mismatch"] += 1
+                break
+    if record_order != sorted(record_order):
+        errors["records_not_deterministically_sorted"] += 1
+
+    notice_keys, notice_ids = set(), set()
+    for notice in notices:
+        if not isinstance(notice, dict):
+            errors["notice_invalid"] += 1
+            continue
+        key = (notice.get("dataset_id"), notice.get("dataset_version"), notice.get("source_partition"))
+        if key in notice_keys:
+            errors["duplicate_source_notice"] += 1
+        notice_keys.add(key)
+        notice_id = notice.get("notice_id")
+        if notice_id in notice_ids:
+            errors["duplicate_notice_id"] += 1
+        notice_ids.add(notice_id)
+        if notice.get("rights_cleared") is not False or notice.get("production_authorized") is not False:
+            errors["notice_overstates_rights_or_authorization"] += 1
+        if notice.get("notice_review_status") != "requires_qualified_rights_review":
+            errors["notice_review_status_invalid"] += 1
+    if notice_keys != expected_notices:
+        errors["source_notice_coverage_mismatch"] += 1
+
+    return {
+        "records_seen": len(records),
+        "notices_seen": len(notices),
+        "distinct_assertions": len(assertion_ids),
+        "distinct_source_partitions": len(expected_notices),
+        "error_count": sum(errors.values()),
+        "error_categories": dict(sorted(errors.items())),
+        "private_candidate_package_valid": not errors,
+        "production_authorized": False,
+        "record_values_exported": False,
+        "source_locators_exported": False,
+        "source_hashes_exported": False,
+        "reviewer_refs_exported": False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("package", type=Path)
+    parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
+    args = parser.parse_args()
+    try:
+        package = json.loads(args.package.read_text(encoding="utf-8"))
+        schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        summary = inspect_package(package, schema)
+        print(json.dumps(summary, indent=2))
+        return 0 if summary["private_candidate_package_valid"] else 1
+    except (OSError, ValueError, json.JSONDecodeError):
+        parser.error("invalid candidate package or assertion schema")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

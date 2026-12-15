@@ -1,6 +1,6 @@
 import ast, json, unittest
 from pathlib import Path
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
 
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 DATASET_NORMALIZER=Path("research/datasets/normalize_dataset_assertions.py")
@@ -50,6 +50,14 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
             else:
                 self.assertEqual(values["LINEAGE"][alias],source["lineage_group"],source_id+" lineage")
 
+
+
+    def test_manifest_version_index_matches_every_assertion_normalizer(self):
+        versions = build_dataset_version_index(self.manifest)
+        self.assertEqual(versions["etymology_db"], self.sources["etymology_db"]["upstream_commit"])
+        self.assertEqual(versions["open_english_wordnet"], self.sources["open_english_wordnet"]["version"])
+        for dataset_id in ("catvar", "fixie", "linguabase", "morphoseg", "morphynet", "unimorph"):
+            self.assertEqual(versions[dataset_id], self.manifest["snapshot"]["revision"])
 
     def test_normalizer_versions_match_pinned_manifest_snapshots(self):
         generic = literal_assignments(DATASET_NORMALIZER)

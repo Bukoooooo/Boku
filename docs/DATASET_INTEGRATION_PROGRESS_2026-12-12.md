@@ -1952,3 +1952,12 @@ Added `docs/DATASET_RIGHTS_REVIEWER_INTAKE_BRIEF_2026-12-15.md`, a scoped intake
 ## Controlled integration pipeline design (2026-12-15)
 
 Added `docs/DATASET_CONTROLLED_INTEGRATION_PIPELINE_DESIGN_2026-12-15.md`. It defines a one-way staged path from private immutable snapshots through normalized assertions, scoped human decisions, rights partitions, owner allowlist, deterministic candidate package, independent inspection and separate release authorization. It specifies provenance envelopes, exact-scope decision records, source-specific attribution bundles, fail-closed validation, privacy controls, CI separation, rollback/versioning and a negative-test matrix. This is design documentation only: no builder was implemented or run, no source data was moved, no records were approved, and no production authorization was created. The design explicitly requires a clean future integration branch from then-current `main`, rather than merging the heavily diverged research branch wholesale.
+
+
+## Implementation-readiness audit (2026-12-15)
+
+Added `docs/DATASET_IMPLEMENTATION_READINESS_AUDIT_2026-12-15.md` after a static inspection of the canonical assertion schema, private human-decision schema and validator, source export policy, normalizer, source manifest/integrity controls, private review batch tools and relevant Actions workflows. Existing foundations are substantial, but a real release pipeline is not implemented. Critical gaps remain: exact assertion-to-decision mapping, scoped rights decisions, owner allowlist resolver, deterministic package builder, partition-specific notice assembly, package-wide privacy scan, independent candidate inspection and explicit production authorization.
+
+A fail-closed correction was made to `research/datasets/validate_dataset_assertions.py`: candidate JSONL now rejects embedded `accepted` or `rejected` statuses so human dispositions must remain in the separate decision ledger. The self-test covers both blocked dispositions. The workflow that runs this self-test is manual-dispatch only; no workflow run was triggered in this audit, so runtime CI verification remains pending. Static code changes are committed, but do not treat them as runtime-tested.
+
+No source or record was approved, no licence was cleared, no production data was changed, and `main` remains untouched. Next engineering work can safely proceed with a dedicated rights-decision schema and exact-scope validator, using synthetic fixtures only.

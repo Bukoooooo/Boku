@@ -27,6 +27,12 @@ def sample():
                       "warnings":[],"review_reason":"Test fixture only."}
     }
 
+def has_embedded_human_disposition(assertion):
+    """Human acceptance/rejection belongs in the separate decision ledger."""
+    validation = assertion.get("validation", {}) if isinstance(assertion, dict) else {}
+    return isinstance(validation, dict) and validation.get("status") in {"accepted", "rejected"}
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--schema",default="schemas/dataset-assertion.schema.json")
@@ -99,11 +105,7 @@ def main():
         for disposition in ("accepted", "rejected"):
             bad=sample()
             bad["validation"]["status"]=disposition
-            if not list(validator.iter_errors(bad)) and bad["validation"]["status"] not in {
-                "unreviewed", "candidate", "conflict", "insufficient_evidence"
-            }:
-                pass
-            else:
+            if not has_embedded_human_disposition(bad):
                 raise SystemExit(
                     f"Negative self-test failed: {disposition} assertion disposition was not blocked."
                 )
@@ -120,7 +122,7 @@ def main():
                     errors=sorted(validator.iter_errors(obj),key=lambda e:list(e.path))
                     for error in errors[:10]:
                         failures.append({"line":line_no,"path":list(error.path),"validator":error.validator,"schema_path":list(error.absolute_schema_path)})
-                    if not errors and obj.get("validation", {}).get("status") in {"accepted", "rejected"}:
+                    if not errors and has_embedded_human_disposition(obj):
                         failures.append({
                             "line": line_no,
                             "path": ["validation", "status"],

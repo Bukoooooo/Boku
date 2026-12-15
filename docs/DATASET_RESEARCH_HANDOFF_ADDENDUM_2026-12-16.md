@@ -56,3 +56,24 @@ Evidence:
 - Search for a public WiktConv repository returned no matching repository on 2026-12-16.
 
 Disposition: retain MorphyNet as research-only. The maintainer's offer makes private source recovery a possible next step, not a provenance clearance or licence determination. No source records or relations are approved or imported.
+
+
+## CatVar source-signature and external-deployment review (2026-12-16)
+
+A source-level re-check of the official CatVar 2.1 README and released data format adds useful precision to the existing hold.
+
+CatVar 2.1 is explicitly copyright University of Maryland (2003) and licensed under the Open Software License 1.1 (OSL-1.1). The release README documents per-word source signatures in each cluster record (for example, `avoid_V%31`, `avoidance_N%11`, and `avoidable_AJ%1`) and decodes the source identifiers. The documented inputs include WordNet 1.6, the Brown Corpus, ENGLEX, NOMLEX-derived pairs, the LCS lexicon, LDOCE-derived pairs, and author extensions. This means the published format preserves more source attribution than a flat cluster list: individual word entries can carry distinct source signatures. The README also says the Porter stem is included in search output, but does not list it as a separate source signature in the table.
+
+This may support a future technical audit that separates candidate entries by recorded source signature rather than treating every entry as having identical provenance. It does not establish that an individual signature completely captures all upstream contributions to a cluster, that the source data may be relicensed, or that the OSL obligations disappear for a filtered or transformed CatVar extract. The source records and the cluster construction method still require source-specific review.
+
+The OSL-1.1 text is especially important for Boku's web delivery model. Sections 1(c) and 5 require copies of the Original Work and Derivative Works that are distributed to the public to be licensed under OSL-1.1, and define External Deployment to include network applications through which others may use a derivative work. Section 6 also requires preservation of relevant notices and a prominent notice that the derivative work was modified. This is a material compatibility question for a publicly accessible dictionary, not merely a question of adding a dataset attribution line. No legal conclusion is made here about whether any proposed Boku use would constitute a derivative work or whether the relevant rights-holder could offer alternative terms.
+
+The source paper confirms that CatVar combines curated lexical resources and automated methods; its main database source signatures are therefore valuable provenance metadata, but should not be confused with an independently verified derivational-family annotation for every pair in a cluster.
+
+Disposition: retain CatVar outside Boku's release candidate. A future review could test whether any narrowly selected source-signature subset is useful, but only after checking the precise source contribution, upstream licence/permission, the OSL-1.1 external-deployment implications, and qualified rights review. Do not import or publish CatVar clusters or derived relations at this stage.
+
+Evidence:
+- CatVar 2.1 release README and signature schema: https://github.com/nizarhabash1/catvar
+- Official CatVar description and source list: https://clipdemos.umiacs.umd.edu/catvar/
+- CatVar research paper: https://aclanthology.org/2003.mtsummit-systems.9/
+- OSL-1.1 full text and External Deployment clause: https://spdx.org/licenses/OSL-1.1.html

@@ -76,7 +76,6 @@
 
 
 /* Browse search area: keep search, category, and alphabet together. */
-#wordToolbar:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) 190px;align-items:end;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-#wordToolbar .field:first-child{grid-column:2;grid-row:1;flex:initial;min-width:0}
-#wordToolbar .field:nth-child(2){grid-column:1;grid-row:1;flex:initial;min-width:0}
-#wordSearchField .browse-alphabet{grid-column:1/-1;grid-row:2;width:100%;min-width:0;margin:0;flex:initial}
+#wordToolbar:not(.hidden){display:block!important;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#wordToolbar #wordSearchField{display:block;width:100%;min-width:0}
+#wordSearchField .browse-alphabet{width:100%;min-width:0;margin:0}

@@ -102,6 +102,17 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
 
 
+
+    def test_same_source_row_allows_separate_linguistic_and_audience_reviews(self):
+        linguistic = valid_record()
+        audience = copy.deepcopy(linguistic)
+        audience["reviewer_role"] = "audience_reviewer"
+        audience["reviewer_ref"] = "reviewer:audience-01"
+        summary, errors = validate_decisions([linguistic, audience], SCHEMA)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["valid_unique_decisions"], 2)
+        self.assertEqual(summary["status_counts"], {"needs_more_evidence": 2})
+
     def test_same_source_locator_with_changed_hash_is_duplicate_decision(self):
         first = valid_record()
         second = copy.deepcopy(first)

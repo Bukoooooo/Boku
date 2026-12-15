@@ -11,9 +11,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 try:
     from research.datasets.validate_assertion_rights_mappings import validate as validate_mappings
     from research.datasets.validate_rights_dependency_closure import validate as validate_dependency_closure
+    from research.datasets.validate_lineage_requirement_coverage import validate_coverage as validate_requirement_coverage
 except ModuleNotFoundError:
     from validate_assertion_rights_mappings import validate as validate_mappings
     from validate_rights_dependency_closure import validate as validate_dependency_closure
+    from validate_lineage_requirement_coverage import validate_coverage as validate_requirement_coverage
 
 
 def reject_duplicate_keys(pairs):
@@ -43,7 +45,7 @@ def assertion_digest(assertion):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
+def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions, lineage_requirements,
             assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema):
     errors = Counter()
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
@@ -67,10 +69,15 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
     closure_summary = validate_dependency_closure(
         rights_decisions, attestations, rights_schema, attestation_schema
     )
+    requirement_summary = validate_requirement_coverage(
+        rights_decisions, attestations, lineage_requirements, rights_schema, attestation_schema
+    )
     if mapping_summary["error_count"]:
         errors["assertion_rights_mapping_gate_failed"] += mapping_summary["error_count"]
     if closure_summary["error_count"]:
         errors["rights_dependency_closure_gate_failed"] += closure_summary["error_count"]
+    if requirement_summary["error_count"]:
+        errors["lineage_requirement_coverage_gate_failed"] += requirement_summary["error_count"]
 
     mapping_index = {}
     for mapping in mappings:
@@ -136,6 +143,7 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
         "lineage_attestations_seen": len(attestations),
         "owner_decisions_seen": len(owner_decisions),
         "human_review_decisions_seen": len(human_decisions),
+        "lineage_requirements_seen": requirement_summary["manifest_requirements_seen"],
         "owner_decision_status_counts": dict(sorted(status_counts.items())),
         "owner_approved_assertions_before_global_gates": owner_approved,
         "eligible_owner_approvals": eligible,
@@ -159,6 +167,7 @@ def main():
     parser.add_argument("--attestations", type=Path, required=True)
     parser.add_argument("--owner-decisions", type=Path, required=True)
     parser.add_argument("--human-decisions", type=Path, required=True)
+    parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
     parser.add_argument("--mapping-schema", type=Path, default=Path("schemas/assertion-rights-mapping.schema.json"))
@@ -173,6 +182,7 @@ def main():
                    for path in schema_paths]
         for schema in schemas:
             Draft202012Validator.check_schema(schema)
+        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         inputs = [args.assertions, args.rights_decisions, args.mappings,
                   args.attestations, args.owner_decisions, args.human_decisions]
         records, parse_errors = [], 0
@@ -180,7 +190,7 @@ def main():
             rows, count = read_jsonl(path)
             records.append(rows)
             parse_errors += count
-        summary = resolve(*records, *schemas)
+        summary = resolve(*records, lineage_requirements, *schemas)
         summary["invalid_json_lines"] = parse_errors
         summary["global_gate_error_count"] += parse_errors
         if parse_errors:

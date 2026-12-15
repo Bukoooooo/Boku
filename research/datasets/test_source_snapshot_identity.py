@@ -51,6 +51,27 @@ class SourceSnapshotIdentityTests(unittest.TestCase):
         })
 
 
+
+    def test_snapshot_digest_index_rejects_non_git_revision(self):
+        manifest = self.fixture()
+        manifest["snapshot"]["revision"] = "not-a-git-sha"
+        with self.assertRaisesRegex(ValueError, "40-character Git SHA"):
+            build_snapshot_digest_index(manifest)
+
+    def test_dataset_version_index_rejects_non_git_revision(self):
+        manifest = self.fixture()
+        manifest["snapshot"]["revision"] = "A" * 40
+        with self.assertRaisesRegex(ValueError, "40-character Git SHA"):
+            build_dataset_version_index(manifest)
+
+    def test_dataset_version_index_rejects_invalid_etymology_commit(self):
+        manifest = {
+            "snapshot": {"repository": "private-fixture", "revision": "a" * 40},
+            "sources": [{"id": "etymology_db", "upstream_commit": "not-a-commit"}],
+        }
+        with self.assertRaisesRegex(ValueError, "Etymology-DB upstream commit"):
+            build_dataset_version_index(manifest)
+
     def test_dataset_version_index_rejects_missing_sources_array(self):
         manifest = {"snapshot": {"revision": "a" * 40}}
         with self.assertRaisesRegex(ValueError, "sources must be an array"):

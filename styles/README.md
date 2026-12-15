@@ -7,6 +7,7 @@ This directory is being established as the layout ownership boundary. The large 
 - `desktop-shell-base.css`: canonical desktop workspace grid. Desktop root selectors must be scoped under `body.layout-hybrid`.
 - `desktop-shell-proportions.css`: desktop side-panel sizing, desktop navigation placement, and desktop WordCard-column geometry. Shell geometry must be scoped under `body.layout-hybrid`.
 - `mobile-navigation.css`: phone navigation geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
+- `mobile-shell.css`: width and containment rules for the dynamically created `#mobileAppShell`, which owns the mobile header, main feature workspace, and collection study view.
 - `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.
 
@@ -14,7 +15,7 @@ This directory is being established as the layout ownership boundary. The large 
 
 1. Desktop and mobile shell geometry must never be added to the same stylesheet.
 2. Desktop shell selectors must be rooted at `body.layout-hybrid`.
-3. Mobile shell selectors must be rooted at `body.mobile-layout-101-active`.
+3. Mobile shell selectors must be rooted at `body.mobile-layout-101-active`; the mobile shell wrapper is `#mobileAppShell`.
 4. Shared component styles may style the component itself, but must not define shell geometry or reposition desktop/mobile navigation.
 5. Preserve stylesheet order in `index.html`. The extracted links occupy the cascade positions of the original style blocks.
 6. Add new stylesheet files to `sw.js` and the CI path filters.

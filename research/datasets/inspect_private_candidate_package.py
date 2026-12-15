@@ -8,13 +8,18 @@ from collections import Counter
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
+try:
+    from research.datasets.build_lineage_dependency_requirements import build_requirements
+except ModuleNotFoundError:
+    from build_lineage_dependency_requirements import build_requirements
+
 
 def canonical_digest(value):
     payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def inspect_package(package, assertion_schema, lineage_requirements):
+def inspect_package(package, assertion_schema, lineage_requirements, source_manifest, license_register):
     validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     errors = Counter()
     if not isinstance(package, dict):
@@ -45,6 +50,13 @@ def inspect_package(package, assertion_schema, lineage_requirements):
         errors["assertion_count_mismatch"] += 1
 
     expected_conditions = {}
+    try:
+        expected_inventory = build_requirements(source_manifest, license_register)
+        canonical = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        if canonical(lineage_requirements) != canonical(expected_inventory):
+            errors["lineage_inventory_not_canonical"] += 1
+    except (KeyError, TypeError, ValueError):
+        errors["lineage_inventory_invalid"] += 1
     inventory_sources = lineage_requirements.get("sources", []) if isinstance(lineage_requirements, dict) else []
     for source_row in inventory_sources:
         if not isinstance(source_row, dict) or not isinstance(source_row.get("dataset_id"), str):
@@ -150,13 +162,17 @@ def main():
     parser.add_argument("package", type=Path)
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
+    parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
     args = parser.parse_args()
     try:
         package = json.loads(args.package.read_text(encoding="utf-8"))
         schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
         lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        summary = inspect_package(package, schema, lineage_requirements)
+        summary = inspect_package(package, schema, lineage_requirements, source_manifest, license_register)
         print(json.dumps(summary, indent=2))
         return 0 if summary["private_candidate_package_valid"] else 1
     except (OSError, ValueError, json.JSONDecodeError):

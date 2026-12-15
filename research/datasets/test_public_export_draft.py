@@ -65,6 +65,9 @@ class PublicExportDraftTests(unittest.TestCase):
             draft = json.loads((Path(public_tmp) / "public-draft.json").read_text())
             public_notice = draft["source_notices"][0]
             self.assertEqual(public_notice["attribution"], notice["attribution"])
+            self.assertEqual(public_notice["licence_url"], "https://creativecommons.org/licenses/by-sa/3.0/")
+            self.assertIsNone(public_notice["source_notice_url"])
+            self.assertEqual(public_notice["upstream_dependency_references"], [])
             self.assertEqual(public_notice["licence_conditions"], notice["licence_conditions"])
             self.assertEqual(public_notice["source_references"], notice["source_references"])
             self.assertEqual(public_notice["source_release"], "synthetic-release-1.0")

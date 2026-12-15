@@ -49,10 +49,22 @@ def public_record(assertion, notice_ref):
     ):
         if isinstance(assertion.get(field), dict):
             result[field] = allowlisted(assertion[field], allowed)
+    segmentation = assertion.get("segmentation")
+    if isinstance(segmentation, dict):
+        public_segmentation = allowlisted(segmentation, ("surface_segments", "underlying_segments"))
+        for segment_field in ("surface_segments", "underlying_segments"):
+            if segment_field in public_segmentation:
+                values = public_segmentation[segment_field]
+                if not isinstance(values, list) or any(not isinstance(item, dict) for item in values):
+                    raise ValueError("segmentation contains an invalid segment record")
+                public_segmentation[segment_field] = [
+                    allowlisted(item, ("form", "normalized_form", "role")) for item in values
+                ]
+        result["segmentation"] = public_segmentation
     return result
 
 
-def build_public_draft(private_package, assertion_schema, public_root, output_name, lineage_requirements, source_manifest, license_register):
+def build_public_draft(private_package, assertion_schema, public_root, output_name, lineage_requirements, source_manifest, license_register, public_schema=None):
     inspection = inspect_package(private_package, assertion_schema, lineage_requirements, source_manifest, license_register)
     if not inspection["private_candidate_package_valid"]:
         raise ValueError("private candidate package failed structural inspection")
@@ -149,6 +161,13 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         "source_notices": public_notices,
         "records": records,
     }
+    if public_schema is None:
+        schema_path = Path(__file__).resolve().parents[2] / "schemas/public-export-draft.schema.json"
+        public_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(public_schema)
+    public_validator = Draft202012Validator(public_schema, format_checker=FormatChecker())
+    if list(public_validator.iter_errors(draft)):
+        raise ValueError("sanitized public draft failed public export schema validation")
     payload = json.dumps(draft, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     temporary = None
     try:
@@ -191,6 +210,7 @@ def main():
     parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
+    parser.add_argument("--public-schema", type=Path, default=Path("schemas/public-export-draft.schema.json"))
     args = parser.parse_args()
     public_root = os.environ.get("BOKU_PUBLIC_DRAFT_ROOT")
     if not public_root:

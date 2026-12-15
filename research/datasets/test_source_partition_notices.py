@@ -50,6 +50,7 @@ def assertion(source_file="english.tsv"):
             "source_record_hash": "a" * 64,
             "source_snapshot_sha256": SNAPSHOT_DIGEST,
             "transformation_id": TRANSFORMATION_ID,
+            "transformation_id": TRANSFORMATION_ID,
             "licence_id": "CC-BY-SA-3.0",
             "attribution_id": "Synthetic attribution",
         },

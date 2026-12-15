@@ -26,7 +26,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
 
     def test_known_dependency_inventory_count_is_stable(self):
         result = build_requirements(self.manifest, self.license_register)
-        self.assertEqual(len(result["requirements"]), 28)
+        self.assertEqual(len(result["requirements"]), 12)
 
     def test_morphynet_cognet_and_wiktionary_dependencies_are_present(self):
         result = build_requirements(self.manifest, self.license_register)
@@ -43,6 +43,22 @@ class LineageDependencyRequirementTests(unittest.TestCase):
                             for label in labels))
         self.assertGreaterEqual(len(labels), 2)
 
+
+    def test_morph_candidates_is_separate_upstream_asset_requirement(self):
+        result = build_requirements(self.manifest, self.license_register)
+        labels = [row["dependency_label"] for row in result["requirements"]
+                  if row["dependent_dataset_id"] == "morphoseg"]
+        self.assertTrue(any("morph_candidates" in label for label in labels))
+
+    def test_license_and_lineage_cautions_are_not_mislabelled_as_dependencies(self):
+        result = build_requirements(self.manifest, self.license_register)
+        requirements = [row["dependency_label"] for row in result["requirements"]]
+        conditions = [row["condition"] for row in result["review_conditions"]]
+        self.assertFalse(any(label.startswith("Credit MorphyNet") for label in requirements))
+        self.assertFalse(any("3%" in label for label in requirements))
+        self.assertTrue(any(label.startswith("Credit MorphyNet") for label in conditions))
+        self.assertTrue(any("3%" in label for label in conditions))
+
     def test_requirement_ids_are_unique_and_source_bound(self):
         result = build_requirements(self.manifest, self.license_register)
         ids = [row["requirement_id"] for row in result["requirements"]]
@@ -56,6 +72,8 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         self.assertFalse(result["production_authorized"])
         self.assertTrue(all(row["review_status"] == "requires_lineage_review"
                             for row in result["requirements"]))
+        self.assertTrue(all(row["review_status"] == "requires_rights_or_editorial_review"
+                            for row in result["review_conditions"]))
 
     def test_generation_is_deterministic(self):
         first = build_requirements(self.manifest, self.license_register)

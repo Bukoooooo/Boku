@@ -30,6 +30,8 @@ on:
       - "research/datasets/test_rank_source_only_family_review_oewn.py"
       - "research/datasets/extract_oewn_review_evidence.py"
       - "research/datasets/test_extract_oewn_review_evidence.py"
+      - "research/datasets/publish_private_etymology_review_materials.py"
+      - "research/datasets/test_publish_private_etymology_review_materials.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -422,33 +424,28 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
-      - name: Upload attributed metadata and review queue
+      - name: Test and publish source-bearing review materials privately
+        run: python -m unittest research.datasets.test_publish_private_etymology_review_materials -v
+      - name: Publish source-bearing review CSVs to private Hugging Face only
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/publish_private_etymology_review_materials.py
+      - name: Upload aggregate-only Etymology-DB audit
         uses: actions/upload-artifact@v4
         with:
           name: boku-etymology-db-english-review-audit
           path: |
             dataset-audit/etymology-db/etymology-db-audit-summary.json
-            dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv
             dataset-audit/etymology-db/wiktionary_codes.csv
             dataset-audit/etymology-db/source-sha256.txt
             dataset-audit/etymology-db/morphynet-pair-comparison.json
             dataset-audit/etymology-db/etymology-morphynet-boku-reconciliation-summary.json
-            dataset-audit/etymology-db/etymology-db-lexeme-derivation-boku-crosscheck.csv
-            dataset-audit/etymology-db/morphynet-boku-lexeme-pair-crosscheck.csv
             dataset-audit/etymology-db/source-only-priority-summary.json
-            dataset-audit/etymology-db/etymology-db-only-pair-priority.csv
-            dataset-audit/etymology-db/morphynet-only-pair-priority.csv
-            dataset-audit/etymology-db/source-only-family-review-template.csv
             dataset-audit/etymology-db/source-only-family-review-template-summary.json
-            dataset-audit/etymology-db/source-only-family-review-with-oewn.csv
             dataset-audit/etymology-db/source-only-family-review-oewn-summary.json
-            dataset-audit/etymology-db/source-only-family-review-oewn-priority.csv
             dataset-audit/etymology-db/source-only-family-review-oewn-priority-summary.json
-            dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv
             dataset-audit/etymology-db/source-only-family-review-evidence-summary.json
-            dataset-audit/etymology-db/source-only-family-review-evidence-with-linguabase.csv
             dataset-audit/etymology-db/source-only-family-review-linguabase-summary.json
-            dataset-audit/etymology-db/top-oewn-family-review-pack.csv
             dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json
           retention-days: 14
           if-no-files-found: error

@@ -80,15 +80,15 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
 
     notices = private_package["source_notices"]
     notice_keys = sorted({
-        (row["dataset_id"], row["dataset_version"], row["source_partition"])
+        (row["dataset_id"], row["dataset_version"], row["source_partition"], row["source_snapshot_sha256"])
         for row in notices
     })
     notice_refs = {key: f"notice-{index:04d}" for index, key in enumerate(notice_keys, 1)}
     public_notices = []
     for notice in sorted(notices, key=lambda row: (
-        row["dataset_id"], row["dataset_version"], row["source_partition"]
+        row["dataset_id"], row["dataset_version"], row["source_partition"], row["source_snapshot_sha256"]
     )):
-        key = (notice["dataset_id"], notice["dataset_version"], notice["source_partition"])
+        key = (notice["dataset_id"], notice["dataset_version"], notice["source_partition"], notice["source_snapshot_sha256"])
         public_notices.append({
             "notice_ref": notice_refs[key],
             **{field: notice[field] for field in NOTICE_FIELDS if field in notice},
@@ -100,7 +100,7 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
     for record in private_package["records"]:
         assertion = record["assertion"]
         source = assertion["source"]
-        key = (source["dataset_id"], source["dataset_version"], source["source_file"])
+        key = (source["dataset_id"], source["dataset_version"], source["source_file"], source["source_snapshot_sha256"])
         public_rows.append(public_record(assertion, notice_refs[key]))
     public_rows.sort(key=lambda row: json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
     records = [

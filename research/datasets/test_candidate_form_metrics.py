@@ -78,6 +78,8 @@ class CandidateFormMetricsTests(unittest.TestCase):
         self.assertIn('candidate_endpoint_signature', normalizer)
         self.assertIn('unique_non_target_forms_by_source_kind_and_pos', normalizer)
         self.assertIn('pos_counting_policy', normalizer)
+        for approval_flag in ('candidate_forms_approved', 'rights_clearance_confirmed', 'human_linguistic_review_complete', 'audience_review_complete', 'owner_release_approval_complete', 'production_authorized'):
+            self.assertIn('"' + approval_flag + '":False', normalizer)
         upload_section = workflow.split('name: Upload aggregate normalization preview', 1)[1]
         self.assertIn('normalization-preview.json', upload_section)
         self.assertIn('normalization-preview.md', upload_section)

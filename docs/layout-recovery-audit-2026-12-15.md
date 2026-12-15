@@ -169,6 +169,15 @@ On the recovery branch, the mobile Browse compatibility block was moved unchange
 
 A Playwright-based browser test now checks viewport overflow and shell-region overlap at 390, 600, 768, 950, 951, 1280, and 1600 pixels. CI is being extended to install Chromium and run this test. No visual design declarations were intentionally changed.
 
+
+## First browser regression found and corrected
+
+The first Chromium run measured a real 8px horizontal overflow at a 390px viewport. The elements outside the viewport were the primary mobile navigation buttons: Home extended 8.4px beyond the left edge and Browse extended to 398.45px on a 390px screen. The cause was the mobile navigation using four max-content grid columns.
+
+A mobile-only stylesheet now constrains the navigation to four equal, shrinkable columns and allows button labels to wrap. It does not change the four destinations or the desktop navigation. The browser test now passes at all seven tested widths: 390, 600, 768, 950, 951, 1280, and 1600 pixels.
+
+Latest CI validation: run 49513682513, 69 tests passed, 0 failed. This validates the current extraction and the measured navigation correction. It does not yet prove that every possible viewport or interaction is free of layout issues.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -182,7 +191,8 @@ A Playwright-based browser test now checks viewport overflow and shell-region ov
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
 - [ ] Continue extracting and scoping the remaining mixed global mobile/desktop rules without changing the established visual design.
-- [ ] Verify all features and request review before merging.
+- [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
+- [ ] Request review before merging.
 
 ## Non-negotiable boundary
 

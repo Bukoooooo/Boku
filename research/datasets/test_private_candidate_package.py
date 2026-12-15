@@ -78,7 +78,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
 
     def test_no_owner_approval_prevents_package(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rows, rights, maps, lineage, owners = fixture()
+            rows, rights, maps, lineage, owners, human = fixture()
             owners[0]["status"] = "deferred"
             with self.assertRaisesRegex(ValueError, "no owner-approved assertions"):
                 build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners)
@@ -121,7 +121,10 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             row2 = copy.deepcopy(rows[0])
             row2["assertion_id"] = "assertion:synthetic:0002"
             rows.append(row2)
-            maps.append(mapping(row=row2, rights=rights[0]))
+            ling2 = human_decision(row2, role="linguistic_reviewer")
+            aud2 = human_decision(row2, role="audience_reviewer")
+            maps.append(mapping(row=row2, rights=rights[0], linguistic=ling2, audience=aud2))
+            human.extend([ling2, aud2])
             second["assertion_content_sha256"] = __import__(
                 "research.datasets.resolve_owner_allowlist", fromlist=["assertion_digest"]
             ).assertion_digest(row2)

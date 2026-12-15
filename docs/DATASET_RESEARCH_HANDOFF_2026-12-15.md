@@ -2,31 +2,34 @@
 
 Date: 2026-12-15  
 Branch: `research/dataset-integration-2026-12-12`  
-Status: automated research and reconciliation complete; nine additional release-control components now have synthetic CI coverage. Real human decisions, manifest-derived dependency completeness, public export sanitization and clean-branch integration remain open.
+Status: automated research and the 11 planned engineering release-control components are implemented and synthetic-CI verified. Real human decisions, independent privacy/rights review and clean-branch integration remain open.
 
 ## Completion state
 
 - **Automated research: 10/10 gates passed (100%).** The ten-gate audit is documented in `DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`.
 - **Final integrated reconciliation:** workflow [49493669629](https://github.com/Bukoooooo/Boku/actions/runs/49493669629) completed successfully on commit `d8b7aa6a0ed719023427769c6b59427ddcdf361b`. All 14 workflow steps passed, including private general-dataset, Etymology-DB and Linguabase normalisation; aggregate graph construction; endpoint and relation-pair comparison; private repeated-payload packet publication; temporary assertion cleanup; and aggregate-only artifact upload.
-- **Previous overall estimate: 82% (not recalculated).** Since that estimate, nine release-control components were added and tested. A separate current status is recorded in `DATASET_INTEGRATION_PROGRESS_2026-12-12.md`; do not treat the old 82% as a fresh measurement.
+- **Previous overall estimate: 82% (not recalculated).** Since that estimate, 11 release-control components were added and tested. A separate current status is recorded in `DATASET_INTEGRATION_PROGRESS_2026-12-12.md`; do not treat the old 82% as a fresh measurement.
 - The final aggregate artifact is [boku-relation-pair-reconciliation-summary](https://github.com/Bukoooooo/Boku/actions/runs/49493669629/artifacts/16859428980) (artifact ID `16859428980`, seven-day retention). It contains five aggregate JSON/Markdown files only.
 
 ## Additional engineering controls completed (2026-12-15)
 
-Nine release-control components now have dedicated synthetic CI coverage: exact-scope rights decisions; assertion-to-rights mapping; upstream dependency closure; explicit owner allowlisting; private deterministic candidate package building; source-partition notice generation; independent candidate-package structural inspection; baseline public-package privacy scanning; and explicit production authorization validation. Each is engineering-only. No real decision ledger was supplied, no real candidate package was built, and no source or production release was approved.
+Eleven release-control components now have dedicated synthetic CI coverage: exact-scope rights decisions; assertion-to-rights mapping with separate linguistic and audience decisions; upstream dependency closure; machine-generated lineage requirement inventory and coverage; explicit owner allowlisting; private deterministic candidate package building; source-partition notice generation; independent candidate-package structural inspection; baseline public-package privacy scanning; sanitized public export draft building; and explicit production authorization validation. Each is engineering-only. No real decision ledger was supplied, no real candidate package or public draft was built, and no source or production release was approved.
 
 Successful synthetic CI runs:
 - Rights decisions: https://github.com/Bukoooooo/Boku/actions/runs/49511167147
-- Assertion-to-rights mapping: https://github.com/Bukoooooo/Boku/actions/runs/49511627309
-- Upstream dependency closure: https://github.com/Bukoooooo/Boku/actions/runs/49512239039
-- Owner allowlist: https://github.com/Bukoooooo/Boku/actions/runs/49512760996
-- Private candidate package and notice integration: https://github.com/Bukoooooo/Boku/actions/runs/49513905192
+- Assertion-to-rights mapping with linguistic and audience reviews: https://github.com/Bukoooooo/Boku/actions/runs/49516195362
+- Upstream dependency closure: https://github.com/Bukoooooo/Boku/actions/runs/49517819557
+- Manifest-derived dependency inventory and coverage: https://github.com/Bukoooooo/Boku/actions/runs/49517422545
+- Owner allowlist: https://github.com/Bukoooooo/Boku/actions/runs/49517751542
+- Private candidate package and notice integration: https://github.com/Bukoooooo/Boku/actions/runs/49517758037
 - Source notices: https://github.com/Bukoooooo/Boku/actions/runs/49513680240
-- Candidate inspection: https://github.com/Bukoooooo/Boku/actions/runs/49514454394
+- Candidate inspection: https://github.com/Bukoooooo/Boku/actions/runs/49517765172
 - Public privacy scanner: https://github.com/Bukoooooo/Boku/actions/runs/49514200898
+- Sanitized public export draft: https://github.com/Bukoooooo/Boku/actions/runs/49518542139
 - Production authorization: https://github.com/Bukoooooo/Boku/actions/runs/49514739088
 
-The private package builder deliberately retains private provenance and writes only outside the repository under a configured private root. The public privacy scanner is expected to reject such a private package. A separate sanitized public export builder and automatic completeness checks against all source-manifest dependencies are still needed.
+The private package builder retains private provenance and writes only outside the repository under a configured private root. The public export draft builder strips private row locators, hashes and decision identifiers, then runs the baseline privacy scanner. Its output is still explicitly not release-ready: source notices are unreviewed, independent privacy review is incomplete, and production authorization is false. No real private candidate package or public draft was generated.
+
 
 ## Final reconciliation results (2026-12-15)
 

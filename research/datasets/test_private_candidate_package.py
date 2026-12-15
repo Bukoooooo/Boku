@@ -1,0 +1,114 @@
+"""Synthetic-only tests for private candidate package construction."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.datasets.build_private_candidate_package import build_package, load_schema
+from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping
+from research.datasets.test_rights_dependency_closure import attestation
+from research.datasets.test_owner_allowlist import owner_decision
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMAS = [
+    load_schema(ROOT / "schemas/dataset-assertion.schema.json"),
+    load_schema(ROOT / "schemas/rights-decision.schema.json"),
+    load_schema(ROOT / "schemas/assertion-rights-mapping.schema.json"),
+    load_schema(ROOT / "schemas/lineage-dependency-attestation.schema.json"),
+    load_schema(ROOT / "schemas/owner-allowlist-decision.schema.json"),
+]
+
+
+def fixture():
+    row, rights = assertion(), decision()
+    return [row], [rights], [mapping(row=row, rights=rights)], [attestation(rights["scope"])], [owner_decision(row)]
+
+
+def build(root, output_name="candidate.json", rows=None, rights=None, maps=None, lineage=None, owners=None):
+    rows0, rights0, maps0, lineage0, owners0 = fixture()
+    return build_package(
+        rows if rows is not None else rows0,
+        rights if rights is not None else rights0,
+        maps if maps is not None else maps0,
+        lineage if lineage is not None else lineage0,
+        owners if owners is not None else owners0,
+        SCHEMAS, root, output_name,
+    )
+
+
+class PrivateCandidatePackageTests(unittest.TestCase):
+    def test_valid_gates_build_private_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = build(tmp)
+            payload = json.loads((Path(tmp) / "candidate.json").read_text())
+            self.assertEqual(result["assertion_count"], 1)
+            self.assertTrue(payload["candidate_only"])
+            self.assertFalse(payload["production_authorized"])
+            self.assertFalse(payload["source_notices_complete"])
+            self.assertEqual(payload["records"][0]["assertion"]["assertion_id"], "assertion:synthetic:0001")
+
+    def test_failed_mapping_gate_prevents_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, rights, maps, lineage, owners = fixture()
+            maps[0]["scope"]["source_partition"] = "wrong"
+            with self.assertRaisesRegex(ValueError, "approval gates failed"):
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners)
+            self.assertFalse((Path(tmp) / "candidate.json").exists())
+
+    def test_no_owner_approval_prevents_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, rights, maps, lineage, owners = fixture()
+            owners[0]["status"] = "deferred"
+            with self.assertRaisesRegex(ValueError, "no owner-approved assertions"):
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners)
+
+    def test_existing_output_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "candidate.json"
+            target.write_text("preserve", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "new file"):
+                build(tmp)
+            self.assertEqual(target.read_text(), "preserve")
+
+    def test_path_traversal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "inside the private package root"):
+                build(tmp, output_name="../escape.json")
+
+    def test_repository_cannot_be_used_as_private_root(self):
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            build(ROOT / "private-candidate-test")
+
+    def test_build_is_byte_deterministic(self):
+        with tempfile.TemporaryDirectory() as left, tempfile.TemporaryDirectory() as right:
+            build(left)
+            build(right)
+            self.assertEqual(
+                (Path(left) / "candidate.json").read_bytes(),
+                (Path(right) / "candidate.json").read_bytes(),
+            )
+
+    def test_multiple_package_scopes_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, rights, maps, lineage, owners = fixture()
+            second = copy.deepcopy(owners[0])
+            second["approval_id"] = "e" * 32
+            second["assertion_id"] = "assertion:synthetic:0002"
+            second["assertion_content_sha256"] = "0" * 64
+            second["package_scope"]["package_version"] = "other-version"
+            # A distinct, valid second assertion and matching mapping are required before scope comparison.
+            row2 = copy.deepcopy(rows[0])
+            row2["assertion_id"] = "assertion:synthetic:0002"
+            rows.append(row2)
+            maps.append(mapping(row=row2, rights=rights))
+            second["assertion_content_sha256"] = __import__(
+                "research.datasets.resolve_owner_allowlist", fromlist=["assertion_digest"]
+            ).assertion_digest(row2)
+            maps[-1]["mapping_id"] = "e" * 32
+            with self.assertRaisesRegex(ValueError, "exactly one candidate package scope"):
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners + [second])
+
+
+if __name__ == "__main__":
+    unittest.main()

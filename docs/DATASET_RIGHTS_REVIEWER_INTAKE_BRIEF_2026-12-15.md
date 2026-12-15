@@ -164,3 +164,10 @@ As of 2026-12-15:
 - no source partition is cleared by this intake brief.
 
 The interim safe state remains internal, controlled research under the applicable source terms. A future opinion for one source or distribution model does not automatically clear other sources, versions, transforms or outputs.
+
+
+## Supplemental source dependency and notice-condition inventory (2026-12-15)
+
+The generated inventory at `data/research/lineage_dependency_requirements_2026-12-15.json` separates **12 actual upstream dependency requirements** from **19 licence, attribution, lineage-independence and scope-review conditions** across the eight source datasets. Only the 12 upstream dependencies require exact-scope lineage attestations. The 19 review conditions are carried into source-partition notices by condition ID and must be addressed during rights/editorial review. Attribution and share-alike clauses are obligations, not separate upstream datasets. The inventory is generated from the pinned source manifest and source licence register; its `--check` workflow verifies it remains current.
+
+No reviewer decisions have been entered. The inventory is a review aid, not clearance. For every upstream requirement, record the exact source, version, partition and evidence or explicitly mark it unresolved. For every notice condition, verify the actual licence/attribution wording and distribution scope before approving the notice.

@@ -248,17 +248,17 @@ The base header navigation component styles were moved into `styles/navigation.c
 
 ## Measured stylesheet extraction progress
 
-At the latest branch snapshot:
-- `index.html` is 366,840 characters, down from 435,279 on the original main snapshot.
-- Inline CSS is 108,635 characters across 6 remaining style blocks, down from approximately 178,925 across 10 style blocks.
-- The extracted stylesheet directory now contains 16 CSS files plus its ownership guide.
+At the latest branch snapshot after the remaining theme extraction:
+- `index.html` is 323,401 characters, down from 435,279 on the original main snapshot.
+- Inline CSS is 65,605 characters across 5 remaining style blocks, down from approximately 178,925 across 10 style blocks.
+- The extracted stylesheet directory now contains 18 CSS files plus its ownership guide.
 
-This is a structural reduction of about 68,000 characters from the main HTML file and about 70,000 characters from inline CSS. It does not mean all legacy CSS debt is gone; themes and remaining shared rules still need ownership-based migration.
+This is a structural reduction of about 112,000 characters from the main HTML file and about 113,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. Shared base styles and the remaining mixed layout rules still need ownership-based migration.
 
 
 ## Latest regression milestone
 
-CI run 49524096024 passed 84 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, and feature navigation through Browse, Reading Library, practice, Collections, and Home on both mobile and desktop.
+CI run 49656738882 passed 88 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, feature navigation, desktop/mobile Browse interactions, Boku branding consistency, and successful offline service-worker installation.
 
 
 ## Shared Browse controls separated
@@ -305,3 +305,7 @@ This audit and subsequent recovery work must not modify the live site or `main` 
 ## Theme stylesheet extraction
 
 The three reversible theme skins previously held in a dedicated inline style block have been moved unchanged into `styles/themes.css`. The stylesheet link replaces that style block at the same position in the document, preserving the cascade relative to the surrounding styles. The service-worker cache was incremented and now includes the theme stylesheet. No theme values, feature markup, or shell geometry were changed.
+
+## Remaining theme styles extracted
+
+The Darkroom, Multiverse, and Hyperspace Graphite theme rules were moved from the later global style block into `styles/themes-late.css`. The Blue Graphite theme rules were moved into `styles/themes-blue-graphite.css`. Each stylesheet link replaces the extracted theme prefix at its original cascade position, before the remaining Hybrid workspace rules. The declarations and theme options were not redesigned. The service-worker cache was advanced to `boku-dictionary-v153` and includes both files.

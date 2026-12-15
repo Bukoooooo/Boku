@@ -245,6 +245,16 @@ The remaining mobile-only presentation block for compact history, the mobile hea
 
 The base header navigation component styles were moved into `styles/navigation.css`, while mobile-only header and bottom-navigation geometry remains in the mobile shell styles. This establishes separate ownership for shared navigation appearance versus mobile shell layout and desktop workspace geometry.
 
+
+## Measured stylesheet extraction progress
+
+At the latest branch snapshot:
+- `index.html` is 366,840 characters, down from 435,279 on the original main snapshot.
+- Inline CSS is 108,635 characters across 6 remaining style blocks, down from approximately 178,925 across 10 style blocks.
+- The extracted stylesheet directory now contains 16 CSS files plus its ownership guide.
+
+This is a structural reduction of about 68,000 characters from the main HTML file and about 70,000 characters from inline CSS. It does not mean all legacy CSS debt is gone; themes and remaining shared rules still need ownership-based migration.
+
 ## Current status
 
 - [x] Audit branch created from current main.

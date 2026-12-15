@@ -21,6 +21,11 @@ try:
 except ModuleNotFoundError:
     from build_source_partition_notices import build_notices
 
+try:
+    from research.datasets.build_lineage_dependency_requirements import build_requirements
+except ModuleNotFoundError:
+    from build_lineage_dependency_requirements import build_requirements
+
 
 def load_schema(path):
     schema = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -49,6 +54,11 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
     output.parent.mkdir(parents=True, exist_ok=True)
     if not output.parent.resolve().is_relative_to(root):
         raise ValueError("output parent escaped the private package root")
+
+    expected_requirements = build_requirements(source_manifest, license_register)
+    canonical = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if canonical(lineage_requirements) != canonical(expected_requirements):
+        raise ValueError("lineage requirement and review-condition inventory does not match the pinned source registers")
 
     assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema = schemas
     summary = resolve(

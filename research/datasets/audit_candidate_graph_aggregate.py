@@ -178,7 +178,7 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         GROUP BY dataset_id,dataset_version,source_file,multiplicity
         ORDER BY dataset_id,dataset_version,source_file,multiplicity
     """):
-        key=dataset_id+"|"+source_file
+        key=dataset_id+"|"+dataset_version+"|"+source_file
         item=repeated_payload_group_counts_by_source_file.setdefault(key,{
             "repeated_payload_groups":0,
             "rows_in_repeated_payload_groups":0,

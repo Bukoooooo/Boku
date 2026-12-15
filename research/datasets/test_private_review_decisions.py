@@ -19,7 +19,7 @@ LINGUABASE_VERSION = build_dataset_version_index(json.loads(Path("data/research/
 def valid_record():
     return {
         "dataset_id": "linguabase",
-        "dataset_version": "pinned-revision",
+        "dataset_version": LINGUABASE_VERSION,
         "source_file": "semantic/associations.parquet",
         "source_record_locator": "row:123",
         "source_record_hash": "a" * 64,

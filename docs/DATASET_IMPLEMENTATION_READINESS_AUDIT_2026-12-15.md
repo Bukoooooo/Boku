@@ -168,3 +168,10 @@ The inventory now captures all **43** source-register conditions across the eigh
 ## Source inventory and notice generator hardening (2026-12-15)
 
 The standalone source-notice generator now independently recomputes and verifies the full manifest/register inventory before producing notices. The inventory generator rejects missing register mappings/entries, malformed source rows and duplicate dataset IDs instead of silently omitting conditions. Mapping tests ensure the source notice builder and inventory generator use the same correct register key for all eight datasets. The condition classifier was refined for lineage-independence and provenance/scope cautions. The full suite passed **149 tests in 1.744 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49523573273 (commit `f7d39c09854f9023d9a67cb6a2d27fb9db5e545e`).
+
+
+## Source-snapshot identity bound end to end (2026-12-15)
+
+A new helper computes a SHA-256 digest over canonical JSON containing the pinned top-level snapshot descriptor and the exact source-manifest entry for each dataset. The digest is deliberately documented as a manifest-descriptor identity, not a raw file or row hash. Generic, Etymology-DB and all Linguabase assertion/resource normalizers attach it. Assertion mappings and human-review decisions require it; review-batch preparation validates and retains it; rights-scope mapping and independent package inspection require exact equality. The public export sanitizer strips the private digest.
+
+Existing private review queues/batches lacking this field are stale and must be regenerated before any review. The expanded suite passed 257 tests at https://github.com/Bukoooooo/Boku/actions/runs/49526131041. No real approvals or package builds occurred.

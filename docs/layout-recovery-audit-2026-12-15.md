@@ -240,6 +240,11 @@ The full-screen mobile Settings page styles were moved into `styles/mobile-setti
 
 The remaining mobile-only presentation block for compact history, the mobile header, and the five-item bottom navigation was moved into `styles/mobile-shell-presentation.css`. This keeps mobile navigation and history rules out of the desktop/global stylesheet while preserving the exact declarations and order.
 
+
+## Shared header navigation separated
+
+The base header navigation component styles were moved into `styles/navigation.css`, while mobile-only header and bottom-navigation geometry remains in the mobile shell styles. This establishes separate ownership for shared navigation appearance versus mobile shell layout and desktop workspace geometry.
+
 ## Current status
 
 - [x] Audit branch created from current main.

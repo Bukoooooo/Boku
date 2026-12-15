@@ -21,6 +21,11 @@ try:
 except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_paths
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
@@ -118,7 +123,8 @@ def reason_signature(item: dict[str, Any]) -> str:
 
 
 def normalize_item(item: dict[str, Any], default_dataset: str | None,
-                   default_version: str | None) -> dict[str, str]:
+                   default_version: str | None,
+                   snapshot_digest_index: dict[str, str] | None = None) -> dict[str, str]:
     dataset = _metadata(item.get("dataset_id"), "dataset_id", default_dataset)
     version = _metadata(item.get("dataset_version"), "dataset_version", default_version)
     source_file = _metadata(item.get("source_file"), "source_file")
@@ -129,6 +135,10 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
     snapshot_hash = item.get("source_snapshot_sha256")
     if not isinstance(snapshot_hash, str) or not HEX64.fullmatch(snapshot_hash):
         raise ValueError("queue item contains a non-SHA-256 source_snapshot_sha256")
+    if snapshot_digest_index is not None:
+        expected_snapshot = snapshot_digest_index.get(dataset)
+        if expected_snapshot is None or snapshot_hash != expected_snapshot:
+            raise ValueError("queue item source_snapshot_sha256 does not match the pinned source manifest")
     status = item.get("status", "needs_review")
     if status is None:
         status = "needs_review"
@@ -157,13 +167,14 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
 
 def prepare_batches(items: list[dict[str, Any]], batch_size: int,
                     default_dataset: str | None = None,
-                    default_version: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+                    default_version: str | None = None,
+                    snapshot_digest_index: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if not 1 <= batch_size <= 50:
         raise ValueError("batch size must be between 1 and 50")
     groups: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
     seen: set[tuple[str, str, str, str]] = set()
     for raw in items:
-        item = normalize_item(raw, default_dataset, default_version)
+        item = normalize_item(raw, default_dataset, default_version, snapshot_digest_index)
         identity = (item["dataset_id"], item["dataset_version"], item["source_file"],
                     item["source_record_locator"])
         if identity in seen:

@@ -59,6 +59,21 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         self.assertTrue(any(label.startswith("Credit MorphyNet") for label in conditions))
         self.assertTrue(any("3%" in label for label in conditions))
 
+
+    def test_every_source_license_condition_is_preserved_for_review(self):
+        result = build_requirements(self.manifest, self.license_register)
+        from research.datasets.build_lineage_dependency_requirements import SOURCE_REGISTER_KEYS
+        expected = []
+        for source in self.manifest["sources"]:
+            register_name = SOURCE_REGISTER_KEYS[source["id"]]
+            expected.extend(
+                (source["id"], condition)
+                for condition in self.license_register["datasets"][register_name].get("conditions", [])
+            )
+        actual = [(row["dataset_id"], row["condition"]) for row in result["review_conditions"]]
+        self.assertCountEqual(actual, expected)
+        self.assertEqual(len(actual), 43)
+
     def test_requirement_ids_are_unique_and_source_bound(self):
         result = build_requirements(self.manifest, self.license_register)
         ids = [row["requirement_id"] for row in result["requirements"]]

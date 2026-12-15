@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'responsive-feature-overrides.css'), 'utf8');
 
 test('mobile navigation keeps four primary tabs at the top and remaining tools in the bottom bar', () => {
   const navStart = html.indexOf('<div class="navtabs header-nav">');

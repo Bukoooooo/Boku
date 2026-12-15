@@ -93,3 +93,21 @@ The repeated-payload review packet contains 86 checksum-verified private source 
 
 The run completed private cleanup before artifact upload. This is a redundant reconciliation refresh, not independent corroboration or rights clearance; it does not supersede the earlier successful full reconciliation's release-gate conclusions. No raw private payloads were published. No merge, production import, deployment, or change to `main` or the live website was performed.
 
+
+
+## Alternative morphology-source screening (2026-12-16)
+
+A targeted search for additional English derivational resources identified several possible leads, but none currently qualifies as a new cleared source for Boku:
+
+- **BAWF (British and American Word Families)** publishes downloadable curated and full word-family tables and describes its full database as drawing on Wiktionary and large English corpora. Its own documentation explicitly labels word-part analyses as GPT-assisted and warns that AI can make mistakes. The page says “Creative Commons” but does not identify a specific licence or provide a sufficiently detailed per-source provenance/rights register in the material reviewed. It is therefore a promising research lead for learner-oriented coverage and evaluation, but not an importable source until exact licence, upstream sources, data-generation method, and row-level evidence are established.
+- **CommonMorph English (UK)** advertises 5,091 verified forms under CC BY 4.0 and provides UniMorph-compatible inflection exports plus extended analyses and lexicon/stem exports. This is an inflectional resource, not an independent derivational-family source. It may be useful as a future inflection quality-control comparison, but its verification protocol, source lineage, and export-level provenance should be checked before use. It does not resolve the current derivation/family coverage gap.
+- **DErivBase** is not an English resource: the University of Stuttgart describes it as a German derivational lexicon extracted from the SDeWAC corpus using HOFM. Its CC BY-SA 3.0 terms do not make it relevant English-family evidence. The same official page distinguishes DErivCELEX as based on German CELEX, so it is not a clean new English source either.
+- **UDer 1.1** is a harmonized collection rather than an independent source. Its official inventory identifies CatVar as the English resource and lists the English Morph-Semantic Database under CC BY-NC-SA 3.0, which is not suitable for Boku's commercial-use clearance path without additional permission. UDer therefore does not provide a newly cleared English derivational dataset.
+
+These findings are screening results, not legal opinions or approvals. No new source was imported, no candidate was promoted, and no production or live-site change was made.
+
+Evidence:
+- BAWF database and its data/AI caveats: https://cgg-projects.github.io/BAWF_V1/
+- CommonMorph English (UK) dataset page: https://www.common-morph.com/dataset/22
+- University of Stuttgart DErivBase/DErivCELEX description: https://www.ims.uni-stuttgart.de/forschung/ressourcen/lexika/derivbase/
+- Official UDer 1.1 resource inventory and per-resource licences: https://ufal.mff.cuni.cz/universal-derivations

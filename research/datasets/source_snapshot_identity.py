@@ -40,6 +40,27 @@ def build_snapshot_digest_index(manifest):
     return result
 
 
+def build_dataset_version_index(manifest):
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("snapshot"), dict):
+        raise ValueError("source manifest must contain its pinned snapshot descriptor")
+    revision = manifest["snapshot"].get("revision")
+    if not isinstance(revision, str) or not revision:
+        raise ValueError("pinned source manifest revision is missing")
+    result = {}
+    for source in manifest.get("sources", []):
+        dataset_id = source["id"]
+        if dataset_id == "etymology_db":
+            version = source.get("upstream_commit")
+        elif dataset_id == "open_english_wordnet":
+            version = source.get("version")
+        else:
+            version = revision
+        if not isinstance(version, str) or not version:
+            raise ValueError("source manifest dataset version is missing")
+        result[dataset_id] = version
+    return result
+
+
 def load_snapshot_digest_index(path="data/research/dataset_source_manifest_2026-12-12.json"):
     manifest = json.loads(Path(path).read_text(encoding="utf-8"))
     return build_snapshot_digest_index(manifest)

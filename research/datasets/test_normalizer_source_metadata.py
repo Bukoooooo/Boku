@@ -26,7 +26,8 @@ def literal_assignments(path):
 class NormalizerSourceMetadataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sources={x["id"]:x for x in json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]}
+        cls.manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
+        cls.sources={x["id"]:x for x in cls.manifest["sources"]}
 
 
     def test_snapshot_digest_index_covers_all_manifest_sources(self):
@@ -48,6 +49,18 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
                 self.assertNotIn("unimorph",values["LINEAGE"])
             else:
                 self.assertEqual(values["LINEAGE"][alias],source["lineage_group"],source_id+" lineage")
+
+
+    def test_normalizer_versions_match_pinned_manifest_snapshots(self):
+        generic = literal_assignments(DATASET_NORMALIZER)
+        self.assertEqual(generic["PINNED_DATASET_REVISION"], self.manifest["snapshot"]["revision"])
+        etym = literal_assignments(ETYM_NORMALIZER)
+        self.assertEqual(etym["UPSTREAM_COMMIT"], self.sources["etymology_db"]["upstream_commit"])
+        self.assertEqual(etym["EXPECTED_SHA256"], self.sources["etymology_db"]["upstream_parquet_sha256"])
+        for path in LINGUABASE_NORMALIZERS:
+            values = literal_assignments(path)
+            revision = values.get("REVISION", values.get("HF_REVISION"))
+            self.assertEqual(revision, self.manifest["snapshot"]["revision"], str(path))
 
     def test_unimorph_assertions_use_feature_specific_manifest_lineages(self):
         source=self.sources["unimorph"]

@@ -246,3 +246,8 @@ The public definition-duplicate review queue previously included normalized word
 ## Source snapshot descriptor binding update (2026-12-15)
 
 Every human decision record and private review-batch item must now include `source_snapshot_sha256`. This is the SHA-256 of canonical JSON containing the pinned top-level source snapshot descriptor and the exact dataset entry from the source manifest. It is a manifest-descriptor identity, not a raw file or row hash. The decision validator includes it in exact source-row queue matching and duplicate-decision identity. Rights mappings also require the digest to match the rights decision scope. Review queues/batches prepared before this field was introduced are stale and must be regenerated from the current normalized source outputs before reviewers enter decisions. No decisions should be copied forward from old packets without exact snapshot matching.
+
+
+## Private relation queue preflight (2026-12-15)
+
+Preflight run: https://github.com/Bukoooooo/Boku/actions/runs/49530058881. The private locator/hash-only queue yielded 11,378 source-row review records and 4,606 pair-review items (2,242 multi-source) in 233 batches. Exact source-queue match passed; no raw lexical fields exported; no automatic decisions made; temporary files removed. All items remain pending human review.

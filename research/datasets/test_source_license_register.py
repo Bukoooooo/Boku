@@ -133,6 +133,21 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(len(record["upstream_file_sha256"]), 3)
         self.assertIn("historical val", " ".join(record["conditions"]))
 
+    def test_linguabase_cc0_does_not_overclaim_third_party_clearance(self):
+        record = self.data["datasets"]["Linguabase"]
+        self.assertEqual(
+            record["lineage_status"],
+            "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved",
+        )
+        dependencies = " ".join(record["upstream_data_dependencies"])
+        self.assertIn("WordNet", dependencies)
+        self.assertIn("Roget", dependencies)
+        self.assertIn("NASA", dependencies)
+        self.assertIn("Library of Congress", dependencies)
+        conditions = " ".join(record["conditions"])
+        self.assertIn("section 4(c)", conditions)
+        self.assertIn("does not assume", conditions.lower())
+
     def test_license_register_and_export_gates_are_consistent(self):
         from research.datasets.source_export_policy import (
             aggregate_fingerprint_allowed,

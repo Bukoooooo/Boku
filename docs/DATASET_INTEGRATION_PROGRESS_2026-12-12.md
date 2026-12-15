@@ -1856,3 +1856,14 @@ All 56 workflow definitions present under `.github/workflows/` on the dataset-in
 This workflow-definition review does not mean every historical artifact from every branch has been inspected. The legacy word-family branch required a separate historical-artifact cleanup and is documented above. Public hashes are never treated as anonymization, and no linguistic candidate has been approved by these privacy checks.
 
 Latest research-branch comparison with `main`: 2,848 commits ahead, 61 behind, 296 changed paths, and zero application/site code paths in the compare result. No merge, deployment, production import, or `main` edit was performed.
+
+
+## Legacy word-family artifact cleanup completed (2026-12-15)
+
+The complete paginated GitHub Actions artifact inventory for `research/word-family-expansion-2026-12-09` identified 1,088 historical build artifacts. A representative `boku-word-family-research` package was inspected: it contained full public-source archives (including OEWN and Linguabase files), lexical candidate graphs, source-bearing review queues and derived word-family indexes. A representative `boku-word-family-candidates` package contained a large word-family candidate JSON. These are build outputs, not the retained research notes or decision ledgers.
+
+The existing cleanup workflow was extended with an exact legacy-branch and artifact-name allowlist, strict branch/name validation, and fresh paginated absence verification. Two successful runs removed:
+- [49468112438](https://github.com/Bukoooooo/Boku/actions/runs/49468112438): 1,049 `boku-word-family-research` artifacts and 2 legacy dataset-integration inventory artifacts; 1,051 total, all verified absent.
+- [49469943914](https://github.com/Bukoooooo/Boku/actions/runs/49469943914): the remaining 34 small `boku-word-family-research` artifacts and all 5 `boku-word-family-candidates` artifacts; 39 total, all verified absent.
+
+A fresh paginated artifact listing returns zero artifacts associated with the legacy word-family branch. Across the two dataset-integration cleanup phases and the legacy cleanup, 1,341 historical artifacts were deleted and verified absent: 251 in the initial targeted pass, 2 additional dataset-integration artifacts in run 49468112438, and 1,088 from the legacy branch. This prevents further downloads through GitHub Actions artifact endpoints; it cannot recall copies downloaded before deletion. The old branch's source code, documentation, research notes and decision ledgers were not deleted. Its generator remains manual-only.

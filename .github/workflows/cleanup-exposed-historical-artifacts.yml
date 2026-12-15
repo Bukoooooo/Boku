@@ -92,6 +92,8 @@ jobs:
                               (item["name"] in targets and item["size_in_bytes"] > 100_000)
                               or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
                               or item["name"] == "boku-dataset-structural-audit"
+                              or item["name"] == "boku-oewn-relation-graph-diff"
+                              or (item["name"] == "boku-oewn-release-comparison" and item["id"] != 16836383021)
                           )
                       )
                       or (
@@ -120,6 +122,11 @@ jobs:
                   and artifact_id != 16835949220
               )
               eligible_legacy_structural = current["name"] == "boku-dataset-structural-audit"
+              eligible_hash_only_relation_diff = current["name"] == "boku-oewn-relation-graph-diff"
+              eligible_superseded_release_comparison = (
+                  current["name"] == "boku-oewn-release-comparison"
+                  and artifact_id != 16836383021
+              )
               current_branch = current.get("workflow_run", {}).get("head_branch")
               eligible_old_branch_build = (
                   current_branch == legacy_branch
@@ -135,6 +142,8 @@ jobs:
                       or eligible_size
                       or eligible_legacy_inventory
                       or eligible_legacy_structural
+                      or eligible_hash_only_relation_diff
+                      or eligible_superseded_release_comparison
                   )
               ):
                   raise RuntimeError(f"Refusing to delete artifact {artifact_id}: metadata changed")

@@ -253,6 +253,13 @@ test('Browse renders the compact three-column mobile list and separate desktop w
         assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
         assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');
+        const firstWord = await page.locator('#wordList .browse-word-entry button[data-open-word]').first().getAttribute('data-open-word');
+        await page.locator('#wordList .browse-word-entry button[data-open-word]').first().click();
+        await page.waitForFunction(word => {
+          const home = document.getElementById('wordHomeView');
+          const card = document.getElementById('featuredWordCard');
+          return home && !home.classList.contains('hidden') && card && card.textContent.includes(word);
+        }, firstWord, { timeout: 5000 });
       } else {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0, null, { timeout: 10000 });
         const browse = await page.locator('#wordList').evaluate(element => ({

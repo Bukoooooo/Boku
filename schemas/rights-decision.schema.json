@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/rights-decision.schema.json",
+  "title": "Scoped dataset rights decision",
+  "description": "Private decision record for a specific dataset snapshot, transformation, output channel and distribution scenario. A decision is not legal advice or blanket source clearance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "scope",
+    "status",
+    "reviewer_role",
+    "reviewer_ref",
+    "rationale",
+    "evidence_refs",
+    "conditions",
+    "reviewed_at_utc",
+    "policy_version"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32,64}$"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "source_snapshot_sha256",
+        "source_partition",
+        "transformation_id",
+        "output_channel",
+        "distribution_model",
+        "commercial_use",
+        "jurisdiction"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_partition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "transformation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "output_channel": {
+          "type": "string",
+          "enum": [
+            "private_research",
+            "public_repository",
+            "web_application",
+            "mobile_application",
+            "public_download",
+            "internal_service"
+          ]
+        },
+        "distribution_model": {
+          "type": "string",
+          "enum": [
+            "noncommercial",
+            "commercial",
+            "mixed",
+            "undecided"
+          ]
+        },
+        "commercial_use": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "cleared_for_scope",
+        "blocked",
+        "conditional",
+        "needs_review",
+        "not_applicable"
+      ]
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": [
+        "qualified_rights_reviewer",
+        "source_maintainer",
+        "project_owner",
+        "technical_reviewer"
+      ]
+    },
+    "reviewer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Pseudonymous reviewer reference; never store a real name or email."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "reviewed_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}(?:\\\\.\\\\d+)?(?:Z|\\\\+00:00)$"
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "supersedes_decision_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32,64}$"
+    }
+  }
+}

@@ -132,6 +132,21 @@ jobs:
             --general dataset-audit/relation-pair-hashes.json \
             --etymology etymology-db-normalization/relation-pair-hashes.json \
             --output relation-pair-reconciliation.json
+      - name: Remove private review queues, fingerprints and row-level staging
+        if: always()
+        shell: bash
+        run: |
+          rm -f dataset-audit/normalized-assertions.jsonl
+          rm -f dataset-audit/linguabase-semantic-assertions.jsonl
+          rm -f dataset-audit/normalization-review-queue.json
+          rm -f dataset-audit/candidate-form-hashes.json
+          rm -f dataset-audit/relation-pair-hashes.json
+          rm -f etymology-db-normalization/normalized-assertions.jsonl
+          rm -f etymology-db-normalization/normalization-review-queue.json
+          rm -f etymology-db-normalization/candidate-form-hashes.json
+          rm -f etymology-db-normalization/relation-pair-hashes.json
+          rm -f linguabase-semantic-normalization-preview/semantic-review-queue.json
+          find private-repeated-payload-row-audit -type f ! -name summary.json ! -name summary.md -delete
       - name: Upload aggregate-only reconciliation result
         uses: actions/upload-artifact@v4
         with:
@@ -142,6 +157,10 @@ jobs:
             candidate-graph-aggregate.json
             dataset-audit/normalization-preview.json
             dataset-audit/normalization-preview.md
+            etymology-db-normalization/normalization-preview.json
+            etymology-db-normalization/normalization-preview.md
+            linguabase-semantic-normalization-preview/semantic-preview.json
+            linguabase-semantic-normalization-preview/semantic-preview.md
             private-repeated-payload-row-audit/summary.json
             private-repeated-payload-row-audit/summary.md
           if-no-files-found: error

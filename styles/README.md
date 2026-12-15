@@ -16,6 +16,10 @@ This directory is being established as the layout ownership boundary. The large 
 - `mobile-settings.css`: full-screen mobile Settings page and its responsive controls. Keep this mobile-only; desktop Control Panel layout remains in `control-panel.css`.
 - `mobile-shell-presentation.css`: mobile history, header, and bottom-navigation presentation. This is mobile-only and must not be used to style desktop navigation.
 - `navigation.css`: shared header navigation component presentation. Keep its base component styling separate from mobile shell sizing and desktop workspace geometry.
+- `navigation-refinements.css`: later compact header navigation rules, kept at their original cascade position.
+- `word-building.css`: morphology lessons, practice rows, and spelling-rule presentation.
+- `wordcard-meta.css`: WordCard part-of-speech, syllable, and listen-control metadata layout.
+- `responsive-foundation.css`: legacy shared responsive foundation. It is a migration boundary for global touch sizing, safe-area, and core small-screen adjustments; new feature rules should go into their owning stylesheets instead.
 - `browse-shared.css`: shared Browse search, alphabet, and desktop word-tile presentation. Mobile Browse list layout remains in `mobile-browse.css`.
 - `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.

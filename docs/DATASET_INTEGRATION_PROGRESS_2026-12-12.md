@@ -1834,3 +1834,16 @@ A fresh download attempt for each exact artifact ID returned GitHub API 404 (not
 The current research-branch workflows have since been constrained: `morphynet-family-queue-build.yml` uploads aggregate summary JSON files only and publishes the source-bearing review material to private Hugging Face; `etymology-db-acquisition-audit.yml` likewise publishes source-bearing CSVs privately and uploads aggregate summaries only. The separate `etymology-db-source-audit.yml` publishes metadata-only output. These current workflow definitions were inspected, but no assumption is made that historical copies are recoverable or that all historical artifacts across every workflow have been exhausted.
 
 Two additional historical artifacts were also inspected: MorphoSeg/Fixie role queue (`16747055641`, 1,786 items) and MorphyNet/UniMorph relation-lineage queue (`16734120504`, 4,606 items). Their queue payloads contain only pair hashes, source row locators, source-record hashes, reason codes, and review statuses; they contain no lexical forms or segmentations. They are not the word-bearing exposures described above.
+
+
+## Historical artifact cleanup confirmed (2026-12-15)
+
+The branch already includes `.github/workflows/cleanup-exposed-historical-artifacts.yml`, which uses a narrowly scoped artifact-name/branch allowlist, validates each artifact's metadata before deletion, and performs a fresh paginated listing to verify absence. Its successful cleanup runs removed 251 historical research artifacts in total:
+- [49453803138](https://github.com/Bukoooooo/Boku/actions/runs/49453803138): 141 artifacts, including 38 MorphyNet family-review queue artifacts, 59 Etymology-DB English-review artifacts, and other relation/MorphoSeg exports.
+- [49454496471](https://github.com/Bukoooooo/Boku/actions/runs/49454496471): 24 normalization and clue-bundle preview artifacts.
+- [49454855955](https://github.com/Bukoooooo/Boku/actions/runs/49454855955): 82 Linguabase and dataset-integration artifacts.
+- [49456817808](https://github.com/Bukoooooo/Boku/actions/runs/49456817808): 4 remaining legacy structural-audit artifacts.
+
+Each run reports `verified_absent` equal to the number selected for removal. The specific word-bearing artifacts inspected above (`16739560191` and `16744957235`) now return 404 on download, consistent with their removal by the historical cleanup. This prevents further retrieval through the GitHub Actions artifact endpoint; it cannot recall any copies downloaded before removal.
+
+One intervening cleanup run [49456515837](https://github.com/Bukoooooo/Boku/actions/runs/49456515837) selected zero artifacts. The total of 251 counts only the successful nonzero cleanup runs above, not attempted/failed runs.

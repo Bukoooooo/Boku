@@ -56,7 +56,7 @@ def fixture():
     return [row], [rights], [mapping(row=row, rights=rights, linguistic=linguistic, audience=audience)], [attestation(rights["scope"])], [owner_decision(row)], [linguistic, audience]
 
 
-def build(root, output_name="candidate.json", rows=None, rights=None, maps=None, lineage=None, owners=None, human=None):
+def build(root, output_name="candidate.json", rows=None, rights=None, maps=None, lineage=None, owners=None, human=None, lineage_requirements=None):
     rows0, rights0, maps0, lineage0, owners0, human0 = fixture()
     return build_package(
         rows if rows is not None else rows0,
@@ -65,7 +65,7 @@ def build(root, output_name="candidate.json", rows=None, rights=None, maps=None,
         lineage if lineage is not None else lineage0,
         owners if owners is not None else owners0,
         human if human is not None else human0,
-        lineage if lineage is not None else LINEAGE_REQUIREMENTS,
+        LINEAGE_REQUIREMENTS if lineage_requirements is None else lineage_requirements,
         SCHEMAS, root, output_name, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
     )
 
@@ -131,7 +131,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             lineage = copy.deepcopy(LINEAGE_REQUIREMENTS)
             lineage["sources"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
             with self.assertRaisesRegex(ValueError, "does not match the pinned source registers"):
-                build(tmp, lineage=lineage)
+                build(tmp, lineage_requirements=lineage)
             self.assertFalse((Path(tmp) / "candidate.json").exists())
 
     def test_multiple_package_scopes_are_rejected(self):

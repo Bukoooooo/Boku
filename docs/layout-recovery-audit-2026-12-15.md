@@ -258,7 +258,7 @@ This is a structural reduction of about 177,000 characters from the main HTML fi
 
 ## Latest regression milestone
 
-CI run 49656738882 passed 88 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, feature navigation, desktop/mobile Browse interactions, Boku branding consistency, and successful offline service-worker installation.
+CI run 49667272044 passed 91 tests with zero failures, including uncaught-browser-error checks across eight viewport widths. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, feature navigation, desktop/mobile Browse interactions, Boku branding consistency, and successful offline service-worker installation.
 
 
 ## Shared Browse controls separated
@@ -298,7 +298,7 @@ The original Browse panel markup has been restored from the 14 December baseline
 - [x] Extract the final global base stylesheet; the HTML document now has no inline style blocks.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
-- [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
+- [x] Capture and inspect desktop/mobile Home and Browse visual baselines; broader feature-by-feature visual review remains.
 - [ ] Request review before merging.
 
 ## Non-negotiable boundary
@@ -333,3 +333,16 @@ The Word-building classroom rules were moved into `styles/word-building.css`; th
 ## Global base stylesheet extracted
 
 The final inline stylesheet block was moved unchanged into `styles/base.css`, and its stylesheet link occupies the original first style position in the document. `index.html` now contains no inline `<style>` blocks. The service-worker cache was advanced to `boku-dictionary-v158`, and the static and browser tests verify that the base stylesheet is linked and available offline.
+
+
+## Latest viewport and Browse regression update
+
+The independent mobile and desktop Browse renderers now respond when the viewport crosses the 600px breakpoint without requiring a page reload. Mobile Browse initializes when entering the mobile range, desktop Browse takes ownership when leaving it, and returning to mobile restores the mobile Browse state. A real-browser test exercises the full mobile → desktop → mobile transition and verifies that no stale renderer entries remain.
+
+The responsive shell matrix covers 390, 600, 601, 768, 950, 951, 1280, and 1600 pixels. It checks shell ownership, horizontal overflow, desktop region overlap where the full desktop grid applies, and uncaught browser errors. The latest workflow run (49667272044, commit 33d8892a701b3df029eea8c689b67ea543a909b9) passed all 91 tests with zero failures.
+
+Visual baselines from that passing run were downloaded and inspected:
+- Desktop Home and Browse at 1280 × 900.
+- Mobile Home and Browse at 390 × 844.
+
+The recovery remains an open draft pull request. No changes have been merged into `main` or published to the live site.

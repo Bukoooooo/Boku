@@ -155,3 +155,6 @@ The previously open dependency-completeness engineering task is now implemented.
 
 
 The assertion mapping validator now also invokes the canonical private human-decision ledger validator. This prevents a mapping from selecting one of multiple conflicting decisions for the same source row and reviewer role/policy scope. Distinct linguistic and audience roles remain valid for the same row. The expanded mapping, owner, package-builder and package-inspection CI runs passed at https://github.com/Bukoooooo/Boku/actions/runs/49519062417, https://github.com/Bukoooooo/Boku/actions/runs/49519062383, https://github.com/Bukoooooo/Boku/actions/runs/49519062321 and https://github.com/Bukoooooo/Boku/actions/runs/49519062322.
+
+
+Production authorization validation was tightened further: the project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer must now be four distinct pseudonymous reviewers, not merely four role labels. The validator's updated synthetic test passed at https://github.com/Bukoooooo/Boku/actions/runs/49519383376.

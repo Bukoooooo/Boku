@@ -236,10 +236,10 @@ test('homepage shows only the active WordCard and history until search or catego
   assert.ok(!browse.classList.contains('hidden'), 'choosing a category should reveal the browse results');
   assert.ok(document.querySelector('#wordHomeView').classList.contains('hidden'), 'category browsing must replace the homepage rather than appear below it');
   assert.equal(document.querySelector('#browseTitle').textContent, 'Category: Foundations', 'the browse view must identify the selected category');
-  const listedWord = document.querySelector('#wordList [data-browse-word]');
+  const listedWord = document.querySelector('#desktopBrowseGrid [data-desktop-word]');
   assert.ok(listedWord, 'category results must render clickable words');
   const selectedBefore = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
-  const targetWord = listedWord.dataset.browseWord.toLowerCase();
+  const targetWord = listedWord.dataset.desktopWord.toLowerCase();
   listedWord.click();
   const selectedAfter = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
   assert.equal(selectedAfter, targetWord, 'clicking a category word must replace the active WordCard');

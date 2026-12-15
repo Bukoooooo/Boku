@@ -76,7 +76,7 @@ jobs:
         run: |
           python research/datasets/publish_private_etymology_review_materials.py \
             --files etymology-db-english-candidate-review-queue.csv \
-            --private-root review-queues/etymology-db-source-audit-2026-12-15
+            --private-root "review-queues/etymology-db-source-audit-2026-12-15-${GITHUB_SHA}"
       - name: Upload metadata-only Etymology-DB summary
         uses: actions/upload-artifact@v4
         with:

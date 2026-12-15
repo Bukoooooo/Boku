@@ -214,3 +214,8 @@ A milestone is complete only when its scope, evidence, reviewer, decision, condi
 ## Automated production authorization record
 
 The separate `schemas/production-release-authorization.schema.json` and `research/datasets/validate_production_release_authorization.py` enforce an explicit, package-digest-bound production decision. An authorized record requires all nine gate results, matching target/output channel and distribution assumptions, and four distinct approvals: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. Synthetic CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514739088. This validator does not deploy or publish; no real authorization record exists. All production actions remain blocked until a complete human authorization is supplied.
+
+
+## Automated assertion decision binding added (2026-12-15)
+
+The implementation now requires every assertion selected for a candidate package to map to: (1) an accepted linguistic/editorial decision by a linguistic or editorial reviewer; (2) a separate accepted audience decision by an audience reviewer; and (3) a cleared exact-scope rights decision by a qualified rights reviewer. Both human decisions must match the exact source dataset/version/file/locator/hash, and the linguistic and audience reviewer references must be distinct. The product owner must then separately allowlist the exact assertion revision for one named package. These automated checks do not replace the human decisions themselves. No real approvals have been entered.

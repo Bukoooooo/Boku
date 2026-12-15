@@ -21,9 +21,9 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_path
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
@@ -167,10 +167,11 @@ def main() -> int:
         try:
             source_manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
             snapshot_digest_index = build_snapshot_digest_index(source_manifest)
+            dataset_version_index = build_dataset_version_index(source_manifest)
             source_rows = set()
             seen_source_locators = set()
             for raw in load_items(args.source_queue):
-                item = normalize_item(raw, args.dataset_id, args.dataset_version, snapshot_digest_index)
+                item = normalize_item(raw, args.dataset_id, args.dataset_version, snapshot_digest_index, dataset_version_index)
                 locator_identity = (
                     item["dataset_id"], item["dataset_version"], item["source_file"],
                     item["source_record_locator"],

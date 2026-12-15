@@ -65,6 +65,15 @@ Comparing the checkpoint with current main shows 142 commits ahead and 18 change
 
 Therefore, do not restore the whole site from this branch. Use it as a historical design/reference source only. Recover individual features from known-good commits or branches after comparing them.
 
+
+### 5. The mobile workspace is nested inside the desktop page's main element
+
+The markup confirms that `#MobileLayOut101` is a child of the single page-level `<main>`, not a sibling mobile application shell. It wraps the same feature sections used by the desktop experience, including the Home WordCard area, Browse, Topics, Reading Library, Collections, and practice destinations.
+
+This means the current implementation has separate some renderers and styles, but it does not have two independent shell trees. Both presentations still depend on one shared content tree, one page header, and page-level classes. That shared structure is another direct source of coupling.
+
+The target architecture must therefore define a deliberate shell boundary. The shared vocabulary and feature state can remain common, but shell-specific navigation, workspace geometry, and presentation must have explicit ownership. Before physically splitting or reparenting feature DOM, tests must establish which event handlers are delegated from ancestors and which state is held in the DOM, so the refactor does not silently break interactions.
+
 ## Root-cause assessment
 
 The evidence points to a combination of:

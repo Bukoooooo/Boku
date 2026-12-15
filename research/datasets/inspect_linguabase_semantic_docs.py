@@ -38,7 +38,7 @@ def inspect(path):
         if current and current.casefold() not in SKIP:
             body = "\n".join(buf).strip()
             if body:
-                sections.append({"heading": current, "text": body})
+                sections.append({"heading": current, "text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(), "character_count": len(body)})
     for line in text.splitlines():
         if line.strip().startswith("```"):
             in_fence = not in_fence
@@ -60,7 +60,7 @@ docs = [inspect(path) for path in DOCS]
 report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "repository": REPO, "source_revision": revision,
-    "scope": "README documentation only; no lexical dataset records or examples exported",
+    "scope": "README section headings and content fingerprints only; no documentation text, lexical records or examples exported",
     "documents": docs
 }
 out = Path("linguabase-doc-audit")
@@ -69,11 +69,11 @@ out.mkdir(exist_ok=True)
     json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lines = ["# Linguabase semantic-source documentation audit", "",
          f"- Source revision: {revision}",
-         "- Scope: README documentation only; no lexical dataset records or examples exported.", ""]
+         "- Scope: README headings and content fingerprints only; no documentation text or lexical records exported.", ""]
 for doc in docs:
     lines += [f"## {doc['path']}", f"- README SHA-256: {doc['sha256']}", ""]
     for section in doc["sections"]:
-        lines += [f"### {section['heading']}", section["text"], ""]
+        lines += [f"### {section['heading']}", f"- Section characters: {section['character_count']:,}", f"- Section SHA-256: {section['text_sha256']}", ""]
 (out / "linguabase-semantic-docs.md").write_text("\n".join(lines), encoding="utf-8")
 print(json.dumps({"source_revision": revision, "documents_inspected": len(docs),
                   "sections": {d["path"]: [s["heading"] for s in d["sections"]] for d in docs},

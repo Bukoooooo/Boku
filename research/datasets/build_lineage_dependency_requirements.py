@@ -42,7 +42,13 @@ def condition_type(label):
 def build_requirements(manifest, license_register):
     entries = {}
     review_conditions = []
-    for source in manifest.get("sources", []):
+    source_rows = manifest.get("sources", [])
+    if not isinstance(source_rows, list) or any(not isinstance(row, dict) or not isinstance(row.get("id"), str) for row in source_rows):
+        raise ValueError("source manifest entries must be objects with dataset IDs")
+    source_ids = [row["id"] for row in source_rows]
+    if len(source_ids) != len(set(source_ids)):
+        raise ValueError("source manifest contains duplicate dataset IDs")
+    for source in source_rows:
         dataset_id = source["id"]
         labels = []
         for label in source.get("upstream_data_dependencies", []):

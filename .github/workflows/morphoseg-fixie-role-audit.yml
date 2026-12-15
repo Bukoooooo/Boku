@@ -50,7 +50,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boku-morphoseg-fixie-role-audit
-          path: morphoseg-fixie-role-audit/
+          path: |
+            morphoseg-fixie-role-audit/role-audit.json
+            morphoseg-fixie-role-audit/role-audit.md
           if-no-files-found: error
           retention-days: 30
       - name: Publish source-bearing review rows to private Hugging Face only

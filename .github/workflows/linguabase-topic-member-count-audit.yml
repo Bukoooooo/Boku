@@ -35,6 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: linguabase-topic-member-count-audit
-          path: linguabase-topic-member-audit/*
+          path: linguabase-topic-member-audit/topic-member-audit.json
           if-no-files-found: error
           retention-days: 30

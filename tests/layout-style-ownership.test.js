@@ -113,7 +113,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v150/);
+  assert.match(serviceWorker, /spelling-trainer-v151/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);

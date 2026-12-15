@@ -1608,3 +1608,16 @@ Etymology-DB remediation verification:
 - The focused source-audit publisher mode is covered by unit tests and uses a separate private destination folder.
 
 The three older public CSV-bearing artifacts listed above still require manual deletion by the repository owner. They are not altered by the successful new run.
+
+
+## OEWN release-impact queue and private relation packet verification (2026-12-15)
+
+- `.github/workflows/oewn-release-comparison.yml` now uploads only aggregate `release-comparison.json` and `release-comparison.md`; the locator-hash-only Boku impact queue is published to the private HF branch `research-oewn-release-review-2026-12-15`, versioned by workflow commit SHA.
+- Workflow [49447990023](https://github.com/Bukoooooo/Boku/actions/runs/49447990023) passed. Its private queue was uploaded and re-downloaded for summary verification: 251 entry rows, 1,081 synset rows, and 32 synset-link-set rows, all pending human review. The public artifact `16836383021` contains exactly the two aggregate report files.
+- The separate OEWN relation review packet publisher is now versioned and idempotent. Workflow [49448111865](https://github.com/Bukoooooo/Boku/actions/runs/49448111865) passed and published a private 2,201-row packet (1,407 removed, 794 added; 246 synset and 1,955 sense rows), all pending human review. No public raw review rows were produced.
+- Linguabase group-resource preview [49444918945](https://github.com/Bukoooooo/Boku/actions/runs/49444918945) passed; artifact `16836602965` was inspected and contains exactly `group-resource-preview.json`, not the local row-level queue.
+- The semantic normalization preview remains in progress and still needs artifact verification.
+
+The Etymology-DB publisher's immutable guard correctly rejected two subsequent outputs that differed from the first private version rather than overwriting review evidence. The workflow now versions each private packet path by the research commit SHA; run [49447556797](https://github.com/Bukoooooo/Boku/actions/runs/49447556797) passed with all eleven CSVs re-published under a new versioned folder and byte-verified.
+
+The artifact-configuration count is now fifteen; the private relation preflight was also updated to retrieve its queue from private Hugging Face storage. The targeted audit remains non-exhaustive for historical artifacts and the remaining workflow definitions.

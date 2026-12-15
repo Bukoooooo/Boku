@@ -1705,3 +1705,14 @@ Additional unexpired artifact families with source-bearing outputs were counted:
 Together these six artifact families account for 1,223 artifact records and 148.37 GiB stored. This is a family-level inventory; individual runs may have partial outputs, and the two newest Etymology-DB artifacts are safe aggregate-only versions. The older source-bearing artifacts are still unexpired. The high-priority deletion list now includes the entire legacy `boku-word-family-research` family (1,083 artifacts), plus the older word-bearing Etymology-DB, MorphyNet, MorphoSeg integration, word-family-candidates, and official-audit artifacts described above.
 
 The old `word-family-generator.yml` is not part of the active dataset-integration branch and was not edited. It is manual-dispatch only, so it will not create more artifacts unless someone starts it again. Immediate bulk deletion of the historical artifacts is recommended, but requires repository-owner approval and GitHub Actions write access. The available connector cannot delete artifacts.
+
+
+## Branch and production-safety check (2026-12-15)
+
+Compared `main` with `research/dataset-integration-2026-12-12` after the artifact safeguards:
+- Branch status: diverged, 2,816 commits ahead and 59 behind.
+- 295 changed paths are present in the comparison.
+- Zero application/site code paths were changed. The only path outside research/docs/workflows/data-research/schemas/notices is `THIRD_PARTY_NOTICES.md`.
+- No merge, deployment, production import, or source assertion acceptance/rejection was performed.
+
+Overall dataset-integration research completion remains 82%. The targeted current-workflow artifact privacy hardening is complete for the nineteen identified workflow configurations and two report generators. Historical public artifact deletion remains a repository-owner action and is not included in the completion percentage.

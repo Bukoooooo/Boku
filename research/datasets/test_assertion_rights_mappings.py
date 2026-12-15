@@ -35,6 +35,7 @@ def assertion():
     row["source"]["source_file"] = "fixture.tsv"
     row["source"]["source_record_locator"] = "row:1"
     row["source"]["source_record_hash"] = "a" * 64
+    row["source"]["source_snapshot_sha256"] = SCOPE["source_snapshot_sha256"]
     return row
 
 
@@ -62,6 +63,7 @@ def human_decision(row=None, role="linguistic_reviewer", status="accepted"):
         "source_file": source["source_file"],
         "source_record_locator": source["source_record_locator"],
         "source_record_hash": source["source_record_hash"],
+        "source_snapshot_sha256": source["source_snapshot_sha256"],
         "status": status,
         "reason_code": "SYNTHETIC_OK",
         "reviewer_role": role,
@@ -88,7 +90,7 @@ def mapping(row=None, rights=None, linguistic=None, audience=None):
         "assertion_source_identity": {
             key: source[key] for key in (
                 "dataset_id", "dataset_version", "source_file",
-                "source_record_locator", "source_record_hash"
+                "source_record_locator", "source_record_hash", "source_snapshot_sha256"
             )
         },
         "scope": dict(rights["scope"]),
@@ -141,6 +143,21 @@ class AssertionRightsMappingTests(unittest.TestCase):
             human_decisions=[ling, aud],
         )
         self.assertEqual(summary["error_categories"]["assertion_source_partition_scope_mismatch"], 1)
+
+
+    def test_rights_snapshot_must_match_assertion_snapshot_descriptor(self):
+        row = assertion()
+        rights = decision()
+        rights["scope"]["source_snapshot_sha256"] = "f" * 64
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(
+            rows=[row],
+            decisions=[rights],
+            mappings=[mapping(row, rights, ling, aud)],
+            human_decisions=[ling, aud],
+        )
+        self.assertEqual(summary["error_categories"]["assertion_source_snapshot_scope_mismatch"], 1)
 
     def test_noncleared_rights_decision_fails(self):
         rights = decision(status="needs_review")

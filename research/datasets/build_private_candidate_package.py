@@ -27,9 +27,9 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
 def load_schema(path):
@@ -70,6 +70,7 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
         assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions, lineage_requirements,
         assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema,
         build_snapshot_digest_index(source_manifest),
+        build_dataset_version_index(source_manifest),
     )
     if summary["global_gate_error_count"] or not summary["eligible_owner_approvals"]:
         raise ValueError("approval gates failed or no owner-approved assertions are available")

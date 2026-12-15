@@ -13,7 +13,7 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -77,12 +77,14 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
             raise ValueError("assertion snapshot digest does not match pinned source manifest")
         if source.get("dataset_version") != dataset_versions.get(dataset_id):
             raise ValueError("assertion dataset version does not match pinned source manifest")
-        groups[(dataset_id, source["dataset_version"], source["source_file"], source["source_snapshot_sha256"])].add(
+        if source.get("transformation_id") != TRANSFORMATION_ID:
+            raise ValueError("assertion transformation ID does not match pinned policy")
+        groups[(dataset_id, source["dataset_version"], source["source_file"], source["source_snapshot_sha256"], source["transformation_id"])].add(
             (source["licence_id"], source["attribution_id"])
         )
 
     notices = []
-    for (dataset_id, version, source_file, snapshot_sha256), identities in sorted(groups.items()):
+    for (dataset_id, version, source_file, snapshot_sha256, transformation_id), identities in sorted(groups.items()):
         if len(identities) != 1:
             raise ValueError("source partition contains conflicting licence or attribution identities")
         licence_id, attribution = next(iter(identities))
@@ -91,7 +93,7 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
         register_entry = register.get(register_key) if register_key else None
         if not isinstance(register_entry, dict):
             raise ValueError("source has no matching source-license-register entry")
-        identity = "|".join((dataset_id, version, source_file, snapshot_sha256, licence_id, attribution))
+        identity = "|".join((dataset_id, version, source_file, snapshot_sha256, transformation_id, licence_id, attribution))
         notice_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:32]
         notices.append({
             "notice_id": notice_id,
@@ -100,6 +102,7 @@ def build_notices(assertions, manifest, license_register, requirements_manifest)
             "dataset_version": version,
             "source_partition": source_file,
             "source_snapshot_sha256": snapshot_sha256,
+            "transformation_id": transformation_id,
             "licence_id": licence_id,
             "licence_display": source["licence"],
             "attribution": attribution,

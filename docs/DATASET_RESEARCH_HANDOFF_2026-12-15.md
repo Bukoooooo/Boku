@@ -99,3 +99,8 @@ An explicit owner decision schema and fail-closed allowlist resolver are now imp
 ## Private candidate package builder milestone (2026-12-15)
 
 A deterministic private-only package builder is now implemented and CI-verified. It reruns all upstream gates, requires owner-approved assertions for one exact package scope, writes only to a new path under a configured private directory outside the repository, and rejects path traversal/overwrite attempts. Eight synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49513313218 (commit `5fc60b9f87b0922ae37fbf00d83003190d7d9d74`). This is an internal candidate staging package only. Source notices and independent privacy inspection remain incomplete; production authorization is always false. No real data package has been generated.
+
+
+## Source notice and package integration milestone (2026-12-15)
+
+Source-partition notice generation is now implemented. It checks each assertion's dataset, version, source file, licence ID and attribution against the pinned manifest and source licence register, then includes licence conditions and upstream dependency cautions without exposing row locators or source-record hashes. Notices remain explicitly unreviewed and do not clear rights. The private candidate builder embeds notices for approved records while retaining incomplete notice-review and privacy-inspection flags. CI passed for notice tests (https://github.com/Bukoooooo/Boku/actions/runs/49513680240) and package integration (https://github.com/Bukoooooo/Boku/actions/runs/49513905192). No real data package was created or uploaded.

@@ -1726,3 +1726,17 @@ A targeted GitHub Actions cleanup workflow was added on the research branch and 
 - `16734120504` — `boku-derivation-relation-audit`, which contained row locators and hashes, not plaintext lexical forms.
 
 The cleanup workflow's exact-ID/name guard and post-delete checks passed. A fresh repository-wide artifact listing no longer includes any of these three IDs. Current workflows retain source-bearing review packets in private Hugging Face storage and publish aggregate-only public artifacts. This is a targeted cleanup, not proof that every historical artifact has been exhaustively reviewed.
+
+
+## Expanded historical artifact cleanup completed (2026-12-15)
+
+A second, repository-wide paginated cleanup reviewed the following historical artifact classes. The workflow selected only exact artifact names and files larger than 100,000 bytes, preserving the small aggregate-only outputs produced by the corrected workflows. Run [49453803138](https://github.com/Bukoooooo/Boku/actions/runs/49453803138) completed successfully and verified all 141 artifacts it processed were absent from a fresh paginated repository artifact listing. An earlier partial attempt had already removed 11 more, for **152 historical artifacts removed in total** across these classes:
+- Etymology-DB English review audits: 61
+- Etymology-DB official audits: 2
+- MorphyNet family review queues: 38
+- MorphoSeg integration audits: 29
+- MorphoSeg/Fixie role audits: 11
+- Derivation relation audits: 8
+- OEWN relation graph diffs: 3
+
+The removed artifacts included raw lexical candidate/relation data, segmentation outputs, and hash/locator review queues. The cleanup intentionally preserved small, current aggregate-only reports. It did not target the separate legacy `boku-word-family-research` artifacts from the earlier manual research stage; those remain outside this targeted cleanup and require a separate retention decision. Other artifact families, including normalization previews and older inventory reports, are still being sampled before any further cleanup.

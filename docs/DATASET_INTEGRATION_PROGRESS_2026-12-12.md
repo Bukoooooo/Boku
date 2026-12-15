@@ -1847,3 +1847,12 @@ The branch already includes `.github/workflows/cleanup-exposed-historical-artifa
 Each run reports `verified_absent` equal to the number selected for removal. The specific word-bearing artifacts inspected above (`16739560191` and `16744957235`) now return 404 on download, consistent with their removal by the historical cleanup. This prevents further retrieval through the GitHub Actions artifact endpoint; it cannot recall any copies downloaded before removal.
 
 One intervening cleanup run [49456515837](https://github.com/Bukoooooo/Boku/actions/runs/49456515837) selected zero artifacts. The total of 251 counts only the successful nonzero cleanup runs above, not attempted/failed runs.
+
+
+## Full workflow artifact-path review (2026-12-15)
+
+All 56 workflow definitions present under `.github/workflows/` on the dataset-integration branch were enumerated and their artifact-upload declarations reviewed. The current branch's public outputs are scoped to aggregate reports, schema/metadata profiles, or explicitly hash/locator-only diagnostics; source-bearing review CSV/JSONL materials are sent to private Hugging Face storage by the MorphyNet, Etymology-DB, Linguabase and OEWN private-review workflows. Broad directory upload paths were checked against the scripts that populate those directories; the inspected outputs contain only their declared aggregate report files. The earlier targeted queue migration notes document the specific queues moved from public artifacts to private storage.
+
+This workflow-definition review does not mean every historical artifact from every branch has been inspected. The legacy word-family branch required a separate historical-artifact cleanup and is documented above. Public hashes are never treated as anonymization, and no linguistic candidate has been approved by these privacy checks.
+
+Latest research-branch comparison with `main`: 2,848 commits ahead, 61 behind, 296 changed paths, and zero application/site code paths in the compare result. No merge, deployment, production import, or `main` edit was performed.

@@ -11,6 +11,7 @@
     "source_file",
     "source_record_locator",
     "source_record_hash",
+    "source_snapshot_sha256",
     "status",
     "reason_code",
     "reviewer_role",
@@ -44,6 +45,11 @@
     "source_record_hash": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the canonical pinned source-manifest snapshot descriptor."
     },
     "status": {
       "type": "string",

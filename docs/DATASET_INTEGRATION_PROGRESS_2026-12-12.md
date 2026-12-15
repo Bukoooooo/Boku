@@ -1981,3 +1981,8 @@ Implemented a private mapping schema, fail-closed validator, eight synthetic tes
 ## Upstream lineage closure milestone verified (2026-12-15)
 
 Added a private dependency-attestation schema, fail-closed rights-closure validator, nine synthetic tests and a dedicated GitHub Actions workflow. Cleared rights scopes require qualified confirmation of no upstream dependencies or a complete chain of resolved dependency scopes, each backed by its own cleared rights decision for the same distribution context. Missing/unresolved dependencies, non-cleared dependencies, unqualified claims, duplicate/ambiguous scopes and cycles are rejected. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49512239039 at commit `2e2ff8d749221be4ef76e240addb67000d5f98a8`. The current control relies on complete human lineage attestations; it does not automatically derive dependency requirements from the source manifest. No source or production data was approved or changed.
+
+
+## Owner allowlist resolver milestone verified (2026-12-15)
+
+Added the owner-decision schema, fail-closed resolver, eight synthetic tests and CI workflow. Each project-owner decision is bound to an exact assertion content digest, candidate package/version and distribution context. The resolver reruns assertion validation, exact source-row rights mapping and upstream dependency closure; any upstream gate failure results in zero eligible owner approvals. The successful run is https://github.com/Bukoooooo/Boku/actions/runs/49512760996 at commit `b5dbb7ff2f6baa2218daae7c851a53ff6c0d3464`. It emits aggregate-only counts and does not build or publish a package. No real owner allowlist or production approval exists.

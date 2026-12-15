@@ -57,7 +57,14 @@ def build_requirements(manifest, license_register):
             ):
                 labels.append((label, "source_manifest_structured"))
         register_key = SOURCE_REGISTER_KEYS.get(dataset_id)
-        conditions = license_register.get("datasets", {}).get(register_key, {}).get("conditions", [])
+        if not register_key:
+            raise ValueError("source dataset has no source-license-register mapping")
+        register_entry = license_register.get("datasets", {}).get(register_key)
+        if not isinstance(register_entry, dict):
+            raise ValueError("source-license-register entry is missing")
+        conditions = register_entry.get("conditions")
+        if not isinstance(conditions, list):
+            raise ValueError("source-license-register conditions must be an array")
         for condition in conditions:
             # Preserve every source-register condition. Keyword filtering could silently
             # omit obligations or scope cautions that use unexpected wording.

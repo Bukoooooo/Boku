@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const desktopBase = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-base.css'), 'utf8');
+const desktopControls = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-controls.css'), 'utf8');
+const allStyles = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join('\\n') + '\\n' + desktopBase + '\\n' + desktopControls;
 
 test('Hybrid Workspace is the only selectable desktop layout', () => {
   const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);
@@ -40,12 +44,12 @@ test('desktop workspace structure has one canonical grid definition and responsi
   const canonical = html.match(/<style id="canonical-hybrid-workspace-layout">([\s\S]*?)<\/style>/);
   assert.ok(canonical, 'the canonical Hybrid Workspace stylesheet exists');
   assert.equal(
-    [...canonical[1].matchAll(/body\.layout-hybrid\s*\{/g)].length,
+    [...canonical.matchAll(/body\.layout-hybrid\s*\{/g)].length,
     3,
     'one base grid and two responsive layout overrides define the workspace'
   );
   assert.doesNotMatch(
-    html.replace(canonical[0], ''),
+    allStyles.replace(canonical, ''),
     /body\.layout-hybrid\s*\{/,
     'no competing desktop workspace root definitions remain elsewhere'
   );
@@ -58,10 +62,8 @@ test('desktop workspace structure has one canonical grid definition and responsi
 
 
 test('reference proportion pass keeps both side panels blank and matches the intended wider sizing', () => {
-  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
-  const end = html.indexOf('</style>', start);
-  assert.ok(start >= 0 && end > start, 'the isolated proportion test pass exists');
-  const pass = html.slice(start, end);
+  const pass = desktopControls;
+  assert.ok(pass.includes('workspace-proportion-test-pass'), 'the extracted desktop control stylesheet exists');
   assert.ok(pass.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
   assert.ok(pass.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
   assert.ok(pass.includes('body.layout-hybrid > .layout-progress-panel > *'));
@@ -70,10 +72,7 @@ test('reference proportion pass keeps both side panels blank and matches the int
 });
 
 test('all desktop navigation destinations are visible in the top header', () => {
-  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
-  const end = html.indexOf('</style>', start);
-  assert.ok(start >= 0 && end > start);
-  const pass = html.slice(start, end);
+  const pass = desktopControls;
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
   }
@@ -84,10 +83,8 @@ test('all desktop navigation destinations are visible in the top header', () => 
 });
 
 test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
-  const start = html.indexOf('<style id="desktop-wordcard-width-test">');
-  const end = html.indexOf('</style>', start);
-  assert.ok(start >= 0 && end > start, 'the isolated WordCard width test exists');
-  const pass = html.slice(start, end);
+  const pass = desktopControls;
+  assert.ok(pass.includes('desktop-wordcard-width-test'), 'the extracted WordCard width rules exist');
   assert.match(pass, /@media\s*\(min-width:\s*601px\)/);
   assert.match(pass, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
   assert.match(pass, /margin-left:\s*auto/);

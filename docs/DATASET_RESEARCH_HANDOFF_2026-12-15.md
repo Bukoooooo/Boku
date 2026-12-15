@@ -326,3 +326,6 @@ Added a manual-only, read-only GitHub Actions workflow, `.github/workflows/priva
 
 
 The intake workflow was further hardened to restrict branch and file paths with strict patterns, suppress Hugging Face progress output, and replace download exceptions with generic messages so private branch/file identifiers are not echoed into public workflow logs. The corrected consolidated suite passed **357 tests in 2.053 seconds** at [run 49559999998](https://github.com/Bukoooooo/Boku/actions/runs/49559999998). A usage guide is available at `docs/PRIVATE_REVIEW_DECISION_INTAKE_GUIDE_2026-12-15.md`. The intake remains manual-only and has not been run against real reviewer submissions.
+
+
+The intake workflow's embedded downloader is now parsed as Python by its static CI test, in addition to YAML parsing and path/privacy assertions. The consolidated suite passed **358 tests across 27 modules** at [run 49560341666](https://github.com/Bukoooooo/Boku/actions/runs/49560341666), in 2.543 seconds. The workflow remains manual-only and no real decision ledger has been processed.

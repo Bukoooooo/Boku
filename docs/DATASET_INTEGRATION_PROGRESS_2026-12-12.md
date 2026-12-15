@@ -1552,7 +1552,7 @@ Two more artifact-producing workflows were checked:
 - `.github/workflows/morphoseg-fixie-role-audit.yml` previously uploaded the whole output directory, which included a row-level review queue containing lexical word forms and source-row hashes. It now uploads only `role-audit.json` and `role-audit.md`; the word-bearing review packet remains private in the Hugging Face repository. Commit `5ef54c92ead97c5b7973ef8dcec981a30524cfd2`.
 - `.github/workflows/unimorph-segmentation-field-audit.yml` previously uploaded JSON containing exact source-row hashes and locators. It now uploads only the Markdown structural summary, and that summary labels the two entries as review cases rather than exposing source row numbers. Commit `bcd45b7bd23359a32a41d3b0707c185f476abd17` updates the report generator; commit `4b50db1e9e22108286e296b64fe9fb813fd2ac77` restricts the artifact.
 
-The targeted pass has now tightened eleven workflow artifact configurations. The MorphoSeg role-audit workflow run and UniMorph field-audit workflow run still require post-change artifact inspection. This does not retroactively remove any artifacts produced by earlier workflow versions.
+At this intermediate stage, eleven workflow artifact configurations had been tightened. Subsequent artifact inspections and additional workflow safeguards are recorded in the later dated sections below.
 
 
 ## OEWN relation aggregate hash-sample cleanup (2026-12-15)
@@ -1576,7 +1576,7 @@ OEWN hash-sample cleanup verification:
 
 A further low-risk queue exclusion was applied to `.github/workflows/linguabase-definition-duplicate-audit.yml`: the public artifact now contains only the aggregate JSON/Markdown reports and excludes the row-locator review queue. Commit `336f6f57ac7ab31419ff45841d4a34352b9850a8`. The post-change workflow run still needs artifact inspection.
 
-The targeted configuration count is now twelve. Two long-running normalization workflows (Linguabase semantic and group-resource previews) remain pending completion and artifact inspection.
+This intermediate count was superseded by subsequent changes. The current targeted configuration count is fifteen; the group-resource preview has since completed and the semantic preview remains in progress.
 
 
 Historical derivation relation artifact retention check:

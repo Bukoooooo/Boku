@@ -5,11 +5,13 @@
   "description": "Structured register of source-declared data licences, attribution conditions and upstream dependency licence evidence. Validation does not constitute legal clearance.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["datasets"],
+  "required": ["schema_version", "purpose", "datasets"],
   "properties": {
+    "schema_version": {"const": 1},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 2048},
     "datasets": {
       "type": "object",
-      "minProperties": 1,
+      "minProperties": 0,
       "additionalProperties": {
         "type": "object",
         "required": ["conditions", "integration_status"],

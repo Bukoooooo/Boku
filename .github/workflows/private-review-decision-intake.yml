@@ -1,0 +1,119 @@
+name: Validate private human review decisions
+
+on:
+  workflow_dispatch:
+    inputs:
+      decision_branch:
+        description: "Private Hugging Face branch containing the submitted decision ledger"
+        required: true
+        type: string
+      decision_file:
+        description: "Path beneath review-decisions/ ending in .jsonl"
+        required: true
+        type: string
+      source_queue_branch:
+        description: "Private Hugging Face branch containing the exact source review queue"
+        required: true
+        type: string
+      source_queue_file:
+        description: "Path beneath review-queues/ containing the original queue JSON or JSONL"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate-private-decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "jsonschema>=4.23"
+      - name: Download pinned private decision ledger and source queue
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DECISION_BRANCH: ${{ inputs.decision_branch }}
+          DECISION_FILE: ${{ inputs.decision_file }}
+          QUEUE_BRANCH: ${{ inputs.source_queue_branch }}
+          QUEUE_FILE: ${{ inputs.source_queue_file }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+
+          token = os.environ["HF_TOKEN"]
+          if not token:
+              raise SystemExit("HF_TOKEN is unavailable.")
+          branch_pattern = re.compile(r"^research/[a-z0-9][a-z0-9-]{0,80}$")
+          for name in ("DECISION_BRANCH", "QUEUE_BRANCH"):
+              if not branch_pattern.fullmatch(os.environ[name]):
+                  raise SystemExit("Invalid private review branch input.")
+          path_rules = (
+              ("DECISION_FILE", "review-decisions/", ".jsonl"),
+              ("QUEUE_FILE", "review-queues/", None),
+          )
+          for name, prefix, suffix in path_rules:
+              value = os.environ[name]
+              parts = Path(value).parts
+              if (not value.startswith(prefix) or value.startswith("/")
+                      or ".." in parts or "\\" in value
+                      or (suffix is not None and not value.endswith(suffix))):
+                  raise SystemExit("Invalid private review file path input.")
+
+          repo_id = "Gwizdo/Boku-Datasets"
+          api = HfApi(token=token)
+          root = Path(os.environ["RUNNER_TEMP"]) / "private-decision-intake"
+          root.mkdir(parents=True, exist_ok=False)
+          for label, branch_name, file_name in (
+              ("decisions", "DECISION_BRANCH", "DECISION_FILE"),
+              ("source-queue", "QUEUE_BRANCH", "QUEUE_FILE"),
+          ):
+              branch = os.environ[branch_name]
+              filename = os.environ[file_name]
+              revision = api.dataset_info(repo_id, revision=branch).sha
+              local = hf_hub_download(
+                  repo_id=repo_id,
+                  repo_type="dataset",
+                  filename=filename,
+                  revision=revision,
+                  token=token,
+                  force_download=True,
+              )
+              shutil.copyfile(local, root / (label + (".jsonl" if label == "decisions" else Path(filename).suffix)))
+          print("Pinned private review inputs downloaded to runner-local storage.")
+          PY
+      - name: Validate exact source-row decisions and write aggregate summary
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/private-decision-intake"
+          python research/datasets/validate_private_review_decisions.py \
+            "$ROOT/decisions.jsonl" \
+            --source-queue "$ROOT/source-queue${{ inputs.source_queue_file }}" \
+            --manifest data/research/dataset_source_manifest_2026-12-12.json \
+            --summary "$ROOT/aggregate-summary.json"
+      - name: Upload aggregate-only validation summary
+        if: always() && hashFiles('${{ runner.temp }}/private-decision-intake/aggregate-summary.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-review-decision-validation-summary
+          path: ${{ runner.temp }}/private-decision-intake/aggregate-summary.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove private decision ledger and source queue
+        if: always()
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          rm -rf "${RUNNER_TEMP}/private-decision-intake"
+          rm -rf "$HOME/.cache/huggingface"

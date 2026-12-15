@@ -216,3 +216,8 @@ The consolidated suite passed **323 tests in 1.362 seconds** at https://github.c
 ## Opt-in private review packet publication path prepared (2026-12-15)
 
 Added manual-only workflow `.github/workflows/private-review-batch-publish.yml` and runbook `docs/PRIVATE_REVIEW_PACKET_PUBLICATION_RUNBOOK_2026-12-15.md`. It re-resolves the private HF queue branch to an exact commit, rebuilds and verifies the locator/hash-only batches, and can optionally upload them to a new private HF branch. The publication input defaults to false; no upload was triggered. If selected, the workflow byte-verifies every uploaded file and removes runner-local staging afterward. The token must have write access to the private dataset repository. The packet excludes the original queue, lineage artifact, lexical forms, definitions and raw payloads. Publication remains a review-packet handoff only, not a human decision or clearance.
+
+
+## Private review publisher safety checks passed (2026-12-15)
+
+The opt-in publication workflow now has static YAML/safety tests in the consolidated suite. CI verifies it is manual-only, requires an explicit boolean opt-in defaulting to false, verifies that remote files are byte-checked after upload, and requires runner-local cleanup with an `always()` condition. The consolidated suite passed **328 tests in 1.550 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49532921782 (commit `5d5e55e5171625aca9f50d969d7315fd2ccc11fc`). No publication run was triggered and no private Hugging Face write occurred. The private packet can be persisted only through a manual workflow run with `publish_private_batches=true` and an HF token with write access.

@@ -84,7 +84,7 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
 
 
     def test_assertion_normalizers_bind_pinned_snapshot_descriptor(self):
-        for path in (DATASET_NORMALIZER, ETYM_NORMALIZER, LINGUABASE_SEMANTICS):
+        for path in (DATASET_NORMALIZER, ETYM_NORMALIZER, *LINGUABASE_NORMALIZERS):
             text = path.read_text(encoding="utf-8")
             self.assertIn("source_snapshot_sha256", text, str(path))
             self.assertIn("load_snapshot_digest_index", text, str(path))

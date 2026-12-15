@@ -7,6 +7,9 @@ on:
     paths:
       - "schemas/dataset-assertion.schema.json"
       - "schemas/human-review-decision.schema.json"
+      - "data/research/lineage_dependency_requirements_2026-12-15.json"
+      - "research/datasets/validate_lineage_requirement_coverage.py"
+      - "research/datasets/build_lineage_dependency_requirements.py"
       - "research/datasets/test_assertion_rights_mappings.py"
       - "research/datasets/test_owner_allowlist.py"
       - "research/datasets/inspect_private_candidate_package.py"

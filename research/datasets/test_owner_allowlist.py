@@ -15,6 +15,17 @@ MAPPING_SCHEMA = json.loads((ROOT / "schemas/assertion-rights-mapping.schema.jso
 ATTESTATION_SCHEMA = json.loads((ROOT / "schemas/lineage-dependency-attestation.schema.json").read_text())
 OWNER_SCHEMA = json.loads((ROOT / "schemas/owner-allowlist-decision.schema.json").read_text())
 HUMAN_SCHEMA = json.loads((ROOT / "schemas/human-review-decision.schema.json").read_text())
+LINEAGE_REQUIREMENTS = {
+    "requirements": [],
+    "sources": [{
+        "dataset_id": "example-source",
+        "requirement_ids": [],
+        "no_dependencies_declared_in_registers": True,
+        "human_no_dependency_confirmation_still_required": True,
+    }],
+    "requirements_are_clearance": False,
+    "production_authorized": False,
+}
 
 
 def owner_decision(row, status="approved_for_candidate_package"):
@@ -51,6 +62,7 @@ def run(row=None, rights=None, mappings=None, attestations=None, owners=None, hu
         attestations if attestations is not None else [attestation(rights["scope"])],
         owners if owners is not None else [owner_decision(row)],
         human_decisions if human_decisions is not None else [linguistic, audience],
+        LINEAGE_REQUIREMENTS,
         ASSERTION_SCHEMA, RIGHTS_SCHEMA, MAPPING_SCHEMA, ATTESTATION_SCHEMA, OWNER_SCHEMA, HUMAN_SCHEMA,
     )
 

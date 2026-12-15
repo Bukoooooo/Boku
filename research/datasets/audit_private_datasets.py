@@ -321,8 +321,10 @@ def doc_audit(path):
         "attribution_mentioned": bool(re.search(r"attribution|citation|cite", text, re.I)),
         "share_alike_mentioned": bool(re.search(r"share.?alike", text, re.I)),
         "commercial_use_mentioned": bool(re.search(r"commercial", text, re.I)),
-        "relevant_documentation_lines": [line.strip()[:300] for line in text.splitlines()
-            if re.search(r"licen[cs]e|copyright|attribution|citation|provenance|source|share.?alike|CC0|MIT|Apache", line, re.I)][:40],
+        "relevant_documentation_line_count": sum(
+            1 for line in text.splitlines()
+            if re.search(r"licen[cs]e|copyright|attribution|citation|provenance|source|share.?alike|CC0|MIT|Apache", line, re.I)
+        ),
     }
 
 def parquet_audit(path):

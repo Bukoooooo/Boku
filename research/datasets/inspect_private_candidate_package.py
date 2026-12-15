@@ -107,7 +107,7 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
             if not isinstance(value, str) or len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
                 errors["human_review_reference_missing_or_invalid"] += 1
         source = assertion["source"]
-        expected_notices.add((source["dataset_id"], source["dataset_version"], source["source_file"]))
+        expected_notices.add((source["dataset_id"], source["dataset_version"], source["source_file"], source["source_snapshot_sha256"]))
         scope = record.get("rights_scope")
         if not isinstance(scope, dict):
             errors["rights_scope_missing"] += 1
@@ -134,7 +134,7 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
         if not isinstance(notice, dict):
             errors["notice_invalid"] += 1
             continue
-        key = (notice.get("dataset_id"), notice.get("dataset_version"), notice.get("source_partition"))
+        key = (notice.get("dataset_id"), notice.get("dataset_version"), notice.get("source_partition"), notice.get("source_snapshot_sha256"))
         if key in notice_keys:
             errors["duplicate_source_notice"] += 1
         notice_keys.add(key)

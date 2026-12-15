@@ -13,6 +13,7 @@ test('Boku branding is consistent across the website, installable app, and READM
 
   assert.ok(html.includes('<title>Boku Dictionary</title>'), 'browser tab uses the approved title');
   assert.ok(html.includes('<h1>Boku Dictionary</h1>'), 'visible site heading uses the approved name');
+  assert.ok(html.includes('<link rel="icon" type="image/png" href="Bokupng.png">'), 'browser favicon uses the Boku logo');
   assert.ok(html.includes('<meta name="apple-mobile-web-app-title" content="Boku">'), 'iOS home-screen label uses Boku');
   assert.equal(manifest.name, 'Boku Dictionary', 'installed app uses the full product name');
   assert.equal(manifest.short_name, 'Boku', 'installed app uses the short product name');

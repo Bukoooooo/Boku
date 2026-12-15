@@ -1996,3 +1996,8 @@ Added a deterministic private candidate package builder and eight synthetic test
 ## Source-partition notice milestone verified (2026-12-15)
 
 Added a deterministic notice assembler and eight synthetic tests. Notices are generated per exact dataset/version/source-file partition, cross-checked against the pinned source manifest and licence register, include attribution, licence conditions and upstream cautions, and omit row locators and source-record hashes. They are labelled as requiring qualified rights review, not as cleared. The private candidate package builder embeds notices for approved assertions, but deliberately leaves notice review, notice completeness and independent privacy inspection incomplete. CI passed: notice tests https://github.com/Bukoooooo/Boku/actions/runs/49513680240 and package integration https://github.com/Bukoooooo/Boku/actions/runs/49513905192. No real package was built.
+
+
+## Public-package privacy scan milestone verified (2026-12-15)
+
+Added a recursive public-package privacy scanner and nine synthetic tests. It rejects forbidden private fields, source-row locators, 64-character digests, private repository references, symlinks and unsupported file types, and returns aggregate-only results. The private candidate package is expected to fail the public scan and remains private. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514200898. Independent package inspection is still required; the scanner cannot guarantee detection of every sensitive-data representation.

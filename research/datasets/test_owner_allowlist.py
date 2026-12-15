@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.resolve_owner_allowlist import assertion_digest, resolve
-from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping
+from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
 from research.datasets.test_rights_dependency_closure import attestation
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +14,7 @@ RIGHTS_SCHEMA = json.loads((ROOT / "schemas/rights-decision.schema.json").read_t
 MAPPING_SCHEMA = json.loads((ROOT / "schemas/assertion-rights-mapping.schema.json").read_text())
 ATTESTATION_SCHEMA = json.loads((ROOT / "schemas/lineage-dependency-attestation.schema.json").read_text())
 OWNER_SCHEMA = json.loads((ROOT / "schemas/owner-allowlist-decision.schema.json").read_text())
+HUMAN_SCHEMA = json.loads((ROOT / "schemas/human-review-decision.schema.json").read_text())
 
 
 def owner_decision(row, status="approved_for_candidate_package"):
@@ -39,15 +40,18 @@ def owner_decision(row, status="approved_for_candidate_package"):
     }
 
 
-def run(row=None, rights=None, mappings=None, attestations=None, owners=None):
+def run(row=None, rights=None, mappings=None, attestations=None, owners=None, human_decisions=None):
     row = row or assertion()
     rights = rights or decision()
+    linguistic = human_decision(row, role="linguistic_reviewer")
+    audience = human_decision(row, role="audience_reviewer")
     return resolve(
         [row], [rights],
-        mappings if mappings is not None else [mapping(row=row, rights=rights)],
+        mappings if mappings is not None else [mapping(row=row, rights=rights, linguistic=linguistic, audience=audience)],
         attestations if attestations is not None else [attestation(rights["scope"])],
         owners if owners is not None else [owner_decision(row)],
-        ASSERTION_SCHEMA, RIGHTS_SCHEMA, MAPPING_SCHEMA, ATTESTATION_SCHEMA, OWNER_SCHEMA,
+        human_decisions if human_decisions is not None else [linguistic, audience],
+        ASSERTION_SCHEMA, RIGHTS_SCHEMA, MAPPING_SCHEMA, ATTESTATION_SCHEMA, OWNER_SCHEMA, HUMAN_SCHEMA,
     )
 
 

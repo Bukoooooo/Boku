@@ -13,7 +13,7 @@ See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.m
 The earlier **82% overall estimate is historical and has not been recalculated** after the additional engineering controls below. Do not interpret it as a current measured percentage.
 
 - Research and source audit gates: **10/10 passed (100%)**.
-- New automated release-control components: **9/11 implemented and CI-tested (82%)**.
+- New automated release-control components: **10/11 implemented and CI-tested (91%)**.
 - Real source rights/lineage approvals: **0 approved**.
 - Real assertion/owner approvals for a release package: **0 approved**.
 - Production authorization: **not issued**.
@@ -2023,3 +2023,10 @@ Every assertion-to-rights mapping now requires two separate accepted human decis
 
 
 The private human-review ledger validator now treats reviewer role as part of decision identity. It therefore permits separate linguistic and audience decisions for the same source row, while duplicate decisions by the same role remain rejected. The existing human-review validator suite and the expanded assertion mapping suite both passed CI.
+
+
+## Manifest-derived lineage requirement gate completed (2026-12-15)
+
+The dependency-completeness engineering gate is now implemented. The generated inventory contains **28 requirements across eight source datasets**, derived from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped disposition for every generated requirement; missing or unresolved requirements block owner allowlisting and private package construction. The inventory freshness check and synthetic coverage tests passed in CI. This raises the automated release-control count to **10/11**. The remaining engineering component is a separate sanitized public export builder. Human lineage decisions remain unentered: the 28 requirements are an inventory, not clearances.
+
+Current synthetic coverage: **98 tests across 10 dedicated CI workflows**. No real rights, linguistic, audience or owner decisions have been entered, no real candidate package has been built, and production remains unauthorized.

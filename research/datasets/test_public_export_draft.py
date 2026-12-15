@@ -40,13 +40,14 @@ class PublicExportDraftTests(unittest.TestCase):
             build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             text = (Path(public_tmp) / "public-draft.json").read_text(encoding="utf-8")
             for forbidden in (
-                "source_record_locator", "source_record_hash", "source_snapshot_sha256", "transformation_id", "assertion_id",
+                "source_record_locator", "source_record_hash", "source_snapshot_sha256", "dataset_version", "transformation_id", "assertion_id",
                 "assertion_content_sha256", "owner_approval_id", "rights_decision_id",
                 "linguistic_decision_sha256", "audience_decision_sha256", "reviewer_ref",
             ):
                 self.assertNotIn(forbidden, text)
             self.assertNotIn("row:1", text)
             self.assertNotIn("a" * 64, text)
+            self.assertNotIn("a" * 40, text)
 
     def test_notice_attribution_conditions_and_references_are_preserved(self):
         private_tmp, package = candidate()
@@ -61,6 +62,11 @@ class PublicExportDraftTests(unittest.TestCase):
             self.assertEqual(public_notice["attribution"], notice["attribution"])
             self.assertEqual(public_notice["licence_conditions"], notice["licence_conditions"])
             self.assertEqual(public_notice["source_references"], notice["source_references"])
+            self.assertEqual(public_notice["source_release"], "synthetic-release-1.0")
+            self.assertEqual(public_notice["source_revision"], "b" * 40)
+            self.assertNotIn("dataset_version", public_notice)
+            self.assertFalse(public_notice["private_dataset_snapshot_version_exported"])
+            self.assertFalse(public_notice["private_source_snapshot_digest_exported"])
 
     def test_tampered_private_candidate_is_rejected(self):
         private_tmp, package = candidate()

@@ -66,8 +66,10 @@ def build_dataset_version_index(manifest):
         dataset_id = source["id"]
         if dataset_id == "etymology_db":
             version = source.get("upstream_commit")
+            if version is None:
+                raise ValueError("Etymology-DB dataset version is missing")
             if not isinstance(version, str) or not re.fullmatch(r"[0-9a-f]{40}", version):
-                raise ValueError("Etymology-DB upstream commit must be a lowercase 40-character Git SHA")
+                raise ValueError("Etymology-DB upstream commit is malformed; expected a lowercase 40-character Git SHA")
         elif dataset_id == "open_english_wordnet":
             version = source.get("version")
         else:

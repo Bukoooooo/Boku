@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare private OEWN snapshot against the official 2026 core JSON release."""
 from __future__ import annotations
-import hashlib, json, os, tempfile, zipfile
+import hashlib, json, os, tempfile, zipfile, io
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -169,7 +169,35 @@ def main():
     }
     out=Path("oewn-release-comparison");out.mkdir(exist_ok=True)
     (out/"release-comparison.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    (out/"boku-2026-impact-review-queue.json").write_text(json.dumps(boku_review_queue,indent=2)+"\n",encoding="utf-8")
+    # Locator hashes are linkage identifiers, not anonymization. Keep the Boku review queue private.
+    private_branch = "research-oewn-release-review-2026-12-15"
+    workflow_sha = os.environ.get("GITHUB_SHA", "manual")
+    private_path = f"review-queues/oewn-release-impact-{workflow_sha}.json"
+    private_payload = (json.dumps(boku_review_queue, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    private_digest = hashlib.sha256(private_payload).hexdigest()
+    api = HfApi(token=TOKEN)
+    api.create_branch(repo_id=HF_REPO, repo_type="dataset", branch=private_branch,
+                      revision=HF_REVISION, exist_ok=True)
+    if api.file_exists(repo_id=HF_REPO, repo_type="dataset", filename=private_path, revision=private_branch):
+        existing = hf_hub_download(repo_id=HF_REPO, repo_type="dataset", filename=private_path,
+                                   revision=private_branch, token=TOKEN, force_download=True)
+        if Path(existing).read_bytes() != private_payload:
+            raise RuntimeError("A different private OEWN impact queue already exists at this versioned path.")
+        private_status = "already_published_identical"
+    else:
+        api.upload_file(path_or_fileobj=io.BytesIO(private_payload), path_in_repo=private_path,
+                        repo_id=HF_REPO, repo_type="dataset", revision=private_branch,
+                        commit_message="Publish private OEWN release impact review queue", token=TOKEN)
+        private_status = "published"
+    published = hf_hub_download(repo_id=HF_REPO, repo_type="dataset", filename=private_path,
+                                revision=private_branch, token=TOKEN, force_download=True)
+    published_queue = json.loads(Path(published).read_text(encoding="utf-8"))
+    if published_queue.get("summary") != boku_review_queue.get("summary"):
+        raise RuntimeError("Private OEWN impact queue failed post-upload summary verification.")
+    print(json.dumps({"private_review_queue_path": private_path,
+                      "private_review_queue_status": private_status,
+                      "private_review_queue_sha256": private_digest,
+                      "private_review_queue_summary": published_queue["summary"]}, indent=2))
     lines=["# Open English WordNet release comparison","",
       f"- Official release: {UPSTREAM_TAG} ({UPSTREAM_COMMIT})",
       f"- Private snapshot revision: {HF_REVISION}",

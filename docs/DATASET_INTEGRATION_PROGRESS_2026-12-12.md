@@ -1481,3 +1481,17 @@ Downloaded artifact [16832042929](https://github.com/Bukoooooo/Boku/actions/runs
 The version is now part of dataset-level and source-file-level duplicate grouping, so repeated payloads across distinct dataset releases are not conflated. The earlier pre-version-boundary report's 1,482 excess / 1,413 affected-edge figures are superseded for multiplicity interpretation. The excess total happens to remain unchanged in this pinned snapshot; group count and affected-edge count are distinct measures. The audit still reports zero repeated source-record assertions. No records were removed or merged.
 
 The public artifact was checked for privacy: exactly three aggregate reports; no lexical forms, raw source payloads, hash arrays or private row-level records. Hashes are explicitly not anonymization. Graph totals remain 4,628,037 unique edges (3,973,513 candidate; 654,524 review; zero accepted/rejected). No candidate was approved or imported, no licence status changed, and no production files, website, or `main` branch were modified. Overall research completion remains 82%; human linguistic review, rights clearance, audience/content review and product-owner decisions remain open.
+
+
+## Public artifact privacy audit: Linguabase clue-bundle preview (2026-12-15)
+
+A workflow-level review found that `.github/workflows/linguabase-clue-bundle-preview.yml` uploaded both the aggregate preview and `clue-bundle-review-queue.json`. The row-level queue did not contain plaintext lexical forms, but it did contain source-file names, row locators, and SHA-256 source-record fingerprints. Those fingerprints are not anonymization and create avoidable linkability in a public workflow artifact.
+
+Corrected on the research branch in commit `9bcc17b717d826a78a0ef6edc4a242a5fb8e987b`:
+- The workflow now deletes the local JSONL payload and row-level review queue before artifact upload.
+- The uploaded artifact is restricted to `clue-bundle-preview.json`, the aggregate-only report.
+- The workflow explicitly verifies both local files are absent before upload.
+- The local queue remains available only during the runner job for internal processing; it is not included in the uploaded artifact.
+- The workflow run is pending verification at the time of this documentation update.
+
+This is a targeted safeguard, not a claim that every historical or current research artifact has been exhaustively privacy-audited. No production data, `main`, or live website was changed.

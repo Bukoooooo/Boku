@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Build a deterministic private-only candidate package after all approval gates pass."""
+from __future__ import annotations
+import argparse
+import json
+import os
+import tempfile
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+try:
+    from research.datasets.resolve_owner_allowlist import (
+        assertion_digest, read_jsonl, resolve,
+    )
+except ModuleNotFoundError:
+    from resolve_owner_allowlist import assertion_digest, read_jsonl, resolve
+
+
+def load_schema(path):
+    schema = json.loads(Path(path).read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    return schema
+
+
+def build_package(assertions, rights_decisions, mappings, attestations, owner_decisions,
+                  schemas, private_root, output_name):
+    root = Path(private_root).expanduser().resolve()
+    repository_root = Path(__file__).resolve().parents[2]
+    if root == repository_root or repository_root in root.parents:
+        raise ValueError("private package root must be outside the repository")
+    root.mkdir(parents=True, exist_ok=True)
+
+    output = (root / output_name).resolve()
+    if not output.is_relative_to(root) or output == root:
+        raise ValueError("output must remain inside the private package root")
+    if output.exists() or output.is_symlink():
+        raise ValueError("candidate package output must be a new file")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if not output.parent.resolve().is_relative_to(root):
+        raise ValueError("output parent escaped the private package root")
+
+    assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema = schemas
+    summary = resolve(
+        assertions, rights_decisions, mappings, attestations, owner_decisions,
+        assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema,
+    )
+    if summary["global_gate_error_count"] or not summary["eligible_owner_approvals"]:
+        raise ValueError("approval gates failed or no owner-approved assertions are available")
+
+    assertion_index = {row["assertion_id"]: row for row in assertions if isinstance(row, dict)}
+    mapping_index = {row["assertion_id"]: row for row in mappings if isinstance(row, dict)}
+    approved = [row for row in owner_decisions
+                if isinstance(row, dict) and row.get("status") == "approved_for_candidate_package"]
+    package_scopes = {
+        json.dumps(row["package_scope"], sort_keys=True, separators=(",", ":"))
+        for row in approved
+    }
+    if len(package_scopes) != 1:
+        raise ValueError("all owner approvals must target exactly one candidate package scope")
+    package_scope = approved[0]["package_scope"]
+    records = []
+    for owner in approved:
+        assertion = assertion_index[owner["assertion_id"]]
+        mapping = mapping_index[owner["assertion_id"]]
+        if assertion_digest(assertion) != owner["assertion_content_sha256"]:
+            raise ValueError("owner decision no longer matches assertion content")
+        records.append({
+            "assertion": assertion,
+            "assertion_content_sha256": owner["assertion_content_sha256"],
+            "owner_approval_id": owner["approval_id"],
+            "rights_decision_id": mapping["rights_decision_id"],
+            "rights_scope": mapping["scope"],
+        })
+    records.sort(key=lambda row: row["assertion"]["assertion_id"])
+    package = {
+        "package_schema_version": "1.0.0",
+        "package_type": "private_research_candidate",
+        "package_id": package_scope["package_id"],
+        "package_version": package_scope["package_version"],
+        "package_scope": package_scope,
+        "candidate_only": True,
+        "source_notices_complete": False,
+        "independent_privacy_inspection_complete": False,
+        "production_authorized": False,
+        "assertion_count": len(records),
+        "records": records,
+    }
+    payload = json.dumps(package, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=output.parent,
+            prefix=f".{output.name}.", suffix=".tmp", delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(temporary, output)
+    except FileExistsError:
+        raise ValueError("candidate package appeared during build; refusing to overwrite")
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return {"output": str(output), "assertion_count": len(records),
+            "candidate_only": True, "production_authorized": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--assertions", type=Path, required=True)
+    parser.add_argument("--rights-decisions", type=Path, required=True)
+    parser.add_argument("--mappings", type=Path, required=True)
+    parser.add_argument("--attestations", type=Path, required=True)
+    parser.add_argument("--owner-decisions", type=Path, required=True)
+    parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PRIVATE_PACKAGE_ROOT")
+    args = parser.parse_args()
+    private_root = os.environ.get("BOKU_PRIVATE_PACKAGE_ROOT")
+    if not private_root:
+        parser.error("BOKU_PRIVATE_PACKAGE_ROOT must point outside the repository to private storage")
+    try:
+        schemas = [
+            load_schema("schemas/dataset-assertion.schema.json"),
+            load_schema("schemas/rights-decision.schema.json"),
+            load_schema("schemas/assertion-rights-mapping.schema.json"),
+            load_schema("schemas/lineage-dependency-attestation.schema.json"),
+            load_schema("schemas/owner-allowlist-decision.schema.json"),
+        ]
+        inputs = [args.assertions, args.rights_decisions, args.mappings,
+                  args.attestations, args.owner_decisions]
+        rows, parse_errors = [], 0
+        for path in inputs:
+            records, count = read_jsonl(path)
+            rows.append(records)
+            parse_errors += count
+        if parse_errors:
+            parser.error("input contains invalid JSONL records")
+        result = build_package(*rows, schemas, private_root, args.output_name)
+        print(json.dumps({"package_built": True, **result,
+                          "raw_package_contents_exported": False}, indent=2))
+        return 0
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(f"candidate package not built: {type(exc).__name__}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -4,13 +4,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
 from research.datasets.prepare_private_review_batches import (
     prepare_batches, load_items, write_batches_atomically
 )
 
 
 SNAPSHOT_DIGEST = load_snapshot_digest_index()["linguabase"]
+DATASET_VERSION = build_dataset_version_index(json.loads(Path("data/research/dataset_source_manifest_2026-12-12.json").read_text()))["linguabase"]
 
 
 def queue_item(index, reason="duplicate_key", tier=None):
@@ -100,6 +101,11 @@ class PrivateReviewBatchTests(unittest.TestCase):
             prepare_batches([bad], 25)
 
 
+
+    def test_dataset_version_must_match_pinned_manifest_when_index_supplied(self):
+        with self.assertRaisesRegex(ValueError, "dataset_version does not match"):
+            prepare_batches([queue_item(1)], 25, snapshot_digest_index={"linguabase": SNAPSHOT_DIGEST},
+                            dataset_version_index={"linguabase": "other-version"})
 
     def test_snapshot_hash_must_match_pinned_manifest_when_index_supplied(self):
         with self.assertRaisesRegex(ValueError, "does not match the pinned source manifest"):

@@ -6000,7 +6000,7 @@ if ('serviceWorker' in navigator) {
   const output=document.getElementById(id+'Value');if(output)output.textContent=n+units[id];
   try{localStorage.setItem('boku-temporary-layout-'+id,String(n))}catch(e){}
  }
- if(!window.matchMedia('(min-width: 601px)').matches)return;
+ if(typeof window.matchMedia!=='function'||!window.matchMedia('(min-width: 601px)').matches)return;
  ids.forEach(id=>{
   const input=document.getElementById(id);if(!input)return;
   let value=defaults[id];try{const saved=localStorage.getItem('boku-temporary-layout-'+id);if(saved!==null&&Number.isFinite(Number(saved)))value=Number(saved)}catch(e){}

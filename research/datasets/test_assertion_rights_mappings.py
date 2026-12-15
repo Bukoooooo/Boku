@@ -18,7 +18,7 @@ SCOPE = {
     "dataset_id": "example-source",
     "dataset_version": "test-revision",
     "source_snapshot_sha256": "c" * 64,
-    "source_partition": "synthetic-partition",
+    "source_partition": "fixture.tsv",
     "transformation_id": "synthetic-normalizer-v1",
     "output_channel": "web_application",
     "distribution_model": "noncommercial",

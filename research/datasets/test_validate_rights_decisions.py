@@ -1,3 +1,4 @@
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 """Synthetic tests using the repository's actual rights-decision schema."""
 import json
 import unittest
@@ -12,7 +13,7 @@ SCOPE = {
     "dataset_version": "v1",
     "source_snapshot_sha256": "a" * 64,
     "source_partition": "synthetic-partition",
-    "transformation_id": "synthetic-transform-v1",
+    "transformation_id": TRANSFORMATION_ID,
     "output_channel": "web_application",
     "distribution_model": "noncommercial",
     "commercial_use": "no",

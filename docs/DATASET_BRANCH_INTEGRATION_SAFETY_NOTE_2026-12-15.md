@@ -61,3 +61,8 @@ No merge, rebase, reset, force-push, production import or deployment was attempt
 ## Branch comparison after private decision intake work (2026-12-15)
 
 The latest comparison reports **3,466 commits ahead and 64 behind** `main`, status `diverged`. The API still returns only 300 file entries (299 additions and one modification), so the complete change inventory remains unknown. The consolidated control suite now passes **357 tests across 27 modules** at [run 49559999998](https://github.com/Bukoooooo/Boku/actions/runs/49559999998). A new manual-only private decision intake workflow is available but has not been run. No merge, rebase, reset, force-push, production import or deployment was performed. The research branch remains unsuitable for direct integration.
+
+
+## Latest status after intake workflow hardening (2026-12-15)
+
+The compare endpoint reports **3,471 commits ahead and 64 behind** `main`, still `diverged`; the response remains capped at 300 changed-file entries. The consolidated suite passed **358 tests across 27 modules** at [run 49560341666](https://github.com/Bukoooooo/Boku/actions/runs/49560341666). No integration, history rewrite, production import or deployment was attempted. The branch remains research-only and must not be merged wholesale.

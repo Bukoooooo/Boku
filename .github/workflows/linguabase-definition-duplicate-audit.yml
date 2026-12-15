@@ -38,6 +38,5 @@ jobs:
           path: |
             linguabase-definition-duplicate-audit/definition-duplicate-audit.json
             linguabase-definition-duplicate-audit/definition-duplicate-audit.md
-            linguabase-definition-duplicate-audit/definition-duplicate-review-queue.json
           if-no-files-found: error
           retention-days: 7

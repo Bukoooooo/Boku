@@ -7,6 +7,11 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+try:
+    from research.datasets.build_lineage_dependency_requirements import build_requirements
+except ModuleNotFoundError:
+    from build_lineage_dependency_requirements import build_requirements
+
 LICENSE_REGISTER_KEYS = {
     "catvar": "CatVar",
     "fixie": "English-Morpheme-Segmentation",
@@ -34,7 +39,11 @@ def source_references(source):
     return references
 
 
-def build_notices(assertions, manifest, license_register, requirements_manifest=None):
+def build_notices(assertions, manifest, license_register, requirements_manifest):
+    expected_inventory = build_requirements(manifest, license_register)
+    canonical = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if canonical(requirements_manifest) != canonical(expected_inventory):
+        raise ValueError("lineage requirement and review-condition inventory does not match the pinned source registers")
     source_index = {source["id"]: source for source in manifest.get("sources", [])}
     register = license_register.get("datasets", {})
     review_condition_index = {

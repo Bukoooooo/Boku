@@ -7,6 +7,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
+try:
+    from research.datasets.validate_lineage_requirement_coverage import validate_coverage
+except ModuleNotFoundError:
+    from validate_lineage_requirement_coverage import validate_coverage
+
 SCOPE_FIELDS = (
     "dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition",
     "transformation_id", "output_channel", "distribution_model", "commercial_use",
@@ -174,10 +179,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rights-decisions", type=Path, required=True)
     parser.add_argument("--attestations", type=Path, required=True)
+    parser.add_argument("--requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
     parser.add_argument("--attestation-schema", type=Path, default=Path("schemas/lineage-dependency-attestation.schema.json"))
     args = parser.parse_args()
     try:
+        requirements_manifest = json.loads(args.requirements.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         rights_schema = json.loads(args.rights_schema.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         attestation_schema = json.loads(args.attestation_schema.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         Draft202012Validator.check_schema(rights_schema)
@@ -185,6 +192,14 @@ def main():
         decisions, decision_parse_errors = read_jsonl(args.rights_decisions)
         attestations, attestation_parse_errors = read_jsonl(args.attestations)
         summary = validate(decisions, attestations, rights_schema, attestation_schema)
+        requirement_summary = validate_coverage(
+            decisions, attestations, requirements_manifest, rights_schema, attestation_schema
+        )
+        summary["requirement_coverage_error_count"] = requirement_summary["error_count"]
+        summary["cleared_scopes_with_complete_requirement_coverage"] = requirement_summary["cleared_scopes_with_complete_dependency_coverage"]
+        summary["error_count"] += requirement_summary["error_count"]
+        for category, count in requirement_summary["error_categories"].items():
+            summary["error_categories"]["requirement_" + category] = count
         parse_errors = decision_parse_errors + attestation_parse_errors
         summary["invalid_json_lines"] = parse_errors
         summary["error_count"] += parse_errors

@@ -6,6 +6,16 @@ GRAPH_ASSERTION_KINDS = {
     "derivation", "inflection", "family_candidate", "semantic_relation",
 }
 
+CATVAR_FAMILY_CANDIDATE_FILES = frozenset({
+    "CatVar/catvar-master/catvar21.signed",
+})
+CATVAR_PREPOSITION_SUPPLEMENT_FILE = "CatVar/catvar-master/catvar2.prep.signed"
+
+
+def catvar_family_candidate_allowed(source_file):
+    """Only the main CatVar clusters may enter family-candidate accounting."""
+    return isinstance(source_file, str) and source_file in CATVAR_FAMILY_CANDIDATE_FILES
+
 ALLOWED_DATASET_ASSERTIONS = {
     "morphynet": frozenset({"derivation"}),
     "unimorph": frozenset({"derivation", "inflection"}),

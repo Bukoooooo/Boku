@@ -40,6 +40,36 @@ class CandidateFormMetricsTests(unittest.TestCase):
             "object": {"normalized_form": "unhappy"},
         }))
 
+    def test_integrated_reconciliation_uploads_only_aggregate_previews(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/relation-pair-artifact-reconciliation.yml').read_text(encoding='utf-8')
+        upload_section = workflow.split('name: Upload aggregate-only reconciliation result', 1)[1]
+        for safe_path in (
+            'dataset-audit/normalization-preview.json',
+            'dataset-audit/normalization-preview.md',
+            'etymology-db-normalization/normalization-preview.json',
+            'linguabase-semantic-normalization-preview/semantic-preview.json',
+            'candidate-graph-aggregate.json',
+            'relation-pair-reconciliation.json',
+        ):
+            self.assertIn(safe_path, upload_section)
+        for private_path in (
+            'normalization-review-queue.json',
+            'candidate-form-hashes.json',
+            'relation-pair-hashes.json',
+            'normalized-assertions.jsonl',
+            'semantic-review-queue.json',
+        ):
+            self.assertNotIn(private_path, upload_section)
+        cleanup = workflow.split('name: Remove private review queues, fingerprints and row-level staging', 1)[1].split('name: Upload aggregate-only reconciliation result', 1)[0]
+        for private_path in (
+            'normalization-review-queue.json',
+            'candidate-form-hashes.json',
+            'relation-pair-hashes.json',
+            'semantic-review-queue.json',
+            'private-repeated-payload-row-audit',
+        ):
+            self.assertIn(private_path, cleanup)
     def test_normalization_preview_reports_pos_counts_without_uploading_hash_files(self):
         root = Path(__file__).resolve().parents[2]
         normalizer = (root / 'research/datasets/normalize_dataset_assertions.py').read_text(encoding='utf-8')

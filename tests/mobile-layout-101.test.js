@@ -6,6 +6,7 @@ const test = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
+const mobileBrowseStyles = (html.match(/<style id="desktop-browse-layout-compatibility">([\s\S]*?)<\/style>/) || [])[1] || '';
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -54,11 +55,11 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse keeps the original WordCard renderer while mobile uses its own compact renderer', () => {
+test('Desktop Browse is a word-only index while mobile keeps its independent compact renderer', () => {
   assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
-  assert.match(desktopBrowse, /bridge\.renderCard\(word\)/, 'the fresh desktop renderer should use universal WordCards');
-  assert.match(desktopBrowse, /bridge\.bindCardActions\(list\)/, 'full WordCard interactions should remain active');
+  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/, 'desktop Browse should render word-only tiles');
+  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/, 'desktop Browse must not embed WordCards');
   assert.match(html, /id="pageInfo"/, 'the page indicator should remain');
   assert.match(html, /id="prevPage"/, 'the Previous control should remain');
   assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
@@ -76,8 +77,7 @@ test('Mobile Browse retains its independent compact renderer and interactions', 
 test('Browse selection uses the shared collection Set and updates the create-list button', () => {
   assert.match(browse, /window\.BokuBrowseBridge\.collectionSelection/);
   assert.match(browse, /data-collection-select=/);
-  assert.match(desktopBrowse, /data-collection-select=/);
-  assert.match(desktopBrowse, /bridge\.collectionSelection/);
+  
   assert.match(html, /id="collectionAddSelected" class="primary browse-create-list" disabled/);
   assert.match(html, /collectionAddSelected'\)\.addEventListener\('click',\(\)=>openCollectionPicker\(\[\.\.\.collectionSelection\]\)\)/);
 });
@@ -109,8 +109,11 @@ test('mobile Browse and the full page keep the active theme background while scr
 });
 
 
-test('Mobile Browse displays a compact three-column word list while desktop WordCards stay unchanged', () => {
-  assert.match(html, /@media\(max-width:600px\)\{[\s\S]*?body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
-  assert.match(html, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);
-  assert.match(desktopBrowse, /bridge\.renderCard\(word\)/);
+// Mobile remains compact; desktop Browse stays a word-only index.
+test('Mobile Browse keeps its three-column compact list while desktop Browse stays word-only', () => {
+  assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
+  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
+  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/);
+  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
 });

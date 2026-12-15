@@ -31,3 +31,14 @@ The full private-source reconciliation completed successfully in run `4965077875
 The automated research and synthetic release-control engineering are complete. Remaining work requires new source evidence, qualified rights review, linguistic/editorial and audience decisions, product-owner approvals, independent privacy review of an actual draft, and explicit production authorization. No source or record is cleared by this addendum.
 
 No raw private dataset payloads were added to the public repository. No merge, production import, deployment, or change to `main` or the live website was performed.
+
+
+## MorphoSeg upstream discussion check (2026-12-16)
+
+A fresh check of the Hugging Face Community tabs for both `browndw/morphoseg-en` and `browndw/morphoseg-en-source-assets` found only the automated Parquet-conversion discussion on each dataset. No public maintainer discussion or reply was visible that identifies the generator or upstream rights basis for `morph_candidates.json`.
+
+This is a negative search result, not proof that no private correspondence exists. It does not change the prior disposition: the source-assets repository's MIT metadata is not sufficient evidence of the raw candidate asset's origin or rights. Keep LIC-09 open and do not import the candidate asset as a cleared source.
+
+Public discussion pages checked:
+- https://huggingface.co/datasets/browndw/morphoseg-en/discussions
+- https://huggingface.co/datasets/browndw/morphoseg-en-source-assets/discussions

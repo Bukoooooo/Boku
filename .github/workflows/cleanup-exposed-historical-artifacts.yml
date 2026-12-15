@@ -1,0 +1,45 @@
+name: Remove exposed historical research artifacts
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - ".github/workflows/cleanup-exposed-historical-artifacts.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  delete-reviewed-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete only the three reviewed historical artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="${GITHUB_REPOSITORY}"
+          while IFS=' ' read -r artifact_id expected_name; do
+            [ -n "$artifact_id" ] || continue
+            metadata="$(gh api "repos/$repo/actions/artifacts/$artifact_id")"
+            actual_name="$(jq -r '.name' <<< "$metadata")"
+            if [ "$actual_name" != "$expected_name" ]; then
+              echo "Refusing to delete artifact $artifact_id: expected $expected_name, found $actual_name" >&2
+              exit 1
+            fi
+            echo "Deleting reviewed artifact $artifact_id ($actual_name)"
+            gh api --method DELETE "repos/$repo/actions/artifacts/$artifact_id"
+            if gh api "repos/$repo/actions/artifacts/$artifact_id" >/dev/null 2>&1; then
+              echo "Artifact $artifact_id still exists after deletion" >&2
+              exit 1
+            fi
+            echo "Verified artifact $artifact_id is no longer accessible"
+          done <<'ARTIFACTS'
+          16739560191 boku-morphynet-family-review-queue
+          16747055641 boku-morphoseg-fixie-role-audit
+          16734120504 boku-derivation-relation-audit
+          ARTIFACTS

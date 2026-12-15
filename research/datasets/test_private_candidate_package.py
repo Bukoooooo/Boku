@@ -124,7 +124,6 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             ling2 = human_decision(row2, role="linguistic_reviewer")
             aud2 = human_decision(row2, role="audience_reviewer")
             maps.append(mapping(row=row2, rights=rights[0], linguistic=ling2, audience=aud2))
-            human.extend([ling2, aud2])
             second["assertion_content_sha256"] = __import__(
                 "research.datasets.resolve_owner_allowlist", fromlist=["assertion_digest"]
             ).assertion_digest(row2)

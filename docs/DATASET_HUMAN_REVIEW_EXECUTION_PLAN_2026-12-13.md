@@ -123,3 +123,8 @@ This queue is registered as LEX-14 in `DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026
 ## Source snapshot descriptor binding update (2026-12-15)
 
 Every human decision record and private review-batch item must now include `source_snapshot_sha256`. This is the SHA-256 of canonical JSON containing the pinned top-level source snapshot descriptor and the exact dataset entry from the source manifest. It is a manifest-descriptor identity, not a raw file or row hash. The decision validator includes it in exact source-row queue matching and duplicate-decision identity. Rights mappings also require the digest to match the rights decision scope. Review queues/batches prepared before this field was introduced are stale and must be regenerated from the current normalized source outputs before reviewers enter decisions. No decisions should be copied forward from old packets without exact snapshot matching.
+
+
+## Private relation review packet preparation verified (2026-12-15)
+
+The current private relation queue has been preflighted successfully. Aggregate counts: 4,606 pair-review items (2,242 multi-source), 11,378 source-row review records across MorphyNet, UniMorph and Fixie, and 233 batches with a maximum of 50 items. The source queue matched exactly after flattening and batching. No raw lexical fields were exported, no automatic decisions were made, and runner-local temporary files were deleted. This confirms the packet can be prepared for qualified reviewers; it does not count as any reviewer disposition.

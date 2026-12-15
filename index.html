@@ -2553,6 +2553,8 @@ body.layout-hybrid > .layout-side-panel {
 </style>
 
 <style id="desktop-browse-rebuild">
+@media(max-width:600px){#tabCollectionsHeader{display:none!important}}
+
 @media(min-width:601px){
  #wordBrowsePanel .desktop-browse-experience{display:block;margin:18px 0 36px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
  #wordBrowsePanel .desktop-browse-experience[hidden]{display:none!important}
@@ -5791,7 +5793,7 @@ function closeCollectionStudyPage(){
  document.body.style.overflow='';
  activeCollectionId=null;
 }
-function showCollections(){['wordSection','wordToolbar','wordBrowsePanel','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','readingSection'].forEach(id=>$(id)?.classList.add('hidden'));$('collectionsSection').classList.remove('hidden');['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabReading'].forEach(id=>$(id)?.classList.remove('active'));$('tabCollections').classList.add('active');activeCollectionId=null;renderCollections();window.scrollTo({top:0,behavior:'smooth'})}
+function showCollections(){['wordSection','wordToolbar','wordBrowsePanel','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','readingSection'].forEach(id=>$(id)?.classList.add('hidden'));$('collectionsSection').classList.remove('hidden');['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabReading'].forEach(id=>$(id)?.classList.remove('active'));$('tabCollections').classList.add('active');$('tabCollectionsHeader').classList.add('active');activeCollectionId=null;renderCollections();window.scrollTo({top:0,behavior:'smooth'})}
 function updateCollectionSelection(){const count=collectionSelection.size;$('collectionSelectionCount').textContent=count;$('collectionAddSelected').disabled=!count}
 function openCollectionPicker(spellings){
  collectionPickerWords=[...new Set((Array.isArray(spellings)?spellings:[spellings]).map(normalizeWordKey).filter(Boolean))];
@@ -5811,7 +5813,7 @@ function applyCollectionPicker(){
  if(!ids.length){$('collectionModalFeedback').textContent='Choose a collection or create one first.';return}
  persist();closeCollectionPicker();renderCollections();render();
 }
-function showMainTab(which){$('collectionsSection')?.classList.add('hidden');$('tabCollections')?.classList.remove('active');$('tabBrowse').classList.remove('active');$('topicsSection').classList.add('hidden');$('tabTopics').classList.toggle('active',which==='topics');$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>{showMainTab('words');showWordHome()};$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');showWordHome()};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
+function showMainTab(which){$('collectionsSection')?.classList.add('hidden');$('tabCollections')?.classList.remove('active');$('tabCollectionsHeader')?.classList.remove('active');$('tabBrowse').classList.remove('active');$('topicsSection').classList.add('hidden');$('tabTopics').classList.toggle('active',which==='topics');$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>{showMainTab('words');showWordHome()};$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');showWordHome()};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
 
 
 const changeQuestions=[

@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const mobileBrowseCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse.css'), 'utf8');
+const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+
+test('mobile Browse presentation is loaded from its own stylesheet', () => {
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/mobile-browse\.css">/);
+  assert.doesNotMatch(html, /<style id="desktop-browse-layout-compatibility">/);
+});
+
+test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
+  const selectors = [...mobileBrowseCss.matchAll(/([^{}]+)\{/g)]
+    .map(match => match[1].trim())
+    .filter(selector => !selector.startsWith('@media'));
+  assert.ok(selectors.length > 0, 'mobile Browse selectors are present');
+  for (const selector of selectors) {
+    assert.match(selector, /^body\.mobile-layout-101-active\s/, selector);
+    assert.doesNotMatch(selector, /body\.layout-hybrid|\.desktop-browse/, selector);
+  }
+});
+
+test('mobile Browse stylesheet is included in the offline app cache', () => {
+  assert.match(serviceWorker, /spelling-trainer-v137/);
+  assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
+});

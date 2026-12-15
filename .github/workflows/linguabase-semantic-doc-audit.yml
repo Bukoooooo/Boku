@@ -8,6 +8,12 @@ on:
     paths:
       - "research/datasets/inspect_linguabase_semantic_docs.py"
       - ".github/workflows/linguabase-semantic-doc-audit.yml"
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/inspect_linguabase_semantic_docs.py"
+      - ".github/workflows/linguabase-semantic-doc-audit.yml"
 
 permissions:
   contents: read

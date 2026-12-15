@@ -61,8 +61,8 @@
   selectPage.classList.toggle('hidden',visible.length===0);
   bridge.updateSelection();
  }
- search.addEventListener('input',()=>{page=0;render();});
- filter.addEventListener('change',()=>{page=0;render();});
+ search.addEventListener('input',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});
+ filter.addEventListener('change',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});
  alphabet.addEventListener('click',event=>{
   const button=event.target.closest('[data-browse-letter]');
   if(!button||button.disabled)return;

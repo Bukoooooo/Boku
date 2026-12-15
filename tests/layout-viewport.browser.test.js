@@ -77,7 +77,12 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
           mobileActive: document.body.classList.contains('mobile-layout-101-active'),
           desktopActive: document.body.classList.contains('layout-hybrid'),
           mobileWorkspace: rect(document.getElementById('MobileLayOut101')),
-          main: rect(document.querySelector('body > main')),
+          mobileShell: rect(document.getElementById('mobileAppShell')),
+          headerDirect: Boolean(document.querySelector('body > header')),
+          mainDirect: Boolean(document.querySelector('body > main')),
+          collectionDirect: Boolean(document.querySelector('body > #collectionStudyPage')),
+          shellChildren: document.getElementById('mobileAppShell') ? [...document.getElementById('mobileAppShell').children].map(node => node.tagName.toLowerCase() + (node.id ? '#' + node.id : '')) : [],
+          main: rect(document.querySelector('body > main') || document.querySelector('#mobileAppShell > main')),
           overflowingElements: [...document.querySelectorAll('body *')].map(element => {
             const box = element.getBoundingClientRect();
             const style = getComputedStyle(element);
@@ -98,9 +103,18 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
         assert.equal(metrics.desktopActive, false, width + 'px does not activate desktop shell styling');
         assert.ok(metrics.mobileWorkspace.visible, width + 'px MobileLayOut101 is visible');
         assert.ok(metrics.mobileWorkspace.width <= width + 1, width + 'px mobile workspace fits the viewport');
+        assert.ok(metrics.mobileShell.visible, width + 'px has a visible dedicated mobile shell');
+        assert.equal(metrics.headerDirect, false, width + 'px header is not a desktop-level body child');
+        assert.equal(metrics.mainDirect, false, width + 'px main is not a desktop-level body child');
+        assert.equal(metrics.collectionDirect, false, width + 'px collection study view is inside the mobile shell');
+        assert.deepEqual(metrics.shellChildren, ['header', 'main', 'section#collectionStudyPage'], width + 'px mobile shell owns header, main, and collection study view');
       } else {
         assert.equal(metrics.mobileActive, false, width + 'px does not activate the mobile shell');
         assert.equal(metrics.desktopActive, true, width + 'px uses the desktop workspace');
+        assert.equal(metrics.mobileShell.visible, false, width + 'px does not keep a mobile shell wrapper');
+        assert.equal(metrics.headerDirect, true, width + 'px header returns to the desktop body grid');
+        assert.equal(metrics.mainDirect, true, width + 'px main returns to the desktop body grid');
+        assert.equal(metrics.collectionDirect, true, width + 'px collection study view returns to the desktop body grid');
       }
 
       if (width >= 951) {
@@ -148,10 +162,16 @@ test('resizing switches shell ownership without leaving stale layout classes or 
         width: window.innerWidth,
         scrollWidth: document.documentElement.scrollWidth,
         mobile: document.body.classList.contains('mobile-layout-101-active'),
-        desktop: document.body.classList.contains('layout-hybrid')
+        desktop: document.body.classList.contains('layout-hybrid'),
+        mobileShell: Boolean(document.getElementById('mobileAppShell')),
+        headerDirect: Boolean(document.querySelector('body > header')),
+        mainDirect: Boolean(document.querySelector('body > main'))
       }));
       assert.ok(state.scrollWidth <= width + 1, width + 'px after resize has no horizontal overflow: ' + JSON.stringify(state));
       assert.notEqual(state.mobile, state.desktop, width + 'px activates exactly one shell state');
+      assert.equal(state.mobileShell, width <= 600, width + 'px creates the mobile shell only below the mobile breakpoint');
+      assert.equal(state.headerDirect, width > 600, width + 'px places the header in the correct shell');
+      assert.equal(state.mainDirect, width > 600, width + 'px places main in the correct shell');
     }
     await context.close();
   } finally {

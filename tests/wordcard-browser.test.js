@@ -69,11 +69,11 @@ test('favourites toggle in the selected card, persist by word, and filter correc
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok(document.querySelector('#wordList .desktop-browse-word'));
+  assert.ok(document.querySelector('#desktopBrowseGrid .desktop-browse-word-card'));
   document.querySelector('#featuredWordCard [data-fav]').click();
   saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.ok(!saved.favorites.includes(word));
-  assert.match(document.querySelector('#summary').textContent, /No matching words/);
+  assert.match(document.querySelector('#desktopBrowseCount').textContent, /No words match/);
   dom.window.close();
 });
 
@@ -87,7 +87,7 @@ test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok([...document.querySelectorAll('#wordList .desktop-browse-word')].some(node => node.textContent.trim().toLowerCase() === 'just'), 'favourite filter did not show migrated word: ' + document.querySelector('#summary').textContent);
+  assert.ok([...document.querySelectorAll('#desktopBrowseGrid .desktop-browse-word-card')].some(node => node.textContent.trim().toLowerCase().includes('just')), 'favourite filter did not show migrated word: ' + document.querySelector('#desktopBrowseCount').textContent);
   assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('just'));
   dom.window.close();
 });

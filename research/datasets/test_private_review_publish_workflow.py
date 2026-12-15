@@ -42,6 +42,7 @@ class PrivateReviewPublishWorkflowTests(unittest.TestCase):
         self.assertEqual(cleanup["if"], "always()")
         for required in ("relation-audit", "private-review-preflight", "private-review-upload"):
             self.assertIn(required, cleanup["run"])
+        self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup["run"])
 
     def test_only_batches_and_non_payload_metadata_are_staged_for_upload(self):
         assemble = next(

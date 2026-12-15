@@ -51,3 +51,22 @@ The dataset support counts are non-exclusive and are not independent evidence. M
 The repeated payload excess is concentrated in the Etymology-DB and UniMorph inflection source files. The aggregate report cannot establish why those rows share payload hashes. The next safe step is a private, locator-scoped inspection of representative repeated groups against the pinned source rows, checking whether the repeated rows are expected repeated relations, source serialization duplication, or normalization/provenance behavior. Do not remove or merge records based on these counts alone.
 
 No candidate was approved, rejected or imported. No licence status changed. No production files, website, `main` branch or live dictionary data were modified. Overall research completion remains **82%**; the automated reconciliation milestone is complete, while human linguistic review, rights clearance, audience/content review and product-owner decisions remain open.
+
+
+## Version-aware multiplicity reconciliation verified (2026-12-15)
+
+The version-boundary correction completed successfully in workflow [49428517869](https://github.com/Bukoooooo/Boku/actions/runs/49428517869), commit `c973124b83dd011d393045164c2c98f4c9855af3`. All 12 workflow steps passed. The aggregate-only artifact [16832042929](https://github.com/Bukoooooo/Boku/actions/runs/49428517869) was downloaded and inspected. It contains exactly three JSON reports and no normalized JSONL, lexical forms, source payloads, hash arrays or private row-level records.
+
+The corrected multiplicity report groups by dataset ID, dataset version, source file, edge ID and source-record payload hash. This prevents identical payloads from separate dataset releases from being treated as duplicates. The source-file results are:
+
+| Dataset/version and source file | Repeated groups | Groups of 2 | Groups of 3+ | Rows in repeated groups | Duplicate-payload excess |
+|---|---:|---:|---:|---:|---:|
+| Etymology-DB, `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`, `upstream:etymology-db.parquet` | 1,325 | 1,267 | 58 (52 triplicate, 4 quadruple, 2 quintuple) | 2,716 | 1,391 |
+| UniMorph, `7251b0194967b607fb8126efce2d09b7c068e7ca`, `UniMorph/eng-master/eng` | 89 | 87 | 2 (both triplicate) | 180 | 91 |
+| **Total** | **1,414** | **1,354** | **60** | **2,896** | **1,482** |
+
+The multiplicity arithmetic was independently checked: the group distributions sum to 2,896 rows, and the sum of (multiplicity minus one) across groups is exactly 1,482. The dataset/source-file excess totals reconcile with the aggregate graph report. The 1,414 repeated payload groups are not the same metric as the 1,413 affected graph edges reported by the separate edge-level diagnostic.
+
+The earlier 1,482 excess / 1,413 affected-edge totals were pre-version-boundary findings. Their excess total remains numerically unchanged in this pinned snapshot, but the earlier report did not distinguish dataset releases and did not include group multiplicity. Use this new version-aware report for multiplicity analysis. Neither report establishes that rows are erroneous or should be deleted. The graph still reports zero repeated source-record assertions.
+
+The artifact's three-file structure and aggregate-only contents were checked after download. It contains no lexical forms, source payloads, hash arrays, or row-level private records; its safety metadata explicitly says hashes are not anonymization. Graph totals remain 4,628,037 unique edges, 3,973,513 candidate, 654,524 review, and zero accepted/rejected. The relation-pair and endpoint-form comparisons remain manual-review leads only. No candidate was approved or imported, no rights status changed, and no production files, website, or `main` branch were modified.

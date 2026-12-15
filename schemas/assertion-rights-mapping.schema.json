@@ -15,13 +15,14 @@
     "assertion_source_identity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash"],
+      "required": ["dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash", "source_snapshot_sha256"],
       "properties": {
         "dataset_id": {"type": "string", "minLength": 1, "maxLength": 128},
         "dataset_version": {"type": "string", "minLength": 1, "maxLength": 256},
         "source_file": {"type": "string", "minLength": 1, "maxLength": 512},
         "source_record_locator": {"type": "string", "minLength": 1, "maxLength": 1024},
-        "source_record_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "source_record_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "source_snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
       }
     },
     "scope": {

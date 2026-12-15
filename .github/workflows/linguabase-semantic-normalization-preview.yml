@@ -40,7 +40,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/normalize_linguabase_semantics.py
-      - name: Upload aggregate semantic preview and locator-only review queue
+      - name: Upload aggregate semantic preview only
         uses: actions/upload-artifact@v4
         with:
           name: boku-linguabase-semantic-normalization-preview

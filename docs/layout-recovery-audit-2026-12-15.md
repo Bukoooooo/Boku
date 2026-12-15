@@ -178,6 +178,22 @@ A mobile-only stylesheet now constrains the navigation to four equal, shrinkable
 
 Latest complete viewport validation before the stylesheet split: run 49514210316, 70 tests passed, 0 failed. The follow-up CI run is validating the later stylesheet ownership split. This validates the current extraction and the measured navigation correction. It does not yet prove that every possible viewport or interaction is free of layout issues.
 
+
+## Dedicated mobile shell boundary implemented
+
+The mobile layout now has a real top-level DOM container, `#mobileAppShell`. When the viewport is 600px or narrower, the runtime moves the existing header, main feature workspace, and collection study view into this wrapper. When the viewport grows above 600px, those same DOM nodes are restored as direct children of the desktop page so the existing Hybrid desktop grid can own them again.
+
+This deliberately moves existing nodes rather than cloning them. WordCards, form values, feature state, and event listeners remain attached to the same elements. The progress and side panels remain desktop-level elements and are outside the mobile shell.
+
+The browser regression suite now asserts:
+- Mobile shell exists only at widths up to 600px.
+- Header, main, and collection study view are direct children of the mobile shell on mobile.
+- Those elements return to the desktop page on tablet/desktop widths.
+- Resizing repeatedly across 600px does not leave stale shell classes or duplicate containers.
+- Both layouts remain within the viewport and the desktop workspace regions do not overlap.
+
+Latest shell-boundary validation: CI run 49516108509, 72 tests passed, 0 failed.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -187,7 +203,8 @@ Latest complete viewport validation before the stylesheet split: run 49514210316
 - [x] Unsafe whole-site rollback ruled out.
 - [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
 - [x] Add a real-browser viewport/overlap regression suite (CI execution pending).
-- [ ] Define the remaining desktop/mobile shell boundaries in code.
+- [x] Establish an explicit top-level mobile shell and restore the same feature DOM to the desktop shell on wider screens.
+- [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
 - [ ] Continue extracting and scoping the remaining mixed global mobile/desktop rules without changing the established visual design.

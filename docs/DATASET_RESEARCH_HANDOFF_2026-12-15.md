@@ -94,3 +94,8 @@ Implemented a private upstream dependency attestation schema and fail-closed clo
 ## Product-owner allowlist milestone (2026-12-15)
 
 An explicit owner decision schema and fail-closed allowlist resolver are now implemented. Each approval binds an exact assertion revision by canonical content hash to a named candidate package/version and distribution context. Only `project_owner` decisions with exact source, rights and lineage gates can become eligible; any gate error blocks all approvals. Eight synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49512760996 (commit `b5dbb7ff2f6baa2218daae7c851a53ff6c0d3464`). The resolver produces aggregate counts only, not a candidate package or production release. No real owner decisions have been supplied and no assertion is approved.
+
+
+## Private candidate package builder milestone (2026-12-15)
+
+A deterministic private-only package builder is now implemented and CI-verified. It reruns all upstream gates, requires owner-approved assertions for one exact package scope, writes only to a new path under a configured private directory outside the repository, and rejects path traversal/overwrite attempts. Eight synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49513313218 (commit `5fc60b9f87b0922ae37fbf00d83003190d7d9d74`). This is an internal candidate staging package only. Source notices and independent privacy inspection remain incomplete; production authorization is always false. No real data package has been generated.

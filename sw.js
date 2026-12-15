@@ -8,7 +8,6 @@ const APP_FILES = [
   './styles/mobile-navigation.css',
   './styles/mobile-shell.css',
   './styles/responsive-feature-overrides.css',
-  './styles/desktop-browse.css',
   './styles/reading-library.css',
   './styles/collections.css',
   './styles/collection-study.css',

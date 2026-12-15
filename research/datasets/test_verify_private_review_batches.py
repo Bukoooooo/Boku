@@ -10,7 +10,7 @@ from research.datasets.verify_private_review_batches import verify_batch_directo
 def item(i, reason="duplicate"):
     return {"dataset_id":"linguabase","dataset_version":"rev-a","source_file":"a.jsonl",
             "source_record_locator":f"row:{i}","source_record_hash":f"{i:064x}",
-            "reason":reason,"status":"needs_review"}
+            "source_snapshot_sha256":"a"*64,"reason":reason,"status":"needs_review"}
 
 
 class VerifyPrivateBatchesTests(unittest.TestCase):

@@ -47,3 +47,12 @@ The branch remains **diverged** from `main`: **3,327 commits ahead and 64 behind
 ## Comparison refresh after notice and licence-register hardening (2026-12-15)
 
 The branch remains **diverged** from `main`: **3,405 commits ahead and 64 behind**. The compare endpoint still truncates changed-file output at 300 entries. The consolidated dataset-control suite now passes 341 tests, and the source licence register, source notices and public export draft have stricter schemas. This does not make the research branch merge-ready. No merge, rebase, reset, force-push, production import or deployment was attempted.
+
+
+## Latest refreshed comparison and CI status (2026-12-15)
+
+The latest GitHub compare reports the research branch **3,451 commits ahead and 64 behind** `main`, with status `diverged`. It returns exactly **300 changed-file entries**, consisting of 299 additions and one modification; this is the compare endpoint's capped sample, not a complete inventory. The base SHA is `3603799ea09ee2fbfeb7f9893a9637586e3761c4`, and the merge-base SHA is `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The research branch is therefore still not a merge candidate.
+
+The consolidated dataset integration control workflow passed at [run 49539917388](https://github.com/Bukoooooo/Boku/actions/runs/49539917388). Its 26 listed unittest modules contain **351 test methods** by static inspection, and the generated lineage requirement inventory freshness check passed. The latest successful full reconciliation run is [49539827184](https://github.com/Bukoooooo/Boku/actions/runs/49539827184), which completed every step and uploaded aggregate-only artifact [16885575591](https://github.com/Bukoooooo/Boku/actions/runs/49539827184/artifacts/16885575591). A later reconciliation run [49539917228](https://github.com/Bukoooooo/Boku/actions/runs/49539917228) was cancelled during Linguabase semantic normalization; the always-run cleanup step succeeded, and the prior successful run remains intact. The cancellation reason is not established by the available run metadata, so it is not attributed to concurrency or a specific actor.
+
+No merge, rebase, reset, force-push, production import or deployment was attempted. Any future integration still requires a full inventory beyond the 300-entry compare cap, selective dependency-aware porting to a clean branch from current `main`, and separate owner authorization.

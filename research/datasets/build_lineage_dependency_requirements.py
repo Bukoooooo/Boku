@@ -2,7 +2,6 @@
 """Derive a machine-readable upstream dependency requirement inventory from pinned public registers."""
 from __future__ import annotations
 import argparse
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -14,11 +13,7 @@ DEPENDENCY_TERMS = re.compile(
 )
 
 
-def sha256_bytes(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def build_requirements(manifest, license_register, manifest_bytes, license_bytes):
+def build_requirements(manifest, license_register):
     entries = {}
     for source in manifest.get("sources", []):
         dataset_id = source["id"]
@@ -36,7 +31,7 @@ def build_requirements(manifest, license_register, manifest_bytes, license_bytes
             "linguabase": "Linguabase",
             "morphoseg": "MorphoSeg-English",
             "morphynet": "MorphyNet",
-            "open_english_wordnet": "Open-English-WordNet",
+            "open_english_wordnet": "Open English WordNet",
             "unimorph": "UniMorph",
         }.get(dataset_id)
         conditions = license_register.get("datasets", {}).get(register_key, {}).get("conditions", [])
@@ -79,8 +74,8 @@ def build_requirements(manifest, license_register, manifest_bytes, license_bytes
     return {
         "schema_version": "1.0.0",
         "generator_version": "lineage-requirements-v1",
-        "source_manifest_sha256": sha256_bytes(manifest_bytes),
-        "source_license_register_sha256": sha256_bytes(license_bytes),
+        "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
+        "source_license_register_file": "research/datasets/source_license_register.json",
         "requirements": requirements,
         "sources": sources,
         "requirements_are_clearance": False,
@@ -96,11 +91,9 @@ def main():
     parser.add_argument("--check", action="store_true", help="Fail if the committed requirements inventory is stale")
     args = parser.parse_args()
     try:
-        manifest_bytes = args.manifest.read_bytes()
-        license_bytes = args.license_register.read_bytes()
-        manifest = json.loads(manifest_bytes)
-        license_register = json.loads(license_bytes)
-        generated = build_requirements(manifest, license_register, manifest_bytes, license_bytes)
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        generated = build_requirements(manifest, license_register)
         payload = json.dumps(generated, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
         if args.check:
             if not args.output.exists() or args.output.read_text(encoding="utf-8") != payload:

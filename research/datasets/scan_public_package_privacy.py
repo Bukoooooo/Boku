@@ -43,9 +43,13 @@ def scan_tree(root):
         if path.is_symlink():
             findings["symlink_entry"] += 1
             continue
-        if not path.is_file() or path.suffix.casefold() not in TEXT_EXTENSIONS:
+        relative_parts = path.relative_to(root).parts
+        if any(part in {".git", "node_modules", "__pycache__"} for part in relative_parts):
             continue
-        if any(part in {".git", "node_modules", "__pycache__"} for part in path.parts):
+        if not path.is_file():
+            continue
+        if path.suffix.casefold() not in TEXT_EXTENSIONS:
+            findings["unsupported_file_type"] += 1
             continue
         try:
             text = path.read_text(encoding="utf-8")

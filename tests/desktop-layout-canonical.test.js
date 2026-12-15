@@ -35,3 +35,23 @@ test('MobileLayOut101 remains independent of the desktop layout class', () => {
   assert.match(html, /document\.body\.classList\.toggle\('mobile-layout-101-active',isMobile\)/);
   assert.match(html, /if\(!mobileLayoutQuery\.matches\)document\.body\.classList\.add\('layout-hybrid'\)/);
 });
+
+test('desktop workspace structure has one canonical grid definition and responsive override', () => {
+  const canonical = html.match(/<style id="canonical-hybrid-workspace-layout">([\\s\\S]*?)<\\/style>/);
+  assert.ok(canonical, 'the canonical Hybrid Workspace stylesheet exists');
+  assert.equal(
+    [...canonical[1].matchAll(/body\\.layout-hybrid\\s*\\{/g)].length,
+    3,
+    'one base grid and two responsive layout overrides define the workspace'
+  );
+  assert.doesNotMatch(
+    html.replace(canonical[0], ''),
+    /body\\.layout-hybrid\\s*\\{/,
+    'no competing desktop workspace root definitions remain elsewhere'
+  );
+  assert.match(canonical[1], /grid-template-areas:\\s*"header header header" "left main side"/);
+  for (const selector of ['> header', '> .layout-progress-panel', '> main', '> .layout-side-panel']) {
+    assert.ok(canonical[1].includes('body.layout-hybrid ' + selector), selector + ' is assigned to the canonical workspace');
+  }
+  assert.doesNotMatch(html, /html:has\\(body\\.layout-hybrid\\)\\s*\\{\\s*zoom:/, 'workspace layout must not force browser zoom');
+});

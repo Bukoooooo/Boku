@@ -196,18 +196,18 @@ test('theme presentation is extracted without changing its cascade position', ()
 
 
 test('every linked stylesheet exists and is included in the offline cache', () => {
-  const tags = [...html.matchAll(/<link\\b[^>]*>/gi)].map(match => match[0]);
+  const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
   const stylesheets = tags
-    .filter(tag => /\\brel=["']stylesheet["']/i.test(tag))
+    .filter(tag => /\brel=["']stylesheet["']/i.test(tag))
     .map(tag => {
-      const href = tag.match(/\\bhref=["']([^"']+)["']/i);
+      const href = tag.match(/\bhref=["']([^"']+)["']/i);
       return href && href[1];
     })
     .filter(Boolean);
   const appFilesStart = serviceWorker.indexOf('const APP_FILES = [');
   const appFilesEnd = serviceWorker.indexOf('];', appFilesStart);
   assert.ok(stylesheets.length > 0, 'the document declares its stylesheets');
-  assert.equal((html.match(/<style\\b/gi) || []).length, 0, 'the document has no embedded style blocks');
+  assert.equal((html.match(/<style\b/gi) || []).length, 0, 'the document has no embedded style blocks');
   const cached = new Set([...serviceWorker.slice(appFilesStart, appFilesEnd).matchAll(/'([^']+)'/g)].map(match => match[1]));
   const missing = stylesheets.filter(href => {
     const localPath = href.startsWith('./') ? href.slice(2) : href;

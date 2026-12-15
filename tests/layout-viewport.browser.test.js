@@ -281,3 +281,51 @@ test('Browse renders the compact three-column mobile list and separate desktop w
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('desktop Browse filters by letter and search, paginates, and opens full WordCards', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => {
+      const bridge = window.BokuBrowseBridge;
+      return bridge && Array.isArray(bridge.words) && bridge.words.length > 0;
+    }, null, { timeout: 20000 });
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+
+    await page.locator('#browseAlphabet button[data-browse-letter="B"]').click();
+    let words = await page.locator('#wordList .browse-word-open[data-desktop-word]').evaluateAll(nodes => nodes.map(node => node.dataset.desktopWord));
+    assert.ok(words.length > 0, 'letter B has matching dictionary words');
+    assert.ok(words.every(word => word.toLocaleUpperCase('en-US').startsWith('B')), 'letter filter shows only B words');
+
+    await page.locator('#search').fill('beautiful');
+    words = await page.locator('#wordList .browse-word-open[data-desktop-word]').evaluateAll(nodes => nodes.map(node => node.dataset.desktopWord));
+    assert.ok(words.some(word => word.toLocaleLowerCase('en-US') === 'beautiful'), 'search finds Beautiful while the B letter filter is active');
+    assert.ok(words.every(word => word.toLocaleLowerCase('en-US').includes('beautiful')), 'search results match the entered spelling');
+
+    await page.locator('#search').fill('');
+    await page.locator('#browseAlphabet button[data-browse-letter=""]').click();
+    await page.locator('#nextPage').click();
+    await page.waitForFunction(() => document.getElementById('pageInfo')?.textContent.includes('Page 2'));
+    assert.ok((await page.locator('#pageInfo').innerText()).includes('Page 2'), 'desktop Browse advances to the next page');
+
+    const selectedWord = await page.locator('#wordList .browse-word-open[data-desktop-word]').first().getAttribute('data-desktop-word');
+    await page.locator('#wordList .browse-word-open[data-desktop-word]').first().click();
+    await page.waitForFunction(word => {
+      const home = document.getElementById('wordHomeView');
+      const card = document.getElementById('featuredWordCard');
+      return home && !home.classList.contains('hidden') && card && card.textContent.includes(word);
+    }, selectedWord, { timeout: 5000 });
+    assert.deepEqual(pageErrors, [], 'desktop Browse interactions produce no uncaught browser errors');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

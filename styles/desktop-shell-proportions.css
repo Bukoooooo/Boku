@@ -1,0 +1,64 @@
+/* Desktop workspace proportions and WordCard column geometry. */
+/* Extracted from workspace-proportion-test-pass */
+
+
+/* First geometry pass: preserve both side rails as blank sizing surfaces. */
+@media (min-width: 601px) {
+  body[class~="layout-hybrid"] {
+    --workspace-left-width: clamp(240px, 19vw, 360px);
+    --workspace-right-width: clamp(240px, 19vw, 360px);
+    grid-template-columns: var(--workspace-left-width) minmax(0, 1fr) var(--workspace-right-width);
+  }
+  body.layout-hybrid > .layout-progress-panel,
+  body.layout-hybrid > .layout-side-panel {
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  body.layout-hybrid > .layout-progress-panel > *,
+  body.layout-hybrid > .layout-side-panel > * {
+    display: none !important;
+  }
+  body.layout-hybrid > header .header-nav {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 0;
+  }
+  body.layout-hybrid > header .header-nav .navtabs-main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    gap: 7px;
+  }
+  body.layout-hybrid > header .header-nav .navtabs-main button {
+    flex: 0 1 auto;
+    width: auto;
+    white-space: nowrap;
+    text-align: center;
+  }
+  body.layout-hybrid .hybrid-hidden-nav-control {
+    display: inline-flex !important;
+  }
+  body.layout-hybrid > header .header-nav #addToggle {
+    display: none !important;
+  }
+}
+
+
+/* Extracted from desktop-wordcard-width-test */
+
+
+/* Keep the active WordCard and viewing history narrower than the centre workspace. */
+@media (min-width: 601px) {
+  body.layout-hybrid #wordHomeView .home-primary {
+    width: 100%;
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+

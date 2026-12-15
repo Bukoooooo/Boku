@@ -14,8 +14,8 @@ A pinned generated US-English output was compared locally in-memory with Boku's 
 |---|---:|
 | Boku vocabulary entries | 10,927 |
 | ESDB generated `en_US.txt` lines | 109,142 |
-| Lowercase alphabetic/apostrophe forms | 88,175 |
-| Lowercase forms without apostrophes | 79,455 |
+| Lowercase alphabetic/apostrophe/hyphen forms | 88,175 |
+| Lowercase forms without apostrophes (hyphens retained) | 79,455 |
 | Lowercase non-apostrophe forms already in Boku | 10,015 |
 | Lowercase non-apostrophe forms not in Boku | **69,440** |
 | Capitalized/uppercase forms excluded from this comparison | 20,941 |

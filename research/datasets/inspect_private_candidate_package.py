@@ -14,9 +14,9 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
 def canonical_digest(value):
@@ -57,8 +57,10 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
     expected_conditions = {}
     try:
         expected_snapshot_digests = build_snapshot_digest_index(source_manifest)
+        expected_dataset_versions = build_dataset_version_index(source_manifest)
     except (KeyError, TypeError, ValueError):
         expected_snapshot_digests = {}
+        expected_dataset_versions = {}
         errors["source_manifest_snapshot_invalid"] += 1
     try:
         expected_inventory = build_requirements(source_manifest, license_register)
@@ -121,6 +123,9 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
         expected_snapshot = expected_snapshot_digests.get(source["dataset_id"])
         if expected_snapshot is None or source["source_snapshot_sha256"] != expected_snapshot:
             errors["assertion_snapshot_descriptor_not_manifest_pinned"] += 1
+        expected_version = expected_dataset_versions.get(source["dataset_id"])
+        if expected_version is None or source["dataset_version"] != expected_version:
+            errors["assertion_dataset_version_not_manifest_pinned"] += 1
         package_scope = package.get("package_scope", {})
         for field in ("output_channel", "distribution_model", "commercial_use", "jurisdiction"):
             if scope.get(field) != package_scope.get(field):

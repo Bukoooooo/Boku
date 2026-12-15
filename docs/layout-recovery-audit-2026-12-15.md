@@ -258,7 +258,7 @@ This is a structural reduction of about 68,000 characters from the main HTML fil
 
 ## Latest regression milestone
 
-CI run 49521184794 passed 83 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, and feature navigation through Browse, Reading Library, practice, Collections, and Home on both mobile and desktop.
+CI run 49524096024 passed 84 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, and feature navigation through Browse, Reading Library, practice, Collections, and Home on both mobile and desktop.
 
 
 ## Shared Browse controls separated
@@ -285,7 +285,7 @@ The original Browse panel markup has been restored from the 14 December baseline
 - [x] Existing desktop/mobile separation and tests inspected.
 - [x] Unsafe whole-site rollback ruled out.
 - [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
-- [x] Add a real-browser viewport/overlap and feature-navigation regression suite; latest CI run 49521184794 passed 83 tests with zero failures.
+- [x] Add a real-browser viewport/overlap and feature-navigation regression suite; latest CI run 49524096024 passed 84 tests with zero failures.
 - [x] Establish an explicit top-level mobile shell and restore the same feature DOM to the desktop shell on wider screens.
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.

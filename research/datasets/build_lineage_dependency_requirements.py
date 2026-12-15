@@ -17,7 +17,7 @@ SOURCE_REGISTER_KEYS = {
     "linguabase": "Linguabase",
     "morphoseg": "MorphoSeg-English",
     "morphynet": "MorphyNet",
-    "open_english_wordnet": "Open English WordNet",
+    "open_english_wordnet": "Open-English-WordNet",
     "unimorph": "UniMorph",
 }
 KNOWN_UPSTREAM_NAMES = (

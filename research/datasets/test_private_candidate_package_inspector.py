@@ -100,6 +100,16 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         )
         self.assertEqual(summary["error_categories"]["lineage_inventory_not_canonical"], 1)
 
+
+    def test_rights_scope_partition_mismatch_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["records"][0]["rights_scope"]["source_partition"] = "other-partition.tsv"
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["rights_scope_partition_mismatch"], 1)
+
     def test_rights_scope_source_mismatch_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

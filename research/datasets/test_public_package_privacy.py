@@ -35,6 +35,24 @@ class PublicPackagePrivacyTests(unittest.TestCase):
         self.assertEqual(summary["finding_categories"]["forbidden_private_field"], 2)
         self.assertFalse(summary["public_package_privacy_pass"])
 
+    def test_private_snapshot_and_transformation_metadata_are_rejected(self):
+        summary = self.scan(json.dumps({
+            'dataset_version': 'private-snapshot-revision',
+            'source_snapshot_sha256': 'a' * 64,
+            'transformation_id': 'boku-dataset-assertion-normalization-v1',
+            'linguistic_decision_sha256': 'c' * 64,
+            'review_group_hash': 'd' * 64,
+        }))
+        self.assertEqual(summary['finding_categories']['forbidden_private_field'], 5)
+        self.assertFalse(summary['public_package_privacy_pass'])
+
+    def test_private_package_scope_identifiers_are_rejected(self):
+        summary = self.scan(json.dumps({
+            'package_type': 'sanitized_public_export_draft',
+            'package_scope': {'output_channel': 'web_application', 'package_id': 'private-id', 'package_version': 'private-v1'},
+        }))
+        self.assertEqual(summary['finding_categories']['private_package_scope_identifiers'], 1)
+        self.assertFalse(summary['public_package_privacy_pass'])
     def test_row_locator_in_text_is_rejected(self):
         summary = self.scan("Review source row: 17 before release.", "README.md")
         self.assertEqual(summary["finding_categories"]["row_locator"], 1)

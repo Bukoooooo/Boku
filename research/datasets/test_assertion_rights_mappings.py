@@ -65,7 +65,7 @@ def human_decision(row=None, role="linguistic_reviewer", status="accepted"):
         "status": status,
         "reason_code": "SYNTHETIC_OK",
         "reviewer_role": role,
-        "reviewer_ref": "synthetic-human-reviewer",
+        "reviewer_ref": f"synthetic-{role}",
         "rationale": "Synthetic fixture only; not a real linguistic or audience approval.",
         "evidence_ref": "fixture:human-evidence",
         "reviewed_at_utc": "2026-12-15T00:00:00Z",
@@ -216,6 +216,16 @@ class AssertionRightsMappingTests(unittest.TestCase):
         aud = human_decision(row, role="editorial_reviewer")
         summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
         self.assertEqual(summary["error_categories"]["audience_reviewer_role_invalid"], 1)
+
+
+    def test_linguistic_and_audience_reviews_require_distinct_reviewers(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        aud["reviewer_ref"] = ling["reviewer_ref"]
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["linguistic_and_audience_reviewers_not_independent"], 1)
 
     def test_human_decision_must_match_exact_source_row(self):
         row = assertion()

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/production-release-authorization.schema.json",
+  "title": "Explicit production release authorization",
+  "description": "Separate, private, human-signed release decision. No candidate package, test result or owner allowlist is itself production authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "authorization_id", "package_id", "package_version", "package_sha256",
+    "inspection_report_sha256", "target_environment", "output_channel",
+    "distribution_model", "commercial_use", "jurisdiction", "status",
+    "gate_results", "approvals", "rollback_plan_ref", "evidence_refs",
+    "decided_at_utc", "policy_version"
+  ],
+  "properties": {
+    "authorization_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
+    "package_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "package_version": {"type": "string", "minLength": 1, "maxLength": 128},
+    "package_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "inspection_report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "target_environment": {"enum": ["production_web_application", "production_mobile_application", "public_repository", "public_download"]},
+    "output_channel": {"enum": ["web_application", "mobile_application", "public_repository", "public_download"]},
+    "distribution_model": {"enum": ["noncommercial", "commercial", "mixed"]},
+    "commercial_use": {"enum": ["yes", "no"]},
+    "jurisdiction": {"type": "string", "minLength": 2, "maxLength": 128},
+    "status": {"enum": ["authorized_for_production", "not_authorized", "revoked"]},
+    "gate_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assertion_review_complete", "rights_clearance_complete",
+        "dependency_closure_complete", "owner_allowlist_complete",
+        "source_notices_reviewed", "independent_privacy_review_complete",
+        "candidate_inspection_passed", "release_branch_review_passed",
+        "rollback_plan_approved"
+      ],
+      "properties": {
+        "assertion_review_complete": {"type": "boolean"},
+        "rights_clearance_complete": {"type": "boolean"},
+        "dependency_closure_complete": {"type": "boolean"},
+        "owner_allowlist_complete": {"type": "boolean"},
+        "source_notices_reviewed": {"type": "boolean"},
+        "independent_privacy_review_complete": {"type": "boolean"},
+        "candidate_inspection_passed": {"type": "boolean"},
+        "release_branch_review_passed": {"type": "boolean"},
+        "rollback_plan_approved": {"type": "boolean"}
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reviewer_role", "status", "reviewer_ref", "evidence_refs"],
+        "properties": {
+          "reviewer_role": {"enum": ["project_owner", "qualified_rights_reviewer", "independent_privacy_reviewer", "technical_release_reviewer"]},
+          "status": {"enum": ["approved", "rejected"]},
+          "reviewer_ref": {"type": "string", "minLength": 1, "maxLength": 128},
+          "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 512}}
+        }
+      }
+    },
+    "rollback_plan_ref": {"type": "string", "minLength": 1, "maxLength": 512},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 512}},
+    "decided_at_utc": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]+)?(?:Z|[+]00:00)$"},
+    "policy_version": {"type": "string", "minLength": 1, "maxLength": 128}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "authorized_for_production"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "gate_results": {
+            "properties": {
+              "assertion_review_complete": {"const": true},
+              "rights_clearance_complete": {"const": true},
+              "dependency_closure_complete": {"const": true},
+              "owner_allowlist_complete": {"const": true},
+              "source_notices_reviewed": {"const": true},
+              "independent_privacy_review_complete": {"const": true},
+              "candidate_inspection_passed": {"const": true},
+              "release_branch_review_passed": {"const": true},
+              "rollback_plan_approved": {"const": true}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

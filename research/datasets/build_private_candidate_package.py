@@ -27,9 +27,9 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, build_dataset_version_index
 
 
 def load_schema(path):

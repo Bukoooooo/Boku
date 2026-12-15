@@ -294,6 +294,7 @@ lines=["# MorphyNet and UniMorph derivation relation audit","",
 # Raw lexical forms and source locators are published only to the private HF review branch.
 PRIVATE_BRANCH = "research-relation-lineage-review-2026-12-14"
 PRIVATE_PATH = "review-queues/morphynet-unimorph-difference-review-2026-12-14-v2.json"
+PRIVATE_QUEUE_PATH = "review-queues/morphynet-unimorph-row-locator-queue-2026-12-14.json"
 private_packet = build_difference_packet(
     m_only, u_only, ma, ua, mr, mh, ur, uh, revision
 )
@@ -331,6 +332,40 @@ if published_packet.get("summary", {}).get("total_items") != private_packet["sum
 if published_packet.get("summary", {}).get("all_pending") is not True or any(x.get("review_decision") is not None for x in published_packet.get("review_items", [])):
     raise RuntimeError("Published private lineage packet contains a non-pending review decision.")
 
+# Keep the locator/hash queue private as well. Hashes are linkage identifiers, not anonymization.
+private_queue_payload = (json.dumps({
+    "source_revision": revision,
+    "items": queue,
+    "note": "Private locator/hash queue. Resolve row locators only against the pinned private Hugging Face source files. Hashes are linkage identifiers, not anonymization.",
+}, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+private_queue_digest = hashlib.sha256(private_queue_payload).hexdigest()
+if api.file_exists(repo_id=REPO, repo_type="dataset", filename=PRIVATE_QUEUE_PATH, revision=PRIVATE_BRANCH):
+    existing_queue = hf_hub_download(
+        repo_id=REPO, repo_type="dataset", filename=PRIVATE_QUEUE_PATH,
+        revision=PRIVATE_BRANCH, token=TOKEN, force_download=True,
+    )
+    if Path(existing_queue).read_bytes() != private_queue_payload:
+        raise RuntimeError("A different private locator/hash queue already exists; refusing to overwrite.")
+    private_queue_status = "already_published_identical"
+else:
+    api.upload_file(
+        path_or_fileobj=io.BytesIO(private_queue_payload),
+        path_in_repo=PRIVATE_QUEUE_PATH,
+        repo_id=REPO,
+        repo_type="dataset",
+        revision=PRIVATE_BRANCH,
+        commit_message="Keep MorphyNet-UniMorph locator queue in private review branch",
+        token=TOKEN,
+    )
+    private_queue_status = "published"
+published_queue_path = hf_hub_download(
+    repo_id=REPO, repo_type="dataset", filename=PRIVATE_QUEUE_PATH,
+    revision=PRIVATE_BRANCH, token=TOKEN, force_download=True,
+)
+published_queue = json.loads(Path(published_queue_path).read_text(encoding="utf-8"))
+if len(published_queue.get("items", [])) != len(queue):
+    raise RuntimeError("Published private locator/hash queue failed count verification.")
+
 print(json.dumps({
     "status": "relation_lineage_audit_complete",
     "shared_directed_pairs": len(shared),
@@ -342,6 +377,10 @@ print(json.dumps({
     "private_packet_all_pending": published_packet["summary"]["all_pending"],
     "private_packet_sha256": private_digest,
     "private_packet_commit_url": private_commit_url,
+    "private_locator_queue_path": PRIVATE_QUEUE_PATH,
+    "private_locator_queue_status": private_queue_status,
+    "private_locator_queue_items": len(published_queue.get("items", [])),
+    "private_locator_queue_sha256": private_queue_digest,
     "raw_forms_printed": False,
     "public_queue_contains_raw_forms": False,
 }, indent=2))

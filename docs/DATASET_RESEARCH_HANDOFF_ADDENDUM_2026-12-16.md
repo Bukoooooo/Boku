@@ -151,3 +151,16 @@ Evidence:
 - BAWF V2 project/download page: https://cgg-projects.github.io/BAWF_V2/
 - BAWF V1 project page: https://cgg-projects.github.io/BAWF_V1/
 - 2026 BAWF paper and stated MorphoLex fine-tuning method: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full
+
+
+
+### BAWF V2 URL/repository correction (2026-12-16)
+
+The GitHub repository linked to the BAWF_V2 Pages URL was inspected directly through the GitHub connector. Its `main/index.html` is a redirect stub whose meta-refresh, canonical URL, and JavaScript all point to `https://cgg-projects.github.io/BAWF_V1/`. The visible fallback link contains a malformed extra leading “h”, but the actual redirect target is BAWF_V1. The V1 repository contains the substantive `README.md` and `index.html` files.
+
+Accordingly, the previously observed search-indexed BAWF_V2 page content should not be treated as evidence of a separate V2 dataset release. The V2 URL currently resolves/redirects to V1; no distinct V2 repository data files were found in the repository inspected. The current research target is therefore the V1 project and its underlying files. Exact data-file licence and component provenance remain unresolved.
+
+Evidence:
+- BAWF_V2 redirect source: https://github.com/CGG-PROJECTS/BAWF_V2/blob/main/index.html
+- BAWF_V1 repository README: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
+- BAWF_V1 project page: https://cgg-projects.github.io/BAWF_V1/

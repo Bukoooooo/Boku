@@ -1161,9 +1161,6 @@ body.layout-hybrid .header-inner{max-width:1500px}
 @media(max-width:900px){body.layout-hybrid .header-nav{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:12px 0 0;padding:10px 0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
  body.layout-hybrid main{margin:12px auto;padding:0 12px 40px}
 }
-
-
-/* Three new workspace experiments: Command Centre, Modular Workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 1fr;align-items:start;min-height:100vh}
 /* Dashboard rail belongs only to the dashboard layout. */
 #cryptoDashboardRail{display:none!important}
 #cryptoDashboardHome{display:none}
@@ -1209,9 +1206,6 @@ body.layout-hybrid .header-inner{max-width:1500px}
  .crypto-dash-grid{gap:9px}
  .crypto-dash-card{padding:13px}
 }
-
-
-/* Wireframe workspace: left navigation, central WordCard, right history{display:grid;grid-template-columns:210px minmax(0,1fr) 230px;grid-template-rows:100vh;min-height:100vh;padding:0;overflow:hidden;background:radial-gradient(ellipse at 55% -20%,rgba(73,132,178,.15),transparent 42%),var(--bg)}
 
 /* Wireframe workspace: reclaim unused space and balance the three working areas. */
 @media(min-width:761px){
@@ -5438,7 +5432,7 @@ function renderProgressPanel(){
  }
 }
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}
-function applyLayout(){document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(!mobileLayoutQuery.matches)document.body.classList.add('layout-hybrid');$('layout').value='hybrid';saved.layout='hybrid';updateDashboardStats();return 'hybrid';}
+function applyLayout(){document.body.classList.remove('layout-hybrid');if(!mobileLayoutQuery.matches)document.body.classList.add('layout-hybrid');$('layout').value='hybrid';saved.layout='hybrid';updateDashboardStats();return 'hybrid';}
 const mobileLayoutQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600,addEventListener:null,addListener:null};
 function syncLayoutForViewport(){const isMobile=!!mobileLayoutQuery.matches;document.body.classList.toggle('mobile-layout-101-active',isMobile);$('layout').disabled=isMobile;$('layout').value=applyLayout();}
 syncLayoutForViewport();

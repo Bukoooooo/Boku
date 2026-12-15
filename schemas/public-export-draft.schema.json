@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/public-export-draft.schema.json",
+  "title": "Sanitized Boku Public Export Draft",
+  "description": "Strict, non-publishable public draft format. Private source snapshot versions, row identifiers, hashes, transformation IDs and review identifiers are not permitted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_schema_version",
+    "package_type",
+    "package_id",
+    "package_version",
+    "package_scope",
+    "draft_only",
+    "privacy_scan_passed",
+    "independent_privacy_review_complete",
+    "source_notices_reviewed",
+    "release_ready",
+    "production_authorized",
+    "record_count",
+    "source_notice_count",
+    "source_notices",
+    "records"
+  ],
+  "properties": {
+    "package_schema_version": {"const": "1.0.0"},
+    "package_type": {"const": "sanitized_public_export_draft"},
+    "package_id": {"type": "string", "pattern": "^public-draft-[a-f0-9]{24}$"},
+    "package_version": {"const": "draft-1"},
+    "package_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_channel", "distribution_model", "commercial_use", "jurisdiction"],
+      "properties": {
+        "output_channel": {"enum": ["private_research", "public_repository", "web_application", "mobile_application", "public_download", "internal_service"]},
+        "distribution_model": {"enum": ["noncommercial", "commercial", "mixed", "undecided"]},
+        "commercial_use": {"enum": ["yes", "no", "unknown"]},
+        "jurisdiction": {"type": "string", "minLength": 2, "maxLength": 128}
+      }
+    },
+    "draft_only": {"const": true},
+    "privacy_scan_passed": {"const": true},
+    "independent_privacy_review_complete": {"const": false},
+    "source_notices_reviewed": {"const": false},
+    "release_ready": {"const": false},
+    "production_authorized": {"const": false},
+    "record_count": {"type": "integer", "minimum": 1},
+    "source_notice_count": {"type": "integer", "minimum": 1},
+    "source_notices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/sourceNotice"}
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/publicRecord"}
+    }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 128},
+        "value": {"type": "string", "minLength": 1, "maxLength": 2048}
+      }
+    },
+    "sourceNotice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notice_ref",
+        "dataset_name",
+        "source_partition",
+        "licence_id",
+        "licence_display",
+        "attribution",
+        "source_references",
+        "review_condition_ids",
+        "licence_conditions",
+        "integration_status",
+        "source_cautions",
+        "upstream_dependency_notes",
+        "source_release",
+        "source_revision",
+        "private_dataset_snapshot_version_exported",
+        "private_source_snapshot_digest_exported",
+        "notice_review_status",
+        "rights_cleared"
+      ],
+      "properties": {
+        "notice_ref": {"type": "string", "pattern": "^notice-[0-9]{4}$"},
+        "dataset_name": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_partition": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "licence_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "licence_display": {"type": "string", "minLength": 1, "maxLength": 256},
+        "attribution": {"type": "string", "minLength": 1, "maxLength": 2048},
+        "source_references": {"type": "array", "items": {"$ref": "#/$defs/sourceReference"}},
+        "review_condition_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "licence_conditions": {"type": "array", "items": {"type": "string", "maxLength": 2048}},
+        "integration_status": {"type": "string", "minLength": 1, "maxLength": 128},
+        "source_cautions": {"type": "array", "items": {"type": "string", "maxLength": 2048}},
+        "upstream_dependency_notes": {"type": "array", "items": {"type": "string", "maxLength": 1024}},
+        "source_release": {"type": ["string", "null"], "maxLength": 256},
+        "source_revision": {"type": ["string", "null"], "pattern": "^[a-f0-9]{40}$"},
+        "private_dataset_snapshot_version_exported": {"const": false},
+        "private_source_snapshot_digest_exported": {"const": false},
+        "notice_review_status": {"const": "requires_qualified_rights_review"},
+        "rights_cleared": {"const": false}
+      }
+    },
+    "lexeme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form"],
+      "properties": {
+        "form": {"type": "string", "minLength": 1},
+        "normalized_form": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 1},
+        "boku_pos": {"type": "array", "items": {"enum": ["noun", "verb", "adjective", "adverb", "other", "unknown"]}},
+        "sense_id": {"type": "string"},
+        "synset_id": {"type": "string"}
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form"],
+      "properties": {
+        "form": {"type": "string", "minLength": 1},
+        "normalized_form": {"type": "string"},
+        "role": {"enum": ["prefix", "root", "base", "suffix", "interfix", "compound_member", "unknown"]}
+      }
+    },
+    "publicRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "assertion_kind", "subject", "source_notice_ref"],
+      "properties": {
+        "record_id": {"type": "string", "pattern": "^record-[0-9]{6}$"},
+        "assertion_kind": {"enum": ["derivation", "inflection", "segmentation", "morpheme_definition", "lexical_definition", "etymology", "semantic_relation", "pos_assertion", "family_candidate", "morpheme_entry", "sense_label"]},
+        "subject": {"$ref": "#/$defs/lexeme"},
+        "object": {"$ref": "#/$defs/lexeme"},
+        "source_notice_ref": {"type": "string", "pattern": "^notice-[0-9]{4}$"},
+        "relation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "relation_type": {"type": "string"},
+            "direction": {"enum": ["subject_to_object", "symmetric", "none"]},
+            "affix_surface": {"type": "string"},
+            "affix_canonical": {"type": "string"},
+            "feature_bundle": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "morpheme": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "role": {"type": "string"},
+            "canonical_form": {"type": "string"}
+          }
+        },
+        "segmentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["surface_segments"],
+          "properties": {
+            "surface_segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/segment"}},
+            "underlying_segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}}
+          }
+        },
+        "definition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {"type": "string"},
+            "language": {"type": "string"},
+            "sense_id": {"type": "string"}
+          }
+        },
+        "sense_label": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {"type": "string"},
+            "ordinal": {"type": "integer"},
+            "source_language": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

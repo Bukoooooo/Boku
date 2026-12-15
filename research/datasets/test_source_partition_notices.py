@@ -188,7 +188,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
 
     def test_missing_license_register_entry_is_rejected(self):
-        empty_register = {"datasets": {}}
+        empty_register = {"schema_version": 1, "purpose": "Empty synthetic register.", "datasets": {}}
         with self.assertRaisesRegex(ValueError, "source-license-register entry is missing"):
             build_notices([assertion()], MANIFEST, empty_register, REQUIREMENTS)
 

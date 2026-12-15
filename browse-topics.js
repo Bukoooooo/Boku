@@ -116,6 +116,11 @@
   updateCollectionSelection();
   renderPageNavigation(pageCount);
  }
+ listRoot.addEventListener('click',event=>{
+  const button=event.target.closest('[data-open-word]');
+  if(!button||!listRoot.contains(button))return;
+  window.BokuBrowseBridge.openWord(button.dataset.openWord);
+ });
  const originalRender=render;
  render=function(){
   originalRender();

@@ -245,3 +245,8 @@ Notice generation now verifies the full source-register condition inventory befo
 ## Exact source-snapshot binding
 
 The rights decision's `source_snapshot_sha256` must equal the assertion's manifest-descriptor digest. That digest covers the pinned top-level snapshot descriptor and exact source entry in the manifest; it is not a raw file/row hash. Human decisions and private review batches use the same identity. Any pre-existing queue without the field must be regenerated. The public export sanitizer omits this private digest. The 257-test consolidated suite passed at https://github.com/Bukoooooo/Boku/actions/runs/49526131041.
+
+
+## Snapshot-bound notices and review queues
+
+Private source notices are now bound to the same manifest snapshot descriptor digest as the assertion and rights decision. The inspector verifies notice-to-assertion agreement; the public export builder strips the digest from public notices. Private review queues and decisions must match the pinned manifest digest. Full CI: 265 tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49528381787.

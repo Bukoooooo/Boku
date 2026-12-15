@@ -226,9 +226,12 @@ The private human-review validator's duplicate identity now includes reviewer ro
 
 ## Manifest-derived dependency coverage added
 
-A generated inventory now captures 12 upstream dependency requirements plus 19 separate rights/lineage review conditions across the eight source datasets from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped attestation for every requirement. Missing or unresolved requirements block owner allowlisting and private package construction. The inventory and coverage validator are CI-tested. This covers declared register entries only; reviewers must still investigate upstream sources that the registers may omit. The 28 entries are requirements for review, not rights clearances.
+A generated inventory now captures 12 upstream dependency requirements plus 43 source-register rights/lineage review conditions across the eight source datasets from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped attestation for every requirement. Missing or unresolved requirements block owner allowlisting and private package construction. The inventory and coverage validator are CI-tested. This covers declared register entries only; reviewers must still investigate upstream sources that the registers may omit. The 55 inventory entries (12 upstream dependencies plus 43 source-register conditions) are review aids, not rights clearances.
 
 
 ## Sanitized public export draft builder implemented
 
 The separate public export draft builder now creates an allowlisted, deterministic draft from an inspected private candidate package, preserves attribution/licence conditions/public source references, removes private source locators/hashes and decision identifiers, and runs the automated privacy scanner before retaining the draft. The output is still explicitly non-publishable until source notices are reviewed, independent privacy inspection is complete and a production authorization record is supplied. Synthetic CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49518542139. No real public draft was generated.
+
+
+The inventory completeness audit corrected a keyword-filter omission and two source-register key mismatches. The generator now includes every one of the 43 source-register conditions; MorphoSeg-English and Open-English-WordNet notices now resolve to their correct register entries. Package creation and independent inspection compare against a freshly generated inventory and reject missing, forged or misassigned condition IDs. This strengthens completeness against the pinned registers only; reviewers must still investigate undisclosed upstream inputs.

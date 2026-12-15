@@ -1553,3 +1553,18 @@ Two more artifact-producing workflows were checked:
 - `.github/workflows/unimorph-segmentation-field-audit.yml` previously uploaded JSON containing exact source-row hashes and locators. It now uploads only the Markdown structural summary, and that summary labels the two entries as review cases rather than exposing source row numbers. Commit `bcd45b7bd23359a32a41d3b0707c185f476abd17` updates the report generator; commit `4b50db1e9e22108286e296b64fe9fb813fd2ac77` restricts the artifact.
 
 The targeted pass has now tightened eleven workflow artifact configurations. The MorphoSeg role-audit workflow run and UniMorph field-audit workflow run still require post-change artifact inspection. This does not retroactively remove any artifacts produced by earlier workflow versions.
+
+
+## OEWN relation aggregate hash-sample cleanup (2026-12-15)
+
+Post-download inspection of the first corrected OEWN relation artifact found that `relation-diff.json` still included sample SHA-256 arrays from the graph-diff helper and changed-source locator helper. The row-level queue had been excluded, but these embedded hashes were still linkage identifiers and were not needed for aggregate comparison.
+
+Corrected in `research/datasets/compare_oewn_relation_graphs.py`:
+- The public report now strips sample edge-hash arrays and changed-source locator-hash arrays before serialization.
+- The report policy now explicitly says aggregate counts only, with no record IDs or linkage hash arrays.
+- The full private review queue remains runner-local and is not uploaded; only its aggregate summary is included.
+- Latest workflow rerun is pending/in progress and must be inspected before calling the fix verified.
+
+Historical artifact `16833409709` from run [49444912804](https://github.com/Bukoooooo/Boku/actions/runs/49444912804) contains the earlier hash-sample arrays. It contains no plaintext lexical forms or record IDs, but the hash arrays are not anonymization. The available GitHub connector does not expose artifact deletion, so this historical artifact has not been deleted by this audit. Its recorded expiry is 2027-01-14; the repository owner can delete it from the workflow run's Artifacts section if immediate removal is desired.
+
+The MorphoSeg role-audit artifact from run [49445704157](https://github.com/Bukoooooo/Boku/actions/runs/49445704157) was inspected and contains exactly `role-audit.json` and `role-audit.md`. The UniMorph field-audit artifact from run [49445789934](https://github.com/Bukoooooo/Boku/actions/runs/49445789934) contains exactly `field-audit.md`, with no row locator or hash JSON.

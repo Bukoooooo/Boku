@@ -33,7 +33,7 @@ LICENSE_REGISTER = {
         }
     }
 }
-REQUIREMENTS = build_requirements(MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
+REQUIREMENTS = build_requirements(MANIFEST, LICENSE_REGISTER)
 
 
 def assertion(source_file="english.tsv"):

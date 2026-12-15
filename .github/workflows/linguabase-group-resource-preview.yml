@@ -42,6 +42,5 @@ jobs:
           name: boku-linguabase-group-resource-preview
           path: |
             group-resource-preview.json
-            group-resource-review-queue.json
           if-no-files-found: error
           retention-days: 30

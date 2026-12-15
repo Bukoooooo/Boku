@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare OEWN 2025/2026 relation graphs; export aggregates and hashes only."""
+"""Compare OEWN 2025/2026 relation graphs; export aggregate counts only."""
 from __future__ import annotations
 import hashlib, json, os, tempfile, zipfile
 from collections import Counter, defaultdict
@@ -75,8 +75,21 @@ def main():
     words={" ".join(row[0].casefold().replace("_"," ").split()) for row in vocab}
     scope=summarize_boku_scope(words,private_entries,official_entries,private,official)
     edge_queue=build_boku_edge_review_queue(words,private_entries,official_entries,private,official)
+    # Hash samples are linkage identifiers, not anonymization. Keep them out of public reports.
+    for level_report in diff.get("levels", {}).values():
+        level_report.pop("sample_removed_edge_hashes", None)
+        level_report.pop("sample_added_edge_hashes", None)
+    for overlap_report in (
+        relation_source_overlap(private_entries,official_entries,"exemplifies"),
+        relation_source_overlap(private_entries,official_entries,"exemplifies",words),
+    ):
+        overlap_report.pop("sample_changed_source_locator_hashes", None)
+    all_overlap = relation_source_overlap(private_entries,official_entries,"exemplifies")
+    boku_overlap = relation_source_overlap(private_entries,official_entries,"exemplifies",words)
+    all_overlap.pop("sample_changed_source_locator_hashes", None)
+    boku_overlap.pop("sample_changed_source_locator_hashes", None)
     report={
-      "policy":"aggregate_counts_and_sha256_locators_only_no_words_or_raw_record_ids",
+      "policy":"aggregate_counts_only_no_words_record_ids_or_linkage_hash_arrays",
       "private_release":{"revision":HF_REVISION,"entry_records":len(private_entries),"synset_records":len(private_synsets)},
       "official_release":{"tag":"2026-edition","commit":"31eff7383c1e4e23e795047ee6ffa5299cc21155","archive_sha256":EXPECTED_SHA256,"entry_records":len(official_entries),"synset_records":len(official_synsets)},
       "official_metadata_relation_totals":{"2025":expected_before,"2026":expected_after},
@@ -86,8 +99,8 @@ def main():
         "official_2026":sense_target_resolution(official_entries,official_synsets)
       },
       "exemplifies_source_overlap":{
-        "all_vocabulary":relation_source_overlap(private_entries,official_entries,"exemplifies"),
-        "boku_vocabulary":relation_source_overlap(private_entries,official_entries,"exemplifies",words)
+        "all_vocabulary":all_overlap,
+        "boku_vocabulary":boku_overlap
       },
       "boku_scoped_relation_impact":scope,
       "boku_relation_edge_review_queue_summary":edge_queue["summary"],

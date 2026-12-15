@@ -1966,3 +1966,8 @@ No source or record was approved, no licence was cleared, no production data was
 ## Exact-scope rights decision controls (2026-12-15)
 
 Added a dedicated JSON Schema for rights decisions, a validator and synthetic negative/positive tests. Scope binds dataset ID/version, source snapshot SHA-256, source partition, transformation ID, output channel, distribution model, commercial-use assumption and jurisdiction. Clearance requires a qualified rights reviewer, a decided distribution model and known commercial-use assumption. Conditional decisions require conditions; mismatched scopes and duplicate decision IDs fail closed. The implementation-readiness audit and handoff now document the control and its limits. These tests have not yet been run in a runtime; no source is cleared and no production release is authorized.
+
+
+## Rights-decision test milestone verified (2026-12-15)
+
+Added CI workflow `.github/workflows/rights-decision-tests.yml` and changed the synthetic test suite to load the actual schema at `schemas/rights-decision.schema.json`. The first run correctly caught an over-escaped UTC timestamp pattern; the schema was fixed using explicit numeric character classes. The follow-up GitHub Actions run passed: https://github.com/Bukoooooo/Boku/actions/runs/49511167147 at commit `de6459c701fcfb8c830776878ba2e4b32367acda`. This only validates synthetic fixtures and the validator's engineering behavior. Assertion-level mapping, upstream dependency enforcement and owner allowlisting remain unimplemented. No rights status changed and no production data was touched.

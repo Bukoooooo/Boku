@@ -139,6 +139,16 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         )
         self.assertEqual(summary["error_categories"]["source_notice_coverage_mismatch"], 1)
 
+
+    def test_rights_scope_transformation_mismatch_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["records"][0]["rights_scope"]["transformation_id"] = "other-transform"
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["rights_scope_transformation_mismatch"], 1)
+
     def test_rights_scope_snapshot_mismatch_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

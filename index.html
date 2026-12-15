@@ -2660,7 +2660,7 @@ body.layout-hybrid > .layout-side-panel {
 </style>
 <style id="persistent-desktop-control-panel">
 @media (min-width:951px){
- body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
+ body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:var(--workspace-side-height,100vh)!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
  #headerControls{position:relative!important;inset:auto!important;z-index:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
  #headerControls.hidden{display:grid!important}
  #settingsBackdrop{display:none!important}
@@ -2700,7 +2700,7 @@ body.layout-hybrid > .layout-side-panel {
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
 
  <div class="layout-editor" id="temporaryLayoutEditor" aria-label="Temporary layout adjustments">
-  <div class="layout-editor-heading"><strong>Layout adjustments</strong><small>Temporary visual controls</small></div>
+  <div class="layout-editor-heading"><strong>Layout adjustments</strong><small>Live adjustments</small></div>
   <div class="layout-editor-control"><label for="layoutLeftWidth">Left panel <output id="layoutLeftWidthValue">340 px</output></label><input id="layoutLeftWidth" type="range" min="200" max="460" step="5" value="340"></div>
   <div class="layout-editor-control"><label for="layoutRightWidth">Right panel <output id="layoutRightWidthValue">340 px</output></label><input id="layoutRightWidth" type="range" min="200" max="460" step="5" value="340"></div>
   <div class="layout-editor-control"><label for="layoutWordCardWidth">WordCard area <output id="layoutWordCardWidthValue">920 px</output></label><input id="layoutWordCardWidth" type="range" min="560" max="1500" step="10" value="920"></div>
@@ -2709,7 +2709,7 @@ body.layout-hybrid > .layout-side-panel {
   <div class="layout-editor-control"><label for="layoutChunkFontSize">WordCard chunk size <output id="layoutChunkFontSizeValue">19 px</output></label><input id="layoutChunkFontSize" type="range" min="14" max="28" step="1" value="19"></div>
   <div class="layout-editor-control"><label for="layoutCardPadding">WordCard inner spacing <output id="layoutCardPaddingValue">18 px</output></label><input id="layoutCardPadding" type="range" min="10" max="30" step="1" value="18"></div>
   <button type="button" id="layoutEditorReset">Reset layout adjustments</button>
-  <small>Changes are saved on this device while this temporary editor is available.</small>
+  <small>Changes apply immediately and are saved on this device.</small>
  </div>
  <div class="control-section-title">WordCard</div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>

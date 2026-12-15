@@ -34,9 +34,14 @@ def source_references(source):
     return references
 
 
-def build_notices(assertions, manifest, license_register):
+def build_notices(assertions, manifest, license_register, requirements_manifest=None):
     source_index = {source["id"]: source for source in manifest.get("sources", [])}
     register = license_register.get("datasets", {})
+    review_condition_index = {
+        row["dataset_id"]: row.get("review_condition_ids", [])
+        for row in (requirements_manifest or {}).get("sources", [])
+        if isinstance(row, dict) and isinstance(row.get("dataset_id"), str)
+    }
     groups = defaultdict(set)
     for assertion in assertions:
         if not isinstance(assertion, dict) or not isinstance(assertion.get("source"), dict):
@@ -78,6 +83,7 @@ def build_notices(assertions, manifest, license_register):
             "licence_display": source["licence"],
             "attribution": attribution,
             "source_references": source_references(source),
+            "review_condition_ids": review_condition_index.get(dataset_id, []),
             "licence_conditions": register_entry.get("conditions", []),
             "integration_status": register_entry.get("integration_status", source.get("status", "review_required")),
             "source_cautions": source.get("cautions", []),
@@ -94,12 +100,14 @@ def main():
     parser.add_argument("--assertions", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
+    parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     args = parser.parse_args()
     try:
         assertions = [json.loads(line) for line in args.assertions.read_text(encoding="utf-8").splitlines() if line.strip()]
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
-        notices = build_notices(assertions, manifest, license_register)
+        requirements_manifest = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        notices = build_notices(assertions, manifest, license_register, requirements_manifest)
         print(json.dumps({
             "notice_count": len(notices),
             "notices": notices,

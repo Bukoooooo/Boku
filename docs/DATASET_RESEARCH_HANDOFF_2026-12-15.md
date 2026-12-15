@@ -166,3 +166,6 @@ A new consolidated CI workflow ran all 13 dataset integration test modules toget
 
 
 The dependency inventory was refined after a semantic audit: it now separates **12 upstream dependencies** from **19 licence/attribution/lineage/scope review conditions**. Only the 12 actual dependencies require exact upstream-scope lineage attestations. The 19 conditions remain attached to source notices for qualified rights/editorial review; attribution and share-alike obligations are not misrepresented as separate upstream datasets. The consolidated suite passed again at https://github.com/Bukoooooo/Boku/actions/runs/49520035200 with 135 tests across 13 modules.
+
+
+The final notice integration now carries the 19 review-condition IDs into each source notice, private candidate package, and sanitized public draft. The private inspector rejects duplicate or malformed condition references. The consolidated suite passed after these changes: **136 tests in 2.183 seconds**, https://github.com/Bukoooooo/Boku/actions/runs/49520530048.

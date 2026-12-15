@@ -12,6 +12,8 @@ except ModuleNotFoundError:
 
 import pyarrow.parquet as pq
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from jsonschema import Draft202012Validator
 try:
     from research.datasets.audit_relation_pair_hashes import pair_record
@@ -62,9 +64,20 @@ def download_verified():
     with tempfile.NamedTemporaryFile(prefix="etymology-db-", suffix=".parquet", delete=False) as tmp:
         digest = hashlib.sha256()
         size = 0
-        with requests.get(DOWNLOAD_URL, stream=True, allow_redirects=True,
-                          timeout=(30,180),
-                          headers={"User-Agent":"Mozilla/5.0 BokuDatasetResearch/1.0"}) as response:
+        # The upstream OneDrive share intermittently returns 503. Retry only
+        # transient GET failures; checksum and byte-count validation below remain
+        # mandatory, so a retry can never weaken source pinning.
+        retry = Retry(
+            total=6, connect=6, read=6, status=6, backoff_factor=2,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset({"GET"}),
+            respect_retry_after_header=True,
+        )
+        session = requests.Session()
+        session.mount("https://", HTTPAdapter(max_retries=retry))
+        with session.get(DOWNLOAD_URL, stream=True, allow_redirects=True,
+                         timeout=(30,180),
+                         headers={"User-Agent":"Mozilla/5.0 BokuDatasetResearch/1.0"}) as response:
             response.raise_for_status()
             for chunk in response.iter_content(chunk_size=1024*1024):
                 if chunk:

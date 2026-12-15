@@ -110,11 +110,15 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         source_meta = source_index.get(notice["dataset_id"])
         if source_meta is None:
             raise ValueError("source notice dataset is absent from the pinned source manifest")
+        source_release = source_meta.get("upstream_release") or source_meta.get("version")
+        source_revision = source_meta.get("upstream_commit")
+        if not source_release and not source_revision:
+            raise ValueError("source notice has no public upstream version or revision evidence")
         public_notices.append({
             "notice_ref": notice_refs[key],
             **{field: notice[field] for field in NOTICE_FIELDS if field in notice},
-            "source_release": source_meta.get("upstream_release") or source_meta.get("version"),
-            "source_revision": source_meta.get("upstream_commit"),
+            "source_release": source_release,
+            "source_revision": source_revision,
             "private_dataset_snapshot_version_exported": False,
             "private_source_snapshot_digest_exported": False,
             "notice_review_status": "requires_qualified_rights_review",

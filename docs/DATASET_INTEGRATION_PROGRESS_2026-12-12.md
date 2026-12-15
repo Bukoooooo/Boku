@@ -1687,3 +1687,21 @@ A repository-wide Actions artifact listing and representative ZIP inspections fo
 The corrected current workflows publish source-bearing review material to private Hugging Face storage or keep it runner-local, and upload only aggregate reports. Do not delete the newer safe aggregate artifacts with similar names, including MorphyNet aggregate artifact `16761778547`, current Etymology-DB aggregate artifacts `16836451697` and `16835704284`, current relation audit `16835397999`, current MorphoSeg aggregate `16836185145`, current OEWN relation diff `16835740668`, or current UniMorph Markdown artifact `16835258652`.
 
 Immediate cleanup recommendation: delete the four word-bearing artifacts first, then the fourteen hash/locator artifacts. On each linked Actions run page, open the Artifacts section and use the artifact's delete control. These deletions are not performed by this research branch and do not affect production data.
+
+
+## Full Actions artifact inventory: legacy word-family branch (2026-12-15)
+
+The repository Actions artifact API returned 1,524 artifacts across 16 pages. The legacy `boku-word-family-research` artifact family alone contains 1,083 unexpired artifacts, all from branch `research/word-family-expansion-2026-12-09`, created 2026-12-09 through 2026-12-12 and expiring 2027-01-08 through 2027-01-11. Their combined stored size is 157,959,814,271 bytes (147.11 GiB).
+
+A representative ZIP (`16261444697`) contains `word-family-candidates.json` (121 MB uncompressed), `word-family-validation.json` (126 MB uncompressed), and source licence files. The old `word-family-generator.yml` is manual-dispatch only, but its artifact definition also includes the OEWN 2025 XML archive and source-derived files. The 1,083-artifact family is therefore a substantial public distribution of source-derived lexical material, not just progress summaries. No changes were made to that old branch.
+
+Additional unexpired artifact families with source-bearing outputs were counted:
+- Etymology-DB English review audit: 65 artifacts, 1.01 GiB total; two are newer aggregate-only artifacts, while the older runs contain source-bearing CSV review queues.
+- MorphyNet family review queue: 39 artifacts, 0.19 GiB total; representative ZIP inspection confirmed word-bearing candidate, cross-check, and definition-enriched CSVs.
+- MorphoSeg integration audit: 29 artifacts; representative ZIP inspection confirmed segmentation word forms and review files.
+- Word-family candidates: 5 artifacts; representative ZIP contains candidate JSON with lexical entries.
+- Etymology-DB official audit: 2 artifacts; representative ZIP contains the candidate review CSV.
+
+Together these six artifact families account for 1,223 artifact records and 148.37 GiB stored. This is a family-level inventory; individual runs may have partial outputs, and the two newest Etymology-DB artifacts are safe aggregate-only versions. The older source-bearing artifacts are still unexpired. The high-priority deletion list now includes the entire legacy `boku-word-family-research` family (1,083 artifacts), plus the older word-bearing Etymology-DB, MorphyNet, MorphoSeg integration, word-family-candidates, and official-audit artifacts described above.
+
+The old `word-family-generator.yml` is not part of the active dataset-integration branch and was not edited. It is manual-dispatch only, so it will not create more artifacts unless someone starts it again. Immediate bulk deletion of the historical artifacts is recommended, but requires repository-owner approval and GitHub Actions write access. The available connector cannot delete artifacts.

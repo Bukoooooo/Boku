@@ -241,10 +241,12 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
     assert.equal(await page.locator('#wordList .browse-word-entry').count(), 0, 'mobile entries are replaced by the desktop word index');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('mobile-browse-active')), false, 'desktop mode clears mobile Browse state');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
     assert.equal(await page.locator('#wordList .browse-word-open[data-desktop-word]').count(), 0, 'desktop entries are replaced by the mobile compact list');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('mobile-browse-active')), true, 'returning to mobile restores mobile Browse state');
     assert.deepEqual(pageErrors, [], 'cross-breakpoint Browse switching produces no uncaught browser errors');
     await context.close();
   } finally {

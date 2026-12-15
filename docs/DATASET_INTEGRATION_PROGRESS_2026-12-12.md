@@ -1986,3 +1986,8 @@ Added a private dependency-attestation schema, fail-closed rights-closure valida
 ## Owner allowlist resolver milestone verified (2026-12-15)
 
 Added the owner-decision schema, fail-closed resolver, eight synthetic tests and CI workflow. Each project-owner decision is bound to an exact assertion content digest, candidate package/version and distribution context. The resolver reruns assertion validation, exact source-row rights mapping and upstream dependency closure; any upstream gate failure results in zero eligible owner approvals. The successful run is https://github.com/Bukoooooo/Boku/actions/runs/49512760996 at commit `b5dbb7ff2f6baa2218daae7c851a53ff6c0d3464`. It emits aggregate-only counts and does not build or publish a package. No real owner allowlist or production approval exists.
+
+
+## Private candidate package builder milestone verified (2026-12-15)
+
+Added a deterministic private candidate package builder and eight synthetic tests. It reruns assertion schema validation, exact rights mapping, upstream dependency closure and project-owner allowlisting, then writes a new package only under a private output root outside the repository. It rejects path traversal and overwrites. Package metadata explicitly records that source notices and independent privacy inspection are incomplete and production is not authorized. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49513313218 at commit `5fc60b9f87b0922ae37fbf00d83003190d7d9d74`. The workflow did not build or upload a real package; tests use synthetic fixtures only.

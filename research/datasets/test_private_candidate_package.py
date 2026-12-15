@@ -9,7 +9,31 @@ from research.datasets.build_private_candidate_package import build_package, loa
 from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
 from research.datasets.test_rights_dependency_closure import attestation
 from research.datasets.test_owner_allowlist import owner_decision
-from research.datasets.test_source_partition_notices import MANIFEST, LICENSE_REGISTER
+PACKAGE_MANIFEST = {
+    "sources": [{
+        "id": "morphynet",
+        "name": "Synthetic MorphyNet source",
+        "licence": "CC BY-SA 3.0",
+        "licence_id": "CC-BY-SA-3.0",
+        "attribution": "Synthetic attribution",
+        "status": "review_required",
+        "cautions": [],
+        "upstream_data_dependencies": [],
+        "upstream_dependencies": [],
+    }]
+}
+PACKAGE_LICENSE_REGISTER = {"datasets": {"MorphyNet": {"conditions": [], "integration_status": "review_required"}}}
+LINEAGE_REQUIREMENTS = {
+    "requirements": [],
+    "sources": [{
+        "dataset_id": "morphynet",
+        "requirement_ids": [],
+        "no_dependencies_declared_in_registers": True,
+        "human_no_dependency_confirmation_still_required": True,
+    }],
+    "requirements_are_clearance": False,
+    "production_authorized": False,
+}
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = [
@@ -50,7 +74,7 @@ def build(root, output_name="candidate.json", rows=None, rights=None, maps=None,
         lineage if lineage is not None else lineage0,
         owners if owners is not None else owners0,
         human if human is not None else human0,
-        SCHEMAS, root, output_name, MANIFEST, LICENSE_REGISTER,
+        LINEAGE_REQUIREMENTS, SCHEMAS, root, output_name, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
     )
 
 

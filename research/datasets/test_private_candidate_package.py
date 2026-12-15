@@ -9,6 +9,7 @@ from research.datasets.build_private_candidate_package import build_package, loa
 from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping
 from research.datasets.test_rights_dependency_closure import attestation
 from research.datasets.test_owner_allowlist import owner_decision
+from research.datasets.test_source_partition_notices import MANIFEST, LICENSE_REGISTER
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = [
@@ -22,6 +23,18 @@ SCHEMAS = [
 
 def fixture():
     row, rights = assertion(), decision()
+    row["source"].update({
+        "dataset_id": "morphynet",
+        "dataset_version": "v1",
+        "source_file": "eng/eng.derivational.v1.tsv",
+        "licence_id": "CC-BY-SA-3.0",
+        "attribution_id": "Synthetic attribution",
+    })
+    rights["scope"].update({
+        "dataset_id": "morphynet",
+        "dataset_version": "v1",
+        "source_partition": "eng/eng.derivational.v1.tsv",
+    })
     return [row], [rights], [mapping(row=row, rights=rights)], [attestation(rights["scope"])], [owner_decision(row)]
 
 
@@ -33,7 +46,7 @@ def build(root, output_name="candidate.json", rows=None, rights=None, maps=None,
         maps if maps is not None else maps0,
         lineage if lineage is not None else lineage0,
         owners if owners is not None else owners0,
-        SCHEMAS, root, output_name,
+        SCHEMAS, root, output_name, MANIFEST, LICENSE_REGISTER,
     )
 
 
@@ -45,7 +58,10 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             self.assertEqual(result["assertion_count"], 1)
             self.assertTrue(payload["candidate_only"])
             self.assertFalse(payload["production_authorized"])
+            self.assertTrue(payload["source_notices_generated"])
+            self.assertFalse(payload["source_notices_reviewed"])
             self.assertFalse(payload["source_notices_complete"])
+            self.assertEqual(len(payload["source_notices"]), 1)
             self.assertEqual(payload["records"][0]["assertion"]["assertion_id"], "assertion:synthetic:0001")
 
     def test_failed_mapping_gate_prevents_package(self):

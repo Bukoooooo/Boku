@@ -13,6 +13,11 @@ try:
 except ModuleNotFoundError:
     from validate_private_review_decisions import validate_decisions
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 SCOPE_FIELDS = (
     "dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition",
     "transformation_id", "output_channel", "distribution_model", "commercial_use",
@@ -61,7 +66,7 @@ def identity_from_human_decision(decision):
 
 
 def validate(assertions, decisions, mappings, human_decisions,
-             mapping_schema, assertion_schema, rights_schema, human_schema):
+             mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index=None):
     mapping_validator = Draft202012Validator(mapping_schema, format_checker=FormatChecker())
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     rights_validator = Draft202012Validator(rights_schema, format_checker=FormatChecker())
@@ -185,6 +190,11 @@ def validate(assertions, decisions, mappings, human_decisions,
         if source_identity["source_snapshot_sha256"] != scope["source_snapshot_sha256"]:
             errors["assertion_source_snapshot_scope_mismatch"] += 1
             continue
+        if snapshot_digest_index is not None:
+            expected_snapshot = snapshot_digest_index.get(source_identity["dataset_id"])
+            if expected_snapshot is None or source_identity["source_snapshot_sha256"] != expected_snapshot:
+                errors["assertion_source_snapshot_not_manifest_pinned"] += 1
+                continue
         valid_mappings += 1
 
     summary = {
@@ -220,6 +230,7 @@ def main():
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
     parser.add_argument("--human-schema", type=Path, default=Path("schemas/human-review-decision.schema.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     args = parser.parse_args()
     try:
         schemas = [
@@ -232,7 +243,9 @@ def main():
         decisions, d_errors = read_jsonl(args.rights_decisions)
         human_decisions, h_errors = read_jsonl(args.human_decisions)
         mappings, m_errors = read_jsonl(args.mappings)
-        summary = validate(assertions, decisions, mappings, human_decisions, *schemas)
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+        snapshot_digest_index = build_snapshot_digest_index(manifest)
+        summary = validate(assertions, decisions, mappings, human_decisions, *schemas, snapshot_digest_index)
         parse_errors = a_errors + d_errors + h_errors + m_errors
         summary["invalid_json_lines"] = parse_errors
         summary["error_count"] += parse_errors

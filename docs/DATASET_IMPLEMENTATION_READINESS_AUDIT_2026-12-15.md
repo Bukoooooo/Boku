@@ -163,3 +163,8 @@ A deeper audit found the earlier keyword filter silently omitted conditions whos
 ## Final corrected inventory verification (2026-12-15)
 
 The inventory now captures all **43** source-register conditions across the eight datasets, in addition to **12** upstream dependency requirements. The generator and source notice builder use the corrected MorphoSeg-English and Open-English-WordNet register keys. The private package builder, independent inspector and public draft builder verify the submitted inventory against a fresh generation from the pinned source manifest and licence register; each notice must carry exactly the correct condition IDs for its dataset. The complete suite passed **143 tests in 1.775 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49522547698 (commit `7412e5a2a61c52609cf88a4a956e285697cacc9a`). The audit remains bounded to the pinned registers; source publishers may have undisclosed upstream inputs. No human decisions or release approvals were created.
+
+
+## Source inventory and notice generator hardening (2026-12-15)
+
+The standalone source-notice generator now independently recomputes and verifies the full manifest/register inventory before producing notices. The inventory generator rejects missing register mappings/entries, malformed source rows and duplicate dataset IDs instead of silently omitting conditions. Mapping tests ensure the source notice builder and inventory generator use the same correct register key for all eight datasets. The condition classifier was refined for lineage-independence and provenance/scope cautions. The full suite passed **149 tests in 1.744 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49523573273 (commit `f7d39c09854f9023d9a67cb6a2d27fb9db5e545e`).

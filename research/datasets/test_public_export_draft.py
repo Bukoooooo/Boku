@@ -149,6 +149,17 @@ class PublicExportDraftTests(unittest.TestCase):
             draft['source_notices'][0]['dataset_version'] = 'private-snapshot-revision'
             self.assertTrue(list(PUBLIC_VALIDATOR.iter_errors(draft)))
 
+    def test_public_schema_rejects_private_or_undecided_distribution_scope(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, 'public-draft.json', LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
+            draft = json.loads((Path(public_tmp) / 'public-draft.json').read_text(encoding='utf-8'))
+            for field, value in (('output_channel', 'private_research'), ('distribution_model', 'undecided'), ('commercial_use', 'unknown')):
+                with self.subTest(field=field):
+                    changed = copy.deepcopy(draft)
+                    changed['package_scope'][field] = value
+                    self.assertTrue(list(PUBLIC_VALIDATOR.iter_errors(changed)))
     def test_nested_segmentation_source_roles_are_not_exported(self):
         source_assertion = {
             'assertion_kind': 'segmentation',

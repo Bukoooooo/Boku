@@ -2,6 +2,7 @@
 """Create a sanitized, non-publishable public export draft from an inspected private candidate."""
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 import tempfile
@@ -108,11 +109,20 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         for index, row in enumerate(public_rows, 1)
     ]
 
-    draft = {
+    public_identity_payload = {
         "package_schema_version": "1.0.0",
         "package_type": "sanitized_public_export_draft",
-        "package_id": private_package["package_id"],
-        "package_version": private_package["package_version"],
+        "package_version": "draft-1",
+        "package_scope": private_package["package_scope"],
+        "source_notices": public_notices,
+        "records": records,
+    }
+    public_package_id = "public-draft-" + hashlib.sha256(
+        json.dumps(public_identity_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:24]
+    draft = {
+        **public_identity_payload,
+        "package_id": public_package_id,
         "package_scope": private_package["package_scope"],
         "draft_only": True,
         "privacy_scan_passed": True,

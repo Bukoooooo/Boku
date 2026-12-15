@@ -220,6 +220,11 @@ The Reading Library, collection management, and dedicated collection study view 
 
 These three ranges were cut at their feature comment boundaries and loaded in the same order as the original CSS. The HTML structure, content, navigation, and feature behaviour were not changed. The Reading Library and collection tests continue to cover the underlying vocabulary and interactions, while the style ownership test checks the new stylesheet links and offline cache.
 
+
+## Prefix and Suffix practice styles separated
+
+The focused Prefix and Suffix practice selection and answer-field presentation rules were moved into `styles/practice.css`. The original rule declarations and ordering are unchanged. This separates practice feature presentation from the page-wide global stylesheet without changing the practice interface or logic.
+
 ## Current status
 
 - [x] Audit branch created from current main.

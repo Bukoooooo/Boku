@@ -235,6 +235,11 @@ The WordCard control, active-card hierarchy, history preview, and Add WordCard p
 
 The full-screen mobile Settings page styles were moved into `styles/mobile-settings.css`. The desktop Control Panel styles remain separate in `styles/control-panel.css`. This clarifies the ownership boundary between mobile Settings presentation and the desktop persistent dock while keeping the original declarations intact.
 
+
+## Mobile history, header, and bottom navigation styles separated
+
+The remaining mobile-only presentation block for compact history, the mobile header, and the five-item bottom navigation was moved into `styles/mobile-shell-presentation.css`. This keeps mobile navigation and history rules out of the desktop/global stylesheet while preserving the exact declarations and order.
+
 ## Current status
 
 - [x] Audit branch created from current main.

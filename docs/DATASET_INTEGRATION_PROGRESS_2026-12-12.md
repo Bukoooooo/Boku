@@ -2186,3 +2186,10 @@ This is a gate view, not a single additive project percentage. The engineering w
 | Clean integration branch | 0% | Research branch remains diverged from `main`; no port attempted |
 
 A single overall percentage would be misleading because these gates are sequential and some require an explicit distribution-model decision and qualified external review. The current consolidated suite passed 344 tests at https://github.com/Bukoooooo/Boku/actions/runs/49537687829. The private review publisher remains manual-only and opt-in; no packet was uploaded.
+
+
+## POS-specific candidate coverage and private staging cleanup (2026-12-15)
+
+The aggregate normalizer now reports unique non-target endpoint forms by source, assertion kind and canonical Boku part of speech, plus single-token/multiword splits and overlap with the existing vocabulary/family set. Unknown POS is retained as an explicit bucket. Counts are aggregate-only; candidate hashes and row-level review queues remain local and are not included in artifacts. The integrated reconciliation artifact now includes the general, Etymology-DB and Linguabase-semantic aggregate previews, while a final cleanup removes private queues, fingerprints, normalized row streams, local repeated-payload packets and the entire Hugging Face cache before upload. The manual normalization-preview workflow has the same cleanup protection.
+
+The static safety tests and consolidated suite passed **351 tests in 3.180 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49539483308 (commit `7990431d93dfbbc5fac0bce920a81b6a908c563f`). A fresh full-data reconciliation run is currently processing the private sources; no new candidate counts are claimed until its aggregate artifact is complete.

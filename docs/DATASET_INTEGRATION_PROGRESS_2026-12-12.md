@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Current handoff checkpoint
 
-See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.md) for the completion state, release blockers and exit criteria. The post-fix integrated reconciliation rerun is [workflow 49476587282](https://github.com/Bukoooooo/Boku/actions/runs/49476587282); fixture validation has passed and private general-dataset normalization is still running. Update this checkpoint when that run completes.
+See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.md) for the completion state, final reconciliation results, release blockers and exit criteria. The post-fix integrated reconciliation [workflow 49493669629](https://github.com/Bukoooooo/Boku/actions/runs/49493669629) completed successfully on 2026-12-15: all 14 steps passed, private normalisation and reconciliation finished, temporary normalized assertions were removed, the repeated-payload source-row packet was byte-verified in private Hugging Face storage, and aggregate-only artifact [16859428980](https://github.com/Bukoooooo/Boku/actions/runs/49493669629/artifacts/16859428980) was published. The handoff document records the aggregate counts and remaining human review gates. No candidates were approved or imported.
 
 ## Overall progress
 

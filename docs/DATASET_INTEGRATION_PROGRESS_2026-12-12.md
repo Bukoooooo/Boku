@@ -2020,3 +2020,6 @@ Added a separate production authorization schema, validator, seven synthetic tes
 ## Mandatory human-review gate strengthened (2026-12-15)
 
 Every assertion-to-rights mapping now requires two separate accepted human decisions in addition to rights clearance: a linguistic/editorial decision and an audience decision. Both are bound by canonical decision-record SHA-256 to the exact source row, must use the correct reviewer roles, and must come from distinct pseudonymous reviewers. The owner resolver and private package builder now require this ledger, and the private candidate inspector checks that both decision references are present. Updated synthetic CI passed across mapping, owner, package builder and inspector workflows. Total current synthetic coverage: **81 tests across nine dedicated workflows**. No real human decisions, source approvals, owner allowlist entries or candidate package have been created.
+
+
+The private human-review ledger validator now treats reviewer role as part of decision identity. It therefore permits separate linguistic and audience decisions for the same source row, while duplicate decisions by the same role remain rejected. The existing human-review validator suite and the expanded assertion mapping suite both passed CI.

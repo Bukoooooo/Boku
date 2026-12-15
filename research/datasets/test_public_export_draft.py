@@ -9,6 +9,7 @@ from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.scan_public_package_privacy import scan_tree
 from research.datasets.build_private_candidate_package import load_schema
 from research.datasets.test_private_candidate_package_inspector import candidate
+from research.datasets.test_private_candidate_package import LINEAGE_REQUIREMENTS
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
@@ -19,7 +20,7 @@ class PublicExportDraftTests(unittest.TestCase):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
-            result = build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            result = build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             output = Path(public_tmp) / "public-draft.json"
             draft = json.loads(output.read_text(encoding="utf-8"))
             self.assertTrue(result["privacy_scan_passed"])
@@ -100,12 +101,22 @@ class PublicExportDraftTests(unittest.TestCase):
                 build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
+
+    def test_forged_review_condition_reference_blocks_public_draft(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        package["source_notices"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
+        with tempfile.TemporaryDirectory() as public_tmp:
+            with self.assertRaisesRegex(ValueError, "structural inspection"):
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+            self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
+
     def test_public_draft_is_byte_deterministic(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as left, tempfile.TemporaryDirectory() as right:
-            build_public_draft(package, ASSERTION_SCHEMA, left, "public-draft.json")
-            build_public_draft(package, ASSERTION_SCHEMA, right, "public-draft.json")
+            build_public_draft(package, ASSERTION_SCHEMA, left, "public-draft.json", LINEAGE_REQUIREMENTS)
+            build_public_draft(package, ASSERTION_SCHEMA, right, "public-draft.json", LINEAGE_REQUIREMENTS)
             self.assertEqual(
                 (Path(left) / "public-draft.json").read_bytes(),
                 (Path(right) / "public-draft.json").read_bytes(),

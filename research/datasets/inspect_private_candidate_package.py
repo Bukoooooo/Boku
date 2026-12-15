@@ -13,6 +13,11 @@ try:
 except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 
 def canonical_digest(value):
     payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -50,6 +55,11 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
         errors["assertion_count_mismatch"] += 1
 
     expected_conditions = {}
+    try:
+        expected_snapshot_digests = build_snapshot_digest_index(source_manifest)
+    except (KeyError, TypeError, ValueError):
+        expected_snapshot_digests = {}
+        errors["source_manifest_snapshot_invalid"] += 1
     try:
         expected_inventory = build_requirements(source_manifest, license_register)
         canonical = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -108,6 +118,9 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
             errors["rights_scope_partition_mismatch"] += 1
         if scope.get("source_snapshot_sha256") != source["source_snapshot_sha256"]:
             errors["rights_scope_snapshot_mismatch"] += 1
+        expected_snapshot = expected_snapshot_digests.get(source["dataset_id"])
+        if expected_snapshot is None or source["source_snapshot_sha256"] != expected_snapshot:
+            errors["assertion_snapshot_descriptor_not_manifest_pinned"] += 1
         package_scope = package.get("package_scope", {})
         for field in ("output_channel", "distribution_model", "commercial_use", "jurisdiction"):
             if scope.get(field) != package_scope.get(field):

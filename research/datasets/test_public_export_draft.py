@@ -74,7 +74,7 @@ class PublicExportDraftTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as public_tmp:
             target = Path(public_tmp) / "public-draft.json"
             target.write_text("preserve", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "empty for privacy scanning"):
+            with self.assertRaisesRegex(ValueError, "new file"):
                 build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
             self.assertEqual(target.read_text(), "preserve")
 

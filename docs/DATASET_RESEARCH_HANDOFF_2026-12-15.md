@@ -50,6 +50,7 @@ Detailed evidence and required reviewer actions are in:
 - `DATASET_APPROVAL_AND_RELEASE_CHECKLIST_2026-12-15.md`
 - `DATASET_RIGHTS_REVIEWER_INTAKE_BRIEF_2026-12-15.md`
 - `DATASET_CONTROLLED_INTEGRATION_PIPELINE_DESIGN_2026-12-15.md`
+- `DATASET_IMPLEMENTATION_READINESS_AUDIT_2026-12-15.md`
 - `DATASET_FEATURE_SOURCE_MAP_2026-12-13.md`
 
 ## Safety and branch boundary
@@ -64,3 +65,7 @@ Detailed evidence and required reviewer actions are in:
 The automated dataset-research phase is now complete and can be handed off. Further automated work should only resume if a defined human decision, new evidence or a reproducible defect opens a specific task. The remaining work is controlled review and release governance, not another broad data-ingestion run.
 
 **No production import is approved by this handoff.**
+
+## Implementation-readiness follow-up (2026-12-15)
+
+A static audit of the research branch verified existing assertion schemas, private decision validation, source export policies, manifest/integrity checks, private batch verification and aggregate-only preview workflows. It identified missing release-critical components: exact assertion-to-decision mapping, scoped rights-decision enforcement, owner allowlist resolver, deterministic release builder, partitioned notice assembly, package-wide privacy scan, independent artifact inspection and explicit production authorization. The candidate assertion validator was strengthened so embedded `accepted`/`rejected` statuses fail candidate JSONL validation; those dispositions must live in the separate human-decision ledger. The audit and remaining implementation sequence are documented in `DATASET_IMPLEMENTATION_READINESS_AUDIT_2026-12-15.md`. This does not approve any records or sources and does not authorize a release.

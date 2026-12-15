@@ -77,3 +77,19 @@ Evidence:
 - Official CatVar description and source list: https://clipdemos.umiacs.umd.edu/catvar/
 - CatVar research paper: https://aclanthology.org/2003.mtsummit-systems.9/
 - OSL-1.1 full text and External Deployment clause: https://spdx.org/licenses/OSL-1.1.html
+
+## Completed redundant relation-pair reconciliation (2026-12-16)
+
+The queued run [49651403215](https://github.com/Bukoooooo/Boku/actions/runs/49651403215) completed successfully. All 31 job steps passed, including local candidate-graph aggregation, private repeated-payload row sampling, endpoint-form comparison, relation-pair comparison, removal of private staging/review queues, and aggregate-only artifact upload. Aggregate artifact [16938923042](https://github.com/Bukoooooo/Boku/actions/runs/49651403215/artifacts/16938923042) is available until 2026-12-22 22:54:35 UTC.
+
+The aggregate relation-pair report records:
+- 204,796 Etymology-DB candidate typed pairs and 8,279 review typed pairs in the English-to-English comparison scope.
+- For UniMorph, 30,152 general typed pairs compared with 204,796 Etymology-DB candidate typed pairs; exact typed-pair overlap is **zero**.
+- Ordered endpoint-pair overlap is **61**; unordered endpoint-pair overlap is **1,390**. The report explicitly treats these as manual-review leads only because endpoint matches do not establish relation-label equivalence, POS/sense equivalence, or semantic direction.
+- Review-only overlap is separately retained: one ordered endpoint pair and 34 unordered endpoint pairs. No review-only pair is promoted into the candidate overlap.
+- No candidate was approved, merged or imported.
+
+The repeated-payload review packet contains 86 checksum-verified private source rows: 44 Etymology-DB rows sampled from 20 groups and 42 UniMorph rows sampled from 20 groups. All groups remain pending human review; automatic decisions: **zero**. The public artifact exposes aggregate counts only, without words, hashes or row locators.
+
+The run completed private cleanup before artifact upload. This is a redundant reconciliation refresh, not independent corroboration or rights clearance; it does not supersede the earlier successful full reconciliation's release-gate conclusions. No raw private payloads were published. No merge, production import, deployment, or change to `main` or the live website was performed.
+

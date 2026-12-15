@@ -168,7 +168,7 @@ test('theme presentation is extracted without changing its cascade position', ()
     audio: ['audio-controls.css', '.word-listen'],
     wordcard: ['wordcard-controls.css', '.word-icon-button'],
     mobileShell: ['mobile-shell-refinements.css', '.header-search-row'],
-    mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-layout-101-active'],
+    mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-browse-active'],
     browse: ['browse-refinements.css', '#wordBrowsePanel .browse-heading']
   };
   for (const [name, [file, selector]] of Object.entries(ownedStyles)) {

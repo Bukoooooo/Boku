@@ -4,6 +4,10 @@ Last updated: 2026-12-15
 Branch: `research/dataset-integration-2026-12-12`  
 Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
+## Current handoff checkpoint
+
+See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.md) for the completion state, release blockers and exit criteria. The post-fix integrated reconciliation rerun is [workflow 49476587282](https://github.com/Bukoooooo/Boku/actions/runs/49476587282); fixture validation has passed and private general-dataset normalization is still running. Update this checkpoint when that run completes.
+
 ## Overall progress
 
 **82% complete (estimated, after source-lineage and release-evidence reconciliation)**

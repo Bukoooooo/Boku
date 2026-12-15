@@ -179,3 +179,8 @@ The assignment-ready matrix is in `docs/DATASET_LINEAGE_REVIEW_ASSIGNMENT_MATRIX
 ## Inventory completeness correction (2026-12-15)
 
 A completeness audit found that the earlier keyword-filtered inventory omitted source-register conditions that did not match its keyword list, and two source-register key mappings were incorrect for MorphoSeg-English and Open-English-WordNet. The generator and notice builder mappings have been corrected. The inventory now preserves **all 43 conditions** across the eight source-register entries, while retaining **12 upstream dependency requirements** as the separate lineage-attestation workload. The generated inventory freshness check and full CI suite must pass before relying on this corrected matrix. The worklist has been regenerated; all dispositions remain unreviewed.
+
+
+## Exact source snapshot identity
+
+Each rights decision must use the exact `source_snapshot_sha256` attached to the normalized assertion. This is the SHA-256 of canonical JSON containing the pinned top-level snapshot descriptor and that dataset's source-manifest entry. It identifies the manifest-pinned snapshot descriptor; it is not a raw file or source-row hash. The validator rejects any mismatch between the assertion and rights decision. Previously prepared review queues lacking this field must be regenerated before decisions are entered.

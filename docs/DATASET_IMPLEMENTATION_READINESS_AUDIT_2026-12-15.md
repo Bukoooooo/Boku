@@ -254,3 +254,10 @@ Source-notice, private package, inspection and public export tests passed. The c
 ## Source-specific licence notice coverage expanded (2026-12-15)
 
 Added focused checks that the OEWN notice carries its exact underlying `WNDB_License.txt` link, Etymology-DB notices use the data licence rather than the separate code licence, and CatVar notices preserve the OSL 1.1 legal-text link. The source-notice generator also validates the source licence register's versioned root structure, primary licence URLs and nested dependency references. The consolidated suite passed **344 tests in 2.214 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49537461858 (commit `5178a70455a9f7559ff6408eb6f18e6e92a4d075`). No source has been legally cleared.
+
+
+## POS-specific candidate coverage and private staging cleanup (2026-12-15)
+
+The aggregate normalizer now reports unique non-target endpoint forms by source, assertion kind and canonical Boku part of speech, plus single-token/multiword splits and overlap with the existing vocabulary/family set. Unknown POS is retained as an explicit bucket. Counts are aggregate-only; candidate hashes and row-level review queues remain local and are not included in artifacts. The integrated reconciliation artifact now includes the general, Etymology-DB and Linguabase-semantic aggregate previews, while a final cleanup removes private queues, fingerprints, normalized row streams, local repeated-payload packets and the entire Hugging Face cache before upload. The manual normalization-preview workflow has the same cleanup protection.
+
+The static safety tests and consolidated suite passed **351 tests in 3.180 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49539483308 (commit `7990431d93dfbbc5fac0bce920a81b6a908c563f`). A fresh full-data reconciliation run is currently processing the private sources; no new candidate counts are claimed until its aggregate artifact is complete.

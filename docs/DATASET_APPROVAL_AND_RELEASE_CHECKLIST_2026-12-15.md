@@ -240,3 +240,8 @@ The inventory completeness audit corrected a keyword-filter omission and two sou
 ## Source inventory fail-closed verification
 
 Notice generation now verifies the full source-register condition inventory before creating notices. The generator fails closed on unknown/duplicate source IDs and missing licence-register mappings or entries. All eight source dataset mappings are tested. The consolidated synthetic suite passed 149 tests: https://github.com/Bukoooooo/Boku/actions/runs/49523573273. The inventory remains 12 upstream dependencies plus 43 review conditions; none are clearances.
+
+
+## Exact source-snapshot binding
+
+The rights decision's `source_snapshot_sha256` must equal the assertion's manifest-descriptor digest. That digest covers the pinned top-level snapshot descriptor and exact source entry in the manifest; it is not a raw file/row hash. Human decisions and private review batches use the same identity. Any pre-existing queue without the field must be regenerated. The public export sanitizer omits this private digest. The 257-test consolidated suite passed at https://github.com/Bukoooooo/Boku/actions/runs/49526131041.

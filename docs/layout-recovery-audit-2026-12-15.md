@@ -230,6 +230,11 @@ The focused Prefix and Suffix practice selection and answer-field presentation r
 
 The WordCard control, active-card hierarchy, history preview, and Add WordCard presentation rules were moved into `styles/wordcard.css`. The extracted feature range includes the existing responsive WordCard rules and preserves their original order. This is a presentation-only move; the WordCard renderer, vocabulary data, interactions, and content remain unchanged.
 
+
+## Mobile Settings presentation separated
+
+The full-screen mobile Settings page styles were moved into `styles/mobile-settings.css`. The desktop Control Panel styles remain separate in `styles/control-panel.css`. This clarifies the ownership boundary between mobile Settings presentation and the desktop persistent dock while keeping the original declarations intact.
+
 ## Current status
 
 - [x] Audit branch created from current main.

@@ -9,6 +9,8 @@ on:
       - "research/datasets/audit_linguabase_duplicate_payloads.py"
       - "research/datasets/linguabase_duplicate_payload_logic.py"
       - "research/datasets/test_linguabase_duplicate_payload_logic.py"
+      - "research/datasets/publish_private_linguabase_review_queue.py"
+      - "research/datasets/test_publish_private_linguabase_review_queue.py"
       - ".github/workflows/linguabase-duplicate-payload-audit.yml"
 
 permissions:
@@ -35,10 +37,21 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/audit_linguabase_duplicate_payloads.py
+      - name: Test private Linguabase queue validator
+        run: python -m unittest research.datasets.test_publish_private_linguabase_review_queue -v
+      - name: Publish row-level review queue to private Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/publish_private_linguabase_review_queue.py \
+            --queue-path "linguabase-duplicate-payload-audit/duplicate-payload-review-queue.json" \
+            --queue-name "linguabase-duplicate-payload-review"
       - name: Upload aggregate duplicate payload audit
         uses: actions/upload-artifact@v4
         with:
           name: boku-linguabase-duplicate-payload-audit
-          path: linguabase-duplicate-payload-audit/
+          path: |
+            linguabase-duplicate-payload-audit/duplicate-payload-audit.json
+            linguabase-duplicate-payload-audit/duplicate-payload-audit.md
           if-no-files-found: error
           retention-days: 30

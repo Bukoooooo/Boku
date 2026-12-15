@@ -49,7 +49,7 @@ def fixture():
     rights["scope"]["source_snapshot_sha256"] = snapshot_digest
     row["source"].update({
         "dataset_id": "morphynet",
-        "dataset_version": "v1",
+        "dataset_version": dataset_version,
         "source_file": "eng/eng.derivational.v1.tsv",
         "licence_id": "CC-BY-SA-3.0",
         "attribution_id": "Synthetic attribution",
@@ -96,6 +96,23 @@ class PrivateCandidatePackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             rows, rights, maps, lineage, owners, human = fixture()
             maps[0]["scope"]["source_partition"] = "wrong"
+            with self.assertRaisesRegex(ValueError, "approval gates failed"):
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners, human=human)
+            self.assertFalse((Path(tmp) / "candidate.json").exists())
+
+
+    def test_unpinned_dataset_version_prevents_package(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows, rights, maps, lineage, owners, human = fixture()
+            rows[0]["source"]["dataset_version"] = "unapproved-version"
+            rights[0]["scope"]["dataset_version"] = "unapproved-version"
+            maps[0]["scope"]["dataset_version"] = "unapproved-version"
+            ling = human[0]
+            aud = human[1]
+            ling["source_identity"]["dataset_version"] = "unapproved-version"
+            aud["source_identity"]["dataset_version"] = "unapproved-version"
+            from research.datasets.resolve_owner_allowlist import assertion_digest
+            owners[0]["assertion_content_sha256"] = assertion_digest(rows[0])
             with self.assertRaisesRegex(ValueError, "approval gates failed"):
                 build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners, human=human)
             self.assertFalse((Path(tmp) / "candidate.json").exists())

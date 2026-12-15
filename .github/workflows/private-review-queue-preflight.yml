@@ -9,6 +9,8 @@ on:
       - "research/datasets/flatten_relation_review_queue.py"
       - "research/datasets/prepare_private_review_batches.py"
       - "research/datasets/verify_private_review_batches.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - ".github/workflows/private-review-queue-preflight.yml"
 
 permissions:

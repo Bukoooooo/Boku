@@ -429,7 +429,9 @@ jobs:
       - name: Publish source-bearing review CSVs to private Hugging Face only
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python research/datasets/publish_private_etymology_review_materials.py
+        run: |
+          python research/datasets/publish_private_etymology_review_materials.py \
+            --private-root "review-queues/etymology-db-source-review-2026-12-15-${GITHUB_SHA}"
       - name: Upload aggregate-only Etymology-DB audit
         uses: actions/upload-artifact@v4
         with:

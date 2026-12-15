@@ -199,4 +199,7 @@ Added `research/datasets/source_snapshot_identity.py`. For each dataset it compu
 
 Previously prepared private review queues/batches without the new field are stale and must be regenerated from normalized source outputs before use. No real human decisions or candidate packages were supplied.
 
-The expanded consolidated suite, including snapshot identity, all normalizer metadata, resource schemas, review-batch preparation and the complete release-control tests, passed **257 tests in 1.340 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49526131041 (commit `208e6869dc594cb602874333ea376af40011cedf`).
+The expanded consolidated suite, including snapshot identity, all normalizer metadata, resource schemas, review-batch preparation and the complete release-control tests, passed **259 tests in 1.814 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49526571511 (commit `208e6869dc594cb602874333ea376af40011cedf`).
+
+
+The final snapshot-binding CI also verifies that every normalizer's dataset version and source-file pin agree with the pinned manifest, and rejects attempts to override the generic normalizer's pinned revision. It passed 259 tests in 1.814 seconds.

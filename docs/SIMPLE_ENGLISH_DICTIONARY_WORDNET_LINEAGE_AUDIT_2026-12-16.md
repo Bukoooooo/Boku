@@ -32,3 +32,11 @@ Disposition: **exclude from Boku ingestion pending exact corpus-version and righ
 - Princeton citation guidance: https://wordnet.princeton.edu/citing-wordnet
 
 This is a provenance finding, not a legal opinion or a determination that the source cannot ever be used. No source was cleared, no data was imported, and no production decision was made.
+
+## Princeton licence clarification (2026-12-16)
+
+A direct check of Princeton's current WordNet commercial-use page clarifies that Princeton describes WordNet as available for commercial applications, subject to its licence, and explicitly advises that an attorney representing the commercial interest review the licence for the intended use. The WordNet 3.0 terms grant permission to use, copy, modify and distribute the software, database and documentation for any purpose without fee or royalty, provided the full copyright notice and disclaimer appear on all copies, including modifications. Princeton separately asks software applications and interfaces based on WordNet to cite the source.
+
+This means the audit's exclusion is not based on a blanket non-commercial restriction on Princeton WordNet 3.0. The unresolved issues are narrower and remain material: the historical NLTK corpus version used by the generator is unknown; the Dropbox output's exact bytes and generation environment are not pinned; and the evidence does not establish whether the required WordNet notice accompanied that output. The MIT badge alone still cannot substitute for those checks. If the exact 3.0 corpus and notice chain are confirmed, the source may merit qualified review for commercial use rather than categorical exclusion.
+
+Evidence checked: Princeton's current [License and Commercial Use of WordNet](https://wordnet.princeton.edu/license-and-commercial-use) and [Citing WordNet](https://wordnet.princeton.edu/citing-wordnet) pages. This clarification is not legal advice or clearance.

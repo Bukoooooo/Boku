@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Build source-partition attribution/condition notices without declaring rights clearance."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from collections import defaultdict
+from pathlib import Path
+
+LICENSE_REGISTER_KEYS = {
+    "catvar": "CatVar",
+    "fixie": "English-Morpheme-Segmentation",
+    "etymology_db": "Etymology-DB",
+    "linguabase": "Linguabase",
+    "morphoseg": "MorphoSeg",
+    "morphynet": "MorphyNet",
+    "open_english_wordnet": "Open English WordNet",
+    "oewn": "Open English WordNet",
+    "unimorph": "UniMorph",
+}
+
+
+def build_notices(assertions, manifest, license_register):
+    source_index = {source["id"]: source for source in manifest.get("sources", [])}
+    register = license_register.get("datasets", {})
+    groups = defaultdict(set)
+    for assertion in assertions:
+        if not isinstance(assertion, dict) or not isinstance(assertion.get("source"), dict):
+            raise ValueError("invalid assertion source metadata")
+        source = assertion["source"]
+        dataset_id = source.get("dataset_id")
+        if dataset_id not in source_index:
+            raise ValueError("assertion dataset is absent from pinned source manifest")
+        declared = source_index[dataset_id]
+        if source.get("licence_id") != declared.get("licence_id"):
+            raise ValueError("assertion licence ID does not match source manifest")
+        if source.get("attribution_id") != declared.get("attribution"):
+            raise ValueError("assertion attribution does not match source manifest")
+        if not source.get("dataset_version") or not source.get("source_file"):
+            raise ValueError("assertion source version or partition is missing")
+        groups[(dataset_id, source["dataset_version"], source["source_file"])].add(
+            (source["licence_id"], source["attribution_id"])
+        )
+
+    notices = []
+    for (dataset_id, version, source_file), identities in sorted(groups.items()):
+        if len(identities) != 1:
+            raise ValueError("source partition contains conflicting licence or attribution identities")
+        licence_id, attribution = next(iter(identities))
+        source = source_index[dataset_id]
+        register_key = LICENSE_REGISTER_KEYS.get(dataset_id)
+        register_entry = register.get(register_key) if register_key else None
+        if not isinstance(register_entry, dict):
+            raise ValueError("source has no matching source-license-register entry")
+        identity = "|".join((dataset_id, version, source_file, licence_id, attribution))
+        notice_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:32]
+        notices.append({
+            "notice_id": notice_id,
+            "dataset_id": dataset_id,
+            "dataset_name": source["name"],
+            "dataset_version": version,
+            "source_partition": source_file,
+            "licence_id": licence_id,
+            "licence_display": source["licence"],
+            "attribution": attribution,
+            "licence_conditions": register_entry.get("conditions", []),
+            "integration_status": register_entry.get("integration_status", source.get("status", "review_required")),
+            "source_cautions": source.get("cautions", []),
+            "upstream_dependency_notes": source.get("upstream_data_dependencies", []),
+            "notice_review_status": "requires_qualified_rights_review",
+            "rights_cleared": False,
+            "production_authorized": False,
+        })
+    return notices
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--assertions", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
+    parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
+    args = parser.parse_args()
+    try:
+        assertions = [json.loads(line) for line in args.assertions.read_text(encoding="utf-8").splitlines() if line.strip()]
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        notices = build_notices(assertions, manifest, license_register)
+        print(json.dumps({
+            "notice_count": len(notices),
+            "notices": notices,
+            "rights_cleared": False,
+            "production_authorized": False,
+            "source_locators_exported": False,
+            "source_record_hashes_exported": False,
+        }, ensure_ascii=False, indent=2))
+        return 0
+    except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        parser.error("invalid assertions, source manifest or license register")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

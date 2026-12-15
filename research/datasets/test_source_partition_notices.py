@@ -1,7 +1,9 @@
 """Synthetic-only tests for source-partition attribution notice generation."""
 import unittest
+import json
+from pathlib import Path
 
-from research.datasets.build_source_partition_notices import build_notices
+from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
 
 MANIFEST = {
     "sources": [{
@@ -17,6 +19,10 @@ MANIFEST = {
         "upstream_doi": "10.1234/example",
     }]
 }
+ROOT = Path(__file__).resolve().parents[2]
+PINNED_MANIFEST = json.loads((ROOT / "data/research/dataset_source_manifest_2026-12-12.json").read_text())
+PINNED_REGISTER = json.loads((ROOT / "research/datasets/source_license_register.json").read_text())
+
 LICENSE_REGISTER = {
     "datasets": {
         "MorphyNet": {
@@ -50,6 +56,11 @@ def assertion(source_file="english.tsv"):
 
 
 class SourcePartitionNoticeTests(unittest.TestCase):
+    def test_every_dataset_maps_to_an_existing_license_register_entry(self):
+        source_ids = {row["id"] for row in PINNED_MANIFEST["sources"]}
+        self.assertEqual(source_ids, set(LICENSE_REGISTER_KEYS))
+        for dataset_id, register_key in LICENSE_REGISTER_KEYS.items():
+            self.assertIn(register_key, PINNED_REGISTER["datasets"])
     def test_same_partition_rows_create_one_notice(self):
         notices = build_notices([assertion(), assertion()], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
         self.assertEqual(len(notices), 1)

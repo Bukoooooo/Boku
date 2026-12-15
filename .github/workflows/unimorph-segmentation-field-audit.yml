@@ -31,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unimorph-segmentation-field-audit
-          path: unimorph-segmentation-field-audit/*
+          path: unimorph-segmentation-field-audit/field-audit.md
           retention-days: 30

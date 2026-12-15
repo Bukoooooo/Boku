@@ -1621,3 +1621,22 @@ The three older public CSV-bearing artifacts listed above still require manual d
 The Etymology-DB publisher's immutable guard correctly rejected two subsequent outputs that differed from the first private version rather than overwriting review evidence. The workflow now versions each private packet path by the research commit SHA; run [49447556797](https://github.com/Bukoooooo/Boku/actions/runs/49447556797) passed with all eleven CSVs re-published under a new versioned folder and byte-verified.
 
 The artifact-configuration count is now fifteen; the private relation preflight was also updated to retrieve its queue from private Hugging Face storage. The targeted audit remains non-exhaustive for historical artifacts and the remaining workflow definitions.
+
+
+## Linguabase row-level review queues moved to private storage (2026-12-15)
+
+Three more workflows previously uploaded their entire output directories, including locator/hash-only review queues. The queue builders were checked: they contain source file names, row locators, SHA-256 fingerprints, classifications/reasons, and field names, but no plaintext words, definitions, clue text, or source payload values. The queues are useful for later review, so they were moved to private storage rather than discarded.
+
+A shared validator/publisher was added:
+- `research/datasets/publish_private_linguabase_review_queue.py` enforces a strict allowed-field schema and rejects raw lexical/payload keys, then publishes each queue to private Hugging Face storage using a commit-versioned path and byte-verifies the upload.
+- `research/datasets/test_publish_private_linguabase_review_queue.py` covers valid locator/hash rows, raw-field rejection, unexpected-field rejection, and source-revision mismatch.
+- Private destination: `Gwizdo/Boku-Datasets`, branch `research-linguabase-review-queues-2026-12-15`.
+
+Verified workflow results:
+- Clue audit [49449439946](https://github.com/Bukoooooo/Boku/actions/runs/49449439946): 15,295 private review rows; public artifact `16837652036` contains only `clue-audit.json` and `clue-audit.md`.
+- Duplicate-payload audit [49449432750](https://github.com/Bukoooooo/Boku/actions/runs/49449432750): 27,185 private review rows; public artifact `16836193260` contains only `duplicate-payload-audit.json` and `duplicate-payload-audit.md`.
+- Duplicate-headword audit [49449425409](https://github.com/Bukoooooo/Boku/actions/runs/49449425409): 13,009 private review rows; public artifact `16837870505` contains only `duplicate-audit.json` and `duplicate-audit.md`.
+
+All 55,489 Linguabase queue rows remain pending human review. No automatic deduplication, acceptance, rejection, or production import occurred. No historical artifacts from these three workflows were present before the corrected runs.
+
+The targeted pass now covers eighteen artifact-producing workflow configurations. Two report generators were additionally sanitized: the dataset inventory no longer exports documentation excerpt text, and the Linguabase semantic documentation audit now exports headings and character counts only. The private preflight workflow was also adapted to retrieve its relation queue directly from private Hugging Face storage.

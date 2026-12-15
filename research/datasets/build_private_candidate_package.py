@@ -28,7 +28,7 @@ def load_schema(path):
     return schema
 
 
-def build_package(assertions, rights_decisions, mappings, attestations, owner_decisions,
+def build_package(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
                   schemas, private_root, output_name, source_manifest, license_register):
     root = Path(private_root).expanduser().resolve()
     repository_root = Path(__file__).resolve().parents[2]
@@ -50,10 +50,10 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
     if not output.parent.resolve().is_relative_to(root):
         raise ValueError("output parent escaped the private package root")
 
-    assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema = schemas
+    assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema = schemas
     summary = resolve(
-        assertions, rights_decisions, mappings, attestations, owner_decisions,
-        assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema,
+        assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
+        assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema,
     )
     if summary["global_gate_error_count"] or not summary["eligible_owner_approvals"]:
         raise ValueError("approval gates failed or no owner-approved assertions are available")
@@ -80,6 +80,8 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
             "assertion_content_sha256": owner["assertion_content_sha256"],
             "owner_approval_id": owner["approval_id"],
             "rights_decision_id": mapping["rights_decision_id"],
+            "linguistic_decision_sha256": mapping["linguistic_decision_sha256"],
+            "audience_decision_sha256": mapping["audience_decision_sha256"],
             "rights_scope": mapping["scope"],
         })
     records.sort(key=lambda row: row["assertion"]["assertion_id"])
@@ -128,9 +130,11 @@ def main():
     parser.add_argument("--mappings", type=Path, required=True)
     parser.add_argument("--attestations", type=Path, required=True)
     parser.add_argument("--owner-decisions", type=Path, required=True)
+    parser.add_argument("--human-decisions", type=Path, required=True)
     parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PRIVATE_PACKAGE_ROOT")
     parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
+    parser.add_argument("--human-schema", type=Path, default=Path("schemas/human-review-decision.schema.json"))
     args = parser.parse_args()
     private_root = os.environ.get("BOKU_PRIVATE_PACKAGE_ROOT")
     if not private_root:
@@ -142,9 +146,10 @@ def main():
             load_schema("schemas/assertion-rights-mapping.schema.json"),
             load_schema("schemas/lineage-dependency-attestation.schema.json"),
             load_schema("schemas/owner-allowlist-decision.schema.json"),
+            load_schema(args.human_schema),
         ]
         inputs = [args.assertions, args.rights_decisions, args.mappings,
-                  args.attestations, args.owner_decisions]
+                  args.attestations, args.owner_decisions, args.human_decisions]
         rows, parse_errors = [], 0
         for path in inputs:
             records, count = read_jsonl(path)

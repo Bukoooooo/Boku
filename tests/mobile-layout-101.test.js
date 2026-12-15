@@ -58,7 +58,7 @@ test('Create list from selected words sits between search controls and page navi
 test('Desktop Browse is a word-only index while mobile keeps its independent compact renderer', () => {
   assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
-  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/, 'desktop Browse should render word-only tiles');
+  assert.match(desktopBrowse, /class="desktop-browse-word-card"/, 'desktop Browse should render its new multi-word grid tiles');
   assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/, 'desktop Browse must not embed WordCards');
   assert.match(html, /id="pageInfo"/, 'the page indicator should remain');
   assert.match(html, /id="prevPage"/, 'the Previous control should remain');
@@ -114,6 +114,6 @@ test('Mobile Browse keeps its three-column compact list while desktop Browse sta
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
   assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
-  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/);
+  assert.match(desktopBrowse, /class="desktop-browse-word-card"/);
   assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
 });

@@ -10,9 +10,9 @@ test('Boku branding is consistent across the website, installable app, and READM
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 
-  assert.match(html, /<title>Boku Dictionary<\\/title>/, 'browser tab uses the approved title');
-  assert.match(html, /<h1>Boku Dictionary<\\/h1>/, 'visible site heading uses the approved name');
-  assert.match(html, /<meta name="apple-mobile-web-app-title" content="Boku">/, 'iOS home-screen label uses Boku');
+  assert.ok(html.includes('<title>Boku Dictionary</title>'), 'browser tab uses the approved title');
+  assert.ok(html.includes('<h1>Boku Dictionary</h1>'), 'visible site heading uses the approved name');
+  assert.ok(html.includes('<meta name="apple-mobile-web-app-title" content="Boku">'), 'iOS home-screen label uses Boku');
   assert.equal(manifest.name, 'Boku Dictionary', 'installed app uses the full product name');
   assert.equal(manifest.short_name, 'Boku', 'installed app uses the short product name');
   assert.equal(

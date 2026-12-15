@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v153/);
+  assert.match(serviceWorker, /boku-dictionary-v154/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -155,4 +155,12 @@ test('theme presentation is extracted without changing its cascade position', ()
   assert.ok(blueGraphiteTheme.includes('body.blue-graphite'), 'Blue Graphite theme is in its extracted stylesheet');
   assert.ok(serviceWorker.includes("'./styles/themes-late.css'"));
   assert.ok(serviceWorker.includes("'./styles/themes-blue-graphite.css'"));
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/desktop-shell-refinements.css">'));
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/desktop-header-refinements.css">'));
+  const desktopShellRefinements = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-refinements.css'), 'utf8');
+  const desktopHeaderRefinements = fs.readFileSync(path.join(root, 'styles', 'desktop-header-refinements.css'), 'utf8');
+  assert.ok(desktopShellRefinements.includes('body.layout-hybrid'));
+  assert.ok(desktopHeaderRefinements.includes('body.layout-hybrid'));
+  assert.ok(serviceWorker.includes("'./styles/desktop-shell-refinements.css'"));
+  assert.ok(serviceWorker.includes("'./styles/desktop-header-refinements.css'"));
 });

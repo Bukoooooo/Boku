@@ -16,6 +16,11 @@ try:
 except ModuleNotFoundError:
     from resolve_owner_allowlist import assertion_digest, read_jsonl, resolve
 
+try:
+    from research.datasets.build_source_partition_notices import build_notices
+except ModuleNotFoundError:
+    from build_source_partition_notices import build_notices
+
 
 def load_schema(path):
     schema = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -24,7 +29,7 @@ def load_schema(path):
 
 
 def build_package(assertions, rights_decisions, mappings, attestations, owner_decisions,
-                  schemas, private_root, output_name):
+                  schemas, private_root, output_name, source_manifest, license_register):
     root = Path(private_root).expanduser().resolve()
     repository_root = Path(__file__).resolve().parents[2]
     if root == repository_root or repository_root in root.parents:
@@ -78,6 +83,7 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
             "rights_scope": mapping["scope"],
         })
     records.sort(key=lambda row: row["assertion"]["assertion_id"])
+    source_notices = build_notices(assertions, source_manifest, license_register)
     package = {
         "package_schema_version": "1.0.0",
         "package_type": "private_research_candidate",
@@ -85,7 +91,10 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
         "package_version": package_scope["package_version"],
         "package_scope": package_scope,
         "candidate_only": True,
+        "source_notices_generated": True,
+        "source_notices_reviewed": False,
         "source_notices_complete": False,
+        "source_notices": source_notices,
         "independent_privacy_inspection_complete": False,
         "production_authorized": False,
         "assertion_count": len(records),
@@ -120,6 +129,8 @@ def main():
     parser.add_argument("--attestations", type=Path, required=True)
     parser.add_argument("--owner-decisions", type=Path, required=True)
     parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PRIVATE_PACKAGE_ROOT")
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
+    parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
     args = parser.parse_args()
     private_root = os.environ.get("BOKU_PRIVATE_PACKAGE_ROOT")
     if not private_root:
@@ -141,7 +152,10 @@ def main():
             parse_errors += count
         if parse_errors:
             parser.error("input contains invalid JSONL records")
-        result = build_package(*rows, schemas, private_root, args.output_name)
+        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        result = build_package(*rows, schemas, private_root, args.output_name,
+                               source_manifest, license_register)
         print(json.dumps({"package_built": True, **result,
                           "raw_package_contents_exported": False}, indent=2))
         return 0

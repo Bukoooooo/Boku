@@ -1,52 +1,96 @@
 #!/usr/bin/env python3
-"""Derive a machine-readable upstream dependency requirement inventory from pinned public registers."""
+"""Derive upstream dependency requirements and separate review conditions from pinned registers."""
 from __future__ import annotations
 import argparse
 import json
 import re
 from pathlib import Path
 
-DEPENDENCY_TERMS = re.compile(
+DEPENDENCY_CONDITION_TERMS = re.compile(
+    r"(?i)(embedded material|source asset|morph_candidates|source-specific rights|"
+    r"underlying .* source|directly derived from|built from)"
+)
+REVIEW_CONDITION_TERMS = re.compile(
     r"(?i)(WordNet|Wiktionary|CogNet|Princeton|Roget|NASA Thesaurus|"
     r"Library of Congress|Brown Corpus|ENGLEX|NOMLEX|LCS|LDOCE|"
-    r"MorphoLex|morph_candidates|source-assets|UniMorph|MorphyNet)"
+    r"MorphoLex|morph_candidates|source-assets|UniMorph|MorphyNet|"
+    r"credit|share alike|non-commercial|noncommercial|row-level|"
+    r"not proven|does not map|independent evidence|historical inputs|3%)"
 )
+SOURCE_REGISTER_KEYS = {
+    "catvar": "CatVar",
+    "fixie": "English-Morpheme-Segmentation",
+    "etymology_db": "Etymology-DB",
+    "linguabase": "Linguabase",
+    "morphoseg": "MorphoSeg-English",
+    "morphynet": "MorphyNet",
+    "open_english_wordnet": "Open English WordNet",
+    "unimorph": "UniMorph",
+}
+KNOWN_UPSTREAM_NAMES = (
+    "Wiktionary", "CogNet", "WordNet", "Princeton", "Roget", "NASA Thesaurus",
+    "Library of Congress", "Brown Corpus", "ENGLEX", "NOMLEX", "LCS",
+    "LDOCE", "MorphoLex", "MorphyNet", "morph_candidates",
+)
+
+
+def condition_type(label):
+    lower = label.casefold()
+    if "credit" in lower or "share alike" in lower or "licence" in lower or "license" in lower or "non-commercial" in lower:
+        return "attribution_or_license_obligation"
+    if "do not treat" in lower or "independent evidence" in lower or "shared lineage" in lower:
+        return "lineage_independence_caution"
+    if "not proven" in lower or "does not map" in lower or "row-level" in lower or "3%" in lower:
+        return "provenance_or_scope_caution"
+    return "rights_or_scope_hold"
 
 
 def build_requirements(manifest, license_register):
     entries = {}
+    review_conditions = []
     for source in manifest.get("sources", []):
         dataset_id = source["id"]
         labels = []
         for label in source.get("upstream_data_dependencies", []):
             labels.append((label, "source_manifest"))
+        existing_text = [label for label, _ in labels]
         for dependency in source.get("upstream_dependencies", []):
-            label = " ".join(filter(None, [dependency.get("id"), dependency.get("version")]))
-            if label:
+            dep_id, version = dependency.get("id"), dependency.get("version")
+            label = " ".join(filter(None, [dep_id, version]))
+            if label and not any(
+                dep_id and version and dep_id.casefold() in item.casefold() and version.casefold() in item.casefold()
+                for item in existing_text
+            ):
                 labels.append((label, "source_manifest_structured"))
-        register_key = {
-            "catvar": "CatVar",
-            "fixie": "English-Morpheme-Segmentation",
-            "etymology_db": "Etymology-DB",
-            "linguabase": "Linguabase",
-            "morphoseg": "MorphoSeg-English",
-            "morphynet": "MorphyNet",
-            "open_english_wordnet": "Open English WordNet",
-            "unimorph": "UniMorph",
-        }.get(dataset_id)
+        register_key = SOURCE_REGISTER_KEYS.get(dataset_id)
         conditions = license_register.get("datasets", {}).get(register_key, {}).get("conditions", [])
         for condition in conditions:
-            if DEPENDENCY_TERMS.search(condition):
+            if REVIEW_CONDITION_TERMS.search(condition):
+                ordinal = sum(1 for item in review_conditions if item["dataset_id"] == dataset_id) + 1
+                review_conditions.append({
+                    "condition_id": f"cond:{dataset_id}:{ordinal:03d}",
+                    "dataset_id": dataset_id,
+                    "condition": condition,
+                    "condition_type": condition_type(condition),
+                    "review_status": "requires_rights_or_editorial_review",
+                })
+            if DEPENDENCY_CONDITION_TERMS.search(condition):
+                if not any(name.casefold() in condition.casefold() for name in KNOWN_UPSTREAM_NAMES):
+                    continue
+                if any(name.casefold() in condition.casefold() for name in KNOWN_UPSTREAM_NAMES
+                       if any(name.casefold() in label.casefold() for label, _ in labels)):
+                    continue
                 labels.append((condition, "source_license_register"))
+
         for label, declared_by in labels:
-            key = (dataset_id, label.strip())
+            clean = label.strip()
+            key = (dataset_id, clean)
             if key not in entries:
                 ordinal = sum(1 for existing_dataset, _ in entries if existing_dataset == dataset_id) + 1
-                requirement_id = f"req:{dataset_id}:{ordinal:03d}"
                 entries[key] = {
-                    "requirement_id": requirement_id,
+                    "requirement_id": f"req:{dataset_id}:{ordinal:03d}",
                     "dependent_dataset_id": dataset_id,
-                    "dependency_label": label.strip(),
+                    "dependency_label": clean,
                     "declared_by": [],
                     "review_status": "requires_lineage_review",
                 }
@@ -54,28 +98,32 @@ def build_requirements(manifest, license_register):
                 entries[key]["declared_by"].append(declared_by)
 
     requirements = sorted(entries.values(), key=lambda item: (item["dependent_dataset_id"], item["requirement_id"]))
+    review_conditions.sort(key=lambda item: (item["dataset_id"], item["condition_id"]))
     sources = []
     for source in sorted(manifest.get("sources", []), key=lambda item: item["id"]):
         dataset_id = source["id"]
+        requirement_ids = [
+            item["requirement_id"] for item in requirements
+            if item["dependent_dataset_id"] == dataset_id
+        ]
+        condition_ids = [
+            item["condition_id"] for item in review_conditions
+            if item["dataset_id"] == dataset_id
+        ]
         sources.append({
             "dataset_id": dataset_id,
-            "requirement_ids": [
-                item["requirement_id"] for item in requirements
-                if item["dependent_dataset_id"] == dataset_id
-            ],
-            "no_dependencies_declared_in_registers": not any(
-                item["dependent_dataset_id"] == dataset_id for item in requirements
-            ),
-            "human_no_dependency_confirmation_still_required": not any(
-                item["dependent_dataset_id"] == dataset_id for item in requirements
-            ),
+            "requirement_ids": requirement_ids,
+            "review_condition_ids": condition_ids,
+            "no_dependencies_declared_in_registers": not requirement_ids,
+            "human_no_dependency_confirmation_still_required": not requirement_ids,
         })
     return {
         "schema_version": "1.0.0",
-        "generator_version": "lineage-requirements-v1",
+        "generator_version": "lineage-requirements-v2",
         "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
         "source_license_register_file": "research/datasets/source_license_register.json",
         "requirements": requirements,
+        "review_conditions": review_conditions,
         "sources": sources,
         "requirements_are_clearance": False,
         "production_authorized": False,
@@ -99,6 +147,7 @@ def main():
                 parser.error("lineage dependency requirements inventory is missing or stale")
             print(json.dumps({
                 "requirements_count": len(generated["requirements"]),
+                "review_conditions_count": len(generated["review_conditions"]),
                 "source_count": len(generated["sources"]),
                 "inventory_current": True,
                 "raw_source_rows_exported": False,
@@ -110,6 +159,7 @@ def main():
         args.output.write_text(payload, encoding="utf-8")
         print(json.dumps({
             "requirements_count": len(generated["requirements"]),
+            "review_conditions_count": len(generated["review_conditions"]),
             "source_count": len(generated["sources"]),
             "inventory_created": True,
             "rights_cleared": False,

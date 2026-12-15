@@ -14,6 +14,11 @@ import os
 import tempfile
 from collections import defaultdict
 from pathlib import Path
+import sys
+
+# Running this file directly sets sys.path[0] to research/datasets, not the
+# repository root. Add the root so the package imports below work in Actions.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download

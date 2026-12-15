@@ -22,9 +22,9 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_paths
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
 
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
@@ -32,6 +32,7 @@ ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
 MAX_METADATA_LENGTHS = {
     "dataset_id": 128,
     "dataset_version": 256,
+    "transformation_id": 128,
     "source_file": 512,
     "source_record_locator": 1024,
     "tier": 64,
@@ -128,6 +129,9 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
                    dataset_version_index: dict[str, str] | None = None) -> dict[str, str]:
     dataset = _metadata(item.get("dataset_id"), "dataset_id", default_dataset)
     version = _metadata(item.get("dataset_version"), "dataset_version", default_version)
+    transformation_id = _metadata(item.get("transformation_id"), "transformation_id")
+    if transformation_id != TRANSFORMATION_ID:
+        raise ValueError("queue item transformation_id does not match the supported normalization transformation")
     source_file = _metadata(item.get("source_file"), "source_file")
     locator = _metadata(item.get("source_record_locator"), "source_record_locator")
     record_hash = item.get("source_record_hash")
@@ -156,6 +160,7 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
     result = {
         "dataset_id": dataset,
         "dataset_version": version,
+        "transformation_id": transformation_id,
         "source_file": source_file,
         "source_record_locator": locator,
         "source_record_hash": record_hash,
@@ -185,8 +190,8 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
     seen: set[tuple[str, str, str, str]] = set()
     for raw in items:
         item = normalize_item(raw, default_dataset, default_version, snapshot_digest_index, dataset_version_index)
-        identity = (item["dataset_id"], item["dataset_version"], item["source_file"],
-                    item["source_record_locator"])
+        identity = (item["dataset_id"], item["dataset_version"], item["transformation_id"],
+                    item["source_file"], item["source_record_locator"])
         if identity in seen:
             raise ValueError("duplicate source-row identity in input queue")
         seen.add(identity)

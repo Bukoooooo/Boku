@@ -17,12 +17,18 @@ try:
 except ModuleNotFoundError:
     from semantic_review_policy import semantic_review_status
 
+try:
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import load_snapshot_digest_index
+
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN=os.environ.get("HF_TOKEN")
 LICENCE="CC0-1.0"
 ATTRIBUTION="Linguabase project (provenance retained internally)"
 LINEAGE="linguabase"
+SOURCE_SNAPSHOT_SHA256=load_snapshot_digest_index()["linguabase"]
 SOURCE_URL="https://huggingface.co/datasets/Gwizdo/Boku-Datasets"
 SOURCE_PATHS={
  "senses":"Linguabase/senses/senses.core.parquet",
@@ -91,7 +97,7 @@ def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
       "assertion_kind":kind,
       "source":{
         "dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
-        "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+        "source_record_locator":f"row:{row_no}","source_record_hash":rh,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
         "licence_id":LICENCE,"attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,
         "source_url":SOURCE_URL
       },

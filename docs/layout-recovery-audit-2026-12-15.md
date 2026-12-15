@@ -203,6 +203,13 @@ The extracted layer contains the legacy responsive and Browse overrides. It is i
 
 The remaining first global style block is now 136,123 characters. The separate responsive file is 24,058 CSS characters before its ownership comment. Existing tests were updated to read the extracted file so they continue to validate the actual declarations.
 
+
+## Desktop Browse feature styles extracted
+
+The three desktop Browse style blocks were moved, in their original order, into `styles/desktop-browse.css`. The one mobile-only rule in the third block that hid the Collections tab was moved into the mobile navigation stylesheet and scoped to the active mobile shell. The desktop Browse stylesheet now contains only desktop Browse presentation rules, and the mobile Browse renderer and its three-column styling remain separate.
+
+The static regression tests now load the relevant extracted stylesheets instead of assuming all CSS lives inline in `index.html`. Browser validation is running again after this feature-level extraction.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -215,6 +222,7 @@ The remaining first global style block is now 136,123 characters. The separate r
 - [x] Establish an explicit top-level mobile shell and restore the same feature DOM to the desktop shell on wider screens.
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
+- [x] Extract desktop Browse presentation into `styles/desktop-browse.css` and move the mobile-only Collections-tab rule into mobile navigation styles.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.

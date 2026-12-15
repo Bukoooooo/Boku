@@ -38,16 +38,15 @@ jobs:
             --tier both \
             --jsonl clue-bundles.local.jsonl \
             --aggregate-output clue-bundle-preview.json
-      - name: Remove local lexical clue payloads
+      - name: Remove local lexical clue payloads and row-level review queue
         run: |
-          rm -f clue-bundles.local.jsonl
+          rm -f clue-bundles.local.jsonl clue-bundle-review-queue.json
           test ! -e clue-bundles.local.jsonl
+          test ! -e clue-bundle-review-queue.json
       - name: Upload aggregate-only clue bundle audit
         uses: actions/upload-artifact@v4
         with:
           name: boku-linguabase-clue-bundle-preview
-          path: |
-            clue-bundle-preview.json
-            clue-bundle-review-queue.json
+          path: clue-bundle-preview.json
           if-no-files-found: error
           retention-days: 30

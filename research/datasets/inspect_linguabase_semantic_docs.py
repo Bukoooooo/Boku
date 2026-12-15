@@ -72,6 +72,7 @@ lines = ["# Linguabase semantic-source documentation audit", "",
 for doc in docs:
     lines += [f"## {doc['path']}", f"- README characters: {doc['character_count']:,}", ""]
     for section in doc["sections"]:
+        lines += [f"### {section['heading']}", f"- Section characters: {section['character_count']:,}", ""]
 (out / "linguabase-semantic-docs.md").write_text("\n".join(lines), encoding="utf-8")
 print(json.dumps({"source_revision": revision, "documents_inspected": len(docs),
                   "sections": {d["path"]: [s["heading"] for s in d["sections"]] for d in docs},

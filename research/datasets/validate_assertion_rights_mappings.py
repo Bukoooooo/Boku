@@ -8,6 +8,11 @@ from collections import Counter
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
+try:
+    from research.datasets.validate_private_review_decisions import validate_decisions
+except ModuleNotFoundError:
+    from validate_private_review_decisions import validate_decisions
+
 SCOPE_FIELDS = (
     "dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition",
     "transformation_id", "output_channel", "distribution_model", "commercial_use",
@@ -84,8 +89,12 @@ def validate(assertions, decisions, mappings, human_decisions,
         else:
             rights_index[key] = item
 
-    for item in human_decisions:
-        if not isinstance(item, dict) or list(human_validator.iter_errors(item)):
+    human_summary, human_errors = validate_decisions(human_decisions, human_schema)
+    invalid_human_indexes = {error["line_number"] - 1 for error in human_errors}
+    for error in human_errors:
+        errors["human_ledger_" + error["category"]] += 1
+    for index, item in enumerate(human_decisions):
+        if index in invalid_human_indexes or not isinstance(item, dict) or list(human_validator.iter_errors(item)):
             errors["human_review_decision_invalid"] += 1
             continue
         key = record_digest(item)
@@ -180,6 +189,7 @@ def validate(assertions, decisions, mappings, human_decisions,
         "valid_assertions_indexed": len(assertion_index),
         "valid_rights_decisions_indexed": len(rights_index),
         "valid_human_decisions_indexed": len(human_index),
+        "human_ledger_duplicate_identities": human_summary["duplicate_decision_identities"],
         "valid_mappings": valid_mappings,
         "unmapped_valid_assertions": max(0, len(assertion_index) - valid_mappings),
         "error_count": sum(errors.values()),

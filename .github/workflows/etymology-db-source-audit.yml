@@ -68,12 +68,19 @@ jobs:
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
-      - name: Upload attributed English relation review queue
+      - name: Install private review publisher dependency
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Publish candidate review queue to private Hugging Face only
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/publish_private_etymology_review_materials.py \
+            --files etymology-db-english-candidate-review-queue.csv \
+            --private-root review-queues/etymology-db-source-audit-2026-12-15
+      - name: Upload metadata-only Etymology-DB summary
         uses: actions/upload-artifact@v4
         with:
-          name: boku-etymology-db-english-review-queue
-          path: |
-            dataset-audit/etymology-db/etymology-db-audit-summary.json
-            dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv
+          name: boku-etymology-db-english-review-audit
+          path: dataset-audit/etymology-db/etymology-db-audit-summary.json
           retention-days: 14
           if-no-files-found: error

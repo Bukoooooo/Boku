@@ -55,3 +55,41 @@ test('desktop workspace structure has one canonical grid definition and responsi
   }
   assert.doesNotMatch(html, /html:has\(body\.layout-hybrid\)\s*\{\s*zoom:/, 'workspace layout must not force browser zoom');
 });
+
+
+test('reference proportion pass keeps both side panels blank and matches the intended wider sizing', () => {
+  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start, 'the isolated proportion test pass exists');
+  const pass = html.slice(start, end);
+  assert.ok(pass.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(pass.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(pass.includes('body.layout-hybrid > .layout-progress-panel > *'));
+  assert.ok(pass.includes('body.layout-hybrid > .layout-side-panel > *'));
+  assert.ok(pass.includes('display: none !important'));
+});
+
+test('all desktop navigation destinations are visible in the top header', () => {
+  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start);
+  const pass = html.slice(start, end);
+  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
+    assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
+  }
+  assert.ok(pass.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
+  assert.ok(pass.includes('display: inline-flex !important'));
+  assert.ok(pass.includes('flex-wrap: wrap'));
+  assert.ok(pass.includes('justify-content: center'));
+});
+
+test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
+  const start = html.indexOf('<style id="desktop-wordcard-width-test">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start, 'the isolated WordCard width test exists');
+  const pass = html.slice(start, end);
+  assert.match(pass, /@media\s*\(min-width:\s*601px\)/);
+  assert.match(pass, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
+  assert.match(pass, /margin-left:\s*auto/);
+  assert.match(pass, /margin-right:\s*auto/);
+});

@@ -1931,3 +1931,15 @@ A second targeted historical pass found small superseded OEWN comparison artifac
 - Verified retained: only release-comparison artifact `16836383021`; no relation-graph-diff artifacts remain.
 
 Cumulative cleanup is now **1,358 artifacts deleted and verified absent** across seven successful cleanup runs. The retained artifact set contains the one current aggregate-only OEWN release comparison; the older hash-bearing comparison files are no longer listed.
+
+
+## Approval-phase preparation checkpoint (2026-12-15)
+
+The automated research phase remains complete. The next phase is human-controlled approval, not another broad ingestion pass.
+
+- Added `docs/DATASET_APPROVAL_AND_RELEASE_CHECKLIST_2026-12-15.md`, a seven-gate process separating source integrity, linguistic/editorial review, rights/distribution, audience/content, product-owner approval, candidate-package verification and explicit production authorization.
+- Registered the final reconciliation's repeated-payload diagnostic as LEX-14 in `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`. The private sample contains 86 hash-verified source rows across 40 groups; all remain `needs_review`. The review procedure is added to `docs/DATASET_HUMAN_REVIEW_EXECUTION_PLAN_2026-12-13.md`. No row has been accepted, rejected, merged or deleted.
+- Updated `docs/DATASET_RESEARCH_HANDOFF_2026-12-15.md` to link the checklist and LEX-14 review task.
+- Added `docs/DATASET_BRANCH_INTEGRATION_SAFETY_NOTE_2026-12-15.md` after a GitHub compare check returned a diverged branch: 2,873 commits ahead and 63 behind `main`; the compare response returned 300 changed-file entries and is therefore not a complete inventory. This branch must not be treated as a merge-ready release branch. No rebase, merge, reset or deployment was attempted.
+
+**Next actual dependency:** qualified human review of private source rows and owner/rights decisions. Automated tools can prepare, validate and summarize decisions, but cannot make those decisions. Continue isolated preparation only; production import and `main` changes remain unauthorized.

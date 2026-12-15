@@ -175,7 +175,7 @@ class AssertionRightsMappingTests(unittest.TestCase):
             mappings=[mapping(row, rights, ling, aud)],
             human_decisions=[ling, aud],
         )
-        self.assertEqual(summary["error_categories"]["assertion_transformation_scope_mismatch"], 1)
+        self.assertEqual(summary["error_categories"]["rights_decision_invalid"], 1)
 
     def test_rights_snapshot_must_match_assertion_snapshot_descriptor(self):
         row = assertion()

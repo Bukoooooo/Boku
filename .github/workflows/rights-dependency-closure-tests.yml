@@ -7,6 +7,9 @@ on:
     paths:
       - "schemas/rights-decision.schema.json"
       - "schemas/lineage-dependency-attestation.schema.json"
+      - "data/research/lineage_dependency_requirements_2026-12-15.json"
+      - "research/datasets/validate_lineage_requirement_coverage.py"
+      - "research/datasets/build_lineage_dependency_requirements.py"
       - "research/datasets/validate_rights_dependency_closure.py"
       - "research/datasets/test_rights_dependency_closure.py"
       - ".github/workflows/rights-dependency-closure-tests.yml"

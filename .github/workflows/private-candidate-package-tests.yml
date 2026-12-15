@@ -19,6 +19,8 @@ on:
       - "research/datasets/resolve_owner_allowlist.py"
       - "research/datasets/test_owner_allowlist.py"
       - "research/datasets/build_private_candidate_package.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "research/datasets/build_source_partition_notices.py"
       - "research/datasets/source_license_register.json"
       - "data/research/dataset_source_manifest_2026-12-12.json"

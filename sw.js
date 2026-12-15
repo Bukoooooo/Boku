@@ -1,7 +1,8 @@
-const CACHE_NAME = 'spelling-trainer-v151';
+const CACHE_NAME = 'boku-dictionary-v152';
 const APP_FILES = [
   './',
   './index.html',
+  './Bokupng.png',
   './browse-topics.js',
   './desktop-browse.js',
   './styles/mobile-browse.css',
@@ -27,9 +28,7 @@ const APP_FILES = [
   './vocabulary.json',
   './word-metadata.json',
   './word-families.json',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './manifest.webmanifest'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

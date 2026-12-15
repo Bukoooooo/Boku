@@ -1657,3 +1657,12 @@ The upstream release audit also generated `etymology-db-graph-review-queue.json`
 - No previous artifact for this workflow existed at the time of the change. Corrected workflow run [49450127921](https://github.com/Bukoooooo/Boku/actions/runs/49450127921) is in progress; its private queue and artifact manifest still require verification.
 
 The targeted artifact configuration count is now nineteen. The remaining workflow definitions and all historical artifact retention are not yet exhaustively audited.
+
+
+## Final verification of pending aggregate-only runs (2026-12-15)
+
+- Linguabase semantic normalization run [49445046720](https://github.com/Bukoooooo/Boku/actions/runs/49445046720) passed. Artifact `16837542622` contains exactly `semantic-preview.json` and `semantic-preview.md`; the row-level semantic review queue is not present.
+- Etymology-DB release graph run [49450127921](https://github.com/Bukoooooo/Boku/actions/runs/49450127921) passed. The locator/hash queue (9,319 rows) was uploaded and byte-verified in private HF storage. Artifact `16836318821` contains only the aggregate JSON and Markdown report.
+- Dataset inventory run [49448607280](https://github.com/Bukoooooo/Boku/actions/runs/49448607280) passed. Artifact `16835949220` was inspected: its documentation audit contains headings, licence indicators, boolean flags, and a relevant-line count only; no documentation excerpt text is present.
+
+These checks close the pending verification items for the targeted artifact privacy pass. The audit is still not exhaustive across all historical artifacts or every workflow file.

@@ -118,3 +118,8 @@ The integrated post-fix reconciliation [49493669629](https://github.com/Bukooooo
 **Review procedure:** a qualified reviewer must inspect the original source rows in the pinned private snapshots, compare the full source context and relation identity, and decide whether multiplicity is expected, reflects duplicate source payloads, represents distinct contexts, or indicates an identity/normalization issue. The reviewer must record the disposition and rationale under the existing private decision protocol. Identical payload hashes alone are not sufficient evidence to merge or delete rows.
 
 This queue is registered as LEX-14 in `DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`. It is ready for controlled human inspection, not automatically resolvable by another pipeline run.
+
+
+## Source snapshot descriptor binding update (2026-12-15)
+
+Every human decision record and private review-batch item must now include `source_snapshot_sha256`. This is the SHA-256 of canonical JSON containing the pinned top-level source snapshot descriptor and the exact dataset entry from the source manifest. It is a manifest-descriptor identity, not a raw file or row hash. The decision validator includes it in exact source-row queue matching and duplicate-decision identity. Rights mappings also require the digest to match the rights decision scope. Review queues/batches prepared before this field was introduced are stale and must be regenerated from the current normalized source outputs before reviewers enter decisions. No decisions should be copied forward from old packets without exact snapshot matching.

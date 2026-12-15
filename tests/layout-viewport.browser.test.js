@@ -517,3 +517,54 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('desktop Browse uses six columns and WordCard dimensions are adjustable', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      serviceWorkers: 'block'
+    });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
+
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+    const columns = await page.locator('#wordList').evaluate(element =>
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+    );
+    assert.equal(columns, 6, 'desktop Browse presents six word columns');
+
+    await page.locator('#layoutCardWidth').evaluate(element => {
+      element.value = '72';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.locator('#layoutCardHeight').evaluate(element => {
+      element.value = '460';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const settings = await page.evaluate(() => ({
+      width: document.body.style.getPropertyValue('--boku-wordcard-width-percent'),
+      height: document.body.style.getPropertyValue('--boku-wordcard-min-height'),
+      widthLabel: document.getElementById('layoutCardWidthValue').textContent,
+      heightLabel: document.getElementById('layoutCardHeightValue').textContent,
+      savedWidth: localStorage.getItem('boku-temporary-layout-layoutCardWidth'),
+      savedHeight: localStorage.getItem('boku-temporary-layout-layoutCardHeight')
+    }));
+    assert.equal(settings.width, '72%');
+    assert.equal(settings.height, '460px');
+    assert.equal(settings.widthLabel, '72%');
+    assert.equal(settings.heightLabel, '460 px');
+    assert.equal(settings.savedWidth, '72');
+    assert.equal(settings.savedHeight, '460');
+
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v157/);
+  assert.match(serviceWorker, /boku-dictionary-v158/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -138,6 +138,11 @@ test('mobile stylesheets are included in the offline app cache', () => {
 
 
 test('theme presentation is extracted without changing its cascade position', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/base.css">'), 'global base stylesheet is external');
+  const baseCss = fs.readFileSync(path.join(root, 'styles', 'base.css'), 'utf8');
+  assert.ok(baseCss.includes(':root{'), 'base stylesheet owns the root design tokens');
+  assert.ok(baseCss.includes('body{'), 'base stylesheet owns the shared page foundation');
+  assert.ok(serviceWorker.includes("'./styles/base.css'"), 'base stylesheet is included in offline assets');
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/themes\.css">/);
   const themesCss = fs.readFileSync(path.join(root, 'styles', 'themes.css'), 'utf8');
   for (const theme of ['midnight-purple', 'ocean-blue', 'portfolio-noir']) {

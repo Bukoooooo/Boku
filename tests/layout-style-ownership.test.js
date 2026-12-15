@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v152/);
+  assert.match(serviceWorker, /boku-dictionary-v153/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -145,4 +145,14 @@ test('theme presentation is extracted without changing its cascade position', ()
   }
   assert.doesNotMatch(html, /Midnight Purple theme: a reversible visual skin/);
   assert.match(serviceWorker, /'\.\/styles\/themes\.css'/);
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/themes-late.css">'));
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/themes-blue-graphite.css">'));
+  const lateThemes = fs.readFileSync(path.join(root, 'styles', 'themes-late.css'), 'utf8');
+  const blueGraphiteTheme = fs.readFileSync(path.join(root, 'styles', 'themes-blue-graphite.css'), 'utf8');
+  for (const theme of ['darkroom', 'multiverse', 'hyperspace-graphite']) {
+    assert.ok(lateThemes.includes('body.' + theme), theme + ' theme is in its extracted stylesheet');
+  }
+  assert.ok(blueGraphiteTheme.includes('body.blue-graphite'), 'Blue Graphite theme is in its extracted stylesheet');
+  assert.ok(serviceWorker.includes("'./styles/themes-late.css'"));
+  assert.ok(serviceWorker.includes("'./styles/themes-blue-graphite.css'"));
 });

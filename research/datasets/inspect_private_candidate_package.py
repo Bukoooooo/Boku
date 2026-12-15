@@ -63,6 +63,10 @@ def inspect_package(package, assertion_schema):
             errors["assertion_content_digest_mismatch"] += 1
         if not isinstance(record.get("owner_approval_id"), str) or not isinstance(record.get("rights_decision_id"), str):
             errors["approval_or_rights_reference_missing"] += 1
+        for field in ("linguistic_decision_sha256", "audience_decision_sha256"):
+            value = record.get(field)
+            if not isinstance(value, str) or len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+                errors["human_review_reference_missing_or_invalid"] += 1
         source = assertion["source"]
         expected_notices.add((source["dataset_id"], source["dataset_version"], source["source_file"]))
         scope = record.get("rights_scope")

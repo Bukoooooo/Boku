@@ -26,10 +26,12 @@ test('Boku branding is consistent across the website, installable app, and READM
   assert.ok(iconPaths.length > 0, 'installable app declares an icon');
   assert.ok(iconPaths.every(iconPath => fs.existsSync(path.join(root, iconPath))), 'every installable app icon exists');
 
-  const appFilesMatch = serviceWorker.match(/const APP_FILES = \\[([\\s\\S]*?)\\];/);
-  assert.ok(appFilesMatch, 'service worker declares its offline asset list');
-  const cachedPaths = [...appFilesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
-  const missingAssets = cachedPaths.filter(asset => !fs.existsSync(path.join(root, asset.replace(/^\\.\\//, ''))));
+  const appFilesStart = serviceWorker.indexOf('const APP_FILES = [');
+  const appFilesEnd = serviceWorker.indexOf('];', appFilesStart);
+  assert.ok(appFilesStart >= 0 && appFilesEnd > appFilesStart, 'service worker declares its offline asset list');
+  const appFilesBlock = serviceWorker.slice(appFilesStart, appFilesEnd);
+  const cachedPaths = [...appFilesBlock.matchAll(/'([^']+)'/g)].map(match => match[1]);
+  const missingAssets = cachedPaths.filter(asset => fs.existsSync(path.join(root, asset.startsWith('./') ? asset.slice(2) : asset)) === false);
   assert.deepEqual(missingAssets, [], 'every precached offline asset exists so service worker installation can complete');
 
   assert.ok(readme.startsWith('# Boku Dictionary'), 'README uses the approved product name');

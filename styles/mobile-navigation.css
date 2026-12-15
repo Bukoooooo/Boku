@@ -23,3 +23,5 @@
   text-align:center!important;
  }
 }
+
+@media(max-width:600px){body.mobile-layout-101-active #tabCollectionsHeader{display:none!important}}

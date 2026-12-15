@@ -33,6 +33,9 @@ def validate(record, schema):
     role_counts = Counter(roles)
     if any(count > 1 for count in role_counts.values()):
         errors["duplicate_approval_role"] += 1
+    reviewer_refs = [item.get("reviewer_ref") for item in approvals if isinstance(item, dict)]
+    if len(reviewer_refs) != len(set(reviewer_refs)):
+        errors["production_approval_reviewers_not_independent"] += 1
     if record.get("status") == "authorized_for_production":
         if set(roles) != REQUIRED_ROLES or any(
             item.get("status") != "approved" for item in approvals if isinstance(item, dict)

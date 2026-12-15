@@ -1803,3 +1803,10 @@ All 56 workflow YAML files on the dataset-integration branch were scanned; 33 co
 This is a current-workflow configuration scan plus sampled artifact inspection, not a full byte-by-byte review of every historical artifact. The 1,083 legacy manual-research bundles and five candidate bundles remain explicitly outside this current-branch conclusion.
 
 The cleanup workflow is now guarded to delete only matching artifacts whose originating workflow run is on `research/dataset-integration-2026-12-12`. Guarded verification run [49456515837](https://github.com/Bukoooooo/Boku/actions/runs/49456515837) succeeded and selected zero additional artifacts.
+
+
+## Historical structural-audit sample rows removed (2026-12-15)
+
+A further sample of the old `boku-dataset-structural-audit` artifact exposed a hidden issue: its JSON included `first_row_or_columns` values from inspected source files, including sample lexical rows, despite the report saying raw payloads were not exported. The four historical artifacts were deleted and verified absent by cleanup run [49456817808](https://github.com/Bukoooooo/Boku/actions/runs/49456817808). The current inventory workflow does not emit those sample values; it exports structural counts and metadata only.
+
+The total number of historical artifacts removed by the targeted cleanup is now **262**. This still excludes the separate legacy word-family research artifacts, which remain subject to a retention decision.

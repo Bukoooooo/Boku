@@ -36,6 +36,8 @@ OUT.mkdir(exist_ok=True)
 api = HfApi(token=TOKEN)
 PINNED_DATASET_REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
 revision = os.environ.get("HF_DATASET_REVISION",PINNED_DATASET_REVISION).strip()
+if revision != PINNED_DATASET_REVISION:
+    raise SystemExit("HF_DATASET_REVISION must match the source-manifest pinned revision.")
 resolved_revision = api.dataset_info(REPO,revision=revision).sha
 try:
     from research.datasets.source_snapshot_identity import load_snapshot_digest_index

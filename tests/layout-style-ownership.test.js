@@ -135,11 +135,11 @@ test('mobile stylesheets are included in the offline app cache', () => {
 
 
 test('theme presentation is extracted without changing its cascade position', () => {
-  assert.match(html, /<link rel="stylesheet" href="\\.\\/styles\\/themes\\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/themes\.css">/);
   const themesCss = fs.readFileSync(path.join(root, 'styles', 'themes.css'), 'utf8');
   for (const theme of ['midnight-purple', 'ocean-blue', 'portfolio-noir']) {
-    assert.match(themesCss, new RegExp('body\\\\.' + theme));
+    assert.match(themesCss, new RegExp('body\\.' + theme));
   }
   assert.doesNotMatch(html, /Midnight Purple theme: a reversible visual skin/);
-  assert.match(serviceWorker, /'\\.\\/styles\\/themes\\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/themes\.css'/);
 });

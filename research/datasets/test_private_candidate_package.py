@@ -56,7 +56,7 @@ def fixture():
     })
     rights["scope"].update({
         "dataset_id": "morphynet",
-        "dataset_version": "v1",
+        "dataset_version": dataset_version,
         "source_partition": "eng/eng.derivational.v1.tsv",
     })
     linguistic = human_decision(row, role="linguistic_reviewer")

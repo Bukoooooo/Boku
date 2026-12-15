@@ -71,3 +71,8 @@ The compare endpoint reports **3,471 commits ahead and 64 behind** `main`, still
 ## Current comparison after latest intake checks (2026-12-15)
 
 The research branch is still **diverged** from `main`: **3,476 commits ahead and 64 behind**. The compare endpoint continues to return only 300 changed-file entries. The full dataset integration control suite passed **358 tests across 27 modules** at [run 49560618224](https://github.com/Bukoooooo/Boku/actions/runs/49560618224). No merge, rebase, reset, force-push, production import or deployment was attempted.
+
+
+## Final compare refresh for this checkpoint (2026-12-15)
+
+At this checkpoint, `main...research/dataset-integration-2026-12-12` remains `diverged`: **3,479 commits ahead and 64 behind**. GitHub still returns only 300 changed-file entries, so the full path inventory is unavailable from this comparison. The research branch is not suitable for direct merge. No history rewrite or production action was taken.

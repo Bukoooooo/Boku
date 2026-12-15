@@ -13,6 +13,8 @@ MANIFEST = {
         "status": "review_required",
         "cautions": ["Synthetic caution."],
         "upstream_data_dependencies": ["Wiktionary", "CogNet"],
+        "upstream_repository": "https://example.org/morphynet",
+        "upstream_doi": "10.1234/example",
     }]
 }
 LICENSE_REGISTER = {
@@ -59,6 +61,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER)[0]
         self.assertEqual(len(notice["licence_conditions"]), 2)
         self.assertEqual(notice["upstream_dependency_notes"], ["Wiktionary", "CogNet"])
+        self.assertEqual(len(notice["source_references"]), 2)
         self.assertFalse(notice["rights_cleared"])
         self.assertFalse(notice["production_authorized"])
 

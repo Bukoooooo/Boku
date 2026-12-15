@@ -146,7 +146,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("Library of Congress", dependencies)
         conditions = " ".join(record["conditions"])
         self.assertIn("section 4(c)", conditions)
-        self.assertIn("does not assume", conditions.lower())
+        self.assertIn("do not assume", conditions.lower())
 
     def test_license_register_and_export_gates_are_consistent(self):
         from research.datasets.source_export_policy import (

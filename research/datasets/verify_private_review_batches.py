@@ -15,7 +15,7 @@ except ModuleNotFoundError:
     from prepare_private_review_batches import load_items, normalize_item
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -115,7 +115,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             expected_version = dataset_version_index.get(descriptor["dataset_id"])
             if expected_version is None or descriptor["dataset_version"] != expected_version:
                 fail("batch descriptor version does not match pinned source manifest")
-        if descriptor["transformation_id"] != "boku-dataset-assertion-normalization-v1":
+        if descriptor["transformation_id"] != TRANSFORMATION_ID:
             fail("batch descriptor transformation ID is invalid")
         if not HEX64.fullmatch(descriptor["reason_bucket"]):
             fail("invalid batch descriptor reason digest")

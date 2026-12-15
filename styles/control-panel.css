@@ -1,0 +1,49 @@
+/* Shared control panel presentation and desktop dock placement. */
+/* Extracted from temporary-layout-editor-styles */
+
+
+@media (min-width:601px) {
+ #headerControls .layout-editor{grid-column:1/-1;display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+ #headerControls .layout-editor-heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+ #headerControls .layout-editor-heading small,#headerControls .layout-editor>small{color:var(--muted);font-size:12px}
+ #headerControls .layout-editor-control label{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px}
+ #headerControls .layout-editor-control output{font-variant-numeric:tabular-nums;color:var(--accent)}
+ #headerControls .layout-editor input[type=range]{width:100%;max-width:none}
+ #headerControls #layoutEditorReset{justify-self:start;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+ body.layout-hybrid>.layout-progress-panel,body.layout-hybrid>.layout-side-panel{height:var(--workspace-side-height,100vh)}
+ #wordHomeView .home-primary{max-width:var(--workspace-wordcard-width,920px)}
+}
+@media (max-width:600px){#temporaryLayoutEditor{display:none!important}}
+
+
+/* Extracted from persistent-desktop-control-panel */
+
+
+@media (min-width:951px){
+ body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:var(--workspace-side-height,100vh)!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
+ #headerControls{position:relative!important;inset:auto!important;z-index:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ #headerControls.hidden{display:grid!important}
+ #settingsBackdrop{display:none!important}
+ body.settings-open{overflow:auto!important}
+ #headerControls .settings-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+ #headerControls .settings-modal-heading strong{display:block;font-size:18px}
+ #headerControls .control-panel-intro{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
+ #headerControls #settingsClose{display:none!important}
+ #headerControls .control-section-title{margin:3px 0 -3px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+ #headerControls .field{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+ #headerControls .field select,#headerControls .field input[type=range]{width:100%;max-width:100%;min-width:0}
+ #headerControls .setting-check{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #headerControls .layout-editor{display:grid;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+ #headerControls .layout-editor-heading{display:flex;flex-direction:column;gap:2px}
+ #headerControls .layout-editor-heading small,#headerControls .layout-editor>small{color:var(--muted);font-size:11px}
+ #headerControls .layout-editor-control label{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:12px}
+ #headerControls .layout-editor-control output{flex:0 0 auto;color:var(--accent);font-variant-numeric:tabular-nums}
+ #headerControls .layout-editor input[type=range]{width:100%;max-width:none}
+ #headerControls #layoutEditorReset{justify-self:start;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:12px}
+ #headerControls .layout-editor-control input{padding:0}
+ .layout-side-panel>.side-panel-heading{margin-top:2px}
+ .word-card .word{font-size:var(--boku-wordcard-font-size,26px)!important}
+ .word-card .chunks{font-size:var(--boku-wordcard-chunk-size,19px)!important}
+ .word-card{padding:var(--boku-wordcard-padding,18px)!important}
+}
+@media(max-width:600px){#headerControls .control-panel-intro{display:none}}

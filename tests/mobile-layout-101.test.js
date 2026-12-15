@@ -3,10 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'responsive-feature-overrides.css'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-shell-presentation.css'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'navigation.css'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'browse-shared.css'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
-const mobileBrowseStyles = (html.match(/<style id="desktop-browse-layout-compatibility">([\s\S]*?)<\/style>/) || [])[1] || '';
+const mobileBrowseStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -50,18 +54,23 @@ test('Create list from selected words sits between search controls and page navi
   const create = panel.indexOf('id="collectionAddSelected"');
   const pages = panel.indexOf('id="wordPagination"');
   const list = panel.indexOf('id="wordList"');
-  assert.ok(search >= 0 && create > search && list > create && pages > list);
+  assert.ok(search >= 0 && create > search && pages > create && list > pages);
   assert.match(panel, /Create a list from selected words/);
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse is a word-only index while mobile keeps its independent compact renderer', () => {
-  assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
+test('Desktop Browse restores the earlier search, alphabet, pagination, and word-only index', () => {
+  assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
+  assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
+  assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
-  assert.match(desktopBrowse, /class="desktop-browse-word-card"/, 'desktop Browse should render its new multi-word grid tiles');
-  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/, 'desktop Browse must not embed WordCards');
-  assert.match(html, /id="pageInfo"/, 'the page indicator should remain');
-  assert.match(html, /id="prevPage"/, 'the Previous control should remain');
+  assert.match(html, /id="browseAlphabet"/);
+  assert.match(html, /id="wordPagination"/);
+  assert.match(desktopBrowse, /\$\('wordList'\)/);
+  assert.match(desktopBrowse, /class="browse-word-tile"/);
+  assert.match(desktopBrowse, /data-desktop-word=/);
+  assert.match(desktopBrowse, /data-collection-select=/);
+  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
   assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
 });
 
@@ -114,6 +123,7 @@ test('Mobile Browse keeps its three-column compact list while desktop Browse sta
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
   assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
-  assert.match(desktopBrowse, /class="desktop-browse-word-card"/);
+  assert.match(desktopBrowse, /browse-word-tile/);
+  assert.match(desktopBrowse, /data-desktop-word/);
   assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
 });

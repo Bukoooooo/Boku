@@ -1,0 +1,40 @@
+/* Blue Graphite: an optional colour theme, separate from the original Dim theme. */
+body.blue-graphite{
+  --bg:#080b12;
+  --panel:#111827;
+  --panel2:#1e293b;
+  --text:#f8fafc;
+  --muted:#aab6c8;
+  --line:rgba(203,213,225,.18);
+  --accent:#05AFF2;
+  --good:#83e2b1;
+  --bad:#ff829d;
+  background:linear-gradient(135deg,#000000 0%,#0b1220 48%,#1E293B 100%);
+  background-attachment:fixed;
+}
+body.blue-graphite header{
+  background:linear-gradient(105deg,rgba(0,0,0,.96),rgba(18,29,46,.96) 72%,rgba(30,41,59,.96));
+  border-bottom:1px solid rgba(5,175,242,.30);
+  box-shadow:0 12px 34px rgba(0,0,0,.30);
+}
+body.blue-graphite button.primary,
+body.blue-graphite .navtabs button.active,
+body.blue-graphite .browse-alphabet button.active,
+body.blue-graphite .pos-choice input:checked+span,
+body.blue-graphite .mobile-bottom-nav button.active,
+body.blue-graphite .mobile-more-panel button.primary{
+  background:linear-gradient(105deg,#1A529C 0%,#424242 100%);
+  border-color:#1A529C;
+  color:#fff;
+}
+body.blue-graphite button:hover{border-color:#05AFF2}
+body.blue-graphite .featured-word-panel{
+  background:linear-gradient(135deg,rgba(26,82,156,.18),rgba(66,66,66,.16)),var(--panel2);
+  border-color:rgba(5,175,242,.65);
+  box-shadow:0 10px 28px rgba(0,0,0,.24),0 0 22px rgba(5,175,242,.07);
+}
+body.blue-graphite .featured-word-panel .word-card,
+body.blue-graphite .add-word-card{border-color:#05AFF2}
+body.blue-graphite .word-open:hover,
+body.blue-graphite .family-link:hover{color:#05AFF2}
+body.blue-graphite :focus-visible{outline-color:#05AFF2}

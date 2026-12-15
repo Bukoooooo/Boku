@@ -167,7 +167,9 @@ test('escapes word and definition content before rendering', () => {
 });
 
 test('provides a permanent selected-word display and routes family clicks to it', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /id="featuredWordCard"/);
   assert.match(html, /function renderSelectedWord\(/);
   assert.match(html, /function openFamilyWord\(target,fromBrowseList\)/);
@@ -180,7 +182,9 @@ test('provides a permanent selected-word display and routes family clicks to it'
 });
 
 test('all inline scripts in index.html remain syntactically valid', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   const scripts = Array.from(html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi));
   assert.ok(scripts.length >= 2, 'expected application and service-worker scripts');
   for (const match of scripts) {
@@ -214,18 +218,24 @@ test('highlights only source-backed morphology records from the metadata dataset
 });
 
 test('normalizes family data from either a groups object or a direct array', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /Array\.isArray\(data\)\?data:/);
   assert.match(html, /Array\.isArray\(source\?\.members\)/);
   assert.match(html, /familyIds=\[\.\.\.wordFamilyGroups\.values\(\)\]/);
 });
 test('global morphology setting clears stale per-word overrides', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /Object\.keys\(partOverrides\)\.forEach\(id=>delete partOverrides\[id\]\)/);
   assert.match(html, /getWordMetadata\(word\.word\)/);
 });
 test('places Add Word after the rules tab at the far right of the header navigation', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /id="tabCheat"[^>]*>Spelling Rules and Explanations<\/button><button id="addToggle"/);
   assert.match(html, /header \.header-nav #addToggle\{margin-left:auto\}/);
 });
@@ -249,7 +259,9 @@ test('favorite button exposes its current state accessibly', () => {
   assert.match(html, /Remove from favorites/);
 });
 test('WordCard actions use delegated listeners and check answers inside the clicked card', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /container\.addEventListener\('click'/);
   assert.match(html, /check\(target\.dataset\.check,target\.closest\('\.word-card'\)\)/);
   assert.match(html, /check\(answer\.dataset\.answer,answer\.closest\('\.word-card'\)\)/);
@@ -273,7 +285,9 @@ test('WordCard offers a direct action to add a word to a custom collection', () 
   assert.match(html, /class="collection-add word-icon-button"/);
 });
 test('custom collections are persisted and selectable from Browse', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   const browse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(html, /customCollections/);
   assert.match(html, /function openCollectionPicker\(/);
@@ -281,7 +295,9 @@ test('custom collections are persisted and selectable from Browse', () => {
 });
 
 test('custom collections open in a dedicated full-page WordCard-only study view', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   assert.match(html, /id="collectionStudyPage"/);
   assert.match(html, /id="collectionStudyCards"/);
   assert.match(html, /window\.openCollectionStudyPage=function\(id\)/);
@@ -293,7 +309,9 @@ test('custom collections open in a dedicated full-page WordCard-only study view'
 });
 
 test('collection page becomes visible before WordCard rendering begins', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8') + '\n' +
+    fs.readFileSync(path.join(root, 'styles', 'navigation.css'), 'utf8');
   const start = html.indexOf('window.openCollectionStudyPage=function(id)');
   const visible = html.indexOf("$('collectionStudyPage').classList.remove('hidden')", start);
   const render = html.indexOf('collectionWordRecords(c)', start);

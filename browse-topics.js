@@ -46,7 +46,17 @@
 
 
  const mobileBrowseQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600};
- if(mobileBrowseQuery.matches){
+ function initializeMobileBrowse(){
+ if(!mobileBrowseQuery.matches)return;
+ if(window.__bokuMobileBrowseInitialized){
+  const browsePanel=document.getElementById('wordBrowsePanel');
+  if(browsePanel&&!browsePanel.classList.contains('hidden')){
+   document.body.classList.add('browse-view-active','mobile-browse-active');
+   if(window.BokuMobileBrowseRender)window.BokuMobileBrowseRender();
+  }
+  return;
+ }
+ window.__bokuMobileBrowseInitialized=true;
  // Independent Browse renderer. It consumes the app's shared vocabulary and
  // collection state, but owns its own DOM, filtering, paging, and compact rows.
  let browsePage=0;
@@ -91,7 +101,7 @@
   pageNav.style.display='flex';
  }
  function renderBrowse(){
-  if(!panel||panel.classList.contains('hidden'))return;
+  if(!mobileBrowseQuery.matches||!panel||panel.classList.contains('hidden'))return;
   const base=baseWords();
   renderLetterNav(base);
   const filtered=activeLetter?base.filter(word=>word.word.toLocaleUpperCase().startsWith(activeLetter)):base;
@@ -116,6 +126,12 @@
   updateCollectionSelection();
   renderPageNavigation(pageCount);
  }
+ window.BokuMobileBrowseRender=renderBrowse;
+ listRoot.addEventListener('click',event=>{
+  const button=event.target.closest('[data-open-word]');
+  if(!button||!listRoot.contains(button))return;
+  window.BokuBrowseBridge.openWord(button.dataset.openWord);
+ });
  const originalRender=render;
  render=function(){
   originalRender();
@@ -164,8 +180,17 @@
  document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
  document.getElementById('tabReading').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
+ if(!panel.classList.contains('hidden'))renderBrowse();
 
  }
+ if(typeof mobileBrowseQuery.addEventListener==='function')mobileBrowseQuery.addEventListener('change',()=>{
+  if(mobileBrowseQuery.matches)initializeMobileBrowse();
+  else{
+   document.body.classList.remove('browse-view-active','mobile-browse-active');
+   if(window.BokuDesktopBrowse)window.BokuDesktopBrowse.render();
+  }
+ });
+ initializeMobileBrowse();
  document.getElementById('topicSearch').addEventListener('input',renderTopics);
  document.getElementById('tabTopics').addEventListener('click',showTopics);
 })();

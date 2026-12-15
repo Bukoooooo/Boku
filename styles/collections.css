@@ -1,0 +1,25 @@
+/* Feature-owned styles extracted without changing declaration order. */
+/* Custom word collections */
+.collection-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.collection-toolbar strong{margin-right:auto}
+.collection-select{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-right:8px}
+.collection-select input{width:18px;height:18px;min-height:18px;accent-color:var(--accent)}
+.collection-add{font-size:12px;min-height:30px;padding:4px 9px;border-radius:8px}
+.collection-page{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.collection-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:120px}
+.collection-card strong{font-size:17px}.collection-card small{color:var(--muted)}
+.collection-empty{color:var(--muted);padding:18px;background:var(--panel2);border-radius:10px}
+.collection-modal{position:fixed;inset:0;z-index:1000;background:#000b;display:grid;place-items:center;padding:18px}
+.collection-modal.hidden{display:none!important}
+.collection-dialog{width:min(520px,100%);max-height:min(80vh,720px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 80px #0008}
+.collection-dialog h2{margin:0 0 6px}.collection-dialog p{color:var(--muted);margin:0 0 14px}
+.collection-picker-list{display:grid;gap:8px;margin:12px 0}
+.collection-picker-option{display:flex;align-items:center;gap:10px;background:var(--panel2);padding:10px;border-radius:9px}
+.collection-picker-option input{width:18px;height:18px;min-height:18px;accent-color:var(--accent)}
+.collection-create-row{display:flex;gap:8px;margin-top:12px}.collection-create-row input{flex:1;min-width:0}
+.collection-word-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.collection-word-row .word-card{flex:1;min-width:0}
+@media(max-width:600px){.collection-create-row{display:grid;grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}}
+
+

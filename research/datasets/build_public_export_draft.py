@@ -127,7 +127,6 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
     draft = {
         **public_identity_payload,
         "package_id": public_package_id,
-        "package_scope": private_package["package_scope"],
         "draft_only": True,
         "privacy_scan_passed": True,
         "independent_privacy_review_complete": False,

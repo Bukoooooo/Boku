@@ -133,6 +133,47 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(len(record["upstream_file_sha256"]), 3)
         self.assertIn("historical val", " ".join(record["conditions"]))
 
+    def test_license_register_and_export_gates_are_consistent(self):
+        from research.datasets.source_export_policy import (
+            aggregate_fingerprint_allowed,
+            aggregate_fingerprint_block_reason,
+            jsonl_export_allowed,
+        )
+
+        self.assertFalse(jsonl_export_allowed("catvar", "family_candidate"))
+        self.assertFalse(jsonl_export_allowed("fixie", "segmentation"))
+        self.assertFalse(jsonl_export_allowed("morphoseg", "segmentation"))
+        self.assertFalse(jsonl_export_allowed("etymology_db", "derivation"))
+
+        for dataset_id in ("morphynet", "unimorph"):
+            self.assertTrue(jsonl_export_allowed(dataset_id, "derivation"))
+            self.assertFalse(aggregate_fingerprint_allowed(dataset_id, "derivation"))
+            self.assertEqual(
+                aggregate_fingerprint_block_reason(dataset_id, "derivation"),
+                "cognet_noncommercial_lineage_unresolved",
+            )
+
+        self.assertTrue(jsonl_export_allowed("unimorph", "inflection"))
+        self.assertTrue(aggregate_fingerprint_allowed("unimorph", "inflection"))
+
+        self.assertTrue(jsonl_export_allowed("linguabase", "family_candidate"))
+        self.assertFalse(aggregate_fingerprint_allowed("linguabase", "family_candidate"))
+        self.assertEqual(
+            aggregate_fingerprint_block_reason("linguabase", "family_candidate"),
+            "linguabase_family_upstream_rights_unresolved",
+        )
+
+        self.assertTrue(jsonl_export_allowed("open_english_wordnet", "semantic_relation"))
+        self.assertFalse(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
+        self.assertEqual(
+            aggregate_fingerprint_block_reason("open_english_wordnet", "semantic_relation"),
+            "oewn_redistribution_review_required",
+        )
+
+        etymology = self.data["datasets"]["Etymology-DB"]
+        self.assertEqual(etymology["integration_status"], "official_snapshot_acquired_research_only")
+        self.assertFalse(jsonl_export_allowed("etymology_db", "derivation"))
+
     def test_restricted_or_missing_sources_are_not_marked_approved(self):
         for name in ("CatVar", "MorphoSeg-English", "MorphyNet", "UniMorph", "Open-English-WordNet"):
             self.assertEqual(self.data["datasets"][name]["integration_status"],

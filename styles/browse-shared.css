@@ -33,3 +33,10 @@ header .header-word-search input{width:100%}
 }
 
 
+
+/* Desktop word-only Browse tiles with independent collection selection. */
+#wordList .browse-word-tile{display:flex;align-items:center;gap:8px;min-width:0;justify-content:stretch;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#wordList .browse-word-tile input{flex:0 0 16px;width:16px;min-height:16px;margin:0;accent-color:var(--accent)}
+#wordList .browse-word-open{flex:1;min-width:0;min-height:30px;padding:4px 2px;border:0;background:transparent;color:var(--text);font-size:14px;font-weight:750;text-align:center;box-shadow:none}
+#wordList .browse-word-open:hover{background:transparent;color:var(--accent);border-color:transparent}
+#wordList .browse-empty{grid-column:1/-1;padding:24px;text-align:center}

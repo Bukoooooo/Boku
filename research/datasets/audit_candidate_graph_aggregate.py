@@ -18,50 +18,51 @@ def sha(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 def add_assertions(db, path, counters):
-    for line_no,line in enumerate(Path(path).open(encoding="utf-8"),1):
-        if not line.strip():
-            continue
-        assertion=json.loads(line)
-        counters["input_assertions"]+=1
-        aid=assertion.get("assertion_id")
-        if not aid:
-            raise ValueError(f"{path} line {line_no}: assertion_id missing.")
-        signature=sha(canonical(assertion))
-        prior=db.execute("SELECT signature FROM assertion_ids WHERE assertion_id=?",(aid,)).fetchone()
-        if prior:
-            if prior[0]!=signature:
-                raise ValueError(f"Conflicting payloads share assertion_id {aid}.")
-            counters["duplicate_assertions_skipped"]+=1
-            continue
-        db.execute("INSERT INTO assertion_ids VALUES (?,?)",(aid,signature))
-        identity=edge_identity(assertion)
-        if identity is None:
-            counters["non_edge_or_structural_assertions_skipped"]+=1
-            continue
-        prov=provenance_record(assertion)
-        identity_json=canonical(identity)
-        edge_id=sha(identity_json)
-        existing=db.execute("SELECT identity_json FROM edges WHERE edge_id=?",(edge_id,)).fetchone()
-        if existing and existing[0]!=identity_json:
-            raise ValueError("SHA-256 edge ID collision detected.")
-        db.execute("INSERT OR IGNORE INTO edges(edge_id,identity_json,assertion_kind,validation_status) VALUES (?,?,?,?)",
-                   (edge_id,identity_json,identity["assertion_kind"],identity["validation_status"]))
-        db.execute("INSERT OR IGNORE INTO edge_lineages VALUES (?,?)",(edge_id,prov["lineage_group"]))
-        db.execute("INSERT OR IGNORE INTO edge_datasets VALUES (?,?)",(edge_id,prov["dataset_id"]))
-        db.execute("INSERT OR IGNORE INTO edge_licenses VALUES (?,?)",(edge_id,prov["licence_id"]))
-        record_key=(prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"])
-        prior_hash=db.execute("SELECT source_record_hash FROM source_record_hashes WHERE dataset_id=? AND dataset_version=? AND source_file=? AND source_record_locator=?",record_key).fetchone()
-        if prior_hash and prior_hash[0]!=prov["source_record_hash"]:
-            raise ValueError(f"Conflicting source_record_hash values for source locator {record_key}.")
-        db.execute("INSERT OR IGNORE INTO source_record_hashes VALUES (?,?,?,?,?)",
-                   (prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
-        db.execute("INSERT OR IGNORE INTO edge_records VALUES (?,?,?,?,?,?)",
-                   (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
-        db.execute("INSERT OR IGNORE INTO edge_payloads VALUES (?,?,?,?,?)",
-                   (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_hash"]))
-        db.execute("INSERT OR IGNORE INTO edge_assertions VALUES (?,?)",(edge_id,aid))
-        counters["edge_assertions"]+=1
-    db.commit()
+    with Path(path).open(encoding="utf-8") as handle:
+        for line_no,line in enumerate(handle,1):
+            if not line.strip():
+                continue
+            assertion=json.loads(line)
+            counters["input_assertions"]+=1
+            aid=assertion.get("assertion_id")
+            if not aid:
+                raise ValueError(f"{path} line {line_no}: assertion_id missing.")
+            signature=sha(canonical(assertion))
+            prior=db.execute("SELECT signature FROM assertion_ids WHERE assertion_id=?",(aid,)).fetchone()
+            if prior:
+                if prior[0]!=signature:
+                    raise ValueError(f"Conflicting payloads share assertion_id {aid}.")
+                counters["duplicate_assertions_skipped"]+=1
+                continue
+            db.execute("INSERT INTO assertion_ids VALUES (?,?)",(aid,signature))
+            identity=edge_identity(assertion)
+            if identity is None:
+                counters["non_edge_or_structural_assertions_skipped"]+=1
+                continue
+            prov=provenance_record(assertion)
+            identity_json=canonical(identity)
+            edge_id=sha(identity_json)
+            existing=db.execute("SELECT identity_json FROM edges WHERE edge_id=?",(edge_id,)).fetchone()
+            if existing and existing[0]!=identity_json:
+                raise ValueError("SHA-256 edge ID collision detected.")
+            db.execute("INSERT OR IGNORE INTO edges(edge_id,identity_json,assertion_kind,validation_status) VALUES (?,?,?,?)",
+                       (edge_id,identity_json,identity["assertion_kind"],identity["validation_status"]))
+            db.execute("INSERT OR IGNORE INTO edge_lineages VALUES (?,?)",(edge_id,prov["lineage_group"]))
+            db.execute("INSERT OR IGNORE INTO edge_datasets VALUES (?,?)",(edge_id,prov["dataset_id"]))
+            db.execute("INSERT OR IGNORE INTO edge_licenses VALUES (?,?)",(edge_id,prov["licence_id"]))
+            record_key=(prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"])
+            prior_hash=db.execute("SELECT source_record_hash FROM source_record_hashes WHERE dataset_id=? AND dataset_version=? AND source_file=? AND source_record_locator=?",record_key).fetchone()
+            if prior_hash and prior_hash[0]!=prov["source_record_hash"]:
+                raise ValueError(f"Conflicting source_record_hash values for source locator {record_key}.")
+            db.execute("INSERT OR IGNORE INTO source_record_hashes VALUES (?,?,?,?,?)",
+                       (prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
+            db.execute("INSERT OR IGNORE INTO edge_records VALUES (?,?,?,?,?,?)",
+                       (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
+            db.execute("INSERT OR IGNORE INTO edge_payloads VALUES (?,?,?,?,?)",
+                       (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_hash"]))
+            db.execute("INSERT OR IGNORE INTO edge_assertions VALUES (?,?)",(edge_id,aid))
+            counters["edge_assertions"]+=1
+        db.commit()
 
 def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
     def grouped(sql):

@@ -164,3 +164,26 @@ Evidence:
 - BAWF_V2 redirect source: https://github.com/CGG-PROJECTS/BAWF_V2/blob/main/index.html
 - BAWF_V1 repository README: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
 - BAWF_V1 project page: https://cgg-projects.github.io/BAWF_V1/
+
+
+
+### BAWF V1 repository licence and downloadable-file inventory (2026-12-16)
+
+The official BAWF_V1 repository README was fetched from its `main` branch. Unlike the generic wording on the project landing page, the README explicitly states: **“This work is licensed under a Creative Commons Attribution 4.0 International License.”** The repository root does not contain a file named `LICENSE` or `LICENSE.md` (the direct `LICENSE` fetch returned 404). The README's wording is positive evidence of a CC BY 4.0 declaration for “this work”, but the exact scope over each separately hosted data file and third-party component is not fully itemized.
+
+The official `index.html` identifies four downloadable compressed CSV assets:
+- `BAWF__freq_and_familair_families.csv.gz` (curated familiar-family list; filename spelling preserved exactly);
+- `BAWF_FINAL.csv.gz` (full word-family database);
+- `BAWF_Compound_Words_FINAL__Main_Compound.csv.gz` (main compound database);
+- `BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz` (compound family-size statistics).
+
+The same page's column documentation labels basewords as LLM-suggested, GPT-coded word parts/roots and prefixes/suffixes as AI-assisted estimates, and the classical Greek/Latin-root and Wiktionary-etymology fields as separate processing paths. This confirms that a data-level review must preserve those distinct origins and confidence classes.
+
+The V1 page also documents alternative baseword fields from Nation's BNC/COCA list, Brysbaert et al., and MorphyNet. The paper says the GPT model was fine-tuned on MorphoLex. These dependencies reinforce that a single CC BY 4.0 README statement does not independently resolve the rights or redistribution terms of all upstream components. In particular, the official MorphoLex repository's CC BY-NC-SA 4.0 notice is now verified. The exact legal effect of that training use on BAWF model outputs remains a qualified-review question, not a conclusion in this audit.
+
+Disposition: record the BAWF V1 README's CC BY 4.0 statement as a declared project licence, not a blanket clearance of every upstream component. The four CSV filenames are now identified, but no CSV payload was downloaded, hashed, schema-checked, or compared against Boku in this step. Before any use, pin the exact file bytes/version, inspect data-level metadata and source fields, and obtain qualified review of the MorphoLex and other upstream dependencies.
+
+Evidence:
+- BAWF_V1 README and licence declaration: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
+- BAWF_V1 index and download links: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/index.html
+- MorphoLex CC BY-NC-SA 4.0 licence: https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md

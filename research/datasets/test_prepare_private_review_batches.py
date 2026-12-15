@@ -41,12 +41,14 @@ class PrivateReviewBatchTests(unittest.TestCase):
         batches, manifest = prepare_batches(records, 50)
         self.assertEqual(len(batches), 3)
         self.assertEqual(manifest["dataset_file_reason_groups"], 3)
+        self.assertEqual(manifest["reason_bucket_count"], 2)
 
     def test_output_allowlist_excludes_arbitrary_payload_fields(self):
         batches, manifest = prepare_batches([queue_item(1)], 25)
         serialized = json.dumps(batches) + json.dumps(manifest)
         self.assertNotIn("THIS_FIELD_MUST_NEVER_BE_EXPORTED", serialized)
         self.assertNotIn('"word"', serialized)
+        self.assertEqual(batches[0]["items"][0]["source_snapshot_sha256"], "b" * 64)
         self.assertFalse(manifest["raw_source_payloads_exported"])
         self.assertFalse(manifest["source_record_locators_in_manifest"])
 

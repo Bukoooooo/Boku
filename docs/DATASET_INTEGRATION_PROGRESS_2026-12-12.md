@@ -1523,3 +1523,10 @@ Additional reviewed workflows:
 - `oewn-2025-release-comparison.yml` emits aggregate comparison metrics and explicitly omits lexical forms and synset identifiers.
 
 The expanded audit is still not exhaustive. It covers selected artifact-producing workflows and their output-generation paths; historical artifact retention and the remaining workflows still need review.
+
+
+Further artifact checks found two additional cases:
+- `.github/workflows/linguabase-grouping-audit.yml` previously uploaded the entire output directory, including a row-level locator/hash queue and a JSON report with arrays of SHA-256 hashes of target member forms. The artifact is now restricted to the Markdown aggregate report, which contains aggregate table statistics and no raw category names, words, or source rows. Commit `242c2f57ecc334e59ecd8cb05e628b7f28a49cb2`.
+- `.github/workflows/linguabase-topic-member-count-audit.yml` previously uploaded the entire output directory, including a row-level locator/hash queue. The artifact is now restricted to `topic-member-audit.json`, which contains aggregate counts and explicitly notes that hashes are not anonymization. Commit `c6c1dd9e29edab25370f85246819783c49ea3f29`.
+
+In total, eight workflow artifact configurations have now been tightened in this targeted pass. This count describes configuration changes, not a completed audit of every historical artifact or all 55 workflow definitions.

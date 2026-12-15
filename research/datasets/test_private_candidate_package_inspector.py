@@ -7,7 +7,7 @@ from pathlib import Path
 
 from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.build_private_candidate_package import load_schema
-from research.datasets.test_private_candidate_package import build
+from research.datasets.test_private_candidate_package import build, LINEAGE_REQUIREMENTS
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
@@ -24,7 +24,7 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
     def test_valid_private_candidate_passes_inspection(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
-        summary = inspect_package(package, ASSERTION_SCHEMA)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
         self.assertTrue(summary["private_candidate_package_valid"])
         self.assertFalse(summary["production_authorized"])
 
@@ -71,6 +71,21 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         package["source_notices"][0]["review_condition_ids"] = ["cond:synthetic:001", "cond:synthetic:001"]
         summary = inspect_package(package, ASSERTION_SCHEMA)
         self.assertEqual(summary["error_categories"]["notice_review_condition_references_invalid"], 1)
+
+
+    def test_missing_review_condition_reference_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        self.assertEqual(summary["error_categories"]["notice_review_condition_inventory_mismatch"], 1)
+
+    def test_notice_for_unknown_inventory_dataset_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"][0]["dataset_id"] = "unknown-dataset"
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        self.assertEqual(summary["error_categories"]["notice_dataset_missing_from_lineage_inventory"], 1)
 
     def test_rights_scope_source_mismatch_is_detected(self):
         tmp, package = candidate()

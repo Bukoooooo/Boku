@@ -191,3 +191,12 @@ The consolidated suite passed after these corrections: **143 tests in 1.775 seco
 The standalone source-partition notice generator now recomputes the canonical inventory from the supplied source manifest and licence register before generating notices. The inventory generator fails closed for missing dataset-to-register mappings, missing register entries, malformed source entries and duplicate dataset IDs. The source-notice mapping test cross-checks both independent mappings against the eight pinned datasets. Condition classifications now distinguish attribution/licence obligations, lineage-independence cautions, provenance/scope cautions and other rights holds.
 
 The consolidated suite passed **149 tests in 1.744 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49523573273 (commit `f7d39c09854f9023d9a67cb6a2d27fb9db5e545e`). The generated inventory still contains 12 upstream dependencies and 43 source-register review conditions. No real decisions or candidate package were created.
+
+
+## Exact source-snapshot descriptor binding (2026-12-15)
+
+Added `research/datasets/source_snapshot_identity.py`. For each dataset it computes SHA-256 over canonical JSON containing the pinned top-level private snapshot descriptor plus that dataset's complete source-manifest entry. This is explicitly a **manifest-descriptor identity**, not a raw file hash or row hash. All assertion normalizers and private review-resource normalizers now attach it. The assertion mapping schema requires the digest; mapping validation compares it to the rights decision scope; private human decisions and review-batch items are also bound to it; independent package inspection repeats the scope-to-assertion comparison. The public export sanitizer does not emit this private digest.
+
+Previously prepared private review queues/batches without the new field are stale and must be regenerated from normalized source outputs before use. No real human decisions or candidate packages were supplied.
+
+The expanded consolidated suite, including snapshot identity, all normalizer metadata, resource schemas, review-batch preparation and the complete release-control tests, passed **257 tests in 1.340 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49526131041 (commit `208e6869dc594cb602874333ea376af40011cedf`).

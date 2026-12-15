@@ -423,3 +423,52 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('captures desktop and mobile home and Browse visual baselines', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const outputDir = path.join(root, 'test-results');
+  fs.mkdirSync(outputDir, { recursive: true });
+  try {
+    for (const viewport of [
+      { name: 'mobile', width: 390, height: 844 },
+      { name: 'desktop', width: 1280, height: 900 }
+    ]) {
+      const context = await browser.newContext({
+        viewport: { width: viewport.width, height: viewport.height },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => {
+        const bridge = window.BokuBrowseBridge;
+        return bridge && Array.isArray(bridge.words) && bridge.words.length > 0;
+      }, null, { timeout: 20000 });
+      await page.evaluate(() => document.fonts && document.fonts.ready);
+      await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
+
+      await page.locator('#tabBrowse').click();
+      if (viewport.width <= 600) {
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
+      } else {
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+      }
+      await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-browse.png') });
+      await context.close();
+    }
+    const screenshots = [
+      'boku-mobile-home.png',
+      'boku-mobile-browse.png',
+      'boku-desktop-home.png',
+      'boku-desktop-browse.png'
+    ];
+    for (const filename of screenshots) {
+      const stat = fs.statSync(path.join(outputDir, filename));
+      assert.ok(stat.size > 0, filename + ' visual baseline was captured');
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

@@ -1577,3 +1577,8 @@ OEWN hash-sample cleanup verification:
 A further low-risk queue exclusion was applied to `.github/workflows/linguabase-definition-duplicate-audit.yml`: the public artifact now contains only the aggregate JSON/Markdown reports and excludes the row-locator review queue. Commit `336f6f57ac7ab31419ff45841d4a34352b9850a8`. The post-change workflow run still needs artifact inspection.
 
 The targeted configuration count is now twelve. Two long-running normalization workflows (Linguabase semantic and group-resource previews) remain pending completion and artifact inspection.
+
+
+Historical derivation relation artifact retention check:
+- The pre-change artifact from run `49040927886` is `16645415837`, expires 2027-01-11, and is not expired. It was the locator/hash-only source queue used by the old preflight workflow. It contains no plaintext lexical forms, but it is a public linkage artifact and is superseded by the private-HF queue flow verified in run `49445485112`.
+- Like the earlier OEWN hash-sample artifact, this historical artifact has not been deleted because the available connector exposes artifact listing/download but no delete action. The repository owner can remove it from the run's Artifacts section for immediate cleanup.

@@ -7,7 +7,8 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') +
   fs.readFileSync(path.join(__dirname, '..', 'styles', 'responsive-feature-overrides.css'), 'utf8') + '\n' +
   fs.readFileSync(path.join(__dirname, '..', 'styles', 'desktop-browse.css'), 'utf8') + '\n' +
   fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-shell-presentation.css'), 'utf8') + '\n' +
-  fs.readFileSync(path.join(__dirname, '..', 'styles', 'navigation.css'), 'utf8');
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'navigation.css'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '..', 'styles', 'browse-shared.css'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
 const mobileBrowseStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');

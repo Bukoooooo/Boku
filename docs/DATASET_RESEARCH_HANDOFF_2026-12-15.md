@@ -163,3 +163,6 @@ Production authorization validation was tightened further: the project owner, qu
 ## Consolidated suite verification
 
 A new consolidated CI workflow ran all 13 dataset integration test modules together and passed **133 tests in 1.034 seconds**, including a freshness check for the 28-item lineage requirement inventory. Run: https://github.com/Bukoooooo/Boku/actions/runs/49519470009. This is the final synthetic engineering verification; it does not replace real human review, rights decisions or production authorization.
+
+
+The dependency inventory was refined after a semantic audit: it now separates **12 upstream dependencies** from **19 licence/attribution/lineage/scope review conditions**. Only the 12 actual dependencies require exact upstream-scope lineage attestations. The 19 conditions remain attached to source notices for qualified rights/editorial review; attribution and share-alike obligations are not misrepresented as separate upstream datasets. The consolidated suite passed again at https://github.com/Bukoooooo/Boku/actions/runs/49520035200 with 135 tests across 13 modules.

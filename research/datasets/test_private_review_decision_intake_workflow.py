@@ -33,7 +33,9 @@ class PrivateReviewDecisionIntakeWorkflowTests(unittest.TestCase):
         self.assertIn('".." in parts', self.text)
 
     def test_downloads_are_pinned_to_resolved_private_revisions(self):
-        self.assertIn("api.dataset_info(repo_id, revision=branch).sha", self.text)
+        self.assertIn("api.dataset_info(repo_id, revision=branch)", self.text)
+        self.assertIn("info.private is not True", self.text)
+        self.assertIn('r"[a-f0-9]{40}"', self.text)
         self.assertIn("revision=revision", self.text)
         self.assertIn("hf_hub_download(", self.text)
         self.assertIn('repo_id = "Gwizdo/Boku-Datasets"', self.text)

@@ -104,6 +104,8 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
             continue
         if scope.get("dataset_id") != source["dataset_id"] or scope.get("dataset_version") != source["dataset_version"]:
             errors["rights_scope_source_mismatch"] += 1
+        if scope.get("source_partition") != source["source_file"]:
+            errors["rights_scope_partition_mismatch"] += 1
         package_scope = package.get("package_scope", {})
         for field in ("output_channel", "distribution_model", "commercial_use", "jurisdiction"):
             if scope.get(field) != package_scope.get(field):

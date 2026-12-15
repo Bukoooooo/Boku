@@ -86,11 +86,14 @@ test('Reading Library and collection presentation have feature-owned stylesheets
   }
 });
 
-test('desktop Browse styles are extracted into their feature stylesheet', () => {
-  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-browse\.css">/);
-  const desktopBrowseCss = fs.readFileSync(path.join(root, 'styles', 'desktop-browse.css'), 'utf8');
-  assert.match(desktopBrowseCss, /#wordBrowsePanel/);
-  assert.doesNotMatch(desktopBrowseCss, /@media\s*\(\s*max-width:\s*600px\s*\)/);
+test('desktop Browse uses the restored controls with an independent word-only renderer', () => {
+  assert.ok(html.includes('id="wordBrowsePanel"'));
+  assert.ok(html.includes('id="browseAlphabet"'));
+  assert.ok(html.includes('id="wordPagination"'));
+  const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
+  assert.match(desktopBrowse, /getElementById\('wordList'\)/);
+  assert.match(desktopBrowse, /data-desktop-word=/);
+  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
 });
 
 test('responsive feature overrides are extracted from the global style block', () => {
@@ -118,7 +121,6 @@ test('mobile stylesheets are included in the offline app cache', () => {
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/responsive-feature-overrides\.css'/);
-  assert.match(serviceWorker, /'\.\/styles\/desktop-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/reading-library\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/collections\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/collection-study\.css'/);

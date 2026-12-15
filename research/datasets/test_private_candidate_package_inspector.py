@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.inspect_private_candidate_package import inspect_package
+from research.datasets.resolve_owner_allowlist import assertion_digest
 from research.datasets.build_private_candidate_package import load_schema
 from research.datasets.test_private_candidate_package import (
     build, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
@@ -101,6 +102,19 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         self.assertEqual(summary["error_categories"]["lineage_inventory_not_canonical"], 1)
 
 
+
+
+    def test_assertion_snapshot_must_match_pinned_source_manifest(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        record = package["records"][0]
+        record["assertion"]["source"]["source_snapshot_sha256"] = "f" * 64
+        record["rights_scope"]["source_snapshot_sha256"] = "f" * 64
+        record["assertion_content_sha256"] = assertion_digest(record["assertion"])
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["assertion_snapshot_descriptor_not_manifest_pinned"], 1)
 
     def test_rights_scope_snapshot_mismatch_is_detected(self):
         tmp, package = candidate()

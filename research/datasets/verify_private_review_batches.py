@@ -22,7 +22,7 @@ except ModuleNotFoundError:
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
 ITEM_FIELDS = {"dataset_id", "dataset_version", "source_file", "source_record_locator",
-               "source_record_hash", "source_snapshot_sha256", "reason_bucket", "status", "tier", "batch_id",
+               "source_record_hash", "source_snapshot_sha256", "transformation_id", "reason_bucket", "status", "tier", "batch_id",
                "review_group_hash"}
 MANIFEST_FIELDS = {"schema_version", "input_queue_items", "distinct_source_rows", "batch_count",
                    "batch_size_limit", "reason_bucket_count", "dataset_file_reason_groups",
@@ -99,10 +99,10 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
     for index, descriptor in enumerate(descriptors, start=1):
         if not isinstance(descriptor, dict) or set(descriptor) != {
             "batch_id", "dataset_id", "dataset_version", "source_file",
-            "source_snapshot_sha256", "reason_bucket", "tier", "item_count"
+            "source_snapshot_sha256", "transformation_id", "reason_bucket", "tier", "item_count"
         }:
             fail("invalid batch descriptor schema")
-        for field in ("batch_id", "dataset_id", "dataset_version", "source_file", "source_snapshot_sha256", "reason_bucket"):
+        for field in ("batch_id", "dataset_id", "dataset_version", "source_file", "source_snapshot_sha256", "transformation_id", "reason_bucket"):
             if not isinstance(descriptor[field], str) or not descriptor[field]:
                 fail("invalid batch descriptor metadata")
         if not HEX64.fullmatch(descriptor["source_snapshot_sha256"]):
@@ -115,6 +115,8 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             expected_version = dataset_version_index.get(descriptor["dataset_id"])
             if expected_version is None or descriptor["dataset_version"] != expected_version:
                 fail("batch descriptor version does not match pinned source manifest")
+        if descriptor["transformation_id"] != "boku-dataset-assertion-normalization-v1":
+            fail("batch descriptor transformation ID is invalid")
         if not HEX64.fullmatch(descriptor["reason_bucket"]):
             fail("invalid batch descriptor reason digest")
         if descriptor["tier"] is not None and (
@@ -146,6 +148,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                     or not HEX64.fullmatch(item["source_record_hash"])
                     or not isinstance(item["source_snapshot_sha256"], str)
                     or not HEX64.fullmatch(item["source_snapshot_sha256"])
+                    or item["transformation_id"] != "boku-dataset-assertion-normalization-v1"
                     or not HEX64.fullmatch(item["reason_bucket"])):
                 fail("invalid batch item digest")
             if snapshot_digest_index is not None:
@@ -175,9 +178,9 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             fail("empty or oversized batch")
         first = records[0]
         group = (first["dataset_id"], first["dataset_version"], first["source_file"],
-                 first["source_snapshot_sha256"], first["reason_bucket"], first.get("tier", ""))
+                 first["source_snapshot_sha256"], first["transformation_id"], first["reason_bucket"], first.get("tier", ""))
         if any((x["dataset_id"], x["dataset_version"], x["source_file"],
-                x["source_snapshot_sha256"], x["reason_bucket"], x.get("tier", "")) != group for x in records):
+                x["source_snapshot_sha256"], x["transformation_id"], x["reason_bucket"], x.get("tier", "")) != group for x in records):
             fail("batch contains mixed review groups")
         if any(x["batch_id"] != descriptor["batch_id"] for x in records):
             fail("batch ID mismatch")
@@ -194,7 +197,8 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
         observed = {
             "batch_id": expected_id, "dataset_id": group[0], "dataset_version": group[1],
             "source_file": group[2], "source_snapshot_sha256": group[3],
-            "reason_bucket": group[4], "tier": group[5] or None, "item_count": len(records)
+            "transformation_id": group[4], "reason_bucket": group[5],
+            "tier": group[6] or None, "item_count": len(records)
         }
         if descriptor != observed:
             fail("manifest descriptor does not match batch contents")
@@ -208,7 +212,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
     if manifest["reason_bucket_count"] != len({x["reason_bucket"] for x in descriptors}):
         fail("manifest reason bucket count mismatch")
     if manifest["dataset_file_reason_groups"] != len({
-        (x["dataset_id"], x["dataset_version"], x["source_file"], x["source_snapshot_sha256"], x["reason_bucket"], x["tier"])
+        (x["dataset_id"], x["dataset_version"], x["source_file"], x["source_snapshot_sha256"], x["transformation_id"], x["reason_bucket"], x["tier"])
         for x in descriptors
     }):
         fail("manifest group count mismatch")

@@ -248,12 +248,16 @@ test('Browse renders the compact three-column mobile list and separate desktop w
           columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
           entries: element.querySelectorAll('.browse-word-entry').length,
           fullCards: element.querySelectorAll('.word-card').length,
-          wordButtons: element.querySelectorAll('.browse-word-entry button[data-open-word]').length
+          wordButtons: element.querySelectorAll('.browse-word-entry button[data-open-word]').length,
+          wordFontSize: getComputedStyle(element.querySelector('.browse-word-entry button')).fontSize,
+          wordWrap: getComputedStyle(element.querySelector('.browse-word-entry button')).overflowWrap
         }));
         assert.equal(browse.columns, 3, 'mobile Browse uses exactly three compact columns');
         assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
         assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');
+        assert.equal(browse.wordFontSize, '11px', 'mobile Browse uses compact word text');
+        assert.equal(browse.wordWrap, 'break-word', 'mobile Browse only breaks long words when needed');
         const firstWord = await page.locator('#wordList .browse-word-entry button[data-open-word]').first().getAttribute('data-open-word');
         await page.locator('#wordList .browse-word-entry button[data-open-word]').first().click();
         await page.waitForFunction(word => {
@@ -346,7 +350,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v158');
+      const cache = await caches.open('boku-dictionary-v159');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -405,6 +409,11 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
         searchWrap: rect(searchWrap),
         input: rect(input),
         add: rect(add),
+        topicNav: {
+          fontSize: getComputedStyle(header.querySelector('#tabTopics')).fontSize,
+          overflowWrap: getComputedStyle(header.querySelector('#tabTopics')).overflowWrap,
+          wordBreak: getComputedStyle(header.querySelector('#tabTopics')).wordBreak
+        },
         viewport: window.innerWidth,
         topPadding: parseFloat(getComputedStyle(header).paddingTop)
       };
@@ -417,6 +426,9 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
     assert.ok(Math.abs((layout.row.left + layout.row.right) / 2 - layout.viewport / 2) <= 2, 'mobile search control is centered');
     assert.ok(layout.add.left >= layout.row.left && layout.add.right <= layout.row.right, 'Add Word button sits inside the search control');
     assert.ok(layout.topPadding >= 7, 'mobile header retains its top safe-area spacing');
+    assert.equal(layout.topicNav.fontSize, '11px', 'long mobile navigation labels use compact type');
+    assert.equal(layout.topicNav.overflowWrap, 'normal', 'mobile navigation labels do not split words arbitrarily');
+    assert.equal(layout.topicNav.wordBreak, 'normal', 'mobile navigation uses natural word boundaries');
     await context.close();
   } finally {
     await browser.close();

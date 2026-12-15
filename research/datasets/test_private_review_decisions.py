@@ -20,6 +20,7 @@ def valid_record():
         "source_file": "semantic/associations.parquet",
         "source_record_locator": "row:123",
         "source_record_hash": "a" * 64,
+        "source_snapshot_sha256": "b" * 64,
         "status": "needs_more_evidence",
         "reason_code": "DUPLICATE_KEY",
         "reviewer_role": "linguistic_reviewer",
@@ -126,7 +127,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         record = valid_record()
         source_row = (
             record["dataset_id"], record["dataset_version"], record["source_file"],
-            record["source_record_locator"], record["source_record_hash"],
+            record["source_record_locator"], record["source_record_hash"], record["source_snapshot_sha256"],
         )
         summary, errors = validate_decisions([record], SCHEMA, {source_row})
         self.assertEqual(errors, [])
@@ -148,6 +149,25 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         summary, errors = validate_decisions([record], SCHEMA, {source_row})
         self.assertEqual(summary["valid_unique_decisions"], 0)
         self.assertEqual(errors[0]["category"], "source_row_not_in_queue")
+
+
+    def test_decision_must_match_exact_source_snapshot(self):
+        record = valid_record()
+        source_row = (
+            record["dataset_id"], record["dataset_version"], record["source_file"],
+            record["source_record_locator"], record["source_record_hash"], "c" * 64,
+        )
+        summary, errors = validate_decisions([record], SCHEMA, {source_row})
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertEqual(errors[0]["category"], "source_row_not_in_queue")
+
+    def test_distinct_source_snapshots_have_distinct_decision_identities(self):
+        first = valid_record()
+        second = copy.deepcopy(first)
+        second["source_snapshot_sha256"] = "c" * 64
+        summary, errors = validate_decisions([first, second], SCHEMA)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["valid_unique_decisions"], 2)
 
     def test_cli_rejects_malformed_schema_without_traceback(self):
         record = valid_record()

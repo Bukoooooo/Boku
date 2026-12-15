@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
 class SourceSnapshotIdentityTests(unittest.TestCase):
@@ -33,6 +33,30 @@ class SourceSnapshotIdentityTests(unittest.TestCase):
         second = build_snapshot_digest_index(manifest)
         self.assertNotEqual(first["source-a"], second["source-a"])
         self.assertEqual(first["source-b"], second["source-b"])
+
+
+    def test_dataset_version_index_uses_exact_normalizer_version_rules(self):
+        manifest = {
+            "snapshot": {"repository": "private-fixture", "revision": "a" * 40},
+            "sources": [
+                {"id": "morphynet", "upstream_commit": "b" * 40},
+                {"id": "etymology_db", "upstream_commit": "c" * 40},
+                {"id": "open_english_wordnet", "version": "2025-edition"},
+            ],
+        }
+        self.assertEqual(build_dataset_version_index(manifest), {
+            "morphynet": "a" * 40,
+            "etymology_db": "c" * 40,
+            "open_english_wordnet": "2025-edition",
+        })
+
+    def test_missing_dataset_version_fails_closed(self):
+        manifest = {
+            "snapshot": {"repository": "private-fixture", "revision": "a" * 40},
+            "sources": [{"id": "etymology_db"}],
+        }
+        with self.assertRaisesRegex(ValueError, "dataset version is missing"):
+            build_dataset_version_index(manifest)
 
     def test_duplicate_dataset_ids_fail_closed(self):
         manifest = self.fixture()

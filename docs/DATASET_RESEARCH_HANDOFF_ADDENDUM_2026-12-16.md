@@ -244,3 +244,17 @@ Evidence:
 - Third-party CC BY-SA 4.0 snapshot declaration (not primary rights evidence): https://ryuya-dot-com.r-universe.dev/ldfreq/doc/reference-data.html
 - Brysbaert et al. (2016), especially stimulus list/family construction and supplementary-material statement: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
 - BAWF V1 README/ALTBASE field definitions: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
+
+
+
+### Brysbaert supplementary file identity and family-definition refinement (2026-12-16)
+
+A follow-up located a concrete supplementary-file identity for Brysbaert et al. (2016): `Data_Sheet_1.XLSX`, reported as a 2.03 MB Office document on the article's ResearchGate supplementary-material record, which labels the supplement CC BY 4.0. The primary Frontiers article itself explicitly carries CC BY and states that the 61,800-lemma list and the resulting 18,269 word families are in its supplementary materials. This materially strengthens the provenance and licence lead, but the actual workbook bytes, checksum, worksheets, row structure, and embedded notice have not yet been inspected. The ResearchGate record is a secondary hosting page, not a substitute for retrieving and verifying the publisher/author-hosted original file.
+
+The 2016 paper's own description confirms the family grouping is intentionally maximal: it includes all forms the authors considered reasonably derivable from a base and splits compounds into their constituent families unless the compound meaning is not derivable. It is therefore best treated as a broad receptive-vocabulary/word-family reference, not a conservative, POS-disambiguated derivational lexicon. The paper also warns that the boundary between base and derived words is unclear in a few thousand borderline cases and gives examples where historically or semantically related words may not be morphologically related under present-day rules.
+
+Updated disposition: prioritize retrieval of the publisher/author-hosted `Data_Sheet_1.XLSX` and verify its exact contents and licence metadata. If verified, it could be a strong learner-vocabulary coverage and broad-family benchmark for Boku, but its memberships must remain a separate family-definition layer. Do not treat the grouping as strict derivation or collapse it into Boku's derivation graph without POS/sense review.
+
+Evidence:
+- Primary article's list size, broad family construction, supplementary-material reference, and CC BY article notice: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
+- Supplementary record naming `Data_Sheet_1.XLSX`, file size and CC BY 4.0 metadata (secondary host): https://www.researchgate.net/publication/306425629_Supplementary_Material

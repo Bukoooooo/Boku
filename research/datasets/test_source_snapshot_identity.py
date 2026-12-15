@@ -104,7 +104,7 @@ class SourceSnapshotIdentityTests(unittest.TestCase):
             "snapshot": {"repository": "private-fixture", "revision": "a" * 40},
             "sources": [{"id": "etymology_db"}],
         }
-        with self.assertRaisesRegex(ValueError, "Etymology-DB upstream commit"):
+        with self.assertRaisesRegex(ValueError, "Etymology-DB dataset version is missing"):
             build_dataset_version_index(manifest)
 
     def test_duplicate_dataset_ids_fail_closed(self):

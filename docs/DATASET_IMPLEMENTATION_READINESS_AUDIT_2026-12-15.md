@@ -71,7 +71,7 @@ This correction does not create or imply any positive decision. It only prevents
 
 ## Recommended next implementation sequence
 
-1. Complete qualified lineage decisions for every generated requirement across the eight source datasets. The inventory contains 12 actual upstream dependency requirements; each must be resolved to exact upstream scopes or explicitly held, and unresolved items block the candidate gate. The separate 19 review conditions preserve attribution obligations, licence restrictions and lineage/scope cautions for rights/editorial review.
+1. Complete qualified lineage decisions for every generated requirement across the eight source datasets. The inventory contains 12 actual upstream dependency requirements; each must be resolved to exact upstream scopes or explicitly held, and unresolved items block the candidate gate. The separate 43 source-register review conditions preserve attribution obligations, licence restrictions and lineage/scope cautions for rights/editorial review.
 2. Complete qualified rights and lineage review using private, exact-scope decision ledgers.
 3. Complete linguistic/editorial and audience review for candidate assertions and relations.
 4. Supply explicit project-owner allowlist decisions for a single named package scope.

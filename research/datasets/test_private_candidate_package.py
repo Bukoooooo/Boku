@@ -27,7 +27,7 @@ PACKAGE_MANIFEST = {
         "upstream_commit": "b" * 40,
     }]
 }
-PACKAGE_LICENSE_REGISTER = {"datasets": {"MorphyNet": {"conditions": [], "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "integration_status": "review_required"}}}
+PACKAGE_LICENSE_REGISTER = {"schema_version": 1, "purpose": "Synthetic source licence register fixture.", "datasets": {"MorphyNet": {"conditions": [], "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "integration_status": "review_required"}}}
 LINEAGE_REQUIREMENTS = build_requirements(PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -1,3 +1,4 @@
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 """Synthetic-only tests for complete upstream rights dependency closure."""
 import copy
 import unittest
@@ -16,7 +17,7 @@ def scope(dataset="downstream", version="v1", suffix="1"):
         "dataset_version": version,
         "source_snapshot_sha256": suffix * 64,
         "source_partition": "synthetic-partition",
-        "transformation_id": "synthetic-transform",
+        "transformation_id": TRANSFORMATION_ID,
         "output_channel": "web_application",
         "distribution_model": "noncommercial",
         "commercial_use": "no",

@@ -8,9 +8,11 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from research.datasets.validate_private_review_decisions import validate_decisions, strict_json_loads
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index
 
 
 SCHEMA = json.loads(Path("schemas/human-review-decision.schema.json").read_text(encoding="utf-8"))
+LINGUABASE_SNAPSHOT = load_snapshot_digest_index()["linguabase"]
 
 
 def valid_record():
@@ -20,7 +22,7 @@ def valid_record():
         "source_file": "semantic/associations.parquet",
         "source_record_locator": "row:123",
         "source_record_hash": "a" * 64,
-        "source_snapshot_sha256": "b" * 64,
+        "source_snapshot_sha256": LINGUABASE_SNAPSHOT,
         "status": "needs_more_evidence",
         "reason_code": "DUPLICATE_KEY",
         "reviewer_role": "linguistic_reviewer",

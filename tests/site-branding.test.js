@@ -9,6 +9,7 @@ test('Boku branding is consistent across the website, installable app, and READM
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
   assert.ok(html.includes('<title>Boku Dictionary</title>'), 'browser tab uses the approved title');
   assert.ok(html.includes('<h1>Boku Dictionary</h1>'), 'visible site heading uses the approved name');
@@ -20,5 +21,16 @@ test('Boku branding is consistent across the website, installable app, and READM
     'Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.',
     'installed app description matches the website subtitle'
   );
+
+  const iconPaths = manifest.icons.map(icon => icon.src);
+  assert.ok(iconPaths.length > 0, 'installable app declares an icon');
+  assert.ok(iconPaths.every(iconPath => fs.existsSync(path.join(root, iconPath))), 'every installable app icon exists');
+
+  const appFilesMatch = serviceWorker.match(/const APP_FILES = \\[([\\s\\S]*?)\\];/);
+  assert.ok(appFilesMatch, 'service worker declares its offline asset list');
+  const cachedPaths = [...appFilesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  const missingAssets = cachedPaths.filter(asset => !fs.existsSync(path.join(root, asset.replace(/^\\.\\//, ''))));
+  assert.deepEqual(missingAssets, [], 'every precached offline asset exists so service worker installation can complete');
+
   assert.ok(readme.startsWith('# Boku Dictionary'), 'README uses the approved product name');
 });

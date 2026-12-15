@@ -70,7 +70,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
     def test_different_source_files_create_separate_notices(self):
         notices = build_notices(
             [assertion("english.tsv"), assertion("segmentation.tsv")],
-            MANIFEST, LICENSE_REGISTER,
+            MANIFEST, LICENSE_REGISTER, REQUIREMENTS,
         )
         self.assertEqual(len(notices), 2)
         self.assertNotEqual(notices[0]["notice_id"], notices[1]["notice_id"])
@@ -105,8 +105,10 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
 
     def test_missing_license_register_entry_is_rejected(self):
+        empty_register = {"datasets": {}}
+        empty_requirements = build_requirements(MANIFEST, empty_register)
         with self.assertRaisesRegex(ValueError, "no matching"):
-            build_notices([assertion()], MANIFEST, {"datasets": {}}, REQUIREMENTS)
+            build_notices([assertion()], MANIFEST, empty_register, empty_requirements)
 
     def test_notice_order_is_deterministic(self):
         rows = [assertion("z.tsv"), assertion("a.tsv")]

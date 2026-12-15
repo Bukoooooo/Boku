@@ -255,6 +255,11 @@ At the latest branch snapshot:
 
 This is a structural reduction of about 68,000 characters from the main HTML file and about 70,000 characters from inline CSS. It does not mean all legacy CSS debt is gone; themes and remaining shared rules still need ownership-based migration.
 
+
+## Latest regression milestone
+
+CI run 49520498549 passed 81 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, and feature navigation through Browse, Reading Library, practice, Collections, and Home on both mobile and desktop.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -263,7 +268,7 @@ This is a structural reduction of about 68,000 characters from the main HTML fil
 - [x] Existing desktop/mobile separation and tests inspected.
 - [x] Unsafe whole-site rollback ruled out.
 - [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
-- [x] Add a real-browser viewport/overlap and feature-navigation regression suite; successful CI runs validate the current shell transitions and key feature routes.
+- [x] Add a real-browser viewport/overlap and feature-navigation regression suite; latest CI run 49520498549 passed 81 tests with zero failures.
 - [x] Establish an explicit top-level mobile shell and restore the same feature DOM to the desktop shell on wider screens.
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.

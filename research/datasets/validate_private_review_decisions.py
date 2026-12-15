@@ -20,6 +20,11 @@ try:
 except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_path
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
@@ -124,6 +129,7 @@ def main() -> int:
                         help="Optional original private queue; every decision must match its exact row locator and hash")
     parser.add_argument("--dataset-id", help="Fallback dataset ID used by queue preparation")
     parser.add_argument("--dataset-version", help="Fallback dataset version used by queue preparation")
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     args = parser.parse_args()
 
     # The aggregate output must be a new file and must not alias private inputs.
@@ -159,10 +165,12 @@ def main() -> int:
     source_rows = None
     if args.source_queue is not None:
         try:
+            source_manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+            snapshot_digest_index = build_snapshot_digest_index(source_manifest)
             source_rows = set()
             seen_source_locators = set()
             for raw in load_items(args.source_queue):
-                item = normalize_item(raw, args.dataset_id, args.dataset_version)
+                item = normalize_item(raw, args.dataset_id, args.dataset_version, snapshot_digest_index)
                 locator_identity = (
                     item["dataset_id"], item["dataset_version"], item["source_file"],
                     item["source_record_locator"],
@@ -170,7 +178,7 @@ def main() -> int:
                 if locator_identity in seen_source_locators:
                     raise ValueError("duplicate source-row identity in original queue")
                 seen_source_locators.add(locator_identity)
-                source_rows.add((*locator_identity, item["source_record_hash"]))
+                source_rows.add((*locator_identity, item["source_record_hash"], item["source_snapshot_sha256"]))
         except (OSError, ValueError) as exc:
             parser.error(f"invalid --source-queue: {exc}")
     summary, validation_errors = validate_decisions(records, schema, source_rows)

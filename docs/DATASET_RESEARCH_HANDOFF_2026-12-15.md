@@ -184,3 +184,10 @@ The prior 19-condition inventory was incomplete because a keyword filter omitted
 The corrected inventory now contains **12 upstream dependency requirements and all 43 source-register review conditions** across eight datasets. The earlier filtered inventory omitted conditions and had incorrect MorphoSeg-English/Open-English-WordNet register mappings; these are corrected. Source-notice generation now resolves all eight datasets, and the candidate builder plus independent inspector/public-draft builder verify the inventory against a fresh generation from the pinned manifest and licence register. Notice condition IDs must exactly match the complete per-dataset inventory.
 
 The consolidated suite passed after these corrections: **143 tests in 1.775 seconds**, including the generator freshness check, at https://github.com/Bukoooooo/Boku/actions/runs/49522547698 (commit `7412e5a2a61c52609cf88a4a956e285697cacc9a`). No human decisions were entered and no real package was built. The 43 conditions and 12 dependency requirements remain review work, not clearance.
+
+
+## Notice-generation and source-register fail-closed controls (2026-12-15)
+
+The standalone source-partition notice generator now recomputes the canonical inventory from the supplied source manifest and licence register before generating notices. The inventory generator fails closed for missing dataset-to-register mappings, missing register entries, malformed source entries and duplicate dataset IDs. The source-notice mapping test cross-checks both independent mappings against the eight pinned datasets. Condition classifications now distinguish attribution/licence obligations, lineage-independence cautions, provenance/scope cautions and other rights holds.
+
+The consolidated suite passed **149 tests in 1.744 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49523573273 (commit `f7d39c09854f9023d9a67cb6a2d27fb9db5e545e`). The generated inventory still contains 12 upstream dependencies and 43 source-register review conditions. No real decisions or candidate package were created.

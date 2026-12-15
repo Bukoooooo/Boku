@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Spelling Trainer",
-  "short_name": "Spelling",
-  "description": "Personal English spelling and word-building practice.",
+  "name": "Boku Dictionary",
+  "short_name": "Boku",
+  "description": "Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

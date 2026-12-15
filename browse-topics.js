@@ -171,6 +171,7 @@
  document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
  document.getElementById('tabReading').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
+ if(!panel.classList.contains('hidden'))renderBrowse();
 
  }
  if(typeof mobileBrowseQuery.addEventListener==='function')mobileBrowseQuery.addEventListener('change',()=>{

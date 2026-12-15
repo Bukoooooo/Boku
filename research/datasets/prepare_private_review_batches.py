@@ -257,12 +257,16 @@ def main() -> int:
     parser.add_argument("--batch-size", type=int, default=50)
     parser.add_argument("--dataset-id", help="Fallback for queue formats without dataset_id")
     parser.add_argument("--dataset-version", help="Fallback for queue formats without dataset_version")
+    parser.add_argument("--manifest", type=Path, default=Path("data/research/dataset_source_manifest_2026-12-12.json"))
     args = parser.parse_args()
 
     try:
         items = load_items(args.queue)
+        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_json_keys)
+        snapshot_digest_index = build_snapshot_digest_index(source_manifest)
         batches, manifest = prepare_batches(items, args.batch_size,
-                                            args.dataset_id, args.dataset_version)
+                                            args.dataset_id, args.dataset_version,
+                                            snapshot_digest_index)
         write_batches_atomically(args.output_dir, args.queue, batches, manifest)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

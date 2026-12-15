@@ -36,8 +36,13 @@ def validate_license_register(license_register):
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    if list(validator.iter_errors(license_register)):
-        raise ValueError("source-license-register schema validation failed")
+    errors = list(validator.iter_errors(license_register))
+    if errors:
+        categories = sorted({
+            "/".join(str(part) for part in error.absolute_path) + ":" + str(error.validator)
+            for error in errors
+        })
+        raise ValueError("source-license-register schema validation failed: " + ";".join(categories[:20]))
 
 
 def source_references(source):

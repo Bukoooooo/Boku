@@ -203,3 +203,12 @@ The expanded consolidated suite, including snapshot identity, all normalizer met
 
 
 The final snapshot-binding CI also verifies that every normalizer's dataset version and source-file pin agree with the pinned manifest, and rejects attempts to override the generic normalizer's pinned revision. It passed 259 tests in 1.814 seconds.
+
+
+## Snapshot binding extended to notices and all private review queues (2026-12-15)
+
+Source-partition notices now carry the private snapshot descriptor digest and are grouped by dataset, version, partition and digest. The package inspector checks the notice keys against the assertion snapshot identities. The public export builder uses the digest to select the correct private notice, but deliberately omits the digest from the public notice. The public sanitizer tests verify that the field and value are not exported.
+
+The rights-mapping validator, owner resolver, private candidate builder, independent inspector, private review-batch preparer and private human-decision validator now all anchor snapshot digests to the canonical pinned source manifest. Previously generated private review packets without the field must be regenerated.
+
+The full consolidated suite passed **265 tests in 2.108 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49528381787 (commit `f26f7d5a57d395f9763cba56ce016ffc2640d81a`). No real human decisions or candidate packages were created.

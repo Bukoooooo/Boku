@@ -332,3 +332,20 @@ The intake workflow's embedded downloader is now parsed as Python by its static 
 
 
 The decision-intake downloader now also verifies that the Hugging Face repository is still private and that each resolved revision is a full immutable 40-character commit SHA before fetching any file. The expanded suite passed **358 tests in 2.910 seconds** at [run 49560618224](https://github.com/Bukoooooo/Boku/actions/runs/49560618224). The workflow remains read-only and manual-only; no real decision ledger was processed.
+
+
+## Final full reconciliation refresh (2026-12-15)
+
+The latest integrated full-data reconciliation, [run 49650778759](https://github.com/Bukoooooo/Boku/actions/runs/49650778759), completed successfully with every step passing. Aggregate-only artifact [16936130593](https://github.com/Bukoooooo/Boku/actions/runs/49650778759/artifacts/16936130593) is available until 2026-12-22. This refresh supersedes the earlier reconciliation counts in this handoff where they differ.
+
+- Candidate graph: 4,685,550 input assertions; 18,965 structural/non-edge assertions skipped; 4,666,585 edge assertions; 4,628,037 unique edges; 3,973,513 candidate status; 654,524 review status (2,180 conflict, 652,344 insufficient evidence); zero accepted and zero rejected.
+- Independent corroboration: zero edges supported by multiple distinct lineage groups or multiple source datasets. No cross-source exact candidate-edge overlap.
+- Edge kinds: 184,213 derivation; 33,454 inflection; 305,625 etymology; 158,477 broad family candidates; 3,946,268 semantic relations.
+- Linguabase semantic pass: 3,713,793 semantic relation assertions and 68,033 sense-label assertions; zero schema failures; 32,264 review-queue issues. Semantic relation review-only counts: 645,302 total (33,872 antonym, 223,807 association, 387,623 sense association). Candidate status is not approval.
+- Duplicate payloads: 1,482 excess records (1,391 Etymology-DB, 91 UniMorph). Private sample: 86 checksum-verified rows, marked needs_review, zero decisions.
+- Endpoint forms: 745 overlaps between 11,220 general-source and 155,998 Etymology-DB non-target endpoint-form hashes. Relation pairs: zero exact typed-pair overlaps, 61 ordered endpoint-pair overlaps and 1,390 unordered overlaps. These are review leads, not approved lexical forms or equivalent relations.
+- Cleanup passed; private row streams, review queues, fingerprints and Hugging Face cache were removed before aggregate-only artifact upload.
+
+A second queued reconciliation, [run 49651403215](https://github.com/Bukoooooo/Boku/actions/runs/49651403215), subsequently began and is still running as of the latest check. It is redundant for establishing the successful run above and will be monitored; no cancellation control is available through the connected GitHub actions. No production words or relations were imported, and `main` and the live website remain untouched.
+
+The technical full-data reconciliation milestone is complete. The project is not release-cleared: source-rights and upstream-lineage review, human linguistic/audience decisions, owner allowlist approvals, independent review of a real public draft and explicit production authorization remain outstanding.

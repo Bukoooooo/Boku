@@ -1,6 +1,6 @@
 # Boku stylesheet ownership
 
-This directory is being established as the layout ownership boundary. The large legacy style block in `index.html` still contains mixed rules and is not yet fully migrated. Do not assume the entire CSS architecture is isolated until the remaining migration is complete.
+This directory is the stylesheet ownership boundary. `index.html` no longer contains inline style blocks. `responsive-foundation.css` remains the migration boundary for older shared rules; continue moving new feature and shell rules into their owning files rather than adding more mixed overrides.
 
 ## Current ownership
 

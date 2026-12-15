@@ -154,6 +154,12 @@ This map identifies the right commits to inspect for recovery. It does not yet d
 ### Phase E: Visual builder
 Only after the layout architecture is stable, prototype a visual builder with safe, registered Boku components. The builder must not be allowed to edit arbitrary application internals or bypass layout boundaries.
 
+## First implementation steps completed
+
+On the recovery branch, the mobile Browse compatibility block was moved unchanged to `styles/mobile-browse.css`. The canonical desktop workspace and desktop sizing/control style blocks were moved to `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`. Their links occupy the same cascade positions as the original blocks. The service-worker cache was updated for all three files. Static tests now read the external stylesheets rather than relying on inline style tags.
+
+A Playwright-based browser test now checks viewport overflow and shell-region overlap at 390, 600, 768, 950, 951, 1280, and 1600 pixels. CI is being extended to install Chromium and run this test. No visual design declarations were intentionally changed.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -162,9 +168,11 @@ Only after the layout architecture is stable, prototype a visual builder with sa
 - [x] Existing desktop/mobile separation and tests inspected.
 - [x] Unsafe whole-site rollback ruled out.
 - [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
-- [ ] Build rendered viewport/overlap regression tests.
-- [ ] Define exact desktop/mobile shell boundaries in code.
-- [ ] Refactor styles without changing the established visual design.
+- [x] Add a real-browser viewport/overlap regression suite (CI execution pending).
+- [ ] Define the remaining desktop/mobile shell boundaries in code.
+- [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
+- [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
+- [ ] Continue extracting and scoping the remaining mixed global mobile/desktop rules without changing the established visual design.
 - [ ] Verify all features and request review before merging.
 
 ## Non-negotiable boundary

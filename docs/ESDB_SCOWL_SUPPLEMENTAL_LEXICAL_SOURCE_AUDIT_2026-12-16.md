@@ -22,7 +22,7 @@ A pinned generated US-English output was compared locally in-memory with Boku's 
 
 These are spelling-list surface forms, not 69,440 approved dictionary headwords. They include inflections, abbreviations, variants and other forms that need lexical filtering. The output list has no POS, definition, sense, etymology or word-family metadata. Do not add the 69,440 count to Boku's approved vocabulary total.
 
-A further cross-check against the same public Boku snapshot found that 65 of the novel forms already occur in the 40 existing curated word-family groups, and 543 have a POS entry in `word-metadata.json` despite not appearing in `vocabulary.json`. These are useful prioritization signals only; neither existing family membership nor metadata presence is an approval to add a WordCard. The metadata/family cross-check does not increase the 69,440 unique spelling-candidate count.
+A further cross-check against the same public Boku snapshot found that 65 of the novel forms already occur in the 40 existing curated word-family groups, and 543 have both POS and syllable entries in `word-metadata.json` despite not appearing in `vocabulary.json`. Only 5 of the 65 family-overlap forms have POS/syllable metadata; 60 family-linked forms lack those metadata fields. These are useful prioritization signals only; neither existing family membership nor metadata presence is an approval to add a WordCard. The metadata/family cross-check does not increase the 69,440 unique spelling-candidate count.
 
 ## Exact source identity
 

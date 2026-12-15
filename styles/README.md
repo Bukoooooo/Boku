@@ -4,6 +4,7 @@ This directory is being established as the layout ownership boundary. The large 
 
 ## Current ownership
 
+- `base.css`: global design tokens, document defaults, shared controls, and the core page foundation. Keep feature-specific and shell-specific rules in their dedicated files.
 - `desktop-shell-base.css`: canonical desktop workspace grid. Desktop root selectors must be scoped under `body.layout-hybrid`.
 - `reading-library.css`: Reading Library feature presentation.
 - `collections.css`: collection creation and list-management presentation.

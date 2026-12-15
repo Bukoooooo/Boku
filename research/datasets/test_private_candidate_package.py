@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.build_private_candidate_package import build_package, load_schema
-from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping
+from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
 from research.datasets.test_rights_dependency_closure import attestation
 from research.datasets.test_owner_allowlist import owner_decision
 from research.datasets.test_source_partition_notices import MANIFEST, LICENSE_REGISTER
@@ -18,6 +18,7 @@ SCHEMAS = [
     load_schema(ROOT / "schemas/assertion-rights-mapping.schema.json"),
     load_schema(ROOT / "schemas/lineage-dependency-attestation.schema.json"),
     load_schema(ROOT / "schemas/owner-allowlist-decision.schema.json"),
+    load_schema(ROOT / "schemas/human-review-decision.schema.json"),
 ]
 
 
@@ -35,17 +36,20 @@ def fixture():
         "dataset_version": "v1",
         "source_partition": "eng/eng.derivational.v1.tsv",
     })
-    return [row], [rights], [mapping(row=row, rights=rights)], [attestation(rights["scope"])], [owner_decision(row)]
+    linguistic = human_decision(row, role="linguistic_reviewer")
+    audience = human_decision(row, role="audience_reviewer")
+    return [row], [rights], [mapping(row=row, rights=rights, linguistic=linguistic, audience=audience)], [attestation(rights["scope"])], [owner_decision(row)], [linguistic, audience]
 
 
-def build(root, output_name="candidate.json", rows=None, rights=None, maps=None, lineage=None, owners=None):
-    rows0, rights0, maps0, lineage0, owners0 = fixture()
+def build(root, output_name="candidate.json", rows=None, rights=None, maps=None, lineage=None, owners=None, human=None):
+    rows0, rights0, maps0, lineage0, owners0, human0 = fixture()
     return build_package(
         rows if rows is not None else rows0,
         rights if rights is not None else rights0,
         maps if maps is not None else maps0,
         lineage if lineage is not None else lineage0,
         owners if owners is not None else owners0,
+        human if human is not None else human0,
         SCHEMAS, root, output_name, MANIFEST, LICENSE_REGISTER,
     )
 
@@ -66,10 +70,10 @@ class PrivateCandidatePackageTests(unittest.TestCase):
 
     def test_failed_mapping_gate_prevents_package(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rows, rights, maps, lineage, owners = fixture()
+            rows, rights, maps, lineage, owners, human = fixture()
             maps[0]["scope"]["source_partition"] = "wrong"
             with self.assertRaisesRegex(ValueError, "approval gates failed"):
-                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners)
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners, human=human)
             self.assertFalse((Path(tmp) / "candidate.json").exists())
 
     def test_no_owner_approval_prevents_package(self):
@@ -123,7 +127,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             ).assertion_digest(row2)
             maps[-1]["mapping_id"] = "a" * 32
             with self.assertRaisesRegex(ValueError, "exactly one candidate package scope"):
-                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners + [second])
+                build(tmp, rows=rows, rights=rights, maps=maps, lineage=lineage, owners=owners + [second], human=human)
 
 
 if __name__ == "__main__":

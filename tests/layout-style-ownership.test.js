@@ -25,6 +25,13 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('desktop Browse styles are extracted into their feature stylesheet', () => {
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-browse\.css">/);
+  const desktopBrowseCss = fs.readFileSync(path.join(root, 'styles', 'desktop-browse.css'), 'utf8');
+  assert.match(desktopBrowseCss, /#wordBrowsePanel/);
+  assert.doesNotMatch(desktopBrowseCss, /@media\s*\(\s*max-width:\s*600px\s*\)/);
+});
+
 test('responsive feature overrides are extracted from the global style block', () => {
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/responsive-feature-overrides\.css">/);
   const responsiveOverrides = fs.readFileSync(path.join(root, 'styles', 'responsive-feature-overrides.css'), 'utf8');
@@ -45,11 +52,12 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v142/);
+  assert.match(serviceWorker, /spelling-trainer-v143/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/responsive-feature-overrides\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/desktop-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);

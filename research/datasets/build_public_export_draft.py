@@ -221,10 +221,12 @@ def main():
         lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
         source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        public_schema = json.loads(args.public_schema.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
+        Draft202012Validator.check_schema(public_schema)
         result = build_public_draft(
             private_package, schema, public_root, args.output_name,
-            lineage_requirements, source_manifest, license_register,
+            lineage_requirements, source_manifest, license_register, public_schema,
         )
         print(json.dumps({"public_draft_built": True, **result,
                           "raw_private_provenance_exported": False}, indent=2))

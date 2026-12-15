@@ -26,6 +26,10 @@ try:
     from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
 except ModuleNotFoundError:
     from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
+try:
+    from research.datasets.candidate_form_metrics import candidate_endpoint_signature
+except ModuleNotFoundError:
+    from candidate_form_metrics import candidate_endpoint_signature
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -201,6 +205,8 @@ issues = Counter()
 source_metrics = Counter()
 candidate_form_hashes_by_source_kind = defaultdict(set)
 candidate_form_hashes_by_kind = defaultdict(set)
+candidate_form_hashes_by_source_kind_pos = defaultdict(set)
+candidate_form_hashes_by_kind_pos = defaultdict(set)
 candidate_form_hashes_union = set()
 relation_pair_hashes_by_source = defaultdict(set)
 relation_pair_hashes_by_lineage = defaultdict(set)
@@ -211,7 +217,12 @@ relation_pair_lineage_by_source = {}
 candidate_form_multiword_hashes_by_source_kind = defaultdict(set)
 candidate_form_single_token_hashes_by_source_kind = defaultdict(set)
 candidate_form_hashes_in_target_by_source_kind = defaultdict(set)
+candidate_form_hashes_in_target_by_source_kind_pos = defaultdict(set)
 candidate_form_multiword_hashes_by_kind = defaultdict(set)
+candidate_form_multiword_hashes_by_source_kind_pos = defaultdict(set)
+candidate_form_single_token_hashes_by_source_kind_pos = defaultdict(set)
+candidate_form_multiword_hashes_by_kind_pos = defaultdict(set)
+candidate_form_single_token_hashes_by_kind_pos = defaultdict(set)
 candidate_form_single_token_hashes_by_kind = defaultdict(set)
 review_items = []
 seen_ids = set()
@@ -287,23 +298,39 @@ def emit(assertion):
             endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
             unordered_endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["unordered_pair_hash"])
             relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
-        if assertion_kind in {"derivation","inflection","family_candidate"}:
-            form = norm(assertion.get("object",{}).get("normalized_form"))
-            if form:
-                form_hash = stable_hash(form)
-                source_kind = dataset_id + ":" + assertion_kind
-                if form in TARGET_WORDS:
-                    candidate_form_hashes_in_target_by_source_kind[source_kind].add(form_hash)
+        signature = candidate_endpoint_signature(assertion)
+        if signature is not None:
+            form = signature["normalized_form"]
+            form_hash = stable_hash(form)
+            source_kind = dataset_id + ":" + assertion_kind
+            source_kind_pos = [source_kind + ":" + pos for pos in signature["boku_pos"]]
+            kind_pos = [assertion_kind + ":" + pos for pos in signature["boku_pos"]]
+            if form in TARGET_WORDS:
+                candidate_form_hashes_in_target_by_source_kind[source_kind].add(form_hash)
+                for key in source_kind_pos:
+                    candidate_form_hashes_in_target_by_source_kind_pos[key].add(form_hash)
+            else:
+                candidate_form_hashes_by_source_kind[source_kind].add(form_hash)
+                candidate_form_hashes_by_kind[assertion_kind].add(form_hash)
+                candidate_form_hashes_union.add(form_hash)
+                for key in source_kind_pos:
+                    candidate_form_hashes_by_source_kind_pos[key].add(form_hash)
+                for key in kind_pos:
+                    candidate_form_hashes_by_kind_pos[key].add(form_hash)
+                if signature["is_multiword"]:
+                    candidate_form_multiword_hashes_by_source_kind[source_kind].add(form_hash)
+                    candidate_form_multiword_hashes_by_kind[assertion_kind].add(form_hash)
+                    for key in source_kind_pos:
+                        candidate_form_multiword_hashes_by_source_kind_pos[key].add(form_hash)
+                    for key in kind_pos:
+                        candidate_form_multiword_hashes_by_kind_pos[key].add(form_hash)
                 else:
-                    candidate_form_hashes_by_source_kind[source_kind].add(form_hash)
-                    candidate_form_hashes_by_kind[assertion_kind].add(form_hash)
-                    candidate_form_hashes_union.add(form_hash)
-                    if len(form.split()) > 1:
-                        candidate_form_multiword_hashes_by_source_kind[source_kind].add(form_hash)
-                        candidate_form_multiword_hashes_by_kind[assertion_kind].add(form_hash)
-                    else:
-                        candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
-                        candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
+                    candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
+                    candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
+                    for key in source_kind_pos:
+                        candidate_form_single_token_hashes_by_source_kind_pos[key].add(form_hash)
+                    for key in kind_pos:
+                        candidate_form_single_token_hashes_by_kind_pos[key].add(form_hash)
     if write_jsonl:
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
 
@@ -930,12 +957,20 @@ def main():
             "counted_assertion_kinds":["derivation","inflection","family_candidate"],
             "unique_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_by_source_kind.items())},
             "unique_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_by_kind.items())},
+            "unique_non_target_forms_by_source_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_hashes_by_source_kind_pos.items())},
+            "unique_non_target_forms_by_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_hashes_by_kind_pos.items())},
             "unique_non_target_forms_union":len(candidate_form_hashes_union),
             "single_token_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_source_kind.items())},
             "multiword_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_source_kind.items())},
             "single_token_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_kind.items())},
             "multiword_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_kind.items())},
             "unique_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_in_target_by_source_kind.items())},
+            "unique_target_forms_by_source_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_hashes_in_target_by_source_kind_pos.items())},
+            "single_token_non_target_forms_by_source_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_source_kind_pos.items())},
+            "multiword_non_target_forms_by_source_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_source_kind_pos.items())},
+            "single_token_non_target_forms_by_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_kind_pos.items())},
+            "multiword_non_target_forms_by_kind_and_pos":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_kind_pos.items())},
+            "pos_counting_policy":"Each normalized endpoint form is counted once in each canonical Boku POS label attached to the source assertion; sums across POS may exceed the unique-form union.",
             "overlap_between_kinds":{
                 "derivation_and_inflection":len(candidate_form_hashes_by_kind["derivation"] & candidate_form_hashes_by_kind["inflection"]),
                 "derivation_and_broad_family":len(candidate_form_hashes_by_kind["derivation"] & candidate_form_hashes_by_kind["family_candidate"]),
@@ -965,6 +1000,9 @@ def main():
         "unique_non_target_forms_by_source_and_kind":{
             key:sorted(values) for key,values in sorted(candidate_form_hashes_by_source_kind.items())
         },
+        "unique_non_target_forms_by_source_kind_and_pos":{
+            key:sorted(values) for key,values in sorted(candidate_form_hashes_by_source_kind_pos.items())
+        },
         "single_token_non_target_forms_union":sorted(set().union(*candidate_form_single_token_hashes_by_source_kind.values()) if candidate_form_single_token_hashes_by_source_kind else set()),
         "multiword_non_target_forms_union":sorted(set().union(*candidate_form_multiword_hashes_by_source_kind.values()) if candidate_form_multiword_hashes_by_source_kind else set())
     },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -992,7 +1030,10 @@ def main():
            "| Source / assertion kind | Count |","|---|---:|"]
     for k,v in sorted(counts.items()):
         lines.append(f"| {k} | {v:,} |")
-    lines += ["","## Parser issues",""]
+    lines += ["","## Unique non-target candidate forms by source, assertion kind and part of speech","","| Source / kind / POS | Unique forms |","|---|---:|"]
+    for key, value in sorted(report["candidate_endpoint_form_counts"]["unique_non_target_forms_by_source_kind_and_pos"].items()):
+        lines.append(f"| {key} | {value:,} |")
+    lines += ["","Counts are POS-specific; a form tagged with multiple parts of speech appears in each relevant POS count. These remain unreviewed candidates, not approved headwords.","","## Parser issues",""]
     lines += [f"- {k}: {v:,}" for k,v in sorted(issues.items())] or ["- None detected."]
     lines += ["","## Review queue", "", f"- Items requiring source-row review: {len(review_items):,}", "",
               "The companion JSON queue contains dataset version, file, row locator, source-row hash and reason, but no source word forms.", "",

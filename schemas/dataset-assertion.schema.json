@@ -46,6 +46,7 @@
         "source_file",
         "source_record_locator",
         "source_snapshot_sha256",
+        "transformation_id",
         "licence_id"
       ],
       "properties": {
@@ -73,6 +74,10 @@
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",
           "description": "SHA-256 of the canonical pinned source-manifest snapshot descriptor, not a raw row or file hash."
+        },
+        "transformation_id": {
+          "type": "string",
+          "const": "boku-dataset-assertion-normalization-v1"
         },
         "licence_id": {
           "type": "string",

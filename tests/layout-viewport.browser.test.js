@@ -259,7 +259,8 @@ test('Browse renders the compact three-column mobile list and separate desktop w
         await page.waitForFunction(word => {
           const home = document.getElementById('wordHomeView');
           const card = document.getElementById('featuredWordCard');
-          return home && !home.classList.contains('hidden') && card && card.textContent.toLocaleLowerCase('en-US').includes(String(word).toLocaleLowerCase('en-US'));
+          const openedWord = card?.querySelector('.word-card .word-open')?.dataset.openWord;
+          return home && !home.classList.contains('hidden') && openedWord && openedWord.toLocaleLowerCase('en-US') === String(word).toLocaleLowerCase('en-US');
         }, firstWord, { timeout: 5000 });
       } else {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0, null, { timeout: 10000 });

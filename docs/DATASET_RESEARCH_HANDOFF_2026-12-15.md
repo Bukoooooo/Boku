@@ -89,3 +89,8 @@ An initial private mapping contract is now implemented and CI-verified: `schemas
 ## Upstream lineage closure milestone (2026-12-15)
 
 Implemented a private upstream dependency attestation schema and fail-closed closure validator. Every cleared rights scope now needs either a qualified lineage review confirming no dependencies, or explicit resolved dependency scopes backed by their own qualified, cleared rights decisions. Unresolved dependencies, missing dependency decisions, context mismatches, duplicate scopes and cycles block closure. Nine synthetic tests passed in CI: https://github.com/Bukoooooo/Boku/actions/runs/49512239039 (commit `2e2ff8d749221be4ef76e240addb67000d5f98a8`). The control does not discover dependencies automatically; reviewers must account for all dependencies documented in the pinned source manifest and source evidence. No real source was cleared and no production release is authorized.
+
+
+## Product-owner allowlist milestone (2026-12-15)
+
+An explicit owner decision schema and fail-closed allowlist resolver are now implemented. Each approval binds an exact assertion revision by canonical content hash to a named candidate package/version and distribution context. Only `project_owner` decisions with exact source, rights and lineage gates can become eligible; any gate error blocks all approvals. Eight synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49512760996 (commit `b5dbb7ff2f6baa2218daae7c851a53ff6c0d3464`). The resolver produces aggregate counts only, not a candidate package or production release. No real owner decisions have been supplied and no assertion is approved.

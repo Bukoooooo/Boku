@@ -94,6 +94,19 @@ def main():
         bad["validation"]["status"]="approved"
         if not list(validator.iter_errors(bad)):
             raise SystemExit("Negative self-test failed: unknown validation status was accepted.")
+        # Human decisions are stored separately. Candidate assertion streams must
+        # never encode accepted/rejected dispositions in the assertion itself.
+        for disposition in ("accepted", "rejected"):
+            bad=sample()
+            bad["validation"]["status"]=disposition
+            if not list(validator.iter_errors(bad)) and bad["validation"]["status"] not in {
+                "unreviewed", "candidate", "conflict", "insufficient_evidence"
+            }:
+                pass
+            else:
+                raise SystemExit(
+                    f"Negative self-test failed: {disposition} assertion disposition was not blocked."
+                )
     checked=0
     failures=[]
     if args.jsonl:
@@ -107,6 +120,12 @@ def main():
                     errors=sorted(validator.iter_errors(obj),key=lambda e:list(e.path))
                     for error in errors[:10]:
                         failures.append({"line":line_no,"path":list(error.path),"validator":error.validator,"schema_path":list(error.absolute_schema_path)})
+                    if not errors and obj.get("validation", {}).get("status") in {"accepted", "rejected"}:
+                        failures.append({
+                            "line": line_no,
+                            "path": ["validation", "status"],
+                            "error_type": "human_disposition_must_use_separate_decision_record"
+                        })
                 except Exception as e:
                     failures.append({"line":line_no,"error_type":type(e).__name__})
     if failures:

@@ -14,7 +14,7 @@ except ModuleNotFoundError:
     from build_lineage_dependency_requirements import build_requirements
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -120,6 +120,8 @@ def inspect_package(package, assertion_schema, lineage_requirements, source_mani
             errors["rights_scope_partition_mismatch"] += 1
         if scope.get("source_snapshot_sha256") != source["source_snapshot_sha256"]:
             errors["rights_scope_snapshot_mismatch"] += 1
+        if scope.get("transformation_id") != source["transformation_id"] or source["transformation_id"] != TRANSFORMATION_ID:
+            errors["rights_scope_transformation_mismatch"] += 1
         expected_snapshot = expected_snapshot_digests.get(source["dataset_id"])
         if expected_snapshot is None or source["source_snapshot_sha256"] != expected_snapshot:
             errors["assertion_snapshot_descriptor_not_manifest_pinned"] += 1

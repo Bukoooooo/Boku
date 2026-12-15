@@ -1647,3 +1647,13 @@ The targeted pass now covers eighteen artifact-producing workflow configurations
 - The Linguabase semantic documentation report now contains only README paths, document/section character counts, and section headings. It no longer exports README body text or content hashes.
 - Workflow [49449091433](https://github.com/Bukoooooo/Boku/actions/runs/49449091433) passed. Artifact `16837272376` was inspected: it contains only `linguabase-semantic-docs.json` and `linguabase-semantic-docs.md`; the JSON schema has only `path`, `character_count`, and `sections`, with section `heading` and `character_count` fields.
 - The broader dataset inventory report generator now records counts of licence-relevant documentation lines instead of exporting those lines. Its verification run [49448607280](https://github.com/Bukoooooo/Boku/actions/runs/49448607280) is still running; artifact inspection remains pending.
+
+
+## Etymology-DB release graph queue privacy safeguard (2026-12-15)
+
+The upstream release audit also generated `etymology-db-graph-review-queue.json` with row locators and source-record hashes. It contained no lexical values, but the queue is now private rather than part of the public artifact.
+- Added `research/datasets/publish_private_etymology_graph_queue.py` and privacy tests. The publisher accepts only the source checksum plus row locator/hash, reason, and status fields; it rejects term/related-term and other raw record fields.
+- Updated `.github/workflows/etymology-db-release-audit.yml` to publish the queue to the private Etymology review branch and upload only the aggregate JSON/Markdown reports.
+- No previous artifact for this workflow existed at the time of the change. Corrected workflow run [49450127921](https://github.com/Bukoooooo/Boku/actions/runs/49450127921) is in progress; its private queue and artifact manifest still require verification.
+
+The targeted artifact configuration count is now nineteen. The remaining workflow definitions and all historical artifact retention are not yet exhaustively audited.

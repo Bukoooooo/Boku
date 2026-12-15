@@ -2213,3 +2213,6 @@ A manual-only, read-only intake workflow now downloads a submitted decision ledg
 
 
 The decision-intake workflow was hardened with strict branch/path allowlists, suppressed download progress and genericized download errors. Its six static safety tests pass as part of the complete **357-test, 27-module** dataset integration suite: [run 49559999998](https://github.com/Bukoooooo/Boku/actions/runs/49559999998). The operational guide is `docs/PRIVATE_REVIEW_DECISION_INTAKE_GUIDE_2026-12-15.md`. The workflow remains manual-only, read-only and unused against real submissions.
+
+
+The private decision intake static tests now parse the embedded Python downloader as well as checking YAML, path restrictions, pinned downloads, aggregate-only artifact scope and cleanup. The complete suite passed **358 tests across 27 modules** in 2.543 seconds: [run 49560341666](https://github.com/Bukoooooo/Boku/actions/runs/49560341666). The manual-only intake has not been run against real reviewer submissions.

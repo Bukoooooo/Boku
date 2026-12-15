@@ -43,7 +43,8 @@ test('MobileLayOut101 remains independent of the desktop layout class', () => {
 
 test('desktop workspace structure has one canonical grid definition and responsive override', () => {
   assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-shell-base\.css">/);
-  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-shell-controls\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-shell-proportions\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/control-panel\.css">/);
   assert.equal(
     [...desktopBase.matchAll(/body\.layout-hybrid\s*\{/g)].length,
     3,

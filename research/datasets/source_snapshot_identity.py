@@ -46,8 +46,19 @@ def build_dataset_version_index(manifest):
     revision = manifest["snapshot"].get("revision")
     if not isinstance(revision, str) or not revision:
         raise ValueError("pinned source manifest revision is missing")
+    sources = manifest.get("sources")
+    if not isinstance(sources, list):
+        raise ValueError("source manifest sources must be an array")
+    ids = []
+    for source in sources:
+        if not isinstance(source, dict) or not isinstance(source.get("id"), str) or not source["id"]:
+            raise ValueError("source manifest entries must have dataset IDs")
+        ids.append(source["id"])
+    if len(ids) != len(set(ids)):
+        raise ValueError("source manifest contains duplicate dataset IDs")
+
     result = {}
-    for source in manifest.get("sources", []):
+    for source in sources:
         dataset_id = source["id"]
         if dataset_id == "etymology_db":
             version = source.get("upstream_commit")
@@ -55,8 +66,8 @@ def build_dataset_version_index(manifest):
             version = source.get("version")
         else:
             version = revision
-        if not isinstance(version, str) or not version:
-            raise ValueError("source manifest dataset version is missing")
+        if not isinstance(version, str) or not version.strip() or version != version.strip():
+            raise ValueError("source manifest dataset version is missing or malformed")
         result[dataset_id] = version
     return result
 

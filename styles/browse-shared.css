@@ -40,3 +40,13 @@ header .header-word-search input{width:100%}
 #wordList .browse-word-open{flex:1;min-width:0;min-height:30px;padding:4px 2px;border:0;background:transparent;color:var(--text);font-size:14px;font-weight:750;text-align:center;box-shadow:none}
 #wordList .browse-word-open:hover{background:transparent;color:var(--accent);border-color:transparent}
 #wordList .browse-empty{grid-column:1/-1;padding:24px;text-align:center}
+
+
+/* Browse uses the same six-across word grid rhythm as Vocabulary Topics. */
+@media (min-width:951px){
+ #wordList.browse-word-grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+ #wordList.browse-word-grid .browse-word-tile{min-width:0;}
+}
+@media (min-width:601px) and (max-width:950px){
+ #wordList.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}

@@ -66,14 +66,17 @@ jobs:
           python -m research.datasets.flatten_relation_review_queue \
             --lineage "${RUNNER_TEMP}/relation-audit/relation-lineage.json" \
             --queue "${RUNNER_TEMP}/relation-audit/relation-review-queue.json" \
-            --output "$ROOT/private-review-queue.jsonl" > "$ROOT/flatten-summary.json"
+            --output "$ROOT/private-review-queue.jsonl" \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > "$ROOT/flatten-summary.json"
           python -m research.datasets.prepare_private_review_batches \
             "$ROOT/private-review-queue.jsonl" \
             --output-dir "$ROOT/private-review-batches" \
-            --batch-size 50 > /dev/null
+            --batch-size 50 \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > /dev/null
           python -m research.datasets.verify_private_review_batches \
             "$ROOT/private-review-batches" \
-            --source-queue "$ROOT/private-review-queue.jsonl" > "$ROOT/verify-summary.json"
+            --source-queue "$ROOT/private-review-queue.jsonl" \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > "$ROOT/verify-summary.json"
           python - "$ROOT" <<'PY'
           import json
           import pathlib

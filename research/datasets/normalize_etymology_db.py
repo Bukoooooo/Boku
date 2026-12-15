@@ -284,7 +284,7 @@ def main():
                 counts["missing_subject_form_rows"] += 1
                 row_hash = sha256_text(json.dumps(record,ensure_ascii=False,default=str,sort_keys=True))
                 review.append({"source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
-                    "source_record_hash":row_hash,"reason":"Boku English related endpoint has no source subject form.",
+                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"reason":"Boku English related endpoint has no source subject form.",
                     "status":"needs_review"})
                 continue
             if subject_target and not str(related_term or "").strip() and not is_structural:
@@ -354,7 +354,7 @@ def main():
                 counts["endpoint_review_items"] += 1
                 review.append({
                     "source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
-                    "source_record_hash":row_hash,"reason":assertion["validation"]["review_reason"],
+                    "source_record_hash":row_hash,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"reason":assertion["validation"]["review_reason"],
                     "status":"needs_review"
                 })
             if jsonl:

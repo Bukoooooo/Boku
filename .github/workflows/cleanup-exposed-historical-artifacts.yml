@@ -59,6 +59,8 @@ jobs:
               "boku-dataset-integration-audit",
               "boku-dataset-structural-audit",
           }
+          legacy_branch = "research/word-family-expansion-2026-12-09"
+          legacy_artifact_name = "boku-word-family-research"
 
           def request(path, method="GET"):
               req = urllib.request.Request(base + path, headers=headers, method=method)
@@ -81,11 +83,18 @@ jobs:
               selected.extend(
                   item for item in artifacts
                   if (
-                      item.get("workflow_run", {}).get("head_branch") == "research/dataset-integration-2026-12-12"
-                      and (
-                          (item["name"] in targets and item["size_in_bytes"] > 100_000)
-                          or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
-                          or item["name"] == "boku-dataset-structural-audit"
+                      (
+                          item.get("workflow_run", {}).get("head_branch") == "research/dataset-integration-2026-12-12"
+                          and (
+                              (item["name"] in targets and item["size_in_bytes"] > 100_000)
+                              or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
+                              or item["name"] == "boku-dataset-structural-audit"
+                          )
+                      )
+                      or (
+                          item.get("workflow_run", {}).get("head_branch") == legacy_branch
+                          and item["name"] == legacy_artifact_name
+                          and item["size_in_bytes"] > 100_000
                       )
                   )
               )
@@ -109,11 +118,23 @@ jobs:
                   and artifact_id != 16835949220
               )
               eligible_legacy_structural = current["name"] == "boku-dataset-structural-audit"
+              current_branch = current.get("workflow_run", {}).get("head_branch")
+              eligible_old_branch_build = (
+                  current_branch == legacy_branch
+                  and current["name"] == legacy_artifact_name
+                  and eligible_size
+              )
+              eligible_new_branch = current_branch == "research/dataset-integration-2026-12-12"
               if (
                   status != 200
                   or current["name"] != expected_name
-                  or current.get("workflow_run", {}).get("head_branch") != "research/dataset-integration-2026-12-12"
-                  or not (eligible_size or eligible_legacy_inventory or eligible_legacy_structural)
+                  or not (eligible_new_branch or eligible_old_branch_build)
+                  or not (
+                      eligible_old_branch_build
+                      or eligible_size
+                      or eligible_legacy_inventory
+                      or eligible_legacy_structural
+                  )
               ):
                   raise RuntimeError(f"Refusing to delete artifact {artifact_id}: metadata changed")
               delete_status, _ = request(f"/actions/artifacts/{artifact_id}", method="DELETE")

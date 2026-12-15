@@ -1495,3 +1495,18 @@ Corrected on the research branch in commit `9bcc17b717d826a78a0ef6edc4a242a5fb8e
 - The workflow run is pending verification at the time of this documentation update.
 
 This is a targeted safeguard, not a claim that every historical or current research artifact has been exhaustively privacy-audited. No production data, `main`, or live website was changed.
+
+
+## Expanded public artifact privacy audit: row-level review queues (2026-12-15)
+
+The audit expanded from the clue-bundle workflow to three additional normalization workflows. Their row-level review queues contained source-file names, source-row locators, and/or source-record SHA-256 fingerprints. They did not need to be public artifacts: the corresponding aggregate preview JSON/Markdown files already carry counts and reason summaries. A SHA-256 fingerprint is not anonymization, and row locators can make source rows directly retrievable by anyone with the source snapshot.
+
+Corrected on the research branch:
+- `.github/workflows/linguabase-clue-bundle-preview.yml`: deletes both local lexical JSONL and row-level clue review queue before upload; uploads only `clue-bundle-preview.json`. Commit `9bcc17b717d826a78a0ef6edc4a242a5fb8e987b`.
+- `.github/workflows/dataset-normalization-preview.yml`: uploads only normalization preview JSON/Markdown; excludes `normalization-review-queue.json`. Commit `93fb388c6cb09573aff77257ad5a8ada0b2e96be`.
+- `.github/workflows/etymology-db-normalization-preview.yml`: uploads only normalization preview JSON/Markdown; excludes `normalization-review-queue.json`. Commit `805a034609b2a3b2bb327be03e2c31be09463267`.
+- `.github/workflows/linguabase-semantic-normalization-preview.yml`: uploads only semantic preview JSON/Markdown; excludes `semantic-review-queue.json`. Commit `d2eb03cf9ed0b6366fb98eb3110b36647f2ca939`.
+
+The row-level queues remain local to their respective runner jobs and are not uploaded as public artifacts. This is a workflow configuration safeguard; individual workflow runs still need to complete and their resulting artifact manifests need verification. Historical artifacts created before these changes are not retroactively altered and require separate retention/deletion review if they remain accessible.
+
+Audit scope remains targeted rather than exhaustive. No production vocabulary, `main`, or live website was changed; no candidate was accepted, rejected, or imported.

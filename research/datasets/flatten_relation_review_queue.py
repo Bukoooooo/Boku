@@ -20,7 +20,7 @@ except ImportError:  # pragma: no cover - direct script execution
     from safe_output_path import ensure_distinct_output_path
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
@@ -146,6 +146,7 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any],
                     "source_file": source_file,
                     "source_record_locator": locator,
                     "source_record_hash": source_hash,
+                    "transformation_id": TRANSFORMATION_ID,
                     "review_group_hash": pair_hash,
                     "reasons": normalized_reasons,
                     "status": "needs_review",

@@ -248,12 +248,12 @@ The base header navigation component styles were moved into `styles/navigation.c
 
 ## Measured stylesheet extraction progress
 
-At the latest branch snapshot after the remaining theme extraction:
-- `index.html` is 323,401 characters, down from 435,279 on the original main snapshot.
-- Inline CSS is 65,605 characters across 5 remaining style blocks, down from approximately 178,925 across 10 style blocks.
-- The extracted stylesheet directory now contains 18 CSS files plus its ownership guide.
+At the latest branch snapshot after the desktop shell refinement extraction:
+- `index.html` is 295,012 characters, down from 435,279 on the original main snapshot.
+- Inline CSS is 37,075 characters across 5 remaining style blocks, down from approximately 178,925 across 10 style blocks.
+- The extracted stylesheet directory now contains 20 CSS files plus its ownership guide.
 
-This is a structural reduction of about 112,000 characters from the main HTML file and about 113,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. Shared base styles and the remaining mixed layout rules still need ownership-based migration.
+This is a structural reduction of about 140,000 characters from the main HTML file and about 142,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is now concentrated in the global base styles, compact header rules, dashboard rail, shared audio controls, and mixed responsive/Browse rules.
 
 
 ## Latest regression milestone
@@ -293,6 +293,7 @@ The original Browse panel markup has been restored from the 14 December baseline
 - [x] Extract shared Browse search and alphabet presentation into `styles/browse-shared.css`.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css`, `styles/desktop-shell-proportions.css`, and `styles/control-panel.css`, preserving their stylesheet order.
 - [x] Extract Darkroom, Multiverse, Hyperspace Graphite, and Blue Graphite theme styles at their original cascade positions.
+- [x] Extract the remaining Hybrid desktop workspace and header refinement rules into desktop-owned stylesheets.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
 - [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
@@ -310,3 +311,7 @@ The three reversible theme skins previously held in a dedicated inline style blo
 ## Remaining theme styles extracted
 
 The Darkroom, Multiverse, and Hyperspace Graphite theme rules were moved from the later global style block into `styles/themes-late.css`. The Blue Graphite theme rules were moved into `styles/themes-blue-graphite.css`. Each stylesheet link replaces the extracted theme prefix at its original cascade position, before the remaining Hybrid workspace rules. The declarations and theme options were not redesigned. The service-worker cache was advanced to `boku-dictionary-v153` and includes both files.
+
+## Desktop shell refinement styles extracted
+
+The remaining Hybrid desktop workspace and header refinement sections were moved into `styles/desktop-shell-refinements.css` and `styles/desktop-header-refinements.css`. Each link replaces the exact extracted prefix at its original position in the document, before the remaining dashboard, WordCard, mobile, and Browse rules. This keeps the desktop shell refinements in desktop-owned stylesheets without changing their declarations or their position in the cascade. The service-worker cache was advanced to `boku-dictionary-v154` and includes both files.

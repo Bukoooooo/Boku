@@ -1991,3 +1991,8 @@ Added the owner-decision schema, fail-closed resolver, eight synthetic tests and
 ## Private candidate package builder milestone verified (2026-12-15)
 
 Added a deterministic private candidate package builder and eight synthetic tests. It reruns assertion schema validation, exact rights mapping, upstream dependency closure and project-owner allowlisting, then writes a new package only under a private output root outside the repository. It rejects path traversal and overwrites. Package metadata explicitly records that source notices and independent privacy inspection are incomplete and production is not authorized. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49513313218 at commit `5fc60b9f87b0922ae37fbf00d83003190d7d9d74`. The workflow did not build or upload a real package; tests use synthetic fixtures only.
+
+
+## Source-partition notice milestone verified (2026-12-15)
+
+Added a deterministic notice assembler and eight synthetic tests. Notices are generated per exact dataset/version/source-file partition, cross-checked against the pinned source manifest and licence register, include attribution, licence conditions and upstream cautions, and omit row locators and source-record hashes. They are labelled as requiring qualified rights review, not as cleared. The private candidate package builder embeds notices for approved assertions, but deliberately leaves notice review, notice completeness and independent privacy inspection incomplete. CI passed: notice tests https://github.com/Bukoooooo/Boku/actions/runs/49513680240 and package integration https://github.com/Bukoooooo/Boku/actions/runs/49513905192. No real package was built.

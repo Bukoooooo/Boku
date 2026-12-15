@@ -109,3 +109,8 @@ Source-partition notice generation is now implemented. It checks each assertion'
 ## Public package privacy scanning milestone (2026-12-15)
 
 Implemented a public-package privacy scanner with nine synthetic tests. It flags private row locators, hashes, reviewer/evidence references, private repository references, symlinks and unsupported file types, while printing only aggregate counts. The private candidate package is deliberately not public-safe because it retains private provenance. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49514200898 (commit `8c2efac3fcb09ad72ff3f5aa593c6d9730d52a68`). The scanner is a necessary preflight, not a substitute for an independent privacy review or a proof that all leakage patterns are detectable.
+
+
+## Independent candidate inspection milestone (2026-12-15)
+
+Added a separate private candidate package inspector and seven synthetic tests. It verifies assertion schema and content digests, duplicate IDs, deterministic ordering, exact source/right scope consistency, package context, source-notice coverage and non-production flags. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49514454394 (commit `3e1e0f53b2033823532efefe6c68c7f453a5bb48`). Automated inspection does not replace independent human inspection or privacy/legal review. No real package was inspected.

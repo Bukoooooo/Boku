@@ -31,10 +31,15 @@ def build_package(assertions, rights_decisions, mappings, attestations, owner_de
         raise ValueError("private package root must be outside the repository")
     root.mkdir(parents=True, exist_ok=True)
 
-    output = (root / output_name).resolve()
+    raw_output = root / output_name
+    if raw_output.is_symlink():
+        raise ValueError("candidate package output must not be a symlink")
+    output = raw_output.resolve()
     if not output.is_relative_to(root) or output == root:
         raise ValueError("output must remain inside the private package root")
-    if output.exists() or output.is_symlink():
+    if not output.parent.resolve().is_relative_to(root):
+        raise ValueError("output parent escaped the private package root")
+    if output.exists():
         raise ValueError("candidate package output must be a new file")
     output.parent.mkdir(parents=True, exist_ok=True)
     if not output.parent.resolve().is_relative_to(root):

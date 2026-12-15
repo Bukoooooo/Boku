@@ -36,7 +36,7 @@ Status: **unreviewed intake only**. No item below is cleared, approved or accept
 | `cond:catvar:002` | attribution_or_license_obligation | OSL 1.1 section 1(c) requires distributed copies and derivative works to remain under OSL 1.1. | Requires rights/editorial review |
 | `cond:catvar:003` | attribution_or_license_obligation | OSL 1.1 section 5 treats external network deployment of a derivative work as distribution, which may be relevant to a deployed Boku application; obtain qualified legal review before any such use. | Requires rights/editorial review |
 | `cond:catvar:004` | attribution_or_license_obligation | The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice. | Requires rights/editorial review |
-| `cond:catvar:005` | rights_or_scope_hold | CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation. | Requires rights/editorial review |
+| `cond:catvar:005` | lineage_independence_caution | CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation. | Requires rights/editorial review |
 | `cond:catvar:006` | rights_or_scope_hold | Keep CatVar excluded from Boku imports and public deployment until both the OSL external-deployment issue and embedded-source rights are resolved. | Requires rights/editorial review |
 | `cond:catvar:007` | attribution_or_license_obligation | CatVar 2.1's main database carries source signatures; preserve them as lineage metadata, not as proof of a licence grant or exclusive source attribution. | Requires rights/editorial review |
 | `cond:catvar:008` | rights_or_scope_hold | The supplementary catvar2.prep.signed resource is an LCS-only verb-preposition database. The original CatVar paper explicitly keeps it separate because verb-preposition clusters are not typically morphological relations; do not import it as word-family or prefix/suffix evidence. | Requires rights/editorial review |
@@ -113,7 +113,7 @@ Status: **unreviewed intake only**. No item below is cleared, approved or accept
 | `cond:morphoseg:001` | attribution_or_license_obligation | Credit the original Zenodo release and processed browndw/morphoseg-en repository. | Requires rights/editorial review |
 | `cond:morphoseg:002` | attribution_or_license_obligation | Share adapted versions under CC BY-SA 3.0. | Requires rights/editorial review |
 | `cond:morphoseg:003` | rights_or_scope_hold | The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context. | Requires rights/editorial review |
-| `cond:morphoseg:004` | rights_or_scope_hold | MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation. | Requires rights/editorial review |
+| `cond:morphoseg:004` | lineage_independence_caution | MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation. | Requires rights/editorial review |
 | `cond:morphoseg:005` | rights_or_scope_hold | Keep the historical val-00000-of-00001.parquet file separate from current train/validation/test splits; its upstream identity is separately verified and it is not a configured split. | Requires rights/editorial review |
 | `cond:morphoseg:006` | attribution_or_license_obligation | Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented. | Requires rights/editorial review |
 
@@ -169,7 +169,7 @@ Status: **unreviewed intake only**. No item below is cleared, approved or accept
 | ID | Type | Condition to review | Status |
 |---|---|---|---|
 | `cond:unimorph:001` | attribution_or_license_obligation | Preserve attribution and share-alike obligations. | Requires rights/editorial review |
-| `cond:unimorph:002` | rights_or_scope_hold | Verify provenance of the derivations export separately from the standard inflection file. | Requires rights/editorial review |
+| `cond:unimorph:002` | provenance_or_scope_caution | Verify provenance of the derivations export separately from the standard inflection file. | Requires rights/editorial review |
 
 ## Decision boundary
 

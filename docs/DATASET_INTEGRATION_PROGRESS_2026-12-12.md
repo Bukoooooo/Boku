@@ -1666,3 +1666,24 @@ The targeted artifact configuration count is now nineteen. The remaining workflo
 - Dataset inventory run [49448607280](https://github.com/Bukoooooo/Boku/actions/runs/49448607280) passed. Artifact `16835949220` was inspected: its documentation audit contains headings, licence indicators, boolean flags, and a relevant-line count only; no documentation excerpt text is present.
 
 These checks close the pending verification items for the targeted artifact privacy pass. The audit is still not exhaustive across all historical artifacts or every workflow file.
+
+
+## Historical public artifact inventory: priority cleanup list (2026-12-15)
+
+A repository-wide Actions artifact listing and representative ZIP inspections found eighteen unexpired historical artifacts that should be manually deleted. The available GitHub connector can list/download artifacts but cannot delete them.
+
+**High priority: word-bearing source review material (4 artifacts).** These include lexical forms and source-derived review data; the MorphyNet packet also includes definition-enriched shortlist CSVs.
+- MorphyNet family review queue: artifact `16739560191`, run [49262401368](https://github.com/Bukoooooo/Boku/actions/runs/49262401368), expires 2026-12-28. ZIP inspection confirmed multiple word-bearing CSVs, including the full family review queue, candidate index, cross-checks, and definition-enriched shortlist.
+- Etymology-DB acquisition artifacts: `16744957235` / run [49275341448](https://github.com/Bukoooooo/Boku/actions/runs/49275341448), `16744577439` / run [49275532446](https://github.com/Bukoooooo/Boku/actions/runs/49275532446), and `16733069189` / run [49250328327](https://github.com/Bukoooooo/Boku/actions/runs/49250328327). These contain source-bearing candidate and cross-check CSVs. All expire 2026-12-28.
+
+**Hash/locator-only artifacts (14 artifacts).** Representative ZIPs were inspected; they contain no plaintext lexical forms, but do contain linkable hashes and/or source-row locators. They are superseded by private-queue workflows or aggregate-only artifacts and should also be deleted:
+- MorphoSeg role-review queues: `16748531549`, `16748305571`, `16748060591`, `16747756371`, `16747135351`, `16747055641`, `16746802154`, `16746782302` (all expire 2027-01-13).
+- Derivation relation queues: `16734120504`, `16733506759`, `16733192413`, `16733018261` (all expire 2027-01-13).
+- OEWN relation graph hash samples: `16833409709` (expires 2027-01-14).
+- UniMorph segmentation row/hash audit: `16835333444` (expires 2027-01-14).
+
+**Optional lower-priority cleanup:** Linguabase definition-duplicate artifact `16818183764`, run [49413647810](https://github.com/Bukoooooo/Boku/actions/runs/49413647810), contains row locators and classifications only, without plaintext forms or hash arrays; expires 2026-12-21.
+
+The corrected current workflows publish source-bearing review material to private Hugging Face storage or keep it runner-local, and upload only aggregate reports. Do not delete the newer safe aggregate artifacts with similar names, including MorphyNet aggregate artifact `16761778547`, current Etymology-DB aggregate artifacts `16836451697` and `16835704284`, current relation audit `16835397999`, current MorphoSeg aggregate `16836185145`, current OEWN relation diff `16835740668`, or current UniMorph Markdown artifact `16835258652`.
+
+Immediate cleanup recommendation: delete the four word-bearing artifacts first, then the fourteen hash/locator artifacts. On each linked Actions run page, open the Artifacts section and use the artifact's delete control. These deletions are not performed by this research branch and do not affect production data.

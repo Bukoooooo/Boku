@@ -50,6 +50,7 @@ async function createApp(storage = {}, options = {}) {
   });
   search.value = '';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  dom.window.document.querySelector('#tabWords').click();
   return { dom, window: dom.window, document: dom.window.document, speech };
 }
 

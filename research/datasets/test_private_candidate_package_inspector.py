@@ -116,6 +116,16 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         )
         self.assertEqual(summary["error_categories"]["assertion_snapshot_descriptor_not_manifest_pinned"], 1)
 
+
+    def test_notice_snapshot_scope_mismatch_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"][0]["source_snapshot_sha256"] = "f" * 64
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["source_notice_coverage_mismatch"], 1)
+
     def test_rights_scope_snapshot_mismatch_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

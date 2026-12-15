@@ -6,6 +6,7 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
 
 try:
     from research.datasets.build_lineage_dependency_requirements import build_requirements
@@ -28,6 +29,15 @@ LICENSE_REGISTER_KEYS = {
     "oewn": "Open-English-WordNet",
     "unimorph": "UniMorph",
 }
+
+
+def validate_license_register(license_register):
+    schema_path = Path(__file__).resolve().parents[2] / "schemas/source-license-register.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    if list(validator.iter_errors(license_register)):
+        raise ValueError("source-license-register schema validation failed")
 
 
 def source_references(source):
@@ -66,6 +76,7 @@ def upstream_dependency_references(register_entry):
 
 
 def build_notices(assertions, manifest, license_register, requirements_manifest):
+    validate_license_register(license_register)
     expected_inventory = build_requirements(manifest, license_register)
     canonical = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     if canonical(requirements_manifest) != canonical(expected_inventory):

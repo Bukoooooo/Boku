@@ -63,25 +63,30 @@ test('desktop workspace structure has one canonical grid definition and responsi
 
 test('desktop proportions keep both side panels blank and match the intended sizing', () => {
   assert.ok(desktopProportions.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
-  assert.ok(desktopControls.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
-  assert.ok(desktopControls.includes('body.layout-hybrid > .layout-progress-panel > *'));
-  assert.ok(desktopControls.includes('body.layout-hybrid > .layout-side-panel > *'));
-  assert.ok(desktopControls.includes('display: none !important'));
+  assert.ok(desktopProportions.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(desktopProportions.includes('body.layout-hybrid > .layout-progress-panel > *'));
+  assert.ok(desktopProportions.includes('body.layout-hybrid > .layout-side-panel > *'));
+  assert.ok(desktopProportions.includes('display: none !important'));
+});
+
+test('the shared control panel stylesheet remains available', () => {
+  assert.ok(controlPanel.includes('persistent-desktop-control-panel'));
+  assert.ok(controlPanel.includes('#headerControls'));
 });
 
 test('all desktop navigation destinations are visible in the top header', () => {
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
   }
-  assert.ok(desktopControls.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
-  assert.ok(desktopControls.includes('display: inline-flex !important'));
-  assert.ok(desktopControls.includes('flex-wrap: wrap'));
-  assert.ok(desktopControls.includes('justify-content: center'));
+  assert.ok(desktopProportions.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
+  assert.ok(desktopProportions.includes('display: inline-flex !important'));
+  assert.ok(desktopProportions.includes('flex-wrap: wrap'));
+  assert.ok(desktopProportions.includes('justify-content: center'));
 });
 
 test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
   assert.match(desktopProportions, /@media\s*\(min-width:\s*601px\)/);
-  assert.match(desktopControls, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
-  assert.match(desktopControls, /margin-left:\s*auto/);
-  assert.match(desktopControls, /margin-right:\s*auto/);
+  assert.match(desktopProportions, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
+  assert.match(desktopProportions, /margin-left:\s*auto/);
+  assert.match(desktopProportions, /margin-right:\s*auto/);
 });

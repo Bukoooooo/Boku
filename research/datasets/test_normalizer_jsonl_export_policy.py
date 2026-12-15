@@ -34,6 +34,13 @@ class JsonlExportPolicyTests(unittest.TestCase):
         manifest_ids = {source["id"] for source in manifest["sources"]}
         self.assertTrue(set(ALLOWED_DATASET_ASSERTIONS).issubset(manifest_ids))
 
+    def test_catvar_preposition_supplement_is_never_family_evidence(self):
+        from research.datasets.source_export_policy import catvar_family_candidate_allowed
+
+        self.assertTrue(catvar_family_candidate_allowed("CatVar/catvar-master/catvar21.signed"))
+        self.assertFalse(catvar_family_candidate_allowed("CatVar/catvar-master/catvar2.prep.signed"))
+        self.assertFalse(catvar_family_candidate_allowed("CatVar/unknown.signed"))
+
     def test_wrong_kind_for_known_dataset_is_rejected(self):
         self.assertFalse(jsonl_export_allowed("morphynet", "inflection"))
         self.assertFalse(jsonl_export_allowed("morphynet", "semantic_relation"))

@@ -15,9 +15,9 @@ except ModuleNotFoundError:
     from prepare_private_review_batches import load_items, normalize_item
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
@@ -54,7 +54,8 @@ def digest(value: str) -> str:
 def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                            default_dataset: str | None = None,
                            default_version: str | None = None,
-                           snapshot_digest_index: dict[str, str] | None = None) -> dict[str, Any]:
+                           snapshot_digest_index: dict[str, str] | None = None,
+                           dataset_version_index: dict[str, str] | None = None) -> dict[str, Any]:
     if not directory.is_dir() or directory.is_symlink():
         fail("batch directory must be a real directory")
     manifest_path = directory / "manifest.json"
@@ -110,6 +111,10 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             expected_snapshot = snapshot_digest_index.get(descriptor["dataset_id"])
             if expected_snapshot is None or descriptor["source_snapshot_sha256"] != expected_snapshot:
                 fail("batch descriptor snapshot does not match pinned source manifest")
+        if dataset_version_index is not None:
+            expected_version = dataset_version_index.get(descriptor["dataset_id"])
+            if expected_version is None or descriptor["dataset_version"] != expected_version:
+                fail("batch descriptor version does not match pinned source manifest")
         if not HEX64.fullmatch(descriptor["reason_bucket"]):
             fail("invalid batch descriptor reason digest")
         if descriptor["tier"] is not None and (
@@ -147,6 +152,10 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                 expected_snapshot = snapshot_digest_index.get(item["dataset_id"])
                 if expected_snapshot is None or item["source_snapshot_sha256"] != expected_snapshot:
                     fail("batch item snapshot does not match pinned source manifest")
+            if dataset_version_index is not None:
+                expected_version = dataset_version_index.get(item["dataset_id"])
+                if expected_version is None or item["dataset_version"] != expected_version:
+                    fail("batch item version does not match pinned source manifest")
             if "review_group_hash" in item and (
                 not isinstance(item["review_group_hash"], str)
                 or not HEX64.fullmatch(item["review_group_hash"])
@@ -208,7 +217,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
         source_items = load_items(source_queue)
         expected = {}
         for raw in source_items:
-            normalized = normalize_item(raw, default_dataset, default_version, snapshot_digest_index)
+            normalized = normalize_item(raw, default_dataset, default_version, snapshot_digest_index, dataset_version_index)
             identity = (normalized["dataset_id"], normalized["dataset_version"],
                         normalized["source_file"], normalized["source_record_locator"])
             if identity in expected:
@@ -255,8 +264,9 @@ def main() -> int:
     try:
         source_manifest = load_json(args.manifest)
         snapshot_digest_index = build_snapshot_digest_index(source_manifest)
+        dataset_version_index = build_dataset_version_index(source_manifest)
         report = verify_batch_directory(args.batch_directory, args.source_queue,
-                                        args.dataset_id, args.dataset_version, snapshot_digest_index)
+                                        args.dataset_id, args.dataset_version, snapshot_digest_index, dataset_version_index)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, sort_keys=True, indent=2))

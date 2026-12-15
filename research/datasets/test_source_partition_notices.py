@@ -108,9 +108,8 @@ class SourcePartitionNoticeTests(unittest.TestCase):
 
     def test_missing_license_register_entry_is_rejected(self):
         empty_register = {"datasets": {}}
-        empty_requirements = build_requirements(MANIFEST, empty_register)
-        with self.assertRaisesRegex(ValueError, "no matching"):
-            build_notices([assertion()], MANIFEST, empty_register, empty_requirements)
+        with self.assertRaisesRegex(ValueError, "source-license-register entry is missing"):
+            build_notices([assertion()], MANIFEST, empty_register, REQUIREMENTS)
 
     def test_notice_order_is_deterministic(self):
         rows = [assertion("z.tsv"), assertion("a.tsv")]

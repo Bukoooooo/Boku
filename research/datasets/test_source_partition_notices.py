@@ -65,6 +65,8 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             register_key = LICENSE_REGISTER_KEYS[dataset_id]
             self.assertEqual(register_key, SOURCE_REGISTER_KEYS[dataset_id])
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
+            entry = PINNED_REGISTER["datasets"][register_key]
+            self.assertTrue(entry.get("license_url") or entry.get("data_license_url"), dataset_id)
 
 
 

@@ -16,6 +16,7 @@ def queue_item(index, reason="duplicate_key", tier=None):
         "source_file": "semantic/associations.parquet",
         "source_record_locator": f"row:{index}",
         "source_record_hash": f"{index:064x}",
+        "source_snapshot_sha256": "b" * 64,
         "reason": reason,
         "status": "needs_review",
         "word": "THIS_FIELD_MUST_NEVER_BE_EXPORTED",
@@ -90,6 +91,13 @@ class PrivateReviewBatchTests(unittest.TestCase):
         bad = queue_item(1)
         bad["source_record_hash"] = "not-a-hash"
         with self.assertRaisesRegex(ValueError, "non-SHA-256"):
+            prepare_batches([bad], 25)
+
+
+    def test_invalid_snapshot_hash_is_rejected(self):
+        bad = queue_item(1)
+        bad["source_snapshot_sha256"] = "not-a-hash"
+        with self.assertRaisesRegex(ValueError, "source_snapshot_sha256"):
             prepare_batches([bad], 25)
 
     def test_invalid_status_is_rejected(self):

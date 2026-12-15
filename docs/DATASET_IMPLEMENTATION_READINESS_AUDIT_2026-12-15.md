@@ -71,3 +71,10 @@ This correction does not create or imply any positive decision. It only prevents
 - No production dataset or live website is changed.
 - No changes are made to `main`.
 - This audit is engineering process guidance, not a legal opinion.
+
+
+## Rights-decision control added (2026-12-15)
+
+Added `schemas/rights-decision.schema.json`, `research/datasets/validate_rights_decisions.py` and synthetic tests in `research/datasets/test_validate_rights_decisions.py`. The schema binds each decision to nine exact scope dimensions: dataset ID, dataset version, source snapshot SHA-256, source partition, transformation ID, output channel, distribution model, commercial-use assumption and jurisdiction. The validator can compare every record against a private required-scope JSON object, rejects duplicate decision IDs and scope mismatches, requires a qualified rights reviewer for `cleared_for_scope`, refuses clearance when distribution or commercial use is undecided/unknown, and requires explicit conditions for conditional decisions. Summaries omit decision contents and scope values.
+
+This is an initial engineering control, not a legal conclusion or source clearance. It does not yet map rights decisions to normalized assertion IDs, resolve upstream lineage dependencies, or grant owner approval. The tests are synthetic and have been committed but not executed in a runtime in this audit. Before use with real decisions, add CI coverage and independent review of the schema and validator.

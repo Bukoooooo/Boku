@@ -9,8 +9,8 @@ Base comparison: `main...research/dataset-integration-2026-12-12`
 A GitHub compare check on 2026-12-15 returned:
 
 - status: `diverged`;
-- research branch ahead of `main`: 2,873 commits;
-- research branch behind `main`: 63 commits;
+- research branch ahead of `main`: 3,283 commits;
+- research branch behind `main`: 64 commits;
 - compare endpoint reported 300 changed-file entries (the endpoint response is capped; this is not a complete inventory);
 - the returned changed-file sample includes numerous research-specific workflows under `.github/workflows/`.
 
@@ -32,3 +32,8 @@ This is a warning about integration complexity, not a claim that all 2,873 commi
 The approval checklist, LEX-14 review registration and handoff documentation remain research-only. The branch divergence does not block private human review or further isolated research documentation, but it does block treating the current branch as a ready-to-merge release branch.
 
 No branch history was rewritten and no integration was attempted while preparing this note.
+
+
+## Refreshed comparison after continued research (2026-12-15)
+
+A later compare check still returns **diverged**: 3,283 commits ahead and 64 behind. The compare endpoint still reports only 300 changed-file entries, so a complete changed-file inventory remains outstanding. The research branch now has a passing consolidated dataset-control suite of 320 tests and a successful private review queue preflight, but those results do not make the branch merge-ready. The current source review inventory contains 12 upstream dependencies and 43 source-register conditions, all awaiting human review. No merge, rebase, reset, force-push, production import or deployment was attempted. The clean integration branch strategy remains unchanged.

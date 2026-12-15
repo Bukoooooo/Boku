@@ -42,7 +42,7 @@ Detailed evidence and required reviewer actions are in:
 - Raw private datasets stay in the private Hugging Face repository; no raw source payloads belong in the public Git repository or public Actions artifacts.
 - Public research artifacts are aggregate-only. Hashes and row locators are not anonymization and must be treated as sensitive review identifiers.
 - The historical artifact cleanup workflow deleted and verified 1,358 superseded artifacts absent. Current outputs must continue to follow the aggregate-only/private-packet split.
-- The research branch is intentionally divergent from `main`. At this handoff commit it is 2,862 commits ahead and 62 behind `main`.
+- The research branch is intentionally divergent from `main`. At this handoff commit it is 2,863 commits ahead and 62 behind `main`.
 - No merge, rebase, production import, deployment or write to `main` has been authorized or performed.
 
 ## Exit criteria

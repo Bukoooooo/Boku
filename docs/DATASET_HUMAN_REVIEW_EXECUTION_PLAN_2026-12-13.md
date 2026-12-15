@@ -105,3 +105,16 @@ The MorphyNet/UniMorph/Fixie derivation relation queue is structurally ready for
 The relation-audit artifact from run 49040927886 has now been flattened, batched and independently verified locally. The 4,606 pair-level items became 11,378 source-row records across MorphyNet (4,512), UniMorph derivations (4,507) and Fixie (2,359). The private set contains 233 homogeneous batches of at most 50 records, with exact source-queue reconciliation and no lexical payloads in the exported queue or manifest. The private files remain outside the repository.
 
 This completes the preparation/integrity phase for this queue, not the linguistic review itself. The next step is for an appropriately qualified reviewer to inspect the original private source rows and context, record a disposition for each item using the required schema, and keep unresolved items at needs_more_evidence. No row has been accepted or rejected, and the queue remains needs_review. The reviewer must have authorized access to the original source snapshot; the locator/hash-only batch files are not sufficient by themselves.
+
+## Final reconciliation review addition (2026-12-15)
+
+The integrated post-fix reconciliation [49493669629](https://github.com/Bukoooooo/Boku/actions/runs/49493669629) identified a separate repeated-payload diagnostic queue. This is not a replacement for the existing 4,606-item MorphyNet/UniMorph/Fixie derivation-conflict queue, and its counts must not be added to that queue.
+
+- Aggregate diagnostic: 1,482 repeated source-payload records, comprising 1,391 excess records in Etymology-DB and 91 in UniMorph.
+- Private sample packet: 86 hash-verified source rows from 40 groups (44 Etymology-DB rows across 20 groups; 42 UniMorph rows across 20 groups), published to private Hugging Face branch `research-repeated-payload-review-2026-12-15`.
+- Current status: all sampled rows/groups remain `needs_review`; no acceptance, rejection, merge, deletion or deduplication has occurred.
+- Public output: aggregate counts only; no lexical values, source hashes or row locators.
+
+**Review procedure:** a qualified reviewer must inspect the original source rows in the pinned private snapshots, compare the full source context and relation identity, and decide whether multiplicity is expected, reflects duplicate source payloads, represents distinct contexts, or indicates an identity/normalization issue. The reviewer must record the disposition and rationale under the existing private decision protocol. Identical payload hashes alone are not sufficient evidence to merge or delete rows.
+
+This queue is registered as LEX-14 in `DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`. It is ready for controlled human inspection, not automatically resolvable by another pipeline run.

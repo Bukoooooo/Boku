@@ -50,10 +50,21 @@ class FlattenRelationQueueTests(unittest.TestCase):
         records, summary = flatten_relation_queue(
             lineage, queue,
             {"morphynet": "a" * 64, "unimorph": "b" * 64, "fixie": "c" * 64},
+            {"morphynet": "a" * 40, "unimorph": "a" * 40, "fixie": "a" * 40},
         )
         self.assertEqual(len(records), summary["source_row_review_records"])
         self.assertEqual({row["source_snapshot_sha256"] for row in records},
                          {"a" * 64, "b" * 64, "c" * 64})
+
+
+    def test_dataset_version_must_match_pinned_manifest(self):
+        lineage, queue = fixtures()
+        with self.assertRaisesRegex(ValueError, "does not match pinned dataset version"):
+            flatten_relation_queue(
+                lineage, queue,
+                {"morphynet": "a" * 64, "unimorph": "b" * 64},
+                {"morphynet": "other-version", "unimorph": "a" * 40},
+            )
 
     def test_missing_snapshot_digest_for_source_fails_closed(self):
         lineage, queue = fixtures()

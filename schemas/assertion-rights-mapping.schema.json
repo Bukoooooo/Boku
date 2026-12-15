@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/assertion-rights-mapping.schema.json",
+  "title": "Private assertion-to-rights-decision mapping",
+  "description": "Private mapping record binding one normalized assertion and its exact source-row identity to one scoped rights decision. Mapping records contain sensitive locators and must never be published.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mapping_id", "assertion_id", "rights_decision_id", "assertion_source_identity", "scope"],
+  "properties": {
+    "mapping_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
+    "assertion_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{7,127}$"},
+    "rights_decision_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
+    "assertion_source_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "dataset_version": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_file": {"type": "string", "minLength": 1, "maxLength": 512},
+        "source_record_locator": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "source_record_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition", "transformation_id", "output_channel", "distribution_model", "commercial_use", "jurisdiction"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "dataset_version": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "source_partition": {"type": "string", "minLength": 1, "maxLength": 256},
+        "transformation_id": {"type": "string", "minLength": 1, "maxLength": 256},
+        "output_channel": {"enum": ["private_research", "public_repository", "web_application", "mobile_application", "public_download", "internal_service"]},
+        "distribution_model": {"enum": ["noncommercial", "commercial", "mixed", "undecided"]},
+        "commercial_use": {"enum": ["yes", "no", "unknown"]},
+        "jurisdiction": {"type": "string", "minLength": 2, "maxLength": 128}
+      }
+    }
+  }
+}

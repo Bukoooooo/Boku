@@ -12,13 +12,11 @@ See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.m
 
 The earlier **82% overall estimate is historical and has not been recalculated** after the additional engineering controls below. Do not interpret it as a current measured percentage.
 
-<progress-status>
 - Research and source audit gates: **10/10 passed (100%)**.
 - New automated release-control components: **9/11 implemented and CI-tested (82%)**.
 - Real source rights/lineage approvals: **0 approved**.
 - Real assertion/owner approvals for a release package: **0 approved**.
 - Production authorization: **not issued**.
-</progress-status>
 
 The two remaining engineering components are (1) machine-enforced completeness of upstream dependency requirements derived from the pinned source manifest, and (2) a separate sanitized public package builder. Human review and release decisions remain separate and are not included in the automated-control count.
 

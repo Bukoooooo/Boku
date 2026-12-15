@@ -24,6 +24,15 @@ This does **not** mean the dataset is cleared or release-ready. No real rights o
 | Output path collision protection | `safe_output_path.py` | Present for selected research exports |
 | Aggregate-only normalization preview | `.github/workflows/dataset-normalization-preview.yml` | Present; uploads only aggregate JSON/Markdown preview |
 | Human decision validation workflow | `.github/workflows/private-review-decision-tests.yml` and related tests | Present as test coverage, not an authorization process |
+| Exact-scope rights decisions | `schemas/rights-decision.schema.json`, `validate_rights_decisions.py` | Present; synthetic CI passed |
+| Assertion decision binding | `schemas/assertion-rights-mapping.schema.json`, `validate_assertion_rights_mappings.py` | Present; requires accepted linguistic, audience and rights decisions |
+| Upstream dependency closure | `schemas/lineage-dependency-attestation.schema.json`, `validate_rights_dependency_closure.py` | Present; attestation completeness still needs manifest-derived enforcement |
+| Owner allowlist | `schemas/owner-allowlist-decision.schema.json`, `resolve_owner_allowlist.py` | Present; no real owner decisions supplied |
+| Private candidate package | `build_private_candidate_package.py` | Present; private-only, no real package built |
+| Source notices | `build_source_partition_notices.py` | Present; generated notices remain unreviewed |
+| Candidate inspection | `inspect_private_candidate_package.py` | Present; synthetic structural inspection only |
+| Public privacy scan | `scan_public_package_privacy.py` | Present; baseline scanner, not a public export builder |
+| Production authorization | `production-release-authorization.schema.json`, `validate_production_release_authorization.py` | Present; no authorization record exists |
 
 ## Gap found and correction made
 
@@ -85,7 +94,7 @@ This correction does not create or imply any positive decision. It only prevents
 
 Added `schemas/rights-decision.schema.json`, `research/datasets/validate_rights_decisions.py` and synthetic tests in `research/datasets/test_validate_rights_decisions.py`. The schema binds each decision to nine exact scope dimensions: dataset ID, dataset version, source snapshot SHA-256, source partition, transformation ID, output channel, distribution model, commercial-use assumption and jurisdiction. The validator can compare every record against a private required-scope JSON object, rejects duplicate decision IDs and scope mismatches, requires a qualified rights reviewer for `cleared_for_scope`, refuses clearance when distribution or commercial use is undecided/unknown, and requires explicit conditions for conditional decisions. Summaries omit decision contents and scope values.
 
-This is an initial engineering control, not a legal conclusion or source clearance. It does not yet map rights decisions to normalized assertion IDs, resolve upstream lineage dependencies, or grant owner approval. The tests are synthetic and have been committed but not executed in a runtime in this audit. Before use with real decisions, add CI coverage and independent review of the schema and validator.
+This is an initial engineering control, not a legal conclusion or source clearance. It does not yet map rights decisions to normalized assertion IDs, resolve upstream lineage dependencies, or grant owner approval. The initial tests were synthetic; the subsequent CI verification update below records the successful canonical-schema test run. Real decisions still require independent review of the schema, evidence and exact scope.
 
 
 ## Rights-decision CI verification update (2026-12-15)

@@ -72,6 +72,8 @@
   <div class="layout-editor-control"><label for="layoutLeftWidth">Left panel <output id="layoutLeftWidthValue">340 px</output></label><input id="layoutLeftWidth" type="range" min="200" max="460" step="5" value="340"></div>
   <div class="layout-editor-control"><label for="layoutRightWidth">Right panel <output id="layoutRightWidthValue">340 px</output></label><input id="layoutRightWidth" type="range" min="200" max="460" step="5" value="340"></div>
   <div class="layout-editor-control"><label for="layoutWordCardWidth">WordCard area <output id="layoutWordCardWidthValue">920 px</output></label><input id="layoutWordCardWidth" type="range" min="560" max="1500" step="10" value="920"></div>
+  <div class="layout-editor-control"><label for="layoutCardWidth">WordCard width <output id="layoutCardWidthValue">100%</output></label><input id="layoutCardWidth" type="range" min="55" max="100" step="1" value="100"></div>
+  <div class="layout-editor-control"><label for="layoutCardHeight">WordCard height <output id="layoutCardHeightValue">320 px</output></label><input id="layoutCardHeight" type="range" min="180" max="650" step="10" value="320"></div>
   <div class="layout-editor-control"><label for="layoutSidePanelHeight">Side panel height <output id="layoutSidePanelHeightValue">100%</output></label><input id="layoutSidePanelHeight" type="range" min="50" max="100" step="5" value="100"></div>
   <div class="layout-editor-control"><label for="layoutWordFontSize">WordCard word size <output id="layoutWordFontSizeValue">26 px</output></label><input id="layoutWordFontSize" type="range" min="18" max="36" step="1" value="26"></div>
   <div class="layout-editor-control"><label for="layoutChunkFontSize">WordCard chunk size <output id="layoutChunkFontSizeValue">19 px</output></label><input id="layoutChunkFontSize" type="range" min="14" max="28" step="1" value="19"></div>
@@ -3441,12 +3443,12 @@ if ('serviceWorker' in navigator) {
 
 <script id="temporary-layout-editor-script">
 (function(){
- const ids=['layoutLeftWidth','layoutRightWidth','layoutWordCardWidth','layoutSidePanelHeight','layoutWordFontSize','layoutChunkFontSize','layoutCardPadding'];
- const defaults={layoutLeftWidth:340,layoutRightWidth:340,layoutWordCardWidth:920,layoutSidePanelHeight:100,layoutWordFontSize:26,layoutChunkFontSize:19,layoutCardPadding:18};
- const keys={layoutLeftWidth:'--workspace-left-width',layoutRightWidth:'--workspace-right-width',layoutWordCardWidth:'--workspace-wordcard-width',layoutSidePanelHeight:'--workspace-side-height',layoutWordFontSize:'--boku-wordcard-font-size',layoutChunkFontSize:'--boku-wordcard-chunk-size',layoutCardPadding:'--boku-wordcard-padding'};
- const units={layoutLeftWidth:' px',layoutRightWidth:' px',layoutWordCardWidth:' px',layoutSidePanelHeight:'%',layoutWordFontSize:' px',layoutChunkFontSize:' px',layoutCardPadding:' px'};
+ const ids=['layoutLeftWidth','layoutRightWidth','layoutWordCardWidth','layoutSidePanelHeight','layoutWordFontSize','layoutChunkFontSize','layoutCardPadding','layoutCardWidth','layoutCardHeight'];
+ const defaults={layoutLeftWidth:340,layoutRightWidth:340,layoutWordCardWidth:920,layoutSidePanelHeight:100,layoutWordFontSize:26,layoutChunkFontSize:19,layoutCardPadding:18,layoutCardWidth:100,layoutCardHeight:320};
+ const keys={layoutLeftWidth:'--workspace-left-width',layoutRightWidth:'--workspace-right-width',layoutWordCardWidth:'--workspace-wordcard-width',layoutSidePanelHeight:'--workspace-side-height',layoutWordFontSize:'--boku-wordcard-font-size',layoutChunkFontSize:'--boku-wordcard-chunk-size',layoutCardPadding:'--boku-wordcard-padding',layoutCardWidth:'--boku-wordcard-width-percent',layoutCardHeight:'--boku-wordcard-min-height'};
+ const units={layoutLeftWidth:' px',layoutRightWidth:' px',layoutWordCardWidth:' px',layoutSidePanelHeight:'%',layoutWordFontSize:' px',layoutChunkFontSize:' px',layoutCardPadding:' px',layoutCardWidth:'%',layoutCardHeight:' px'};
  function apply(id,value){
-  const n=Number(value),unit=id==='layoutSidePanelHeight'?'vh':(id==='layoutLeftWidth'||id==='layoutRightWidth'||id==='layoutWordCardWidth'||id==='layoutWordFontSize'||id==='layoutChunkFontSize'||id==='layoutCardPadding'?'px':'px');
+  const n=Number(value),unit=id==='layoutSidePanelHeight'?'vh':id==='layoutCardWidth'?'%':'px';
   document.body.style.setProperty(keys[id],n+unit);
   const output=document.getElementById(id+'Value');if(output)output.textContent=n+units[id];
   try{localStorage.setItem('boku-temporary-layout-'+id,String(n))}catch(e){}

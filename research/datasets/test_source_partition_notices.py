@@ -72,6 +72,17 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         invalid['datasets']['MorphyNet']['license_url'] = 'not-a-url'
         with self.assertRaisesRegex(ValueError, 'schema validation failed'):
             validate_license_register(invalid)
+    def test_upstream_dependency_requires_license_and_repository_links(self):
+        invalid = json.loads(json.dumps(PINNED_REGISTER))
+        del invalid['datasets']['MorphyNet']['upstream_dependencies']['CogNet']['license_url']
+        with self.assertRaisesRegex(ValueError, 'schema validation failed'):
+            validate_license_register(invalid)
+
+    def test_upstream_dependency_rejects_relative_repository_reference(self):
+        invalid = json.loads(json.dumps(PINNED_REGISTER))
+        invalid['datasets']['MorphyNet']['upstream_dependencies']['CogNet']['repository'] = 'relative/path'
+        with self.assertRaisesRegex(ValueError, 'schema validation failed'):
+            validate_license_register(invalid)
     def test_every_dataset_maps_to_an_existing_license_register_entry(self):
         source_ids = {row["id"] for row in PINNED_MANIFEST["sources"]}
         self.assertTrue(source_ids.issubset(LICENSE_REGISTER_KEYS))

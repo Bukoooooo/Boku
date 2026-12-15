@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+TRANSFORMATION_ID = "boku-dataset-assertion-normalization-v1"
+
 
 def canonical_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

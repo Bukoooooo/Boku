@@ -221,3 +221,10 @@ Added manual-only workflow `.github/workflows/private-review-batch-publish.yml` 
 ## Private review publisher safety checks passed (2026-12-15)
 
 The opt-in publication workflow now has static YAML/safety tests in the consolidated suite. CI verifies it is manual-only, requires an explicit boolean opt-in defaulting to false, verifies that remote files are byte-checked after upload, and requires runner-local cleanup with an `always()` condition. The consolidated suite passed **328 tests in 1.550 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49532921782 (commit `5d5e55e5171625aca9f50d969d7315fd2ccc11fc`). No publication run was triggered and no private Hugging Face write occurred. The private packet can be persisted only through a manual workflow run with `publish_private_batches=true` and an HF token with write access.
+
+
+## Public export privacy boundary tightened (2026-12-15)
+
+The sanitized public draft now uses a new deterministic public package ID derived only from public content, a public draft version, and an allowlisted package scope. It no longer carries private candidate package IDs/versions or the private Hugging Face dataset snapshot version/digest. Public notices instead use the upstream release label where available and the public upstream repository commit for source provenance. The privacy scanner now rejects private dataset-version, snapshot-digest, transformation, row-review, decision and batch identifiers, and detects private package IDs/versions nested inside `package_scope`.
+
+Synthetic tests verified the public draft does not expose the private package ID/version, private dataset snapshot version, source snapshot digest, transformation ID, row locators/hashes or review/decision identifiers, while preserving public upstream release/revision and attribution information. The consolidated suite passed **331 tests in 1.869 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49534124449 (commit `fef2089faeb5181fdce63c68f5edb44b98db0d3b`). No real public draft was built or published.

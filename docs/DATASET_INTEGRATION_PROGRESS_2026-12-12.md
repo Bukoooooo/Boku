@@ -2162,3 +2162,8 @@ Synthetic tests verify all eight source-register entries have canonical data-lic
 Added `schemas/source-license-register.schema.json` and made source-notice generation validate the versioned register before producing notices. The schema requires explicit licence declarations, absolute HTTPS links, conditions and integration status; every declared upstream dependency must carry its own licence, licence URL, repository URL and role. The pinned register's eight primary source entries all have canonical data-licence URLs, and the MorphyNet notice retains CogNet's separate CC BY-NC-SA 4.0 licence and its unresolved exact-release caveat. Invalid or missing licence URLs now fail closed.
 
 Source-notice, private package, inspection and public export tests passed. The consolidated suite passed **341 tests in 3.519 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49537142763 (commit `05ef5c585735ee1454dc91638cf5bee72bc03fa7`). This is evidence organization and validation, not legal clearance or a compatibility determination.
+
+
+## Source-specific licence notice coverage expanded (2026-12-15)
+
+Added focused checks that the OEWN notice carries its exact underlying `WNDB_License.txt` link, Etymology-DB notices use the data licence rather than the separate code licence, and CatVar notices preserve the OSL 1.1 legal-text link. The source-notice generator also validates the source licence register's versioned root structure, primary licence URLs and nested dependency references. The consolidated suite passed **344 tests in 2.214 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49537461858 (commit `5178a70455a9f7559ff6408eb6f18e6e92a4d075`). No source has been legally cleared.

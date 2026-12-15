@@ -191,3 +191,12 @@ Each rights decision must use the exact `source_snapshot_sha256` attached to the
 The machine-readable source licence register now includes canonical legal-text URLs for all eight primary datasets. The source notice generator preserves the primary data-licence URL separately from any code licence, carries the exact Open English WordNet `WNDB_License.txt` notice URL, and exposes structured upstream dependency licence references. In particular, MorphyNet's CogNet dependency is explicitly recorded under CC BY-NC-SA 4.0 with its own source repository and licence URL. The exact historical CogNet release used by the pinned MorphyNet data remains unproven; the register retains this caveat and does not assign row-level provenance.
 
 The register's schema requires licence declarations, absolute HTTPS legal-text links, conditions and integration status. This improves reviewer evidence navigation but does not establish that a licence applies to every row or that the combined data is compatible with any particular distribution model.
+
+
+## Canonical legal text references added (2026-12-15)
+
+- **CatVar OSL 1.1:** [SPDX Open Software License 1.1](https://spdx.org/licenses/OSL-1.1.html). Section 5 defines "External Deployment" to include network applications and states that external deployment of a derivative work is deemed distribution and must be licensed under OSL 1.1. This is the specific reason the reviewer must determine derivative-work status and the actual Boku deployment model; it is not a conclusion that Boku's output is necessarily derivative.
+- **CogNet CC BY-NC-SA 4.0:** [Creative Commons legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/). Its separate non-commercial/share-alike conditions must be assessed independently of the surrounding CC BY-SA 3.0 datasets.
+- **OEWN CC BY 4.0:** [Creative Commons legal code](https://creativecommons.org/licenses/by/4.0/), alongside the pinned `WNDB_License.txt` notice already recorded in the source register.
+
+The source licence register carries these links. They improve evidence navigation but do not establish licence authority, scope or compatibility for Boku's proposed use.

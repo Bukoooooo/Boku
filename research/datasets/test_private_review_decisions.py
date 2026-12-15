@@ -252,6 +252,40 @@ class PrivateReviewDecisionTests(unittest.TestCase):
 
 
 
+
+    def test_cli_source_queue_rejects_unpinned_dataset_version(self):
+        record = valid_record()
+        queue_record = {
+            "dataset_id": record["dataset_id"],
+            "dataset_version": "other-version",
+            "source_file": record["source_file"],
+            "source_record_locator": record["source_record_locator"],
+            "source_record_hash": record["source_record_hash"],
+            "source_snapshot_sha256": record["source_snapshot_sha256"],
+            "status": "needs_review",
+            "reason_code": "DUPLICATE_KEY",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            queue = root / "queue.json"
+            summary_path = root / "summary.json"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            queue.write_text(json.dumps([queue_record]), encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--source-queue", str(queue),
+                    "--summary", str(summary_path),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("dataset_version does not match", result.stderr)
+            self.assertFalse(summary_path.exists())
+
     def test_cli_source_queue_rejects_unpinned_snapshot_digest(self):
         record = valid_record()
         queue_record = {

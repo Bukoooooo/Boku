@@ -10,13 +10,6 @@ DEPENDENCY_CONDITION_TERMS = re.compile(
     r"(?i)(embedded material|source asset|morph_candidates|source-specific rights|"
     r"underlying .* source|directly derived from|built from)"
 )
-REVIEW_CONDITION_TERMS = re.compile(
-    r"(?i)(WordNet|Wiktionary|CogNet|Princeton|Roget|NASA Thesaurus|"
-    r"Library of Congress|Brown Corpus|ENGLEX|NOMLEX|LCS|LDOCE|"
-    r"MorphoLex|morph_candidates|source-assets|UniMorph|MorphyNet|"
-    r"credit|share alike|non-commercial|noncommercial|row-level|"
-    r"not proven|does not map|independent evidence|historical inputs|3%)"
-)
 SOURCE_REGISTER_KEYS = {
     "catvar": "CatVar",
     "fixie": "English-Morpheme-Segmentation",
@@ -36,11 +29,11 @@ KNOWN_UPSTREAM_NAMES = (
 
 def condition_type(label):
     lower = label.casefold()
-    if "credit" in lower or "share alike" in lower or "licence" in lower or "license" in lower or "non-commercial" in lower:
+    if any(term in lower for term in ("credit", "attribution", "share alike", "share adapted", "licence", "license", "non-commercial", "noncommercial", "cc by-sa", "cc-by-sa", "osl 1.1", "preserve notices")):
         return "attribution_or_license_obligation"
     if "do not treat" in lower or "independent evidence" in lower or "shared lineage" in lower:
         return "lineage_independence_caution"
-    if "not proven" in lower or "does not map" in lower or "row-level" in lower or "3%" in lower:
+    if any(term in lower for term in ("not proven", "does not map", "row-level", "3%", "do not describe", "not byte-identical", "historical inputs")):
         return "provenance_or_scope_caution"
     return "rights_or_scope_hold"
 
@@ -65,15 +58,16 @@ def build_requirements(manifest, license_register):
         register_key = SOURCE_REGISTER_KEYS.get(dataset_id)
         conditions = license_register.get("datasets", {}).get(register_key, {}).get("conditions", [])
         for condition in conditions:
-            if REVIEW_CONDITION_TERMS.search(condition):
-                ordinal = sum(1 for item in review_conditions if item["dataset_id"] == dataset_id) + 1
-                review_conditions.append({
-                    "condition_id": f"cond:{dataset_id}:{ordinal:03d}",
-                    "dataset_id": dataset_id,
-                    "condition": condition,
-                    "condition_type": condition_type(condition),
-                    "review_status": "requires_rights_or_editorial_review",
-                })
+            # Preserve every source-register condition. Keyword filtering could silently
+            # omit obligations or scope cautions that use unexpected wording.
+            ordinal = sum(1 for item in review_conditions if item["dataset_id"] == dataset_id) + 1
+            review_conditions.append({
+                "condition_id": f"cond:{dataset_id}:{ordinal:03d}",
+                "dataset_id": dataset_id,
+                "condition": condition,
+                "condition_type": condition_type(condition),
+                "review_status": "requires_rights_or_editorial_review",
+            })
             if DEPENDENCY_CONDITION_TERMS.search(condition):
                 if not any(name.casefold() in condition.casefold() for name in KNOWN_UPSTREAM_NAMES):
                     continue

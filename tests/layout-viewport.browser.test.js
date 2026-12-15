@@ -352,11 +352,20 @@ test('the installable app service worker successfully precaches every release as
         logo: await has('./Bokupng.png'),
         page: await has('./index.html'),
         manifest: await has('./manifest.webmanifest'),
-        mobileBrowse: await has('./styles/mobile-browse.css')
+        mobileBrowse: await has('./styles/mobile-browse.css'),
+        dashboard: await has('./styles/dashboard.css'),
+        audio: await has('./styles/audio-controls.css'),
+        wordcard: await has('./styles/wordcard-controls.css'),
+        mobileShell: await has('./styles/mobile-shell-refinements.css'),
+        mobileBrowseRefinements: await has('./styles/mobile-browse-refinements.css'),
+        browse: await has('./styles/browse-refinements.css')
       };
     });
-    assert.deepEqual(cached, { logo: true, page: true, manifest: true, mobileBrowse: true },
-      'the Boku service worker installs and stores the key app assets');
+    assert.deepEqual(cached, {
+      logo: true, page: true, manifest: true, mobileBrowse: true,
+      dashboard: true, audio: true, wordcard: true, mobileShell: true,
+      mobileBrowseRefinements: true, browse: true
+    }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
     await browser.close();

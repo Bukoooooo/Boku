@@ -33,7 +33,7 @@ test('Prefix and Suffix practice presentation has its own stylesheet', () => {
 
 test('Reading Library and collection presentation have feature-owned stylesheets', () => {
   for (const name of ['reading-library', 'collections', 'collection-study']) {
-    assert.match(html, new RegExp('<link rel="stylesheet" href="\\\\./styles/' + name + '\\\\.css">'));
+    assert.ok(html.includes('<link rel="stylesheet" href="./styles/' + name + '.css">'), name + ' stylesheet link exists');
   }
 });
 

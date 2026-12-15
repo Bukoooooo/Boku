@@ -1,0 +1,124 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const test = require('node:test');
+const { chromium } = require('playwright');
+
+const root = path.join(__dirname, '..');
+const mime = {
+  '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json'
+};
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const filename = path.resolve(root, relative);
+    if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    fs.readFile(filename, (error, data) => {
+      if (error) {
+        res.writeHead(404).end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': mime[path.extname(filename)] || 'application/octet-stream' });
+      res.end(data);
+    });
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+test('desktop and mobile shells remain within their viewport and do not overlap', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const results = [];
+
+  try {
+    for (const width of [390, 600, 768, 950, 951, 1280, 1600]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      const pageErrors = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.body && document.getElementById('MobileLayOut101'));
+      await page.evaluate(() => document.fonts && document.fonts.ready);
+
+      const metrics = await page.evaluate(() => {
+        const rect = element => {
+          const box = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          return {
+            x: box.x, y: box.y, right: box.right, bottom: box.bottom,
+            width: box.width, height: box.height,
+            visible: style.display !== 'none' && style.visibility !== 'hidden' && box.width > 0 && box.height > 0
+          };
+        };
+        const selectors = [
+          'body.layout-hybrid > header',
+          'body.layout-hybrid > .layout-progress-panel',
+          'body.layout-hybrid > main',
+          'body.layout-hybrid > .layout-side-panel'
+        ];
+        return {
+          viewport: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          bodyWidth: document.body.scrollWidth,
+          mobileActive: document.body.classList.contains('mobile-layout-101-active'),
+          desktopActive: document.body.classList.contains('layout-hybrid'),
+          mobileWorkspace: rect(document.getElementById('MobileLayOut101')),
+          main: rect(document.querySelector('body > main')),
+          shell: selectors.map(selector => {
+            const element = document.querySelector(selector);
+            return { selector, box: element ? rect(element) : null };
+          })
+        };
+      });
+
+      assert.ok(metrics.documentWidth <= width + 1, width + 'px viewport has no document horizontal overflow: ' + JSON.stringify(metrics));
+      assert.ok(metrics.bodyWidth <= width + 1, width + 'px viewport has no body horizontal overflow: ' + JSON.stringify(metrics));
+
+      if (width <= 600) {
+        assert.equal(metrics.mobileActive, true, width + 'px uses the mobile shell');
+        assert.equal(metrics.desktopActive, false, width + 'px does not activate desktop shell styling');
+        assert.ok(metrics.mobileWorkspace.visible, width + 'px MobileLayOut101 is visible');
+        assert.ok(metrics.mobileWorkspace.width <= width + 1, width + 'px mobile workspace fits the viewport');
+      } else {
+        assert.equal(metrics.mobileActive, false, width + 'px does not activate the mobile shell');
+        assert.equal(metrics.desktopActive, true, width + 'px uses the desktop workspace');
+      }
+
+      if (width >= 951) {
+        const visible = metrics.shell.filter(item => item.box && item.box.visible);
+        for (let i = 0; i < visible.length; i++) {
+          for (let j = i + 1; j < visible.length; j++) {
+            const a = visible[i].box;
+            const b = visible[j].box;
+            const overlapX = Math.min(a.right, b.right) - Math.max(a.x, b.x);
+            const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y);
+            assert.ok(!(overlapX > 1 && overlapY > 1),
+              width + 'px desktop shell regions overlap: ' + visible[i].selector + ' / ' + visible[j].selector);
+          }
+        }
+      }
+
+      results.push({ width, documentWidth: metrics.documentWidth, mobile: metrics.mobileActive, desktop: metrics.desktopActive, pageErrors });
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+
+  assert.deepEqual(results.map(item => item.width), [390, 600, 768, 950, 951, 1280, 1600]);
+});

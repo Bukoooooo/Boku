@@ -118,3 +118,8 @@ Added `research/datasets/scan_public_package_privacy.py` and nine synthetic test
 ## Independent private candidate inspection (2026-12-15)
 
 Added `research/datasets/inspect_private_candidate_package.py` and seven synthetic tests. The inspector separately checks assertion schemas and content digests, duplicate IDs, deterministic record order, rights-scope/source consistency, package distribution context, source-notice coverage, and all candidate-only/unreviewed/not-authorized flags. It emits aggregate-only findings. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514454394 (commit `3e1e0f53b2033823532efefe6c68c7f453a5bb48`). This is automated structural inspection, not independent human review, legal clearance, privacy approval or production authorization.
+
+
+## Explicit production authorization control (2026-12-15)
+
+Added `schemas/production-release-authorization.schema.json` and `research/datasets/validate_production_release_authorization.py`, with seven synthetic tests and CI. An authorization binds the exact package and inspection-report digests, target environment, output/distribution context and rollback plan. It requires four distinct approval roles: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. All nine gates must be true, distribution assumptions must agree, and the target environment must match the output channel. The validator only validates a decision record; it does not deploy or publish. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514739088 (commit `1889a507c5939a9937d69c96cefdfaa0d5ccec1b`). No authorization record was created and production remains unauthorized.

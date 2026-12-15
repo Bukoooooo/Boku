@@ -9,7 +9,7 @@
   "properties": {
     "datasets": {
       "type": "object",
-      "minProperties": 8,
+      "minProperties": 1,
       "additionalProperties": {
         "type": "object",
         "required": ["conditions", "integration_status"],

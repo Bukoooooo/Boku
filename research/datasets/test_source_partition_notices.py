@@ -44,7 +44,7 @@ def assertion(source_file="english.tsv"):
         "assertion_id": "assertion:synthetic:0001",
         "source": {
             "dataset_id": "morphynet",
-            "dataset_version": "v1",
+            "dataset_version": MANIFEST["snapshot"]["revision"],
             "source_file": source_file,
             "source_record_locator": "row:17",
             "source_record_hash": "a" * 64,

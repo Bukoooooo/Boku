@@ -148,6 +148,18 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("section 4(c)", conditions)
         self.assertIn("do not assume", conditions.lower())
 
+    def test_linguabase_manifest_marks_table_lineage_unresolved(self):
+        manifest_path = Path(__file__).parents[2] / "data/research/dataset_source_manifest_2026-12-12.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        record = next(source for source in manifest["sources"] if source["id"] == "linguabase")
+        self.assertEqual(
+            record["lineage_status"],
+            "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved",
+        )
+        dependencies = " ".join(record["upstream_data_dependencies"])
+        for source_name in ("WordNet", "Roget", "NASA", "Library of Congress"):
+            self.assertIn(source_name, dependencies)
+
     def test_license_register_and_export_gates_are_consistent(self):
         from research.datasets.source_export_policy import (
             aggregate_fingerprint_allowed,

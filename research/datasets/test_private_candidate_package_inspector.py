@@ -64,6 +64,14 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         summary = inspect_package(package, ASSERTION_SCHEMA)
         self.assertEqual(summary["error_categories"]["notice_overstates_rights_or_authorization"], 1)
 
+
+    def test_duplicate_notice_review_condition_refs_are_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"][0]["review_condition_ids"] = ["cond:synthetic:001", "cond:synthetic:001"]
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["notice_review_condition_references_invalid"], 1)
+
     def test_rights_scope_source_mismatch_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

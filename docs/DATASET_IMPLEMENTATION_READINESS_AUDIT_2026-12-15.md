@@ -197,3 +197,10 @@ Consolidated CI passed **277 tests** at https://github.com/Bukoooooo/Boku/action
 ## Real private review queue preflight passed (2026-12-15)
 
 The private locator/hash-only relation queue was processed entirely in runner-local storage using the manifest-pinned snapshot and dataset versions. The preflight generated 233 bounded batches for 11,378 source-row review records and 4,606 pair-review items, including 2,242 multi-source pair items. Exact queue equality passed, no raw lexical fields were exported, no automatic decisions were made, and temporary files were deleted. Run: https://github.com/Bukoooooo/Boku/actions/runs/49530058881. This verifies queue integrity only; all candidate decisions remain unentered.
+
+
+## Pinned-version integrity and relation-review preflight (2026-12-15)
+
+The canonical source identity helpers now require a valid lowercase 40-character pinned Git SHA for the top-level snapshot and Etymology-DB upstream commit, reject duplicate/malformed source entries, and derive each dataset version using the same rules as its normalizer. The full consolidated suite passed **320 tests in 1.551 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49530505946 (commit `9f99416321d9b951803c9643edef6df24722af1a`).
+
+The private relation-review preflight also completed successfully with exact source-queue reconciliation. Aggregate-only results: **4,606 relation-pair review items**, **11,378 source-row review records** across Fixie (2,359), MorphyNet (4,512) and UniMorph (4,507), **2,242 multi-source pair items**, and **233 batches** (maximum 50 records each). Verification reported exact queue match, no raw lexical fields exported and no automatic decisions. The temporary review queue and batches were deleted from runner-local storage after verification; they were not committed to the public repository or persisted to Hugging Face. This establishes a reproducible private review packet, not human review or approval.

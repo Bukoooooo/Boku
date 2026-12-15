@@ -65,7 +65,8 @@ def build(root, output_name="candidate.json", rows=None, rights=None, maps=None,
         lineage if lineage is not None else lineage0,
         owners if owners is not None else owners0,
         human if human is not None else human0,
-        LINEAGE_REQUIREMENTS, SCHEMAS, root, output_name, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
+        lineage if lineage is not None else LINEAGE_REQUIREMENTS,
+        SCHEMAS, root, output_name, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
     )
 
 

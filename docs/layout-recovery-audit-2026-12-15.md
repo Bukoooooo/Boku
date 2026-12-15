@@ -260,6 +260,11 @@ This is a structural reduction of about 68,000 characters from the main HTML fil
 
 CI run 49520498549 passed 81 tests with zero failures. It includes the real-browser viewport matrix, repeated mobile/desktop shell switching, and feature navigation through Browse, Reading Library, practice, Collections, and Home on both mobile and desktop.
 
+
+## Shared Browse controls separated
+
+The shared Browse search, alphabet, and compact tile rules were moved into `styles/browse-shared.css`. Desktop Browse card layout remains in `styles/desktop-browse.css`, and the mobile three-column Browse list remains in `styles/mobile-browse.css`. This makes the shared Browse controls and the two distinct result presentations separately owned.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -273,6 +278,7 @@ CI run 49520498549 passed 81 tests with zero failures. It includes the real-brow
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
 - [x] Extract desktop Browse presentation into `styles/desktop-browse.css` and move the mobile-only Collections-tab rule into mobile navigation styles.
+- [x] Extract shared Browse search and alphabet presentation into `styles/browse-shared.css`.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css`, `styles/desktop-shell-proportions.css`, and `styles/control-panel.css`, preserving their stylesheet order.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.flatten_relation_review_queue import flatten_relation_queue, write_jsonl_exclusive
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 
 
 REVISION = "a" * 40
@@ -55,6 +56,7 @@ class FlattenRelationQueueTests(unittest.TestCase):
         self.assertEqual(len(records), summary["source_row_review_records"])
         self.assertEqual({row["source_snapshot_sha256"] for row in records},
                          {"a" * 64, "b" * 64, "c" * 64})
+        self.assertTrue(all(row["transformation_id"] == TRANSFORMATION_ID for row in records))
 
 
     def test_dataset_version_must_match_pinned_manifest(self):

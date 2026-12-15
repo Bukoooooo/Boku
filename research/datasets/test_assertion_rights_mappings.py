@@ -127,6 +127,21 @@ class AssertionRightsMappingTests(unittest.TestCase):
         summary = run(mappings=[item])
         self.assertEqual(summary["error_categories"]["rights_scope_mismatch"], 1)
 
+
+    def test_rights_partition_must_match_assertion_source_file(self):
+        row = assertion()
+        rights = decision()
+        rights["scope"]["source_partition"] = "different-partition.tsv"
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(
+            rows=[row],
+            decisions=[rights],
+            mappings=[mapping(row, rights, ling, aud)],
+            human_decisions=[ling, aud],
+        )
+        self.assertEqual(summary["error_categories"]["assertion_source_partition_scope_mismatch"], 1)
+
     def test_noncleared_rights_decision_fails(self):
         rights = decision(status="needs_review")
         row = assertion()

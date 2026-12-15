@@ -42,8 +42,8 @@ class PrivateReviewDecisionIntakeWorkflowTests(unittest.TestCase):
     def test_only_aggregate_summary_is_uploaded(self):
         steps = self.workflow["jobs"]["validate-private-decisions"]["steps"]
         upload = next(step for step in steps if step.get("name") == "Upload aggregate-only validation summary")
-        self.assertEqual(upload["path"], "${{ runner.temp }}/private-decision-intake/aggregate-summary.json")
-        self.assertEqual(upload["retention-days"], "7")
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/private-decision-intake/aggregate-summary.json")
+        self.assertEqual(upload["with"]["retention-days"], "7")
         self.assertNotIn("decisions.jsonl", upload["path"])
         self.assertNotIn("source-queue.json", upload["path"])
         self.assertIn("validate_private_review_decisions.py", self.text)

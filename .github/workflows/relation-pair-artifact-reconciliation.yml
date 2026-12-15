@@ -149,6 +149,7 @@ jobs:
           if [ -d private-repeated-payload-row-audit ]; then
             find private-repeated-payload-row-audit -type f ! -name summary.json ! -name summary.md -delete
           fi
+          rm -rf "$HOME/.cache/huggingface/hub" "$HOME/.cache/huggingface/xet"
       - name: Upload aggregate-only reconciliation result
         uses: actions/upload-artifact@v4
         with:

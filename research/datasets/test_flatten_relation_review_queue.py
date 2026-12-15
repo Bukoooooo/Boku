@@ -43,8 +43,12 @@ def fixtures():
 class FlattenRelationQueueTests(unittest.TestCase):
 
     def test_attaches_pinned_snapshot_digest_to_each_source_row(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["fixie"] = {
+            "row_locators": ["row:56"], "source_record_hashes": [HASH_A],
+        }
         records, summary = flatten_relation_queue(
-            self.lineage, self.queue,
+            lineage, queue,
             {"morphynet": "a" * 64, "unimorph": "b" * 64, "fixie": "c" * 64},
         )
         self.assertEqual(len(records), summary["source_row_review_records"])
@@ -52,8 +56,9 @@ class FlattenRelationQueueTests(unittest.TestCase):
                          {"a" * 64, "b" * 64, "c" * 64})
 
     def test_missing_snapshot_digest_for_source_fails_closed(self):
+        lineage, queue = fixtures()
         with self.assertRaisesRegex(ValueError, "no pinned source snapshot digest"):
-            flatten_relation_queue(self.lineage, self.queue, {"morphynet": "a" * 64})
+            flatten_relation_queue(lineage, queue, {"morphynet": "a" * 64})
 
     def test_flattens_each_source_row_and_preserves_group_hash(self):
         lineage, queue = fixtures()

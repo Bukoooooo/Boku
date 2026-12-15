@@ -64,6 +64,13 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             self.assertEqual(register_key, SOURCE_REGISTER_KEYS[dataset_id])
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
 
+
+    def test_dataset_version_mismatch_blocks_notice_generation(self):
+        row = assertion()
+        row["source"]["dataset_version"] = "other-version"
+        with self.assertRaisesRegex(ValueError, "does not match pinned source manifest"):
+            build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
+
     def test_snapshot_digest_mismatch_blocks_notice_generation(self):
         row = assertion()
         row["source"]["source_snapshot_sha256"] = "f" * 64

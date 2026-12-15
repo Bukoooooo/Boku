@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/lineage-dependency-attestation.schema.json",
+  "title": "Private upstream lineage dependency attestation",
+  "description": "Private evidence record describing a source partition's upstream dependency closure. Unknown or unresolved lineage cannot support downstream rights clearance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["attestation_id", "dependent_scope", "dependency_status", "reviewer_role", "reviewer_ref", "rationale", "evidence_refs"],
+  "properties": {
+    "attestation_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
+    "dependent_scope": {"$ref": "#/$defs/scope"},
+    "dependency_status": {"enum": ["resolved_dependency", "unresolved_dependency", "no_dependencies_confirmed"]},
+    "dependency_scope": {"$ref": "#/$defs/scope"},
+    "reviewer_role": {"enum": ["qualified_lineage_reviewer", "source_maintainer", "technical_reviewer"]},
+    "reviewer_ref": {"type": "string", "minLength": 1, "maxLength": 128},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 512}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"dependency_status": {"const": "resolved_dependency"}}, "required": ["dependency_status"]},
+      "then": {"required": ["dependency_scope"]}
+    },
+    {
+      "if": {"properties": {"dependency_status": {"enum": ["unresolved_dependency", "no_dependencies_confirmed"]}}, "required": ["dependency_status"]},
+      "then": {"not": {"required": ["dependency_scope"]}}
+    },
+    {
+      "if": {"properties": {"dependency_status": {"const": "no_dependencies_confirmed"}}, "required": ["dependency_status"]},
+      "then": {"properties": {"reviewer_role": {"const": "qualified_lineage_reviewer"}}, "required": ["reviewer_role"]}
+    }
+  ],
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition", "transformation_id", "output_channel", "distribution_model", "commercial_use", "jurisdiction"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "dataset_version": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "source_partition": {"type": "string", "minLength": 1, "maxLength": 256},
+        "transformation_id": {"type": "string", "minLength": 1, "maxLength": 256},
+        "output_channel": {"enum": ["private_research", "public_repository", "web_application", "mobile_application", "public_download", "internal_service"]},
+        "distribution_model": {"enum": ["noncommercial", "commercial", "mixed", "undecided"]},
+        "commercial_use": {"enum": ["yes", "no", "unknown"]},
+        "jurisdiction": {"type": "string", "minLength": 2, "maxLength": 128}
+      }
+    }
+  }
+}

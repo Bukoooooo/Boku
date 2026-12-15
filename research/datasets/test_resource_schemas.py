@@ -2,12 +2,13 @@ import json
 import unittest
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE={
     "dataset_id":"linguabase","dataset_version":"fixture",
     "source_file":"fixture.parquet","source_record_locator":"row:1",
-    "source_record_hash":"a"*64,"source_snapshot_sha256":"b"*64,"licence_id":"CC0-1.0",
+    "source_record_hash":"a"*64,"source_snapshot_sha256":"b"*64,"transformation_id":TRANSFORMATION_ID,"licence_id":"CC0-1.0",
     "attribution_id":"Linguabase","lineage_group":"linguabase"
 }
 

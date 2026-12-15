@@ -2083,4 +2083,7 @@ Every normalized assertion and private review resource now carries `source_snaps
 
 Previously prepared private review queues without this field must be regenerated before use. No human decisions or candidate package were entered.
 
-The full expanded CI suite passed **257 tests in 1.340 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49526131041 (commit `208e6869dc594cb602874333ea376af40011cedf`). It now includes snapshot helper tests, normalizer metadata tests, source/resource schemas, private review-batch tests and all release-control tests.
+The full expanded CI suite passed **259 tests in 1.814 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49526571511 (commit `208e6869dc594cb602874333ea376af40011cedf`). It now includes snapshot helper tests, normalizer metadata tests, source/resource schemas, private review-batch tests and all release-control tests.
+
+
+A final normalizer-version check now ensures all assertion/resource normalizers use the exact revision and upstream file pins recorded in the manifest. The generic normalizer refuses an environment override that differs from the pinned revision. The consolidated suite passed 259 tests in 1.814 seconds.

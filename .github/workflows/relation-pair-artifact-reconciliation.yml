@@ -7,6 +7,9 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/candidate_form_metrics.py"
+      - "research/datasets/test_candidate_form_metrics.py"
+      - "research/datasets/validate_dataset_assertions.py"
       - "research/datasets/linguabase_definition_policy.py"
       - "research/datasets/test_linguabase_definition_policy.py"
       - "research/datasets/source_export_policy.py"
@@ -62,6 +65,7 @@ jobs:
           python -m unittest research.datasets.test_inspect_repeated_payload_rows -v
           python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
           python -m unittest research.datasets.test_normalizer_source_metadata -v
+          python -m unittest research.datasets.test_candidate_form_metrics -v
           python -m unittest research.datasets.test_safe_output_path -v
           python -m unittest research.datasets.test_semantic_review_policy -v
           python -m unittest research.datasets.test_linguabase_definition_policy -v
@@ -136,6 +140,8 @@ jobs:
             relation-pair-reconciliation.json
             candidate-endpoint-overlap.json
             candidate-graph-aggregate.json
+            dataset-audit/normalization-preview.json
+            dataset-audit/normalization-preview.md
             private-repeated-payload-row-audit/summary.json
             private-repeated-payload-row-audit/summary.md
           if-no-files-found: error

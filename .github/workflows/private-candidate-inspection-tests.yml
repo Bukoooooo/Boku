@@ -6,6 +6,9 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "schemas/dataset-assertion.schema.json"
+      - "schemas/human-review-decision.schema.json"
+      - "research/datasets/test_assertion_rights_mappings.py"
+      - "research/datasets/test_owner_allowlist.py"
       - "research/datasets/inspect_private_candidate_package.py"
       - "research/datasets/test_private_candidate_package_inspector.py"
       - "research/datasets/build_private_candidate_package.py"

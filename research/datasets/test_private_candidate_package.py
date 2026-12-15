@@ -101,7 +101,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
             row2 = copy.deepcopy(rows[0])
             row2["assertion_id"] = "assertion:synthetic:0002"
             rows.append(row2)
-            maps.append(mapping(row=row2, rights=rights))
+            maps.append(mapping(row=row2, rights=rights[0]))
             second["assertion_content_sha256"] = __import__(
                 "research.datasets.resolve_owner_allowlist", fromlist=["assertion_digest"]
             ).assertion_digest(row2)

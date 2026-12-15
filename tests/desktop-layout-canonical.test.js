@@ -57,13 +57,13 @@ test('desktop workspace structure has one canonical grid definition and responsi
 });
 
 
-test('first proportion pass keeps both side panels blank but preserves their sizing surfaces', () => {
+test('reference proportion pass keeps both side panels blank and matches the intended wider sizing', () => {
   const start = html.indexOf('<style id="workspace-proportion-test-pass">');
   const end = html.indexOf('</style>', start);
   assert.ok(start >= 0 && end > start, 'the isolated proportion test pass exists');
   const pass = html.slice(start, end);
-  assert.ok(pass.includes('--workspace-left-width: clamp(220px, 18vw, 300px)'));
-  assert.ok(pass.includes('--workspace-right-width: clamp(220px, 18vw, 300px)'));
+  assert.ok(pass.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(pass.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
   assert.ok(pass.includes('body.layout-hybrid > .layout-progress-panel > *'));
   assert.ok(pass.includes('body.layout-hybrid > .layout-side-panel > *'));
   assert.ok(pass.includes('display: none !important'));

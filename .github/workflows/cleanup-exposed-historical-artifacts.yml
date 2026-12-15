@@ -80,8 +80,11 @@ jobs:
               selected.extend(
                   item for item in artifacts
                   if (
-                      (item["name"] in targets and item["size_in_bytes"] > 100_000)
-                      or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
+                      item.get("workflow_run", {}).get("head_branch") == "research/dataset-integration-2026-12-12"
+                      and (
+                          (item["name"] in targets and item["size_in_bytes"] > 100_000)
+                          or (item["name"] == "boku-dataset-integration-audit" and item["id"] != 16835949220)
+                      )
                   )
               )
               if len(artifacts) < 100:
@@ -103,7 +106,12 @@ jobs:
                   current["name"] == "boku-dataset-integration-audit"
                   and artifact_id != 16835949220
               )
-              if status != 200 or current["name"] != expected_name or not (eligible_size or eligible_legacy_inventory):
+              if (
+                  status != 200
+                  or current["name"] != expected_name
+                  or current.get("workflow_run", {}).get("head_branch") != "research/dataset-integration-2026-12-12"
+                  or not (eligible_size or eligible_legacy_inventory)
+              ):
                   raise RuntimeError(f"Refusing to delete artifact {artifact_id}: metadata changed")
               delete_status, _ = request(f"/actions/artifacts/{artifact_id}", method="DELETE")
               if delete_status not in (200, 202, 204):

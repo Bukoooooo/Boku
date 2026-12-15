@@ -22,7 +22,7 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_paths
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
@@ -144,6 +144,9 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
         expected_version = dataset_version_index.get(dataset)
         if expected_version is None or version != expected_version:
             raise ValueError("queue item dataset_version does not match the pinned source manifest")
+    transformation_id = item.get("transformation_id")
+    if transformation_id != TRANSFORMATION_ID:
+        raise ValueError("queue item transformation_id does not match pinned normalization policy")
     status = item.get("status", "needs_review")
     if status is None:
         status = "needs_review"
@@ -157,6 +160,7 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
         "source_record_locator": locator,
         "source_record_hash": record_hash,
         "source_snapshot_sha256": snapshot_hash,
+        "transformation_id": transformation_id,
         "reason_bucket": reason_signature(item),
         "status": status,
     }
@@ -187,7 +191,7 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
             raise ValueError("duplicate source-row identity in input queue")
         seen.add(identity)
         key = (item["dataset_id"], item["dataset_version"], item["source_file"],
-               item["source_snapshot_sha256"], item["reason_bucket"], item.get("tier", ""))
+               item["source_snapshot_sha256"], item["transformation_id"], item["reason_bucket"], item.get("tier", ""))
         groups[key].append(item)
 
     batches: list[dict[str, Any]] = []
@@ -207,8 +211,9 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
                 "dataset_version": key[1],
                 "source_file": key[2],
                 "source_snapshot_sha256": key[3],
-                "reason_bucket": key[4],
-                "tier": key[5] or None,
+                "transformation_id": key[4],
+                "reason_bucket": key[5],
+                "tier": key[6] or None,
                 "item_count": len(chunk),
             })
     manifest = {
@@ -217,7 +222,7 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
         "distinct_source_rows": len(seen),
         "batch_count": len(batches),
         "batch_size_limit": batch_size,
-        "reason_bucket_count": len({key[4] for key in groups}),
+        "reason_bucket_count": len({key[5] for key in groups}),
         "dataset_file_reason_groups": len(groups),
         "batches": group_summary,
         "raw_source_payloads_exported": False,

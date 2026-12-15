@@ -1,0 +1,222 @@
+name: Publish private relation review batches
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_private_batches:
+        description: "Upload the verified locator/hash-only review batches to the private Hugging Face dataset repository"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  prepare-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download relation lineage audit artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: boku-derivation-relation-audit
+          path: ${{ runner.temp }}/relation-audit
+          run-id: 49445417537
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install private dataset client
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Download exact private review queue revision
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+
+          repo_id = "Gwizdo/Boku-Datasets"
+          queue_branch = "research-relation-lineage-review-2026-12-14"
+          queue_file = "review-queues/morphynet-unimorph-row-locator-queue-2026-12-14.json"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          resolved = api.dataset_info(repo_id, revision=queue_branch).sha
+          source = hf_hub_download(
+              repo_id=repo_id, repo_type="dataset", filename=queue_file,
+              revision=resolved, token=os.environ["HF_TOKEN"], force_download=True,
+          )
+          root = Path(os.environ["RUNNER_TEMP"]) / "relation-audit"
+          shutil.copyfile(source, root / "relation-review-queue.json")
+          (root / "queue-source-metadata.json").write_text(json.dumps({
+              "repository": repo_id,
+              "branch": queue_branch,
+              "resolved_commit": resolved,
+              "filename": queue_file,
+          }, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          print("Pinned private queue downloaded to runner-local storage.")
+          PY
+      - name: Flatten, batch and verify in runner-local storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="${RUNNER_TEMP}/private-review-preflight"
+          mkdir -p "$ROOT"
+          python -m research.datasets.flatten_relation_review_queue \
+            --lineage "${RUNNER_TEMP}/relation-audit/relation-lineage.json" \
+            --queue "${RUNNER_TEMP}/relation-audit/relation-review-queue.json" \
+            --output "$ROOT/private-review-queue.jsonl" \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > "$ROOT/flatten-summary.json"
+          python -m research.datasets.prepare_private_review_batches \
+            "$ROOT/private-review-queue.jsonl" \
+            --output-dir "$ROOT/private-review-batches" \
+            --batch-size 50 \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > /dev/null
+          python -m research.datasets.verify_private_review_batches \
+            "$ROOT/private-review-batches" \
+            --source-queue "$ROOT/private-review-queue.jsonl" \
+            --manifest "data/research/dataset_source_manifest_2026-12-12.json" > "$ROOT/verify-summary.json"
+      - name: Assemble private packet and aggregate summary
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          root = temp / "private-review-preflight"
+          upload = temp / "private-review-upload"
+          batch_dir = root / "private-review-batches"
+          upload.mkdir()
+          shutil.copytree(batch_dir, upload / "batches")
+
+          flattened = json.loads((root / "flatten-summary.json").read_text(encoding="utf-8"))
+          batch_manifest = json.loads((batch_dir / "manifest.json").read_text(encoding="utf-8"))
+          verified = json.loads((root / "verify-summary.json").read_text(encoding="utf-8"))
+          queue_meta = json.loads((temp / "relation-audit" / "queue-source-metadata.json").read_text(encoding="utf-8"))
+          source_manifest = json.loads(Path("data/research/dataset_source_manifest_2026-12-12.json").read_text(encoding="utf-8"))
+
+          if not verified["verified"] or not verified["source_queue_exact_match"]:
+              raise SystemExit("Private review packet failed exact source-queue verification.")
+
+          metadata = {
+              "packet_type": "private_locator_hash_only_relation_review",
+              "queue_source": queue_meta,
+              "lineage_artifact_run_id": 49445417537,
+              "source_snapshot_revision": source_manifest["snapshot"]["revision"],
+              "transformation_id": "boku-dataset-assertion-normalization-v1",
+              "pair_review_items": flattened["pair_review_items"],
+              "source_row_review_records": flattened["source_row_review_records"],
+              "source_row_records_by_dataset": flattened["source_row_records_by_dataset"],
+              "multi_source_pair_items": flattened["multi_source_pair_items"],
+              "batch_count": batch_manifest["batch_count"],
+              "batch_size_limit": batch_manifest["batch_size_limit"],
+              "source_queue_exact_match": verified["source_queue_exact_match"],
+              "contains_raw_lexical_payloads": False,
+              "contains_source_record_locators_and_hashes": True,
+              "locators_and_hashes_are_anonymization": False,
+              "automatic_decisions_made": False,
+              "human_review_decisions_entered": False,
+              "rights_cleared": False,
+              "production_authorized": False,
+          }
+          (upload / "packet-metadata.json").write_text(
+              json.dumps(metadata, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+          )
+          (upload / "README.md").write_text(
+              "# Private relation review batches\n\n"
+              "This packet contains source-row locators, SHA-256 identifiers, reason buckets and review-group hashes only. "
+              "It contains no lexical forms, definitions or raw source payloads.\n\n"
+              "**Private data:** locators and hashes are linkage identifiers, not anonymization. Keep this packet in the "
+              "private dataset repository and do not copy its contents into public issues, pull requests, logs or artifacts.\n\n"
+              "Reviewers must access the exact pinned source snapshot through the authorized private review environment. "
+              "Record decisions separately using the current human-review decision schema. Each decision must match the "
+              "dataset ID, version, source partition, row locator, row hash, snapshot digest and transformation ID exactly. "
+              "Use pseudonymous reviewer references. Do not infer or automatically approve a relation.\n\n"
+              "This packet is a review aid only. It does not constitute linguistic acceptance, audience approval, rights "
+              "clearance, owner approval or production authorization.\n",
+              encoding="utf-8",
+          )
+          print(json.dumps({
+              "packet_ready": True,
+              "pair_review_items": flattened["pair_review_items"],
+              "source_row_review_records": flattened["source_row_review_records"],
+              "source_row_records_by_dataset": flattened["source_row_records_by_dataset"],
+              "multi_source_pair_items": flattened["multi_source_pair_items"],
+              "batch_count": batch_manifest["batch_count"],
+              "batch_size_limit": batch_manifest["batch_size_limit"],
+              "source_queue_exact_match": verified["source_queue_exact_match"],
+              "raw_lexical_fields_exported": flattened["raw_lexical_fields_exported"],
+              "automatic_decisions_made": verified["automatic_decisions_made"],
+          }, sort_keys=True))
+          PY
+      - name: Publish and verify private packet in Hugging Face
+        if: ${{ inputs.publish_private_batches }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+
+          repo_id = "Gwizdo/Boku-Datasets"
+          repo_type = "dataset"
+          path_in_repo = "review-batches/relation-lineage-2026-12-15"
+          branch = f"research/relation-review-batches-2026-12-15-run-{os.environ['GITHUB_RUN_ID']}"
+          upload = Path(os.environ["RUNNER_TEMP"]) / "private-review-upload"
+          token = os.environ["HF_TOKEN"]
+          api = HfApi(token=token)
+
+          base = api.dataset_info(repo_id, repo_type=repo_type)
+          api.create_branch(repo_id, branch, repo_type=repo_type, revision=base.sha)
+          api.upload_folder(
+              repo_id=repo_id, repo_type=repo_type, folder_path=str(upload),
+              path_in_repo=path_in_repo, revision=branch,
+              commit_message="Publish verified private relation review batches",
+          )
+          published = api.dataset_info(repo_id, repo_type=repo_type, revision=branch)
+          expected = sorted(p.relative_to(upload).as_posix() for p in upload.rglob("*") if p.is_file())
+          prefix = path_in_repo + "/"
+          remote = sorted(
+              item[len(prefix):] for item in api.list_repo_files(
+                  repo_id, repo_type=repo_type, revision=published.sha
+              ) if item.startswith(prefix)
+          )
+          if remote != expected:
+              raise SystemExit("Private packet remote file inventory verification failed.")
+
+          for relative in expected:
+              local = upload / relative
+              remote_path = hf_hub_download(
+                  repo_id=repo_id, repo_type=repo_type,
+                  filename=f"{path_in_repo}/{relative}", revision=published.sha,
+                  token=token, force_download=True,
+              )
+              def sha256(path):
+                  digest = hashlib.sha256()
+                  with open(path, "rb") as handle:
+                      for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                          digest.update(chunk)
+                  return digest.hexdigest()
+              if sha256(local) != sha256(remote_path):
+                  raise SystemExit("Private packet remote content verification failed.")
+
+          print(f"Private review packet published and byte-verified. Branch: {branch}. Files: {len(expected)}.")
+          PY
+      - name: Skip publication unless explicitly selected
+        if: ${{ !inputs.publish_private_batches }}
+        run: echo "Preflight completed. No private Hugging Face write was requested."
+      - name: Remove private review queue, batches and upload staging
+        if: always()
+        shell: bash
+        run: |
+          rm -rf "${RUNNER_TEMP}/relation-audit" "${RUNNER_TEMP}/private-review-preflight" "${RUNNER_TEMP}/private-review-upload"

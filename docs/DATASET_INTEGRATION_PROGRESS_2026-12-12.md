@@ -1775,3 +1775,13 @@ Across the three cleanup passes, **258 historical artifacts** have now been remo
 The eight-source register and local/public export gates now have a combined regression test. It verifies that the two CogNet-tainted derivation exports remain local-only, UniMorph inflection is the only currently permitted aggregate fingerprint among the allowlisted relation sources, Linguabase family fingerprints remain blocked for unresolved upstream lineage, OEWN semantic fingerprints remain blocked pending redistribution review, CatVar/Fixie/MorphoSeg remain outside the generic graph normalizer, and Etymology-DB remains on its separate research-only release path.
 
 Workflow [49455225673](https://github.com/Bukoooooo/Boku/actions/runs/49455225673) passed all 22 tests across the source-license register and JSONL export-policy suites. This validates consistency of the current controls; it is not legal clearance or a change in any dataset's integration status. The separate private inventory workflow [49455212773](https://github.com/Bukoooooo/Boku/actions/runs/49455212773) is still running its pinned-source inspection and coverage comparison.
+
+
+## Linguabase CC0 and third-party lineage clarification (2026-12-15)
+
+A direct review of the immutable upstream v1.1 repository documentation clarified why the publisher's CC0 notice is not, by itself, sufficient for all downstream relation exports:
+- The [v1.1 README](https://github.com/michaeldouma/linguabase/blob/v1.1.0/README.md) identifies historical inputs including WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications. It does not map those sources to individual tables or rows.
+- The [v1.1 CC0 licence text](https://github.com/michaeldouma/linguabase/blob/v1.1.0/LICENSE) section 4(c) expressly disclaims responsibility for clearing rights belonging to other persons.
+- The [word_families table guide](https://github.com/michaeldouma/linguabase/blob/v1.1.0/word_families/README.md) describes inflections, derivatives, and compounds and notes an etymology audit, but does not provide row-level source attribution.
+
+The source-license register and dataset source manifest now explicitly record this unresolved third-party/table-level lineage. The local candidate preview remains research-only, and public family relation fingerprints remain blocked. Regression run [49455653278](https://github.com/Bukoooooo/Boku/actions/runs/49455653278) passed all 24 combined source-license and export-policy tests after the clarification. No legal clearance or production approval is implied.

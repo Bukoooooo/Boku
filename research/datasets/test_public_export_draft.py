@@ -40,7 +40,7 @@ class PublicExportDraftTests(unittest.TestCase):
             build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             text = (Path(public_tmp) / "public-draft.json").read_text(encoding="utf-8")
             for forbidden in (
-                "source_record_locator", "source_record_hash", "assertion_id",
+                "source_record_locator", "source_record_hash", "source_snapshot_sha256", "assertion_id",
                 "assertion_content_sha256", "owner_approval_id", "rights_decision_id",
                 "linguistic_decision_sha256", "audience_decision_sha256", "reviewer_ref",
             ):

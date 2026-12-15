@@ -22,9 +22,9 @@
           "data_license": {"type": "string", "minLength": 1, "maxLength": 256},
           "code_license": {"type": "string", "minLength": 1, "maxLength": 256},
           "license_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
-          "data_license_url": {"type": "string", "format": "uri", "maxLength": 2048},
-          "code_license_url": {"type": "string", "format": "uri", "maxLength": 2048},
-          "source_notice_url": {"type": "string", "format": "uri", "maxLength": 2048},
+          "data_license_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
+          "code_license_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
+          "source_notice_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
           "conditions": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 4096}},
           "integration_status": {"type": "string", "minLength": 1, "maxLength": 256},
           "upstream_dependencies": {
@@ -34,8 +34,8 @@
               "required": ["license", "license_url", "repository", "role"],
               "properties": {
                 "license": {"type": "string", "maxLength": 256},
-                "license_url": {"type": "string", "format": "uri", "maxLength": 2048},
-                "repository": {"type": "string", "format": "uri", "maxLength": 2048},
+                "license_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
+                "repository": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
                 "role": {"type": "string", "maxLength": 1024},
                 "version": {"type": "string", "maxLength": 256},
                 "exact_historical_release_used_by_morphynet": {"type": "string", "maxLength": 4096}

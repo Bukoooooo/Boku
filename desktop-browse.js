@@ -3,7 +3,6 @@
    Mobile Browse remains independently implemented in browse-topics.js. */
 (function(){
  'use strict';
- if(window.matchMedia&&window.matchMedia('(max-width:600px)').matches)return;
  const bridge=window.BokuBrowseBridge,panel=document.getElementById('wordBrowsePanel');
  if(!bridge||!panel)return;
  const $=id=>document.getElementById(id);
@@ -39,7 +38,7 @@
    letters.map(letter=>'<button type="button" data-browse-letter="'+letter+'" '+(totals.has(letter)?'':'disabled')+' class="'+(activeLetter===letter?'active':'')+'" aria-label="'+letter+', '+(totals.get(letter)||0)+' words" aria-pressed="'+(activeLetter===letter)+'">'+letter+'</button>').join('');
  }
  function render(){
-  if(panel.classList.contains('hidden'))return;
+  if((window.matchMedia&&window.matchMedia('(max-width:600px)').matches)||panel.classList.contains('hidden'))return;
   const base=filteredWords();
   renderLetters(base);
   const matches=activeLetter?base.filter(item=>String(item.word).toLocaleUpperCase('en-US').startsWith(activeLetter)):base;
@@ -76,5 +75,6 @@
  next.addEventListener('click',()=>{page++;render();});
  window.addEventListener('boku:desktop-browse-open',render);
  window.addEventListener('boku:app-render',render);
+ window.addEventListener('resize',()=>{if(!window.matchMedia||!window.matchMedia('(max-width:600px)').matches)render();});
  window.BokuDesktopBrowse={render,get pageSize(){return pageSize;}};
 })();

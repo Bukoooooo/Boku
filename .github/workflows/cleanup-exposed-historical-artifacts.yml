@@ -45,6 +45,10 @@ jobs:
               "boku-morphoseg-fixie-role-audit",
               "boku-derivation-relation-audit",
               "boku-oewn-relation-graph-diff",
+              "boku-dataset-normalization-preview",
+              "boku-etymology-db-normalization-preview",
+              "boku-linguabase-semantic-normalization-preview",
+              "boku-linguabase-clue-bundle-preview",
           }
 
           def request(path, method="GET"):

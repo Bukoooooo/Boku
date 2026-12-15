@@ -37,6 +37,8 @@ jobs:
             research.datasets.test_linguabase_clue_bundles \
             research.datasets.test_linguabase_group_resources \
             research.datasets.test_prepare_private_review_batches \
+            research.datasets.test_verify_private_review_batches \
+            research.datasets.test_flatten_relation_review_queue \
             research.datasets.test_safe_output_path \
             research.datasets.test_private_review_decisions \
             research.datasets.test_validate_rights_decisions \

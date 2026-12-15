@@ -102,6 +102,29 @@ Desktop and mobile may call the same feature/data APIs, but must not share layou
 9. Preserve feature behaviour and data while moving presentation boundaries.
 10. Keep changes on this recovery branch and use reviewable PRs. Do not merge or deploy without explicit user approval.
 
+
+## Additional cross-boundary evidence
+
+A closer scan of the current style blocks found these concrete examples:
+
+- The first, global style block contains about 160,181 CSS characters and 80 media-query blocks. It mixes general feature styling with mobile navigation, mobile Browse, desktop header/workspace, themes, and practice presentation.
+- A style block named `desktop-browse-layout-compatibility` contains selectors rooted at `body.mobile-layout-101-active #wordBrowsePanel`. Mobile Browse layout is therefore still defined inside a stylesheet explicitly labelled as desktop Browse compatibility.
+- The canonical desktop shell uses `body.layout-hybrid`, while mobile also toggles `mobile-layout-101-active` on the body. Some selectors explicitly combine both classes, including `body.mobile-layout-101-active.layout-hybrid main`.
+- Desktop layout selectors are spread across the original global stylesheet and later blocks for the canonical grid, proportion adjustments, temporary layout editor, and persistent control panel.
+- The current stylesheet uses many close breakpoint values, including 600px, 620px, 680px, 700px, 900px, 950px, 951px, 980px, 1120px, 1150px, 1250px, 1500px, and 1501px.
+
+These are confirmed coupling points. They should be treated as first-class targets for isolation, not patched with more specificity.
+
+## Historical feature map (initial)
+
+- **Mobile shell:** commit `b9ad4769319000ee9039e8ba678bd2c57c3da9d7` introduced the dedicated `MobileLayOut101` workspace. It changed `index.html` and the mobile layout test, so it is a key point for reviewing when the separate mobile shell was introduced.
+- **Mobile Browse:** commit `b7599133ea9be2025cb8213163db302b51b3c6b0` rebuilt the mobile Browse implementation in `browse-topics.js`. It retained shared navigation/state bridges.
+- **Desktop Browse:** commits `9e6bdf6d2443a364ab8d08618b549d93c0afc1ab` and `5fa4c595708f2b6f19fdfe1d862e5142e197caed` restored the prior desktop Browse and original WordCard presentation. Later, `f238097f1cbd2e02bef0ddaa64ab6c68673d5608` replaced desktop Browse with a new word-only renderer, and `5c75fce7e809e71e28890fc4883ffff2e7bf3a53` rebuilt it again.
+- **Reading Library:** commit `a78035e11d776fb91d7564522b20f4063b807184` added the Reading Library, `novel-library.js`, glossary data, and dedicated tests. This feature can be preserved independently of shell refactoring.
+- **Current desktop shell:** commits `58c8334d53ca67b252b83436a6e33e40c0d21abd`, `225928f69c7d85d43beb5ca8658b211d69ab16db`, and the later control-panel commits consolidated the current Hybrid workspace and desktop geometry.
+
+This map identifies the right commits to inspect for recovery. It does not yet declare any one snapshot the user's preferred final appearance. The exact visual target should be confirmed against historical screenshots or a known-good deployment before changing feature presentation.
+
 ## Recovery sequence
 
 ### Phase A: Complete the evidence map
@@ -138,7 +161,7 @@ Only after the layout architecture is stable, prototype a visual builder with sa
 - [x] Main document and layout-rule growth measured.
 - [x] Existing desktop/mobile separation and tests inspected.
 - [x] Unsafe whole-site rollback ruled out.
-- [ ] Map the last known-good versions of each major feature.
+- [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
 - [ ] Build rendered viewport/overlap regression tests.
 - [ ] Define exact desktop/mobile shell boundaries in code.
 - [ ] Refactor styles without changing the established visual design.

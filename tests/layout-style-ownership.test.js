@@ -14,7 +14,8 @@ test('mobile Browse presentation is loaded from its own stylesheet', () => {
 });
 
 test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
-  const selectors = [...mobileBrowseCss.matchAll(/([^{}]+)\{/g)]
+  const cleanCss = mobileBrowseCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const selectors = [...cleanCss.matchAll(/([^{}]+)\{/g)]
     .map(match => match[1].trim())
     .filter(selector => !selector.startsWith('@media'));
   assert.ok(selectors.length > 0, 'mobile Browse selectors are present');

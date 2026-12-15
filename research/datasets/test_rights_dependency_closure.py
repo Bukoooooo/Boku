@@ -37,7 +37,7 @@ def decision(sc, status="cleared_for_scope", reviewer="qualified_rights_reviewer
         "policy_version": "synthetic-rights-v1",
     }
 
-def attestation(dependent, status="no_dependencies_confirmed", dependency=None, reviewer="qualified_lineage_reviewer", aid=None):
+def attestation(dependent, status="no_dependencies_confirmed", dependency=None, reviewer="qualified_lineage_reviewer", aid=None, requirement_ids=None):
     row = {
         "attestation_id": aid or ("c" if dependent["dataset_id"] == "downstream" else "d") * 32,
         "dependent_scope": dict(dependent),
@@ -49,6 +49,8 @@ def attestation(dependent, status="no_dependencies_confirmed", dependency=None, 
     }
     if dependency is not None:
         row["dependency_scope"] = dict(dependency)
+    if status in {"resolved_dependency", "unresolved_dependency"}:
+        row["dependency_requirement_ids"] = requirement_ids or ["req:synthetic:001"]
     return row
 
 def run(decisions, attestations):

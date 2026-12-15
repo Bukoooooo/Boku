@@ -11,10 +11,10 @@
  function isLearned(bookId,word){return Array.isArray(learned[bookId])&&learned[bookId].includes(key(word))}
  function learnedCount(book){return book.entries.filter(entry=>isLearned(book.id,entry.word)).length}
  function showReading(){
-  ['wordSection','wordToolbar','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','collectionsSection'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});
+  ['wordSection','wordToolbar','wordBrowsePanel','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','collectionsSection','collectionStudyPage'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});
   $('readingSection').classList.remove('hidden');
   ['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabCollections'].forEach(id=>$(id)?.classList.remove('active'));
-  $('tabReading').classList.add('active');
+  $('tabReading').classList.add('active');$('tabCollectionsHeader')?.classList.remove('active');
   window.scrollTo({top:0,behavior:'smooth'});
  }
  function hideReading(){$('readingSection').classList.add('hidden');$('tabReading').classList.remove('active')}
@@ -67,7 +67,7 @@
   $('readingGlossaryList').classList.toggle('reading-study-hidden',studyHidden);
   $('readingGlossaryList').innerHTML=list.length?list.map(entry=>{
    const done=isLearned(activeBook.id,entry.word);
-   const pos=entry.pos.split(' / ').join(' · ');
+   const pos=String(entry.pos||'').split(' / ').join(' · ');
    return '<article class="reading-term '+(done?'is-learned':'')+'"><div class="reading-term-head"><div><strong>'+esc(entry.word)+'</strong><span class="reading-term-pos">'+esc(pos)+' · '+entry.syllables+' syllable'+(entry.syllables===1?'':'s')+'</span></div></div><p class="reading-term-definition">'+esc(entry.definition)+'</p><p class="reading-term-context">In this book: '+esc(entry.context)+'</p><div class="reading-term-actions"><button type="button" data-reading-open="'+esc(entry.word)+'">Open WordCard</button><button type="button" data-reading-learn="'+esc(entry.word)+'" class="'+(done?'is-learned':'')+'" aria-pressed="'+done+'">'+(done?'✓ Learned':'Mark learned')+'</button></div></article>';
   }).join(''):'<p class="reading-empty">No glossary words match this search.</p>';
  }

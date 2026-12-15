@@ -1,0 +1,30 @@
+/* Mobile Browse cleanup and pagination */
+@media(max-width:600px){
+ header .header-inner>p{display:none!important}
+ body.mobile-browse-active #layoutSidePanel{display:none!important}
+}
+#wordPagination{
+ display:flex!important;align-items:center;justify-content:space-between;gap:10px;
+ margin:12px 0;padding:10px 12px;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px
+}
+#wordPagination button{min-height:38px;padding:7px 12px}
+#wordPagination button:disabled{opacity:.4;cursor:default}
+#pageInfo{flex:1;text-align:center}
+.browse-selectable-word{
+ display:flex;align-items:center;gap:10px;min-width:0;
+ padding:8px 10px;background:var(--panel);border:1px solid var(--line);
+ border-radius:11px
+}
+.browse-selectable-word .browse-word-tile{
+ flex:1;min-height:38px;padding:5px 4px;border:0;background:transparent
+}
+.browse-selectable-word .browse-word-tile:hover{background:transparent}
+.browse-word-select{display:flex;align-items:center;gap:5px;flex:0 0 auto;
+ color:var(--muted);font-size:12px;white-space:nowrap}
+.browse-word-select input{width:19px;height:19px;min-height:19px;padding:0;margin:0;accent-color:var(--accent)}
+@media(max-width:600px){
+ #wordPagination{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:10}
+ .browse-selectable-word{gap:7px;padding:7px 8px}
+ .browse-word-select{font-size:11px}
+}

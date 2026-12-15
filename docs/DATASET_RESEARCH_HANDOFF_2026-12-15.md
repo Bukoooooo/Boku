@@ -177,3 +177,10 @@ A source-grouped human review worklist is available at `docs/DATASET_LINEAGE_REV
 ## Source-register condition completeness audit
 
 The prior 19-condition inventory was incomplete because a keyword filter omitted conditions with other wording. The audit also found incorrect licence-register keys for MorphoSeg-English and Open-English-WordNet, which could prevent correct notice generation. The generator now preserves every source-register condition, and both mappings are corrected. The inventory now contains **12 upstream dependency requirements and all 43 source-register review conditions**. Candidate packaging verifies the generated inventory against the pinned source manifest and licence register; independent inspection and public-draft construction repeat that verification and check exact per-dataset condition-ID coverage. The regenerated reviewer matrix is `docs/DATASET_LINEAGE_REVIEW_ASSIGNMENT_MATRIX_2026-12-15.md`. No reviewer dispositions have been entered.
+
+
+## Final source-register coverage verification (2026-12-15)
+
+The corrected inventory now contains **12 upstream dependency requirements and all 43 source-register review conditions** across eight datasets. The earlier filtered inventory omitted conditions and had incorrect MorphoSeg-English/Open-English-WordNet register mappings; these are corrected. Source-notice generation now resolves all eight datasets, and the candidate builder plus independent inspector/public-draft builder verify the inventory against a fresh generation from the pinned manifest and licence register. Notice condition IDs must exactly match the complete per-dataset inventory.
+
+The consolidated suite passed after these corrections: **143 tests in 1.775 seconds**, including the generator freshness check, at https://github.com/Bukoooooo/Boku/actions/runs/49522547698 (commit `7412e5a2a61c52609cf88a4a956e285697cacc9a`). No human decisions were entered and no real package was built. The 43 conditions and 12 dependency requirements remain review work, not clearance.

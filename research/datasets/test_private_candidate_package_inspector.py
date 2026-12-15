@@ -104,6 +104,19 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
 
 
 
+
+    def test_assertion_dataset_version_must_match_manifest(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        record = package["records"][0]
+        record["assertion"]["source"]["dataset_version"] = "unapproved-version"
+        record["rights_scope"]["dataset_version"] = "unapproved-version"
+        record["assertion_content_sha256"] = assertion_digest(record["assertion"])
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["assertion_dataset_version_not_manifest_pinned"], 1)
+
     def test_assertion_snapshot_must_match_pinned_source_manifest(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

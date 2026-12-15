@@ -1971,3 +1971,8 @@ Added a dedicated JSON Schema for rights decisions, a validator and synthetic ne
 ## Rights-decision test milestone verified (2026-12-15)
 
 Added CI workflow `.github/workflows/rights-decision-tests.yml` and changed the synthetic test suite to load the actual schema at `schemas/rights-decision.schema.json`. The first run correctly caught an over-escaped UTC timestamp pattern; the schema was fixed using explicit numeric character classes. The follow-up GitHub Actions run passed: https://github.com/Bukoooooo/Boku/actions/runs/49511167147 at commit `de6459c701fcfb8c830776878ba2e4b32367acda`. This only validates synthetic fixtures and the validator's engineering behavior. Assertion-level mapping, upstream dependency enforcement and owner allowlisting remain unimplemented. No rights status changed and no production data was touched.
+
+
+## Assertion-to-rights mapping milestone verified (2026-12-15)
+
+Implemented a private mapping schema, fail-closed validator, eight synthetic tests and CI workflow. Each mapping binds one assertion ID and exact source-row identity (dataset/version/file/locator/hash) to one rights-decision ID and its complete nine-field scope. The validator checks assertions and rights decisions against canonical schemas, enforces qualified reviewer plus `cleared_for_scope`, verifies exact identity/scope matches and emits aggregate-only summaries. The successful run is https://github.com/Bukoooooo/Boku/actions/runs/49511627309 at commit `274b81862458c00d470973a4a5b2130f445af37b`. No real mapping ledger or source data was created or published. Upstream lineage enforcement and owner allowlisting are still required before any release candidate.

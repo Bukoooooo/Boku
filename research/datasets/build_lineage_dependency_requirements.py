@@ -93,7 +93,7 @@ def main():
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
         generated = build_requirements(manifest, license_register)
-        payload = json.dumps(generated, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        payload = json.dumps(generated, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not args.output.exists() or args.output.read_text(encoding="utf-8") != payload:
                 parser.error("lineage dependency requirements inventory is missing or stale")

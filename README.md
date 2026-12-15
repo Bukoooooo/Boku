@@ -1,4 +1,6 @@
-# Boku Spelling Dictionary and Practice Tool
+# Boku Dictionary
+
+Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.
 
 ## Vocabulary data
 

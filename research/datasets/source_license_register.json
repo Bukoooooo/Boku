@@ -119,7 +119,9 @@
         "The publisher warns that the dataset is not ground truth and contains noisy, low-familiarity, sensitive, and multi-word material.",
         "The private mirror is not byte-identical to either the pinned v1.0 or v1.1 release; do not label it as either release or assume file-level provenance until the modified files are explained.",
         "The publisher withholds copyrighted literary usage quotes and third-party dictionary entries; preserve those exclusions.",
-        "Do not import unreviewed family, sense, or semantic relation edges directly into Boku."
+        "Do not import unreviewed family, sense, or semantic relation edges directly into Boku.",
+        "The upstream CC0 1.0 text, section 4(c), expressly disclaims responsibility for clearing rights held by other persons. Treat CC0 as applying to rights the affirmer owns; do not assume it clears third-party source material named in the README.",
+        "The upstream README identifies WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications as historical inputs, but does not provide table-level or row-level source mapping. Keep family/semantic relation exports blocked until those inputs and rights are traced."
       ],
       "integration_status": "candidate_subject_to_data_validation",
       "source": "Linguabase v1.1 (November 2026), IDEA.org",
@@ -148,7 +150,11 @@
         "word_families/word_families.full.tsv.gz": "v1.1_only",
         "word_families/README.md": "v1.1_only"
       },
-      "private_mirror_verification_note": "The private mirror is mixed/modified, not a byte-identical v1.0 or v1.1 snapshot. Specifically, both vocabulary.core and vocabulary.full Parquet/TSV files and word_families.core Parquet/TSV are classified neither_release_or_modified. word_families.full Parquet/TSV and its README match v1.1 only. The CC0 declaration remains the upstream publisher's stated licence, but file-level lineage for the private mirror's modified vocabulary/core-family files is unresolved; do not treat the private mirror as a clean release snapshot or infer that its changes are cleared."
+      "private_mirror_verification_note": "The private mirror is mixed/modified, not a byte-identical v1.0 or v1.1 snapshot. Specifically, both vocabulary.core and vocabulary.full Parquet/TSV files and word_families.core Parquet/TSV are classified neither_release_or_modified. word_families.full Parquet/TSV and its README match v1.1 only. The CC0 declaration remains the upstream publisher's stated licence, but file-level lineage for the private mirror's modified vocabulary/core-family files is unresolved; do not treat the private mirror as a clean release snapshot or infer that its changes are cleared.",
+      "upstream_data_dependencies": [
+        "The v1.1 README identifies historical inputs including WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications.",
+        "The release does not map those inputs to individual tables or rows; row-level source attribution for word_families and other relation-bearing tables remains unresolved."
+      ]
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

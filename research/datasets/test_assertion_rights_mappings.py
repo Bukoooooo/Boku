@@ -1,16 +1,18 @@
-"""Synthetic-only tests for private assertion-to-rights-decision mapping."""
+"""Synthetic-only tests for private assertion-to-human-and-rights decision mapping."""
 import copy
+import json
 import unittest
 from pathlib import Path
 
 from research.datasets.validate_dataset_assertions import sample as assertion_sample
-from research.datasets.validate_assertion_rights_mappings import validate
+from research.datasets.validate_assertion_rights_mappings import record_digest, validate
 from research.datasets.validate_rights_decisions import SCOPE_FIELDS
 
 ROOT = Path(__file__).resolve().parents[2]
-MAPPING_SCHEMA = __import__("json").loads((ROOT / "schemas/assertion-rights-mapping.schema.json").read_text())
-ASSERTION_SCHEMA = __import__("json").loads((ROOT / "schemas/dataset-assertion.schema.json").read_text())
-RIGHTS_SCHEMA = __import__("json").loads((ROOT / "schemas/rights-decision.schema.json").read_text())
+MAPPING_SCHEMA = json.loads((ROOT / "schemas/assertion-rights-mapping.schema.json").read_text())
+ASSERTION_SCHEMA = json.loads((ROOT / "schemas/dataset-assertion.schema.json").read_text())
+RIGHTS_SCHEMA = json.loads((ROOT / "schemas/rights-decision.schema.json").read_text())
+HUMAN_SCHEMA = json.loads((ROOT / "schemas/human-review-decision.schema.json").read_text())
 
 SCOPE = {
     "dataset_id": "example-source",
@@ -42,23 +44,47 @@ def decision(status="cleared_for_scope"):
         "scope": dict(SCOPE),
         "status": status,
         "reviewer_role": "qualified_rights_reviewer",
-        "reviewer_ref": "synthetic-reviewer",
+        "reviewer_ref": "synthetic-rights-reviewer",
         "rationale": "Synthetic fixture only; not a real clearance.",
-        "evidence_refs": ["fixture:evidence"],
+        "evidence_refs": ["fixture:rights-evidence"],
         "conditions": [],
         "reviewed_at_utc": "2026-12-15T00:00:00Z",
         "policy_version": "synthetic-rights-v1",
     }
 
 
-def mapping(row=None, rights=None):
+def human_decision(row=None, role="linguistic_reviewer", status="accepted"):
+    row = row or assertion()
+    source = row["source"]
+    return {
+        "dataset_id": source["dataset_id"],
+        "dataset_version": source["dataset_version"],
+        "source_file": source["source_file"],
+        "source_record_locator": source["source_record_locator"],
+        "source_record_hash": source["source_record_hash"],
+        "status": status,
+        "reason_code": "SYNTHETIC_OK",
+        "reviewer_role": role,
+        "reviewer_ref": "synthetic-human-reviewer",
+        "rationale": "Synthetic fixture only; not a real linguistic or audience approval.",
+        "evidence_ref": "fixture:human-evidence",
+        "reviewed_at_utc": "2026-12-15T00:00:00Z",
+        "policy_version": "synthetic-human-review-v1",
+    }
+
+
+def mapping(row=None, rights=None, linguistic=None, audience=None):
     row = row or assertion()
     rights = rights or decision()
+    linguistic = linguistic or human_decision(row, role="linguistic_reviewer")
+    audience = audience or human_decision(row, role="audience_reviewer")
     source = row["source"]
     return {
         "mapping_id": "e" * 32,
         "assertion_id": row["assertion_id"],
         "rights_decision_id": rights["decision_id"],
+        "linguistic_decision_sha256": record_digest(linguistic),
+        "audience_decision_sha256": record_digest(audience),
         "assertion_source_identity": {
             key: source[key] for key in (
                 "dataset_id", "dataset_version", "source_file",
@@ -69,17 +95,22 @@ def mapping(row=None, rights=None):
     }
 
 
-def run(rows=None, decisions=None, mappings=None):
+def run(rows=None, decisions=None, mappings=None, human_decisions=None):
+    row = assertion()
+    rights = decision()
+    linguistic = human_decision(row, role="linguistic_reviewer")
+    audience = human_decision(row, role="audience_reviewer")
     return validate(
-        rows if rows is not None else [assertion()],
-        decisions if decisions is not None else [decision()],
-        mappings if mappings is not None else [mapping()],
-        MAPPING_SCHEMA, ASSERTION_SCHEMA, RIGHTS_SCHEMA,
+        rows if rows is not None else [row],
+        decisions if decisions is not None else [rights],
+        mappings if mappings is not None else [mapping(row, rights, linguistic, audience)],
+        human_decisions if human_decisions is not None else [linguistic, audience],
+        MAPPING_SCHEMA, ASSERTION_SCHEMA, RIGHTS_SCHEMA, HUMAN_SCHEMA,
     )
 
 
 class AssertionRightsMappingTests(unittest.TestCase):
-    def test_valid_exact_mapping(self):
+    def test_valid_exact_mapping_requires_both_human_reviews(self):
         summary = run()
         self.assertEqual(summary["valid_mappings"], 1)
         self.assertEqual(summary["error_count"], 0)
@@ -96,9 +127,13 @@ class AssertionRightsMappingTests(unittest.TestCase):
         summary = run(mappings=[item])
         self.assertEqual(summary["error_categories"]["rights_scope_mismatch"], 1)
 
-    def test_noncleared_decision_fails(self):
+    def test_noncleared_rights_decision_fails(self):
         rights = decision(status="needs_review")
-        summary = run(decisions=[rights], mappings=[mapping(rights=rights)])
+        row = assertion()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(decisions=[rights], mappings=[mapping(row, rights, ling, aud)],
+                      human_decisions=[ling, aud])
         self.assertEqual(summary["error_categories"]["rights_decision_not_cleared"], 1)
 
     def test_missing_assertion_fails(self):
@@ -108,9 +143,12 @@ class AssertionRightsMappingTests(unittest.TestCase):
         self.assertEqual(summary["error_categories"]["assertion_not_found"], 1)
 
     def test_dataset_version_scope_mismatch_fails(self):
-        item = assertion()
-        item["source"]["dataset_version"] = "other-version"
-        summary = run(rows=[item], mappings=[mapping(row=item)])
+        row = assertion()
+        row["source"]["dataset_version"] = "other-version"
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(rows=[row], mappings=[mapping(row, decision(), ling, aud)],
+                      human_decisions=[ling, aud])
         self.assertEqual(summary["error_categories"]["assertion_dataset_scope_mismatch"], 1)
 
     def test_duplicate_assertion_mapping_fails(self):
@@ -120,11 +158,73 @@ class AssertionRightsMappingTests(unittest.TestCase):
         summary = run(mappings=[first, second])
         self.assertEqual(summary["error_categories"]["assertion_has_multiple_rights_mappings"], 1)
 
-    def test_unqualified_reviewer_fails(self):
+    def test_unqualified_rights_reviewer_fails(self):
         rights = decision()
         rights["reviewer_role"] = "project_owner"
-        summary = run(decisions=[rights], mappings=[mapping(rights=rights)])
+        row = assertion()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(decisions=[rights], mappings=[mapping(row, rights, ling, aud)],
+                      human_decisions=[ling, aud])
         self.assertEqual(summary["error_categories"]["rights_decision_reviewer_not_qualified"], 1)
+
+    def test_missing_linguistic_decision_fails(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        item = mapping(row, rights, ling, aud)
+        summary = run(mappings=[item], human_decisions=[aud])
+        self.assertEqual(summary["error_categories"]["linguistic_decision_not_found"], 1)
+
+    def test_linguistic_decision_must_be_accepted(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer", status="needs_more_evidence")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["linguistic_decision_not_accepted"], 1)
+
+    def test_linguistic_decision_requires_linguistic_or_editorial_role(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="source_maintainer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["linguistic_reviewer_role_invalid"], 1)
+
+    def test_missing_audience_decision_fails(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling])
+        self.assertEqual(summary["error_categories"]["audience_decision_not_found"], 1)
+
+    def test_audience_decision_must_be_accepted(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer", status="rejected")
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["audience_decision_not_accepted"], 1)
+
+    def test_audience_decision_requires_audience_reviewer_role(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="editorial_reviewer")
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["audience_reviewer_role_invalid"], 1)
+
+    def test_human_decision_must_match_exact_source_row(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        aud["source_record_hash"] = "f" * 64
+        summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
+        self.assertEqual(summary["error_categories"]["audience_decision_source_mismatch"], 1)
 
 
 if __name__ == "__main__":

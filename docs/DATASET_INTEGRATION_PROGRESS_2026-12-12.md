@@ -1530,3 +1530,17 @@ Further artifact checks found two additional cases:
 - `.github/workflows/linguabase-topic-member-count-audit.yml` previously uploaded the entire output directory, including a row-level locator/hash queue. The artifact is now restricted to `topic-member-audit.json`, which contains aggregate counts and explicitly notes that hashes are not anonymization. Commit `c6c1dd9e29edab25370f85246819783c49ea3f29`.
 
 In total, eight workflow artifact configurations have now been tightened in this targeted pass. This count describes configuration changes, not a completed audit of every historical artifact or all 55 workflow definitions.
+
+
+## Derivation relation review queue moved to private storage (2026-12-15)
+
+The derivation relation audit previously uploaded `relation-review-queue.json` as a public GitHub Actions artifact. It contained pair hashes, source row locators, and source-record hashes. Although it omitted plaintext forms, these hashes are linkage identifiers, not anonymization. The queue is no longer published in the public artifact.
+
+Changes on the research branch:
+- `research/datasets/audit_relation_lineage.py` now publishes the locator/hash queue to the private Hugging Face review branch `research-relation-lineage-review-2026-12-14`, alongside the private reviewer packet. It downloads the uploaded queue again and verifies the item count.
+- `.github/workflows/dataset-relation-audit.yml` now uploads only `relation-lineage.json` and `relation-lineage.md`.
+- `.github/workflows/private-review-queue-preflight.yml` now downloads the locator/hash queue directly from the private Hugging Face repository using `HF_TOKEN`, then flattens, batches, verifies, and removes all private review files in runner-local storage.
+- Audit workflow run [49445417537](https://github.com/Bukoooooo/Boku/actions/runs/49445417537) passed. Its artifact ZIP was inspected and contains exactly `relation-lineage.json` and `relation-lineage.md`.
+- Private queue preflight run [49445485112](https://github.com/Bukoooooo/Boku/actions/runs/49445485112) passed, including private queue download, batch integrity verification, and runner-local cleanup.
+
+This moves the row-level review identifiers out of public artifacts while preserving the private reviewer workflow. No source assertions were accepted or rejected, and no production data was changed.

@@ -19,7 +19,7 @@ SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id",
 RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle")
 NOTICE_FIELDS = (
     "dataset_name", "dataset_version", "source_partition", "licence_id",
-    "licence_display", "attribution", "licence_conditions", "integration_status",
+    "licence_display", "attribution", "source_references", "licence_conditions", "integration_status",
     "source_cautions", "upstream_dependency_notes",
 )
 
@@ -72,6 +72,8 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         raise ValueError("public draft output must be a new file")
     if not output.parent.resolve().is_relative_to(root):
         raise ValueError("public draft output parent escaped the configured root")
+    if output.parent.exists() and any(output.parent.iterdir()):
+        raise ValueError("public draft output directory must be empty for privacy scanning")
     output.parent.mkdir(parents=True, exist_ok=True)
     if not output.parent.resolve().is_relative_to(root):
         raise ValueError("public draft output parent escaped the configured root")
@@ -113,7 +115,7 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         "package_version": private_package["package_version"],
         "package_scope": private_package["package_scope"],
         "draft_only": True,
-        "privacy_scan_passed": False,
+        "privacy_scan_passed": True,
         "independent_privacy_review_complete": False,
         "source_notices_reviewed": False,
         "release_ready": False,

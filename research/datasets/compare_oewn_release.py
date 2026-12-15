@@ -175,7 +175,6 @@ def main():
     private_path = f"review-queues/oewn-release-impact-{workflow_sha}.json"
     private_payload = (json.dumps(boku_review_queue, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     private_digest = hashlib.sha256(private_payload).hexdigest()
-    api = HfApi(token=TOKEN)
     api.create_branch(repo_id=HF_REPO, repo_type="dataset", branch=private_branch,
                       revision=HF_REVISION, exist_ok=True)
     if api.file_exists(repo_id=HF_REPO, repo_type="dataset", filename=private_path, revision=private_branch):

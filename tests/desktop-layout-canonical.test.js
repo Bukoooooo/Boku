@@ -6,11 +6,12 @@ const test = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const desktopBase = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-base.css'), 'utf8');
-const desktopControls = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-controls.css'), 'utf8');
+const desktopProportions = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-proportions.css'), 'utf8');
+const controlPanel = fs.readFileSync(path.join(root, 'styles', 'control-panel.css'), 'utf8');
 const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
   .map(match => match[1])
   .join('\n');
-const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopControls;
+const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel;
 
 test('Hybrid Workspace is the only selectable desktop layout', () => {
   const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);
@@ -61,7 +62,7 @@ test('desktop workspace structure has one canonical grid definition and responsi
 });
 
 test('desktop proportions keep both side panels blank and match the intended sizing', () => {
-  assert.ok(desktopControls.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(desktopProportions.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
   assert.ok(desktopControls.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
   assert.ok(desktopControls.includes('body.layout-hybrid > .layout-progress-panel > *'));
   assert.ok(desktopControls.includes('body.layout-hybrid > .layout-side-panel > *'));
@@ -79,7 +80,7 @@ test('all desktop navigation destinations are visible in the top header', () => 
 });
 
 test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
-  assert.match(desktopControls, /@media\s*\(min-width:\s*601px\)/);
+  assert.match(desktopProportions, /@media\s*\(min-width:\s*601px\)/);
   assert.match(desktopControls, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
   assert.match(desktopControls, /margin-left:\s*auto/);
   assert.match(desktopControls, /margin-right:\s*auto/);

@@ -81,7 +81,10 @@ jobs:
               branch = os.environ[branch_name]
               filename = os.environ[file_name]
               try:
-                  revision = api.dataset_info(repo_id, revision=branch).sha
+                  info = api.dataset_info(repo_id, revision=branch)
+                  revision = info.sha
+                  if info.private is not True or not re.fullmatch(r"[a-f0-9]{40}", revision):
+                      raise ValueError("private repository or immutable revision check failed")
                   local = hf_hub_download(
                       repo_id=repo_id,
                       repo_type="dataset",

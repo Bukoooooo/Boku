@@ -19,7 +19,7 @@ except ModuleNotFoundError:
 SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id", "synset_id")
 RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle")
 NOTICE_FIELDS = (
-    "dataset_name", "dataset_version", "source_partition", "licence_id",
+    "dataset_name", "source_partition", "licence_id",
     "licence_display", "attribution", "source_references", "review_condition_ids", "licence_conditions", "integration_status",
     "source_cautions", "upstream_dependency_notes",
 )
@@ -80,6 +80,10 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         raise ValueError("public draft output parent escaped the configured root")
 
     notices = private_package["source_notices"]
+    source_index = {
+        source["id"]: source for source in source_manifest.get("sources", [])
+        if isinstance(source, dict) and isinstance(source.get("id"), str)
+    }
     notice_keys = sorted({
         (row["dataset_id"], row["dataset_version"], row["source_partition"], row["source_snapshot_sha256"], row["transformation_id"])
         for row in notices

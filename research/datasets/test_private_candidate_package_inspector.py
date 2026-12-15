@@ -1,0 +1,76 @@
+"""Synthetic-only tests for independent private candidate package inspection."""
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.datasets.inspect_private_candidate_package import inspect_package
+from research.datasets.build_private_candidate_package import load_schema
+from research.datasets.test_private_candidate_package import build
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
+
+
+def candidate():
+    tmp = tempfile.TemporaryDirectory()
+    path = Path(tmp.name) / "candidate.json"
+    build(tmp.name)
+    return tmp, json.loads(path.read_text(encoding="utf-8"))
+
+
+class PrivateCandidateInspectorTests(unittest.TestCase):
+    def test_valid_private_candidate_passes_inspection(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertTrue(summary["private_candidate_package_valid"])
+        self.assertFalse(summary["production_authorized"])
+
+    def test_assertion_content_tampering_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["records"][0]["assertion"]["subject"]["form"] = "altered"
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["assertion_content_digest_mismatch"], 1)
+
+    def test_missing_source_notice_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"] = []
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["source_notice_coverage_mismatch"], 1)
+
+    def test_duplicate_assertion_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["records"].append(copy.deepcopy(package["records"][0]))
+        package["assertion_count"] = 2
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["duplicate_assertion_id"], 1)
+
+    def test_production_authorization_must_remain_false(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["production_authorized"] = True
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["production_authorization_flag_must_be_false"], 1)
+
+    def test_notice_cannot_claim_rights_clearance(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["source_notices"][0]["rights_cleared"] = True
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["notice_overstates_rights_or_authorization"], 1)
+
+    def test_rights_scope_source_mismatch_is_detected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        package["records"][0]["rights_scope"]["dataset_version"] = "other-version"
+        summary = inspect_package(package, ASSERTION_SCHEMA)
+        self.assertEqual(summary["error_categories"]["rights_scope_source_mismatch"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

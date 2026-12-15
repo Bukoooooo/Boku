@@ -111,7 +111,7 @@ class PrivateCandidatePackageTests(unittest.TestCase):
 
     def test_multiple_package_scopes_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rows, rights, maps, lineage, owners = fixture()
+            rows, rights, maps, lineage, owners, human = fixture()
             second = copy.deepcopy(owners[0])
             second["approval_id"] = "e" * 32
             second["assertion_id"] = "assertion:synthetic:0002"

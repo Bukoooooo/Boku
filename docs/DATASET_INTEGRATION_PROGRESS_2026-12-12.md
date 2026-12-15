@@ -1768,3 +1768,10 @@ Cleanup run [49454855955](https://github.com/Bukoooooo/Boku/actions/runs/4945485
 - Linguabase clue review queues: 2 removed.
 
 Across the three cleanup passes, **258 historical artifacts** have now been removed, with all selected IDs checked absent. Small aggregate-only artifacts were retained. The remaining large legacy `boku-word-family-research` artifacts are intentionally not deleted in this automated cleanup because they belong to the earlier manual-research stage and require a separate retention decision. The latest artifact inventory showed 1,083 such bundles; one inspected bundle contained full lexical graph/candidate JSON and WordNet-enriched review material. These artifacts are still publicly retained and remain a known legacy exposure/retention item, not part of the dataset-integration outputs.
+
+
+## Source-license and export-policy cross-check (2026-12-15)
+
+The eight-source register and local/public export gates now have a combined regression test. It verifies that the two CogNet-tainted derivation exports remain local-only, UniMorph inflection is the only currently permitted aggregate fingerprint among the allowlisted relation sources, Linguabase family fingerprints remain blocked for unresolved upstream lineage, OEWN semantic fingerprints remain blocked pending redistribution review, CatVar/Fixie/MorphoSeg remain outside the generic graph normalizer, and Etymology-DB remains on its separate research-only release path.
+
+Workflow [49455225673](https://github.com/Bukoooooo/Boku/actions/runs/49455225673) passed all 22 tests across the source-license register and JSONL export-policy suites. This validates consistency of the current controls; it is not legal clearance or a change in any dataset's integration status. The separate private inventory workflow [49455212773](https://github.com/Bukoooooo/Boku/actions/runs/49455212773) is still running its pinned-source inspection and coverage comparison.

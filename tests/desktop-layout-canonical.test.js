@@ -82,3 +82,14 @@ test('all desktop navigation destinations are visible in the top header', () => 
   assert.ok(pass.includes('flex-wrap: wrap'));
   assert.ok(pass.includes('justify-content: center'));
 });
+
+test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
+  const start = html.indexOf('<style id="desktop-wordcard-width-test">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start, 'the isolated WordCard width test exists');
+  const pass = html.slice(start, end);
+  assert.match(pass, /@media\s*\(min-width:\s*601px\)/);
+  assert.match(pass, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
+  assert.match(pass, /margin-left:\s*auto/);
+  assert.match(pass, /margin-right:\s*auto/);
+});

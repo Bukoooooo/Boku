@@ -20,6 +20,20 @@ LICENSE_REGISTER_KEYS = {
 }
 
 
+def source_references(source):
+    references = []
+    for key in ("upstream_repository", "publisher_dataset_page",
+                "processed_dataset_repository", "related_words_release_repository"):
+        value = source.get(key)
+        if isinstance(value, str) and value.startswith("https://"):
+            references.append({"label": key, "value": value})
+    for key in ("upstream_doi", "upstream_zenodo_concept_doi"):
+        value = source.get(key)
+        if isinstance(value, str) and value.strip():
+            references.append({"label": key, "value": value})
+    return references
+
+
 def build_notices(assertions, manifest, license_register):
     source_index = {source["id"]: source for source in manifest.get("sources", [])}
     register = license_register.get("datasets", {})
@@ -63,6 +77,7 @@ def build_notices(assertions, manifest, license_register):
             "licence_id": licence_id,
             "licence_display": source["licence"],
             "attribution": attribution,
+            "source_references": source_references(source),
             "licence_conditions": register_entry.get("conditions", []),
             "integration_status": register_entry.get("integration_status", source.get("status", "review_required")),
             "source_cautions": source.get("cautions", []),

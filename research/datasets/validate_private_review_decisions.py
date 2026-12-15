@@ -136,7 +136,7 @@ def main() -> int:
     try:
         protected_inputs = [args.decisions_jsonl, args.schema]
         if args.source_queue is not None:
-            protected_inputs.append(args.source_queue)
+            protected_inputs.extend([args.source_queue, args.manifest])
         summary_path = ensure_distinct_output_path(args.summary, protected_inputs)
     except ValueError as exc:
         parser.error(str(exc))

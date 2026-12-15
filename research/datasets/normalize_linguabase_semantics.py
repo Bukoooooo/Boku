@@ -82,7 +82,7 @@ def target_key_counts(path,key_columns,target_column=None):
 
 def review_item(path,row_no,raw,reason,record_hash=None):
     return {"dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
-      "source_record_locator":f"row:{row_no}","source_record_hash":record_hash or row_hash(raw),
+      "source_record_locator":f"row:{row_no}","source_record_hash":record_hash or row_hash(raw),\n      "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
       "reason":reason,"status":"needs_review"}
 
 def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,

@@ -7,6 +7,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/audit_linguabase_clues.py"
+      - "research/datasets/publish_private_linguabase_review_queue.py"
+      - "research/datasets/test_publish_private_linguabase_review_queue.py"
       - ".github/workflows/linguabase-clue-audit.yml"
 
 permissions:
@@ -33,10 +35,21 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/audit_linguabase_clues.py
+      - name: Test private Linguabase queue validator
+        run: python -m unittest research.datasets.test_publish_private_linguabase_review_queue -v
+      - name: Publish row-level review queue to private Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/publish_private_linguabase_review_queue.py \
+            --queue-path "linguabase-clue-audit/clue-review-queue.json" \
+            --queue-name "linguabase-clue-review"
       - name: Upload aggregate clue audit
         uses: actions/upload-artifact@v4
         with:
           name: boku-linguabase-clue-audit
-          path: linguabase-clue-audit/
+          path: |
+            linguabase-clue-audit/clue-audit.json
+            linguabase-clue-audit/clue-audit.md
           if-no-files-found: error
           retention-days: 30

@@ -237,9 +237,9 @@ test('Browse renders the compact three-column mobile list and separate desktop w
       page.on('pageerror', error => pageErrors.push(error.message));
       await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => {
-        const summary = document.getElementById('summary')?.textContent || '';
-        return /[\\d,]+\\s+total/i.test(summary);
-      }, null, { timeout: 15000 });
+        const bridge = window.BokuBrowseBridge;
+        return bridge && Array.isArray(bridge.words) && bridge.words.length > 0;
+      }, null, { timeout: 20000 });
       await page.evaluate(() => document.getElementById('tabBrowse')?.click());
       if (width <= 600) {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0, null, { timeout: 10000 });

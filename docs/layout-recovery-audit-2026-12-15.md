@@ -165,7 +165,7 @@ Only after the layout architecture is stable, prototype a visual builder with sa
 
 ## First implementation steps completed
 
-On the recovery branch, the mobile Browse compatibility block was moved unchanged to `styles/mobile-browse.css`. The canonical desktop workspace and desktop sizing/control style blocks were moved to `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`. Their links occupy the same cascade positions as the original blocks. The service-worker cache was updated for all three files. Static tests now read the external stylesheets rather than relying on inline style tags.
+On the recovery branch, the mobile Browse compatibility block was moved unchanged to `styles/mobile-browse.css`. The canonical desktop workspace and desktop sizing/control style blocks were moved to `styles/desktop-shell-base.css`, `styles/desktop-shell-proportions.css`, and `styles/control-panel.css`. Their links occupy the same cascade positions as the original blocks. The service-worker cache was updated for all extracted stylesheets. Static tests now read the external stylesheets rather than relying on inline style tags.
 
 A Playwright-based browser test now checks viewport overflow and shell-region overlap at 390, 600, 768, 950, 951, 1280, and 1600 pixels. CI is being extended to install Chromium and run this test. No visual design declarations were intentionally changed.
 
@@ -174,9 +174,9 @@ A Playwright-based browser test now checks viewport overflow and shell-region ov
 
 The first Chromium run measured a real 8px horizontal overflow at a 390px viewport. The elements outside the viewport were the primary mobile navigation buttons: Home extended 8.4px beyond the left edge and Browse extended to 398.45px on a 390px screen. The cause was the mobile navigation using four max-content grid columns.
 
-A mobile-only stylesheet now constrains the navigation to four equal, shrinkable columns and allows button labels to wrap. It does not change the four destinations or the desktop navigation. The browser test now passes at all seven tested widths: 390, 600, 768, 950, 951, 1280, and 1600 pixels.
+A mobile-only stylesheet now constrains the navigation to four equal, shrinkable columns and allows button labels to wrap. The navigation destinations remain unchanged. It does not change the four destinations or the desktop navigation. The browser test now passes at all eight tested widths: 390, 600, 601, 768, 950, 951, 1280, and 1600 pixels. A separate resize test also switches one browser session across mobile, tablet, and desktop widths to confirm the active shell classes never overlap.
 
-Latest CI validation: run 49513682513, 69 tests passed, 0 failed. This validates the current extraction and the measured navigation correction. It does not yet prove that every possible viewport or interaction is free of layout issues.
+Latest complete viewport validation before the stylesheet split: run 49514210316, 70 tests passed, 0 failed. The follow-up CI run is validating the later stylesheet ownership split. This validates the current extraction and the measured navigation correction. It does not yet prove that every possible viewport or interaction is free of layout issues.
 
 ## Current status
 

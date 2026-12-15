@@ -91,7 +91,7 @@ test('desktop Browse uses the restored controls with an independent word-only re
   assert.ok(html.includes('id="browseAlphabet"'));
   assert.ok(html.includes('id="wordPagination"'));
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
-  assert.match(desktopBrowse, /getElementById\('wordList'\)/);
+  assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /data-desktop-word=/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
 });

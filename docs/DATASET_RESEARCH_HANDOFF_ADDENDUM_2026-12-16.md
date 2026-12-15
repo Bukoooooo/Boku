@@ -42,3 +42,17 @@ This is a negative search result, not proof that no private correspondence exist
 Public discussion pages checked:
 - https://huggingface.co/datasets/browndw/morphoseg-en/discussions
 - https://huggingface.co/datasets/browndw/morphoseg-en-source-assets/discussions
+
+
+## MorphyNet extractor-source availability check (2026-12-16)
+
+A fresh review of the official `kbatsuren/MorphyNet` issue tracker found issue #8, “WiktConv deleted” (opened 2024-09-20 and closed 2024-09-30). The issue reports that the source-code repository for the Wiktionary conversion/extraction project had been deleted. In the only maintainer reply, Khuyagbaatar Batsuren says that the code can be shared privately by email. No public replacement repository was found in a GitHub repository search for “WiktConv”.
+
+This is a concrete route to potentially recover the historical extractor, but it does not itself establish which code version, input snapshot, or row-level enrichment decisions generated the English MorphyNet file. No email or other contact was sent as part of this research. If the project owner later authorizes outreach, the useful questions are: (1) can the exact WiktConv source/version used for the published MorphyNet release be shared; (2) can the corresponding Wiktionary dump date and extraction/enrichment configuration be identified; and (3) is there any row-level marker or reproducible method distinguishing direct Wiktionary extractions from CogNet-assisted inferred derivations?
+
+Evidence:
+- Public issue: https://github.com/kbatsuren/MorphyNet/issues/8
+- Maintainer reply: https://github.com/kbatsuren/MorphyNet/issues/8#issuecomment-2382559296
+- Search for a public WiktConv repository returned no matching repository on 2026-12-16.
+
+Disposition: retain MorphyNet as research-only. The maintainer's offer makes private source recovery a possible next step, not a provenance clearance or licence determination. No source records or relations are approved or imported.

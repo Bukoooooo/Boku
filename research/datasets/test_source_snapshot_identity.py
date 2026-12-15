@@ -50,6 +50,34 @@ class SourceSnapshotIdentityTests(unittest.TestCase):
             "open_english_wordnet": "2025-edition",
         })
 
+
+    def test_dataset_version_index_rejects_missing_sources_array(self):
+        manifest = {"snapshot": {"revision": "a" * 40}}
+        with self.assertRaisesRegex(ValueError, "sources must be an array"):
+            build_dataset_version_index(manifest)
+
+    def test_dataset_version_index_rejects_duplicate_dataset_ids(self):
+        manifest = self.fixture()
+        manifest["sources"].append(copy.deepcopy(manifest["sources"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate dataset IDs"):
+            build_dataset_version_index(manifest)
+
+    def test_dataset_version_index_rejects_invalid_source_entries(self):
+        manifest = {
+            "snapshot": {"revision": "a" * 40},
+            "sources": ["not-an-object"],
+        }
+        with self.assertRaisesRegex(ValueError, "dataset IDs"):
+            build_dataset_version_index(manifest)
+
+    def test_dataset_version_index_rejects_whitespace_padded_version(self):
+        manifest = {
+            "snapshot": {"revision": "a" * 40},
+            "sources": [{"id": "etymology_db", "upstream_commit": " " + "b" * 40}],
+        }
+        with self.assertRaisesRegex(ValueError, "malformed"):
+            build_dataset_version_index(manifest)
+
     def test_missing_dataset_version_fails_closed(self):
         manifest = {
             "snapshot": {"repository": "private-fixture", "revision": "a" * 40},

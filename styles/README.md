@@ -20,7 +20,19 @@ This directory is being established as the layout ownership boundary. The large 
 - `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.
 
-- `themes.css`: reversible theme skins and their theme-specific component colours. Theme rules must not define shell geometry or alter feature structure. This stylesheet replaces the theme-only inline block at the same cascade position.\n\n## Shell rules
+- `themes.css`: the first group of reversible theme skins.
+- `themes-late.css`: Darkroom, Multiverse, and Hyperspace Graphite theme rules extracted at their later cascade position.
+- `themes-blue-graphite.css`: Blue Graphite theme rules extracted at its later cascade position.
+- `desktop-shell-refinements.css`: later desktop workspace grid and three-panel geometry refinements.
+- `desktop-header-refinements.css`: later desktop header, navigation, search, and control-panel refinements.
+- `dashboard.css`: dashboard rail presentation. Dashboard-specific rules must not leak into the normal WordCard workspace.
+- `audio-controls.css`: shared speaker artwork and sizing for audio controls across features.
+- `wordcard-controls.css`: WordCard icon-button sizing and accessible control presentation.
+- `mobile-shell-refinements.css`: mobile safe-area and combined search refinements. Keep these under the mobile shell.
+- `mobile-browse-refinements.css`: mobile Browse cleanup and pagination presentation.
+- `browse-refinements.css`: later shared Browse search, selection, and pagination refinements.
+
+## Shell rules
 
 1. Desktop and mobile shell geometry must never be added to the same stylesheet.
 2. Desktop shell selectors must be rooted at `body.layout-hybrid`.

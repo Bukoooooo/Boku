@@ -21,7 +21,7 @@
           "license": {"type": "string", "minLength": 1, "maxLength": 256},
           "data_license": {"type": "string", "minLength": 1, "maxLength": 256},
           "code_license": {"type": "string", "minLength": 1, "maxLength": 256},
-          "license_url": {"type": "string", "format": "uri", "maxLength": 2048},
+          "license_url": {"type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2048},
           "data_license_url": {"type": "string", "format": "uri", "maxLength": 2048},
           "code_license_url": {"type": "string", "format": "uri", "maxLength": 2048},
           "source_notice_url": {"type": "string", "format": "uri", "maxLength": 2048},

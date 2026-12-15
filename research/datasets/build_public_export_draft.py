@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Create a sanitized, non-publishable public export draft from an inspected private candidate."""
+from __future__ import annotations
+import argparse
+import json
+import os
+import tempfile
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+
+try:
+    from research.datasets.inspect_private_candidate_package import inspect_package
+    from research.datasets.scan_public_package_privacy import scan_tree
+except ModuleNotFoundError:
+    from inspect_private_candidate_package import inspect_package
+    from scan_public_package_privacy import scan_tree
+
+SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id", "synset_id")
+RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle")
+NOTICE_FIELDS = (
+    "dataset_name", "dataset_version", "source_partition", "licence_id",
+    "licence_display", "attribution", "licence_conditions", "integration_status",
+    "source_cautions", "upstream_dependency_notes",
+)
+
+
+def allowlisted(source, fields):
+    if not isinstance(source, dict):
+        return {}
+    return {key: source[key] for key in fields if key in source}
+
+
+def public_record(assertion, notice_ref):
+    result = {
+        "assertion_kind": assertion["assertion_kind"],
+        "subject": allowlisted(assertion["subject"], SUBJECT_FIELDS),
+        "source_notice_ref": notice_ref,
+    }
+    if isinstance(assertion.get("object"), dict):
+        result["object"] = allowlisted(assertion["object"], SUBJECT_FIELDS)
+    if isinstance(assertion.get("relation"), dict):
+        result["relation"] = allowlisted(assertion["relation"], RELATION_FIELDS)
+    for field, allowed in (
+        ("morpheme", ("role", "canonical_form")),
+        ("segmentation", ("surface_segments", "underlying_segments")),
+        ("definition", ("text", "language", "sense_id")),
+        ("sense_label", ("label", "ordinal", "source_language")),
+    ):
+        if isinstance(assertion.get(field), dict):
+            result[field] = allowlisted(assertion[field], allowed)
+    return result
+
+
+def build_public_draft(private_package, assertion_schema, public_root, output_name):
+    inspection = inspect_package(private_package, assertion_schema)
+    if not inspection["private_candidate_package_valid"]:
+        raise ValueError("private candidate package failed structural inspection")
+
+    root = Path(public_root).expanduser().resolve()
+    repository_root = Path(__file__).resolve().parents[2]
+    if root == repository_root or repository_root in root.parents:
+        raise ValueError("public draft root must be outside the repository")
+    root.mkdir(parents=True, exist_ok=True)
+
+    raw_output = root / output_name
+    if raw_output.is_symlink():
+        raise ValueError("public draft output must not be a symlink")
+    output = raw_output.resolve()
+    if not output.is_relative_to(root) or output == root:
+        raise ValueError("public draft output must remain inside the configured root")
+    if output.exists():
+        raise ValueError("public draft output must be a new file")
+    if not output.parent.resolve().is_relative_to(root):
+        raise ValueError("public draft output parent escaped the configured root")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if not output.parent.resolve().is_relative_to(root):
+        raise ValueError("public draft output parent escaped the configured root")
+
+    notices = private_package["source_notices"]
+    notice_keys = sorted({
+        (row["dataset_id"], row["dataset_version"], row["source_partition"])
+        for row in notices
+    })
+    notice_refs = {key: f"notice-{index:04d}" for index, key in enumerate(notice_keys, 1)}
+    public_notices = []
+    for notice in sorted(notices, key=lambda row: (
+        row["dataset_id"], row["dataset_version"], row["source_partition"]
+    )):
+        key = (notice["dataset_id"], notice["dataset_version"], notice["source_partition"])
+        public_notices.append({
+            "notice_ref": notice_refs[key],
+            **{field: notice[field] for field in NOTICE_FIELDS if field in notice},
+            "notice_review_status": "requires_qualified_rights_review",
+            "rights_cleared": False,
+        })
+
+    public_rows = []
+    for record in private_package["records"]:
+        assertion = record["assertion"]
+        source = assertion["source"]
+        key = (source["dataset_id"], source["dataset_version"], source["source_file"])
+        public_rows.append(public_record(assertion, notice_refs[key]))
+    public_rows.sort(key=lambda row: json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    records = [
+        {"record_id": f"record-{index:06d}", **row}
+        for index, row in enumerate(public_rows, 1)
+    ]
+
+    draft = {
+        "package_schema_version": "1.0.0",
+        "package_type": "sanitized_public_export_draft",
+        "package_id": private_package["package_id"],
+        "package_version": private_package["package_version"],
+        "package_scope": private_package["package_scope"],
+        "draft_only": True,
+        "privacy_scan_passed": False,
+        "independent_privacy_review_complete": False,
+        "source_notices_reviewed": False,
+        "release_ready": False,
+        "production_authorized": False,
+        "record_count": len(records),
+        "source_notice_count": len(public_notices),
+        "source_notices": public_notices,
+        "records": records,
+    }
+    payload = json.dumps(draft, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=output.parent,
+            prefix=f".{output.name}.", suffix=".tmp", delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(temporary, output)
+    except FileExistsError:
+        raise ValueError("public draft appeared during build; refusing to overwrite")
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+    privacy = scan_tree(output.parent)
+    if not privacy["public_package_privacy_pass"]:
+        output.unlink(missing_ok=True)
+        raise ValueError("sanitized public draft failed automated privacy scanning")
+    return {
+        "output": str(output),
+        "record_count": len(records),
+        "source_notice_count": len(public_notices),
+        "privacy_scan_passed": True,
+        "independent_privacy_review_complete": False,
+        "source_notices_reviewed": False,
+        "release_ready": False,
+        "production_authorized": False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--private-package", type=Path, required=True)
+    parser.add_argument("--output-name", required=True, help="Relative path beneath BOKU_PUBLIC_DRAFT_ROOT")
+    parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
+    args = parser.parse_args()
+    public_root = os.environ.get("BOKU_PUBLIC_DRAFT_ROOT")
+    if not public_root:
+        parser.error("BOKU_PUBLIC_DRAFT_ROOT must point outside the repository to draft storage")
+    try:
+        private_package = json.loads(args.private_package.read_text(encoding="utf-8"))
+        schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        result = build_public_draft(private_package, schema, public_root, args.output_name)
+        print(json.dumps({"public_draft_built": True, **result,
+                          "raw_private_provenance_exported": False}, indent=2))
+        return 0
+    except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        parser.error("public export draft not built")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

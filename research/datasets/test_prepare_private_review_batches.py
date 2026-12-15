@@ -4,9 +4,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index
 from research.datasets.prepare_private_review_batches import (
     prepare_batches, load_items, write_batches_atomically
 )
+
+
+SNAPSHOT_DIGEST = load_snapshot_digest_index()["linguabase"]
 
 
 def queue_item(index, reason="duplicate_key", tier=None):
@@ -16,7 +20,7 @@ def queue_item(index, reason="duplicate_key", tier=None):
         "source_file": "semantic/associations.parquet",
         "source_record_locator": f"row:{index}",
         "source_record_hash": f"{index:064x}",
-        "source_snapshot_sha256": "b" * 64,
+        "source_snapshot_sha256": SNAPSHOT_DIGEST,
         "reason": reason,
         "status": "needs_review",
         "word": "THIS_FIELD_MUST_NEVER_BE_EXPORTED",
@@ -95,6 +99,11 @@ class PrivateReviewBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-SHA-256"):
             prepare_batches([bad], 25)
 
+
+
+    def test_snapshot_hash_must_match_pinned_manifest_when_index_supplied(self):
+        with self.assertRaisesRegex(ValueError, "does not match the pinned source manifest"):
+            prepare_batches([queue_item(1)], 25, snapshot_digest_index={"linguabase": "f" * 64})
 
     def test_invalid_snapshot_hash_is_rejected(self):
         bad = queue_item(1)

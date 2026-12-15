@@ -13,12 +13,12 @@ See [the concise dataset research handoff](DATASET_RESEARCH_HANDOFF_2026-12-15.m
 The earlier **82% overall estimate is historical and has not been recalculated** after the additional engineering controls below. Do not interpret it as a current measured percentage.
 
 - Research and source audit gates: **10/10 passed (100%)**.
-- New automated release-control components: **10/11 implemented and CI-tested (91%)**.
+- New automated release-control components: **11/11 implemented and CI-tested (100%)**.
 - Real source rights/lineage approvals: **0 approved**.
 - Real assertion/owner approvals for a release package: **0 approved**.
 - Production authorization: **not issued**.
 
-The two remaining engineering components are (1) machine-enforced completeness of upstream dependency requirements derived from the pinned source manifest, and (2) a separate sanitized public package builder. Human review and release decisions remain separate and are not included in the automated-control count.
+All 11 planned automated release-control components are now implemented and CI-tested. Human review, rights decisions, independent privacy review and release authorization remain separate and are not included in the engineering-control count.
 
 ## Completed
 
@@ -2027,6 +2027,13 @@ The private human-review ledger validator now treats reviewer role as part of de
 
 ## Manifest-derived lineage requirement gate completed (2026-12-15)
 
-The dependency-completeness engineering gate is now implemented. The generated inventory contains **28 requirements across eight source datasets**, derived from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped disposition for every generated requirement; missing or unresolved requirements block owner allowlisting and private package construction. The inventory freshness check and synthetic coverage tests passed in CI. This raises the automated release-control count to **10/11**. The remaining engineering component is a separate sanitized public export builder. Human lineage decisions remain unentered: the 28 requirements are an inventory, not clearances.
+The dependency-completeness engineering gate is now implemented. The generated inventory contains **28 requirements across eight source datasets**, derived from the pinned source manifest and source licence register. Every cleared rights scope must have a scoped disposition for every generated requirement; missing or unresolved requirements block owner allowlisting and private package construction. The inventory freshness check and synthetic coverage tests passed in CI. This raised the automated release-control count to **10/11** at that milestone; the final sanitized public export draft builder has since completed the eleventh component. Human lineage decisions remain unentered: the 28 requirements are an inventory, not clearances.
 
 Current synthetic coverage: **98 tests across 10 dedicated CI workflows**. No real rights, linguistic, audience or owner decisions have been entered, no real candidate package has been built, and production remains unauthorized.
+
+
+## Sanitized public export draft builder completed (2026-12-15)
+
+The eleventh planned engineering control is complete. The public export draft builder takes an inspected private candidate package, emits only allowlisted lexical/relation fields, assigns sequential public record and notice references, preserves attribution, licence conditions and public source references, removes private locators/hashes/reviewer and decision identifiers, and runs the privacy scanner before retaining the draft. The output remains a non-publishable draft with notice review, independent privacy review and production authorization explicitly false. Nine synthetic tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49518542139.
+
+**Engineering-control milestone: 11/11 (100%).** Current synthetic coverage: **107 tests across 11 dedicated CI workflows**. This is not overall project completion. Real rights, lineage, linguistic, audience and owner decisions remain at zero; no real package or public draft has been built; production remains unauthorized.

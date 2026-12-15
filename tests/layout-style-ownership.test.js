@@ -25,6 +25,13 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('mobile Settings page presentation has its own stylesheet', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/mobile-settings.css">'));
+  const settingsCss = fs.readFileSync(path.join(root, 'styles', 'mobile-settings.css'), 'utf8');
+  assert.match(settingsCss, /#mobileSettingsPage/);
+  assert.match(settingsCss, /@media\(max-width:600px\)/);
+});
+
 test('universal WordCard and history presentation has its own stylesheet', () => {
   assert.ok(html.includes('<link rel="stylesheet" href="./styles/wordcard.css">'));
   const wordcardCss = fs.readFileSync(path.join(root, 'styles', 'wordcard.css'), 'utf8');
@@ -70,7 +77,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v146/);
+  assert.match(serviceWorker, /spelling-trainer-v147/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
@@ -81,6 +88,7 @@ test('mobile stylesheets are included in the offline app cache', () => {
   assert.match(serviceWorker, /'\.\/styles\/collection-study\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/practice\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/wordcard\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/mobile-settings\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);

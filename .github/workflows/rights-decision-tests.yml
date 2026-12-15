@@ -1,0 +1,29 @@
+name: Scoped rights decision tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "schemas/rights-decision.schema.json"
+      - "research/datasets/validate_rights_decisions.py"
+      - "research/datasets/test_validate_rights_decisions.py"
+      - ".github/workflows/rights-decision-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Check validator CLI
+        run: python research/datasets/validate_rights_decisions.py --help
+      - name: Run synthetic rights decision tests
+        run: python -m unittest research.datasets.test_validate_rights_decisions -v

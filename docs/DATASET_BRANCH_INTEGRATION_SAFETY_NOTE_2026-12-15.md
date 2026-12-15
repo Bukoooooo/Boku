@@ -9,7 +9,7 @@ Base comparison: `main...research/dataset-integration-2026-12-12`
 A GitHub compare check on 2026-12-15 returned:
 
 - status: `diverged`;
-- research branch ahead of `main`: 3,327 commits;
+- research branch ahead of `main`: 3,405 commits;
 - research branch behind `main`: 64 commits;
 - compare endpoint reported 300 changed-file entries (the endpoint response is capped; this is not a complete inventory);
 - the returned changed-file sample includes numerous research-specific workflows under `.github/workflows/`.
@@ -42,3 +42,8 @@ A later compare check still returns **diverged**: 3,283 commits ahead and 64 beh
 ## Latest compare refresh (2026-12-15)
 
 The branch remains **diverged** from `main`: **3,327 commits ahead and 64 behind**. The compare endpoint still returns only 300 changed-file entries, so it is not a complete inventory. The dataset-control suite now passes 323 tests and transformation-scoped private review preflight passes, but the research branch is still not suitable for direct merge. No history rewrite or integration action was performed. Any future port must be a separate clean branch from the current `main` tip, with a complete file inventory and explicit path/commit selection.
+
+
+## Comparison refresh after notice and licence-register hardening (2026-12-15)
+
+The branch remains **diverged** from `main`: **3,405 commits ahead and 64 behind**. The compare endpoint still truncates changed-file output at 300 entries. The consolidated dataset-control suite now passes 341 tests, and the source licence register, source notices and public export draft have stricter schemas. This does not make the research branch merge-ready. No merge, rebase, reset, force-push, production import or deployment was attempted.

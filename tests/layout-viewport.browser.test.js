@@ -179,3 +179,45 @@ test('resizing switches shell ownership without leaving stale layout classes or 
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('Browse, Reading Library, practice, Collections, and Home remain reachable in both shells', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const width of [390, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => {
+        const summary = document.getElementById('summary')?.textContent || '';
+        return /[\d,]+\s+total/i.test(summary);
+      }, { timeout: 15000 }).catch(() => {});
+      const destinations = [
+        { button: 'tabBrowse', panel: 'wordBrowsePanel' },
+        { button: 'tabReading', panel: 'readingSection' },
+        { button: 'tabPartPractice', panel: 'partPracticeSection' },
+        { button: 'tabCollectionsHeader', panel: 'collectionsSection' },
+        { button: 'tabWords', panel: 'wordSection' }
+      ];
+      for (const destination of destinations) {
+        await page.evaluate(id => document.getElementById(id)?.click(), destination.button);
+        await page.waitForFunction(id => {
+          const panel = document.getElementById(id);
+          return panel && !panel.classList.contains('hidden');
+        }, destination.panel, { timeout: 5000 });
+        const state = await page.evaluate(() => ({
+          width: window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth
+        }));
+        assert.ok(state.scrollWidth <= width + 1,
+          width + 'px ' + destination.panel + ' view has no horizontal overflow: ' + JSON.stringify(state));
+      }
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

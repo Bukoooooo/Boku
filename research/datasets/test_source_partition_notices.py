@@ -27,6 +27,8 @@ PINNED_MANIFEST = json.loads((ROOT / "data/research/dataset_source_manifest_2026
 PINNED_REGISTER = json.loads((ROOT / "research/datasets/source_license_register.json").read_text())
 
 LICENSE_REGISTER = {
+    "schema_version": 1,
+    "purpose": "Synthetic source licence register fixture.",
     "datasets": {
         "MorphyNet": {
             "license": "CC BY-SA 3.0",

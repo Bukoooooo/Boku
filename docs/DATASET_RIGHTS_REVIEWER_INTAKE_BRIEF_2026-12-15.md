@@ -184,3 +184,10 @@ A completeness audit found that the earlier keyword-filtered inventory omitted s
 ## Exact source snapshot identity
 
 Each rights decision must use the exact `source_snapshot_sha256` attached to the normalized assertion. This is the SHA-256 of canonical JSON containing the pinned top-level snapshot descriptor and that dataset's source-manifest entry. It identifies the manifest-pinned snapshot descriptor; it is not a raw file or source-row hash. The validator rejects any mismatch between the assertion and rights decision. Previously prepared review queues lacking this field must be regenerated before decisions are entered.
+
+
+## Canonical legal-text and source-notice links added (2026-12-15)
+
+The machine-readable source licence register now includes canonical legal-text URLs for all eight primary datasets. The source notice generator preserves the primary data-licence URL separately from any code licence, carries the exact Open English WordNet `WNDB_License.txt` notice URL, and exposes structured upstream dependency licence references. In particular, MorphyNet's CogNet dependency is explicitly recorded under CC BY-NC-SA 4.0 with its own source repository and licence URL. The exact historical CogNet release used by the pinned MorphyNet data remains unproven; the register retains this caveat and does not assign row-level provenance.
+
+The register's schema requires licence declarations, absolute HTTPS legal-text links, conditions and integration status. This improves reviewer evidence navigation but does not establish that a licence applies to every row or that the combined data is compatible with any particular distribution model.

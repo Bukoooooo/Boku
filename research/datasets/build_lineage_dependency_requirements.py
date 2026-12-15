@@ -41,9 +41,8 @@ def build_requirements(manifest, license_register):
         for label, declared_by in labels:
             key = (dataset_id, label.strip())
             if key not in entries:
-                requirement_id = hashlib.sha256(
-                    (dataset_id + "\n" + label.strip()).encode("utf-8")
-                ).hexdigest()[:32]
+                ordinal = sum(1 for existing_dataset, _ in entries if existing_dataset == dataset_id) + 1
+                requirement_id = f"req:{dataset_id}:{ordinal:03d}"
                 entries[key] = {
                     "requirement_id": requirement_id,
                     "dependent_dataset_id": dataset_id,

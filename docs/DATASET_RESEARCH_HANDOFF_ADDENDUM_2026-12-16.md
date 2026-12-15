@@ -209,3 +209,38 @@ Research consequence: the most promising next comparison, if the compressed file
 Evidence:
 - BAWF_V1 website implementation and field guide: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/index.html
 - BAWF_V1 README and declared CC BY 4.0 project licence: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
+
+
+
+## BAWF alternative-baseword sources: family-definition and licence distinctions (2026-12-16)
+
+A primary-source review of the two published word-family references exposed in BAWF's `ALTBASE` columns adds important constraints to any later evaluation.
+
+### Nation BNC/COCA Level 6
+
+The official Wellington information sheet states that Nation's BNC/COCA lists use Bauer–Nation Level 6 family criteria. This is deliberately broad and includes regular inflections (Level 2) plus selected restricted derivational affixes across Levels 3–6. The official sheet explicitly describes the family members as useful for receptive vocabulary/text analysis and distinguishes a more restricted Level 3 partial list. Thus a BAWF alternative baseword sourced from this field is a pedagogical family-membership/baseword proposal, not a pure derivation relation. Do not turn its membership into derivation edges without separately identifying whether the connection is inflection, derivation, or a broader pedagogical grouping.
+
+The official Wellington information sheet provides citation/version guidance and methodology but does not state a dataset licence in the inspected document. A third-party R package currently documents a CC BY-SA 4.0 snapshot of the Nation list, but this is not the rights-holder's official licence statement and does not independently clear BAWF's embedded copy. Record the licence as **not confirmed from the primary source** until the original distribution terms or rights-holder confirmation are obtained.
+
+### Brysbaert et al. (2016) word-family list
+
+The 2016 paper states that its supplementary data contains 61,800 lemmas grouped into 18,269 word families. Its stated family construction was intentionally maximal: all words reasonably derivable from a base were grouped, and compounds were split into constituent families unless their meaning was not derivable from the parts. The authors explicitly describe this as a broad estimate of family size, not a conservative derivational lexicon. A later discussion of the resource notes that the grouping is based on orthographic form and does not itself account for part of speech; manual corrections may be needed for homographs. This is particularly relevant to Boku because one spelling can represent unrelated POS/senses.
+
+The article itself is explicitly CC BY, and the paper identifies supplementary material as available online. The exact supplementary file and its own metadata have not yet been fetched, so record the list as **promising for broad learner-family coverage, but not yet file-level rights-cleared**. The supplementary list should not be used as a source of POS-specific derivation edges without homograph and sense review.
+
+### Implications for BAWF and Boku
+
+BAWF's Nation and Brysbaert alternative-baseword fields are not independent validations of a single strict morphological ontology:
+- Nation Level 6 mixes inflections with selected derivational affixes and is designed for receptive vocabulary coverage.
+- Brysbaert et al. deliberately used a maximally inclusive family definition and grouped compounds by constituent families when transparent.
+- MorphyNet alternative bases have their own Wiktionary/CogNet lineage and unresolved source-specific rights/provenance issues.
+- BAWF's own GPT-assisted baseword/morphology output is separately model-generated and was fine-tuned using MorphoLex examples.
+
+Preserve each ALTBASE field as a separate named proposal with its own source, version, family definition, and licence status. Never use majority vote across these columns as automatic proof of a derivational relation. They may be valuable for prioritizing likely learner-facing family groupings for later human review, but the source definitions must remain visible.
+
+Evidence:
+- Nation official BNC/COCA list methodology and family levels: https://www.wgtn.ac.nz/__data/assets/pdf_file/0004/1689349/Information-on-the-BNC_COCA-word-family-lists-20180705.pdf
+- Wellington official vocabulary lists page: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-lists
+- Third-party CC BY-SA 4.0 snapshot declaration (not primary rights evidence): https://ryuya-dot-com.r-universe.dev/ldfreq/doc/reference-data.html
+- Brysbaert et al. (2016), especially stimulus list/family construction and supplementary-material statement: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
+- BAWF V1 README/ALTBASE field definitions: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md

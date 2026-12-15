@@ -152,7 +152,8 @@
             "direction": {"enum": ["subject_to_object", "symmetric", "none"]},
             "affix_surface": {"type": "string"},
             "affix_canonical": {"type": "string"},
-            "feature_bundle": {"type": "array", "items": {"type": "string"}}
+            "feature_bundle": {"type": "array", "items": {"type": "string"}},
+            "semantic_label": {"type": "string"}
           }
         },
         "morpheme": {
@@ -179,6 +180,17 @@
             "text": {"type": "string"},
             "language": {"type": "string"},
             "sense_id": {"type": "string"}
+          }
+        },
+        "etymology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "language_code": {"type": "string"},
+            "historical_form": {"type": "string"},
+            "attested_period": {"type": "string"},
+            "path": {"type": "array", "items": {"type": "string"}},
+            "etymology_note": {"type": "string"}
           }
         },
         "sense_label": {

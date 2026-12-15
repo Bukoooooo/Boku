@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0.0",
+  "generator_version": "lineage-requirements-v1",
+  "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
+  "source_license_register_file": "research/datasets/source_license_register.json",
+  "requirements": [
+    {
+      "requirement_id": "req:catvar:001",
+      "dependent_dataset_id": "catvar",
+      "dependency_label": "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:catvar:002",
+      "dependent_dataset_id": "catvar",
+      "dependency_label": "CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:catvar:003",
+      "dependent_dataset_id": "catvar",
+      "dependency_label": "The supplementary catvar2.prep.signed resource is an LCS-only verb-preposition database. The original CatVar paper explicitly keeps it separate because verb-preposition clusters are not typically morphological relations; do not import it as word-family or prefix/suffix evidence.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:etymology_db:001",
+      "dependent_dataset_id": "etymology_db",
+      "dependency_label": "Wiktionary",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:fixie:001",
+      "dependent_dataset_id": "fixie",
+      "dependency_label": "MorphyNet English",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:fixie:002",
+      "dependent_dataset_id": "fixie",
+      "dependency_label": "Wiktionary",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:fixie:003",
+      "dependent_dataset_id": "fixie",
+      "dependency_label": "Credit Fixie Tools and MorphyNet.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:fixie:004",
+      "dependent_dataset_id": "fixie",
+      "dependency_label": "Do not treat as independent evidence from MorphyNet or Wiktionary-derived derivation sources.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:fixie:005",
+      "dependent_dataset_id": "fixie",
+      "dependency_label": "The published dataset excludes MorphoLex-EN-only analyses because MorphoLex is under a non-commercial licence.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:linguabase:001",
+      "dependent_dataset_id": "linguabase",
+      "dependency_label": "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs.",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:linguabase:002",
+      "dependent_dataset_id": "linguabase",
+      "dependency_label": "The publisher does not map those inputs to individual tables or rows; third-party rights and row-level provenance for word_families and other relation-bearing tables remain unresolved.",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:linguabase:003",
+      "dependent_dataset_id": "linguabase",
+      "dependency_label": "The upstream README identifies WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications as historical inputs, but does not provide table-level or row-level source mapping. Keep family/semantic relation exports blocked until those inputs and rights are traced.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphoseg:001",
+      "dependent_dataset_id": "morphoseg",
+      "dependency_label": "Wiktionary",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphoseg:002",
+      "dependent_dataset_id": "morphoseg",
+      "dependency_label": "The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphoseg:003",
+      "dependent_dataset_id": "morphoseg",
+      "dependency_label": "MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphoseg:004",
+      "dependent_dataset_id": "morphoseg",
+      "dependency_label": "Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:001",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "Wiktionary",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:002",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:003",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "cognet v2.0",
+      "declared_by": [
+        "source_manifest_structured"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:004",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "Credit MorphyNet and the cited paper; credit underlying Wiktionary as required.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:005",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "Share adapted MorphyNet material under CC BY-SA 3.0 where that is the applicable source licence.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:006",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "MorphyNet derivation enrichment uses CogNet cognate pairs. CogNet v2.0 declares CC BY-NC-SA 4.0; this creates a potential non-commercial restriction on enriched derivation rows.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:007",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "The exact CogNet release used by the MorphyNet build is not proven; the pinned v2.0 archive is a strong historical candidate, not a definitive build input.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:008",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:009",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "MorphyNet's derivation enrichment uses CogNet cognate evidence; CogNet is separately licensed CC BY-NC-SA 4.0. The exact historical CogNet release is not proven, but v2.0 is a strong historical candidate. Do not assume MorphyNet's top-level CC BY-SA 3.0 notice clears the CogNet-enriched component.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:morphynet:010",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "The paper's 3% English enrichment effect is a paper-era aggregate increase, not the share of current English derivation rows known to depend on CogNet. The pinned snapshot has no row-level enrichment marker; do not estimate or label affected rows by multiplying current row counts by 3%.",
+      "declared_by": [
+        "source_license_register"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:open_english_wordnet:001",
+      "dependent_dataset_id": "open_english_wordnet",
+      "dependency_label": "Princeton WordNet",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:unimorph:001",
+      "dependent_dataset_id": "unimorph",
+      "dependency_label": "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    }
+  ],
+  "sources": [
+    {
+      "dataset_id": "catvar",
+      "requirement_ids": [
+        "req:catvar:001",
+        "req:catvar:002",
+        "req:catvar:003"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "etymology_db",
+      "requirement_ids": [
+        "req:etymology_db:001"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "fixie",
+      "requirement_ids": [
+        "req:fixie:001",
+        "req:fixie:002",
+        "req:fixie:003",
+        "req:fixie:004",
+        "req:fixie:005"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "linguabase",
+      "requirement_ids": [
+        "req:linguabase:001",
+        "req:linguabase:002",
+        "req:linguabase:003"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "morphoseg",
+      "requirement_ids": [
+        "req:morphoseg:001",
+        "req:morphoseg:002",
+        "req:morphoseg:003",
+        "req:morphoseg:004"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "morphynet",
+      "requirement_ids": [
+        "req:morphynet:001",
+        "req:morphynet:002",
+        "req:morphynet:003",
+        "req:morphynet:004",
+        "req:morphynet:005",
+        "req:morphynet:006",
+        "req:morphynet:007",
+        "req:morphynet:008",
+        "req:morphynet:009",
+        "req:morphynet:010"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "open_english_wordnet",
+      "requirement_ids": [
+        "req:open_english_wordnet:001"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    },
+    {
+      "dataset_id": "unimorph",
+      "requirement_ids": [
+        "req:unimorph:001"
+      ],
+      "no_dependencies_declared_in_registers": false,
+      "human_no_dependency_confirmation_still_required": false
+    }
+  ],
+  "requirements_are_clearance": false,
+  "production_authorized": false
+}

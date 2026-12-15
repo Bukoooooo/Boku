@@ -125,6 +125,9 @@ class PublicExportDraftTests(unittest.TestCase):
             self.assertNotEqual(draft['package_id'], private_id)
             self.assertEqual(draft['package_version'], 'draft-1')
             self.assertNotIn(private_id, draft_text)
+            self.assertNotIn(private_version, draft_text)
+            self.assertNotIn('package_id', draft['package_scope'])
+            self.assertNotIn('package_version', draft['package_scope'])
             self.assertNotEqual(draft['package_version'], private_version)
     def test_public_draft_is_byte_deterministic(self):
         private_tmp, package = candidate()

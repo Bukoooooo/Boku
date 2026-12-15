@@ -10,6 +10,7 @@ on:
       - "data/research/lineage_dependency_requirements_2026-12-15.json"
       - "research/datasets/**"
       - ".github/workflows/private-review-batch-publish.yml"
+      - ".github/workflows/private-review-decision-intake.yml"
       - ".github/workflows/dataset-integration-control-suite.yml"
 
 permissions:
@@ -55,4 +56,5 @@ jobs:
             research.datasets.test_public_export_draft \
             research.datasets.test_production_release_authorization \
             research.datasets.test_private_review_publish_workflow \
+            research.datasets.test_private_review_decision_intake_workflow \
             research.datasets.test_candidate_form_metrics

@@ -35,7 +35,7 @@ class PublicExportDraftTests(unittest.TestCase):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
-            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             text = (Path(public_tmp) / "public-draft.json").read_text(encoding="utf-8")
             for forbidden in (
                 "source_record_locator", "source_record_hash", "assertion_id",
@@ -53,7 +53,7 @@ class PublicExportDraftTests(unittest.TestCase):
         notice["licence_conditions"] = ["Preserve attribution.", "Share adaptations alike."]
         notice["source_references"] = [{"label": "repository", "value": "https://example.org/source"}]
         with tempfile.TemporaryDirectory() as public_tmp:
-            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             draft = json.loads((Path(public_tmp) / "public-draft.json").read_text())
             public_notice = draft["source_notices"][0]
             self.assertEqual(public_notice["attribution"], notice["attribution"])
@@ -66,7 +66,7 @@ class PublicExportDraftTests(unittest.TestCase):
         package["records"][0]["assertion"]["subject"]["form"] = "tampered"
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "structural inspection"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
     def test_existing_output_is_never_overwritten(self):
@@ -76,7 +76,7 @@ class PublicExportDraftTests(unittest.TestCase):
             target = Path(public_tmp) / "public-draft.json"
             target.write_text("preserve", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "new file"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             self.assertEqual(target.read_text(), "preserve")
 
     def test_path_traversal_is_rejected(self):
@@ -84,13 +84,13 @@ class PublicExportDraftTests(unittest.TestCase):
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "inside the configured root"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "../escape.json")
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "../escape.json", LINEAGE_REQUIREMENTS)
 
     def test_repository_cannot_be_used_as_public_draft_root(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with self.assertRaisesRegex(ValueError, "outside the repository"):
-            build_public_draft(package, ASSERTION_SCHEMA, ROOT / "public-draft-test", "draft.json")
+            build_public_draft(package, ASSERTION_SCHEMA, ROOT / "public-draft-test", "draft.json", LINEAGE_REQUIREMENTS)
 
     def test_private_repository_reference_causes_fail_closed_scan(self):
         private_tmp, package = candidate()
@@ -98,7 +98,7 @@ class PublicExportDraftTests(unittest.TestCase):
         package["source_notices"][0]["source_cautions"] = ["Private source Gwizdo/Boku-Datasets."]
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "privacy scanning"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
 

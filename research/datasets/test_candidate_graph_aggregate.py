@@ -142,18 +142,32 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         e["source"]["source_record_hash"]=a["source"]["source_record_hash"]
         result=self.run_fixture([a,b,c,d,e])
         self.assertEqual(result["duplicate_source_payload_record_count"],2)
-        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["source_record_count"],4)
-        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["distinct_edge_payload_count"],2)
-        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["duplicate_payload_record_excess"],2)
-        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|fixture.tsv"]["source_record_count"],4)
-        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|fixture.tsv"]["distinct_payload_count"],2)
-        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|fixture.tsv"]["duplicate_payload_record_excess"],2)
-        self.assertEqual(result["duplicate_payload_records_by_edge_source_file"]["dataset-a|fixture.tsv"]["affected_edges"],1)
-        groups=result["repeated_payload_group_counts_by_source_file"]["dataset-a|fixture.tsv"]
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a|v1"]["source_record_count"],4)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a|v1"]["distinct_edge_payload_count"],2)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a|v1"]["duplicate_payload_record_excess"],2)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|v1|fixture.tsv"]["source_record_count"],4)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|v1|fixture.tsv"]["distinct_payload_count"],2)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|v1|fixture.tsv"]["duplicate_payload_record_excess"],2)
+        self.assertEqual(result["duplicate_payload_records_by_edge_source_file"]["dataset-a|v1|fixture.tsv"]["affected_edges"],1)
+        groups=result["repeated_payload_group_counts_by_source_file"]["dataset-a|v1|fixture.tsv"]
         self.assertEqual(groups["repeated_payload_groups"],1)
         self.assertEqual(groups["rows_in_repeated_payload_groups"],3)
         self.assertEqual(groups["duplicate_payload_record_excess"],2)
         self.assertEqual(groups["multiplicity_distribution"],{"3":1})
+
+    def test_identical_payloads_across_dataset_versions_are_not_duplicates(self):
+        a=assertion("version-a","dataset-a")
+        b=assertion("version-b","dataset-a")
+        b["source"]["dataset_version"]="v2"
+        b["source"]["source_record_locator"]="row:2"
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        result=self.run_fixture([a,b])
+        self.assertEqual(result["duplicate_source_payload_record_count"],0)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a|v1"]["duplicate_payload_record_excess"],0)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a|v2"]["duplicate_payload_record_excess"],0)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|v1|fixture.tsv"]["duplicate_payload_record_excess"],0)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|v2|fixture.tsv"]["duplicate_payload_record_excess"],0)
+        self.assertEqual(result["repeated_payload_group_counts_by_source_file"],{})
 
     def test_structural_nodes_are_not_edges(self):
         a=assertion("a1","source",direction="none")

@@ -39,7 +39,7 @@ permissions:
 
 concurrency:
   group: boku-integrated-relation-pair-reconciliation
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   reconcile:

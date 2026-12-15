@@ -535,7 +535,7 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
     const columns = await page.locator('#wordList').evaluate(element =>
-      getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
     assert.equal(columns, 6, 'desktop Browse presents six word columns');
 

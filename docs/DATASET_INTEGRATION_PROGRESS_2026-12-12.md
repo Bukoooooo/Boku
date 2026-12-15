@@ -1716,3 +1716,13 @@ Compared `main` with `research/dataset-integration-2026-12-12` after the artifac
 - No merge, deployment, production import, or source assertion acceptance/rejection was performed.
 
 Overall dataset-integration research completion remains 82%. The targeted current-workflow artifact privacy hardening is complete for the nineteen identified workflow configurations and two report generators. Historical public artifact deletion remains a repository-owner action and is not included in the completion percentage.
+
+
+## Historical public artifact cleanup completed (2026-12-15)
+
+A targeted GitHub Actions cleanup workflow was added on the research branch and completed successfully: [run 49453073372](https://github.com/Bukoooooo/Boku/actions/runs/49453073372). It verified each artifact's exact name before deletion, then verified that each artifact was no longer listed. The three deleted artifacts were:
+- `16739560191` — `boku-morphynet-family-review-queue`, which contained word-bearing family candidates, relation evidence, and OEWN definition-enriched CSVs.
+- `16747055641` — `boku-morphoseg-fixie-role-audit`, which contained row locators and hashes, not plaintext lexical forms.
+- `16734120504` — `boku-derivation-relation-audit`, which contained row locators and hashes, not plaintext lexical forms.
+
+The cleanup workflow's exact-ID/name guard and post-delete checks passed. A fresh repository-wide artifact listing no longer includes any of these three IDs. Current workflows retain source-bearing review packets in private Hugging Face storage and publish aggregate-only public artifacts. This is a targeted cleanup, not proof that every historical artifact has been exhaustively reviewed.

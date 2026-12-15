@@ -52,7 +52,7 @@ class PrivateReviewBatchTests(unittest.TestCase):
         serialized = json.dumps(batches) + json.dumps(manifest)
         self.assertNotIn("THIS_FIELD_MUST_NEVER_BE_EXPORTED", serialized)
         self.assertNotIn('"word"', serialized)
-        self.assertEqual(batches[0]["items"][0]["source_snapshot_sha256"], "b" * 64)
+        self.assertEqual(batches[0]["items"][0]["source_snapshot_sha256"], SNAPSHOT_DIGEST)
         self.assertFalse(manifest["raw_source_payloads_exported"])
         self.assertFalse(manifest["source_record_locators_in_manifest"])
 

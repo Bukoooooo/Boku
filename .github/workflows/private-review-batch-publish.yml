@@ -221,3 +221,4 @@ jobs:
         shell: bash
         run: |
           rm -rf "${RUNNER_TEMP}/relation-audit" "${RUNNER_TEMP}/private-review-preflight" "${RUNNER_TEMP}/private-review-upload"
+          rm -rf "$HOME/.cache/huggingface/hub" "$HOME/.cache/huggingface/xet"

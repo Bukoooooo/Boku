@@ -20,9 +20,9 @@ except ImportError:  # pragma: no cover - direct script execution
     from safe_output_path import ensure_distinct_output_path
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
 _SHA1 = re.compile(r"^[0-9a-f]{40}$")
@@ -62,7 +62,8 @@ def _safe_relative_source_path(value: Any, label: str) -> str:
 
 
 def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any],
-                           snapshot_digest_index: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+                           snapshot_digest_index: dict[str, str] | None = None,
+                           dataset_version_index: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Return source-row queue records and a privacy-safe aggregate summary."""
     if not isinstance(lineage, dict) or not isinstance(queue, dict):
         raise ValueError("lineage and queue must be JSON objects")
@@ -153,6 +154,10 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any],
                     if snapshot_digest is None:
                         raise ValueError(f"no pinned source snapshot digest for {source_key}")
                     record["source_snapshot_sha256"] = snapshot_digest
+                if dataset_version_index is not None:
+                    expected_version = dataset_version_index.get(source_key)
+                    if expected_version is None or revision != expected_version:
+                        raise ValueError(f"source revision does not match pinned dataset version for {source_key}")
                 records.append(record)
                 source_counts[source_key] += 1
                 source_files.add(source_file)
@@ -214,7 +219,8 @@ def main() -> None:
     if lineage.get("source_revision") != manifest["snapshot"]["revision"]:
         parser.error("lineage source_revision does not match pinned source manifest revision")
     snapshot_digest_index = build_snapshot_digest_index(manifest)
-    records, summary = flatten_relation_queue(lineage, queue, snapshot_digest_index)
+    dataset_version_index = build_dataset_version_index(manifest)
+    records, summary = flatten_relation_queue(lineage, queue, snapshot_digest_index, dataset_version_index)
     write_jsonl_exclusive(args.output, records, [lineage_path, queue_path, args.manifest])
     print(json.dumps(summary, sort_keys=True))
 

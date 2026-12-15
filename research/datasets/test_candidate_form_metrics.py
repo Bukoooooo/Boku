@@ -43,6 +43,7 @@ class CandidateFormMetricsTests(unittest.TestCase):
     def test_integrated_reconciliation_uploads_only_aggregate_previews(self):
         root = Path(__file__).resolve().parents[2]
         workflow = (root / '.github/workflows/relation-pair-artifact-reconciliation.yml').read_text(encoding='utf-8')
+        self.assertIn('cancel-in-progress: false', workflow)
         upload_section = workflow.split('name: Upload aggregate-only reconciliation result', 1)[1]
         for safe_path in (
             'dataset-audit/normalization-preview.json',

@@ -1,0 +1,33 @@
+name: Private candidate inspection tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "schemas/dataset-assertion.schema.json"
+      - "research/datasets/inspect_private_candidate_package.py"
+      - "research/datasets/test_private_candidate_package_inspector.py"
+      - "research/datasets/build_private_candidate_package.py"
+      - "research/datasets/test_private_candidate_package.py"
+      - "research/datasets/build_source_partition_notices.py"
+      - "research/datasets/test_source_partition_notices.py"
+      - ".github/workflows/private-candidate-inspection-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Check inspector CLI
+        run: python research/datasets/inspect_private_candidate_package.py --help
+      - name: Run synthetic inspection tests
+        run: python -m unittest research.datasets.test_private_candidate_package_inspector -v

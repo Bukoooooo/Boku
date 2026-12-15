@@ -2216,3 +2216,6 @@ The decision-intake workflow was hardened with strict branch/path allowlists, su
 
 
 The private decision intake static tests now parse the embedded Python downloader as well as checking YAML, path restrictions, pinned downloads, aggregate-only artifact scope and cleanup. The complete suite passed **358 tests across 27 modules** in 2.543 seconds: [run 49560341666](https://github.com/Bukoooooo/Boku/actions/runs/49560341666). The manual-only intake has not been run against real reviewer submissions.
+
+
+Private decision intake now verifies the source Hugging Face repository is private and each downloaded branch resolves to a full immutable commit SHA. The complete suite passed **358 tests in 2.910 seconds**: [run 49560618224](https://github.com/Bukoooooo/Boku/actions/runs/49560618224). No real decision intake was run.

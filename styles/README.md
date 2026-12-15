@@ -21,7 +21,7 @@ This directory is being established as the layout ownership boundary. The large 
 - `mobile-browse.css`: mobile Browse list geometry. Selectors must be scoped under `body.mobile-layout-101-active`.
 - `control-panel.css`: shared Control Panel component styling and its desktop dock placement. Keep desktop-only positioning behind the desktop root and wide-screen media query. Mobile settings adaptation belongs in the mobile shell styles when it is separated from the legacy block.
 
-## Shell rules
+- `themes.css`: reversible theme skins and their theme-specific component colours. Theme rules must not define shell geometry or alter feature structure. This stylesheet replaces the theme-only inline block at the same cascade position.\n\n## Shell rules
 
 1. Desktop and mobile shell geometry must never be added to the same stylesheet.
 2. Desktop shell selectors must be rooted at `body.layout-hybrid`.

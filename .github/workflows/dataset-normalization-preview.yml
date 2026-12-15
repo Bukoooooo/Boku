@@ -62,7 +62,7 @@ jobs:
       - name: Validate assertion schema and export policy
         run: |
           python research/datasets/validate_dataset_assertions.py --self-test
-          python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
+          python -m unittest research.datasets.test_normalizer_jsonl_export_policy research.datasets.test_candidate_form_metrics -v
 
       - name: Normalize private source datasets (aggregate-only mode)
         env:

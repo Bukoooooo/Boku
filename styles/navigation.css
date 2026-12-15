@@ -1,0 +1,8 @@
+/* Shared header navigation component presentation. */
+/* Compact site navigation lives in the header, not the page content. */
+header .header-nav{position:static;display:block;max-width:1000px;margin:12px auto 0;padding:10px 0 0;border-top:1px solid var(--line);background:transparent;overflow:visible;scrollbar-width:none}
+header .header-nav::-webkit-scrollbar{display:none}
+header .header-nav .navtabs-main{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+header .header-nav button{flex:0 0 auto;white-space:nowrap;font-size:13px;line-height:1.2;min-height:36px;padding:7px 10px;border-radius:9px}
+header .header-nav #tabCheat{order:0;max-width:none;margin:0;font-weight:600}
+header .header-nav #addToggle{margin-left:auto}

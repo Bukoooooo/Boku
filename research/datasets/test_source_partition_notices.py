@@ -5,7 +5,7 @@ from pathlib import Path
 
 from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
 from research.datasets.build_lineage_dependency_requirements import build_requirements, SOURCE_REGISTER_KEYS
-from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+from research.datasets.source_snapshot_identity import build_snapshot_digest_index, TRANSFORMATION_ID
 
 MANIFEST = {
     "snapshot": {"repository": "synthetic-fixture", "revision": "a" * 40},
@@ -49,6 +49,7 @@ def assertion(source_file="english.tsv"):
             "source_record_locator": "row:17",
             "source_record_hash": "a" * 64,
             "source_snapshot_sha256": SNAPSHOT_DIGEST,
+            "transformation_id": TRANSFORMATION_ID,
             "licence_id": "CC-BY-SA-3.0",
             "attribution_id": "Synthetic attribution",
         },
@@ -64,6 +65,13 @@ class SourcePartitionNoticeTests(unittest.TestCase):
             self.assertEqual(register_key, SOURCE_REGISTER_KEYS[dataset_id])
             self.assertIn(register_key, PINNED_REGISTER["datasets"])
 
+
+
+    def test_wrong_transformation_id_blocks_notice_generation(self):
+        row = assertion()
+        row["source"]["transformation_id"] = "other-transform"
+        with self.assertRaisesRegex(ValueError, "transformation ID"):
+            build_notices([row], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
 
     def test_dataset_version_mismatch_blocks_notice_generation(self):
         row = assertion()

@@ -107,7 +107,7 @@ def run(rows=None, decisions=None, mappings=None, human_decisions=None, snapshot
         decisions if decisions is not None else [rights],
         mappings if mappings is not None else [mapping(row, rights, linguistic, audience)],
         human_decisions if human_decisions is not None else [linguistic, audience],
-        MAPPING_SCHEMA, ASSERTION_SCHEMA, RIGHTS_SCHEMA, HUMAN_SCHEMA,
+        MAPPING_SCHEMA, ASSERTION_SCHEMA, RIGHTS_SCHEMA, HUMAN_SCHEMA, snapshot_digest_index,
     )
 
 

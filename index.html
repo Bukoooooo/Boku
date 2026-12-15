@@ -2552,6 +2552,35 @@ body.layout-hybrid > .layout-side-panel {
 }
 </style>
 
+<style id="desktop-browse-rebuild">
+@media(min-width:601px){
+ #wordBrowsePanel .desktop-browse-experience{display:block;margin:18px 0 36px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+ #wordBrowsePanel .desktop-browse-experience[hidden]{display:none!important}
+ #wordBrowsePanel .desktop-browse-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
+ #wordBrowsePanel .desktop-browse-heading h2{margin:3px 0;font-size:25px}
+ #wordBrowsePanel .desktop-browse-heading p{margin:0;color:var(--muted);font-size:13px}
+ #wordBrowsePanel .desktop-browse-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--accent)}
+ #wordBrowsePanel .desktop-browse-letters{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:5px;margin:16px 0;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+ #wordBrowsePanel .desktop-browse-letters button{min-width:0;min-height:36px;padding:4px 2px;font-size:12px;font-weight:800;border-radius:8px}
+ #wordBrowsePanel .desktop-browse-letters button.active{background:var(--accent);border-color:var(--accent);color:#101a32}
+ #wordBrowsePanel .desktop-browse-letters button:disabled{opacity:.22;cursor:not-allowed}
+ #wordBrowsePanel .desktop-browse-meta{display:flex;justify-content:space-between;gap:12px;margin:14px 2px;color:var(--muted);font-size:12px}
+ #wordBrowsePanel .desktop-browse-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+ #wordBrowsePanel .desktop-browse-word-card{display:flex;min-width:0;min-height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:11px 13px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;transition:border-color .15s,background .15s,transform .15s}
+ #wordBrowsePanel .desktop-browse-word-card span{font-size:15px;font-weight:750;overflow-wrap:anywhere;text-transform:capitalize}
+ #wordBrowsePanel .desktop-browse-word-card small{font-size:10px;color:var(--muted)}
+ #wordBrowsePanel .desktop-browse-word-card:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel2));transform:translateY(-1px)}
+ #wordBrowsePanel .desktop-browse-paging{display:flex;justify-content:center;gap:12px;margin:18px 0 0}
+ #wordBrowsePanel .desktop-browse-paging button{min-width:120px}
+ #wordBrowsePanel .desktop-browse-paging button:disabled{opacity:.35;cursor:default}
+ #wordBrowsePanel .desktop-browse-empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--muted)}
+ #wordBrowsePanel #browseAlphabet,#wordBrowsePanel #summary,#wordBrowsePanel #wordList,#wordBrowsePanel #wordPagination,#wordBrowsePanel .browse-create-list-area,#wordBrowsePanel .desktop-browse-results-heading{display:none!important}
+}
+@media(min-width:601px) and (max-width:1150px){
+ #wordBrowsePanel .desktop-browse-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #wordBrowsePanel .desktop-browse-letters{grid-template-columns:repeat(14,minmax(0,1fr))}
+}
+</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -2562,7 +2591,7 @@ body.layout-hybrid > .layout-side-panel {
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabCollectionsHeader" type="button">My Collections</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
 <div class="header-search-row">
  <div class="header-word-search" id="headerWordSearchWrap">
   <label class="visually-hidden" for="headerWordSearch">Find a word</label>
@@ -5762,7 +5791,7 @@ function closeCollectionStudyPage(){
  document.body.style.overflow='';
  activeCollectionId=null;
 }
-function showCollections(){['wordSection','wordToolbar','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','readingSection'].forEach(id=>$(id)?.classList.add('hidden'));$('collectionsSection').classList.remove('hidden');['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabReading'].forEach(id=>$(id)?.classList.remove('active'));$('tabCollections').classList.add('active');activeCollectionId=null;renderCollections();window.scrollTo({top:0,behavior:'smooth'})}
+function showCollections(){['wordSection','wordToolbar','wordBrowsePanel','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','readingSection'].forEach(id=>$(id)?.classList.add('hidden'));$('collectionsSection').classList.remove('hidden');['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabReading'].forEach(id=>$(id)?.classList.remove('active'));$('tabCollections').classList.add('active');activeCollectionId=null;renderCollections();window.scrollTo({top:0,behavior:'smooth'})}
 function updateCollectionSelection(){const count=collectionSelection.size;$('collectionSelectionCount').textContent=count;$('collectionAddSelected').disabled=!count}
 function openCollectionPicker(spellings){
  collectionPickerWords=[...new Set((Array.isArray(spellings)?spellings:[spellings]).map(normalizeWordKey).filter(Boolean))];
@@ -5818,7 +5847,7 @@ showWordHome();render();updateDashboardStats();
 loadVocabulary();
 loadWordMetadata();
 loadWordFamilies();
-$('tabCollections').addEventListener('click',showCollections);
+$('tabCollections').addEventListener('click',showCollections);$('tabCollectionsHeader').addEventListener('click',()=> $('tabCollections').click());
 $('collectionCreateTop').addEventListener('click',()=>{const name=prompt('Name your new collection:');if(name&&name.trim()){const c=createCollection(name);persist();activeCollectionId=c.id;renderCollections()}});
 $('collectionCreateSave').addEventListener('click',()=>{const name=$('collectionNewName').value.trim();if(!name){$('collectionModalFeedback').textContent='Enter a collection name.';return}const c=createCollection(name);$('collectionPickerList').innerHTML=customCollections.map(x=>'<label class="collection-picker-option"><input type="checkbox" value="'+esc(x.id)+'" '+(x.id===c.id?'checked':'')+'><span>'+esc(x.name)+' <small>('+x.words.length+')</small></span></label>').join('');$('collectionNewName').value='';});
 $('collectionApply').addEventListener('click',applyCollectionPicker);$('collectionModalClose').addEventListener('click',closeCollectionPicker);$('collectionCancel').addEventListener('click',closeCollectionPicker);

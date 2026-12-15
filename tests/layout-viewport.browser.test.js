@@ -78,6 +78,11 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
           desktopActive: document.body.classList.contains('layout-hybrid'),
           mobileWorkspace: rect(document.getElementById('MobileLayOut101')),
           main: rect(document.querySelector('body > main')),
+          overflowingElements: [...document.querySelectorAll('body *')].map(element => {
+            const box = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return { tag: element.tagName.toLowerCase(), id: element.id, className: typeof element.className === 'string' ? element.className : '', left: box.left, right: box.right, width: box.width, height: box.height, visible: style.display !== 'none' && style.visibility !== 'hidden' && box.width > 0 && box.height > 0 };
+          }).filter(item => item.visible && (item.left < -1 || item.right > window.innerWidth + 1)).sort((a, b) => Math.max(b.right - window.innerWidth, -b.left) - Math.max(a.right - window.innerWidth, -a.left)).slice(0, 15),
           shell: selectors.map(selector => {
             const element = document.querySelector(selector);
             return { selector, box: element ? rect(element) : null };

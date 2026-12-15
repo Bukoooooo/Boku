@@ -66,7 +66,8 @@ jobs:
               parts = Path(value).parts
               if (not value.startswith(prefix) or value.startswith("/")
                       or ".." in parts or "\\" in value
-                      or (suffix is not None and not value.endswith(suffix))):
+                      or (suffix is not None and not value.endswith(suffix))
+                  or (name == "QUEUE_FILE" and not value.endswith((".json", ".jsonl")))):
                   raise SystemExit("Invalid private review file path input.")
 
           repo_id = "Gwizdo/Boku-Datasets"
@@ -88,7 +89,8 @@ jobs:
                   token=token,
                   force_download=True,
               )
-              shutil.copyfile(local, root / (label + (".jsonl" if label == "decisions" else Path(filename).suffix)))
+              target_name = "decisions.jsonl" if label == "decisions" else "source-queue.json"
+              shutil.copyfile(local, root / target_name)
           print("Pinned private review inputs downloaded to runner-local storage.")
           PY
       - name: Validate exact source-row decisions and write aggregate summary
@@ -99,16 +101,16 @@ jobs:
           ROOT="${RUNNER_TEMP}/private-decision-intake"
           python research/datasets/validate_private_review_decisions.py \
             "$ROOT/decisions.jsonl" \
-            --source-queue "$ROOT/source-queue${{ inputs.source_queue_file }}" \
+            --source-queue "$ROOT/source-queue.json" \
             --manifest data/research/dataset_source_manifest_2026-12-12.json \
             --summary "$ROOT/aggregate-summary.json"
       - name: Upload aggregate-only validation summary
-        if: always() && hashFiles('${{ runner.temp }}/private-decision-intake/aggregate-summary.json') != ''
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: private-review-decision-validation-summary
           path: ${{ runner.temp }}/private-decision-intake/aggregate-summary.json
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       - name: Remove private decision ledger and source queue
         if: always()

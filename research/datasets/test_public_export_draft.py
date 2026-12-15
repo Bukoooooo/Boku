@@ -160,6 +160,24 @@ class PublicExportDraftTests(unittest.TestCase):
                     changed = copy.deepcopy(draft)
                     changed['package_scope'][field] = value
                     self.assertTrue(list(PUBLIC_VALIDATOR.iter_errors(changed)))
+    def test_public_record_preserves_semantic_labels_and_etymology(self):
+        source_assertion = {
+            'assertion_kind': 'etymology',
+            'subject': {'form': 'night', 'normalized_form': 'night', 'language': 'en'},
+            'relation': {'relation_type': 'etymology', 'semantic_label': 'historical origin'},
+            'etymology': {
+                'language_code': 'ang',
+                'historical_form': 'neaht',
+                'attested_period': 'Old English',
+                'path': ['Old English', 'Proto-Germanic'],
+                'etymology_note': 'Synthetic test note.',
+                'private_lineage_locator': 'must-not-export',
+            },
+        }
+        record = public_record(source_assertion, 'notice-0001')
+        self.assertEqual(record['relation']['semantic_label'], 'historical origin')
+        self.assertEqual(record['etymology']['path'], ['Old English', 'Proto-Germanic'])
+        self.assertNotIn('private_lineage_locator', json.dumps(record))
     def test_nested_segmentation_source_roles_are_not_exported(self):
         source_assertion = {
             'assertion_kind': 'segmentation',

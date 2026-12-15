@@ -26,6 +26,12 @@ LICENSE_REGISTER = {
         }
     }
 }
+REQUIREMENTS = {
+    "sources": [{
+        "dataset_id": "morphynet",
+        "review_condition_ids": ["cond:morphynet:001", "cond:morphynet:002"],
+    }]
+}
 
 
 def assertion(source_file="english.tsv"):
@@ -45,7 +51,7 @@ def assertion(source_file="english.tsv"):
 
 class SourcePartitionNoticeTests(unittest.TestCase):
     def test_same_partition_rows_create_one_notice(self):
-        notices = build_notices([assertion(), assertion()], MANIFEST, LICENSE_REGISTER)
+        notices = build_notices([assertion(), assertion()], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)
         self.assertEqual(len(notices), 1)
         self.assertEqual(notices[0]["source_partition"], "english.tsv")
 
@@ -62,6 +68,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertEqual(len(notice["licence_conditions"]), 2)
         self.assertEqual(notice["upstream_dependency_notes"], ["Wiktionary", "CogNet"])
         self.assertEqual(len(notice["source_references"]), 2)
+        self.assertEqual(notice["review_condition_ids"], ["cond:morphynet:001", "cond:morphynet:002"])
         self.assertFalse(notice["rights_cleared"])
         self.assertFalse(notice["production_authorized"])
 
@@ -87,7 +94,7 @@ class SourcePartitionNoticeTests(unittest.TestCase):
 
     def test_missing_license_register_entry_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "no matching"):
-            build_notices([assertion()], MANIFEST, {"datasets": {}})
+            build_notices([assertion()], MANIFEST, {"datasets": {}}, REQUIREMENTS)
 
     def test_notice_order_is_deterministic(self):
         rows = [assertion("z.tsv"), assertion("a.tsv")]

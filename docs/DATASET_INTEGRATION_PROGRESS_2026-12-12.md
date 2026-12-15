@@ -1943,3 +1943,8 @@ The automated research phase remains complete. The next phase is human-controlle
 - Added `docs/DATASET_BRANCH_INTEGRATION_SAFETY_NOTE_2026-12-15.md` after a GitHub compare check returned a diverged branch: 2,873 commits ahead and 63 behind `main`; the compare response returned 300 changed-file entries and is therefore not a complete inventory. This branch must not be treated as a merge-ready release branch. No rebase, merge, reset or deployment was attempted.
 
 **Next actual dependency:** qualified human review of private source rows and owner/rights decisions. Automated tools can prepare, validate and summarize decisions, but cannot make those decisions. Continue isolated preparation only; production import and `main` changes remain unauthorized.
+
+
+## Rights-review intake preparation (2026-12-15)
+
+Added `docs/DATASET_RIGHTS_REVIEWER_INTAKE_BRIEF_2026-12-15.md`, a scoped intake document for a qualified rights reviewer. It organizes LIC-01 through LIC-15 into a dependency-aware review sequence, identifies source-specific questions and required written opinion fields, and indexes the existing evidence packet. It does not provide a legal opinion, clear any source or change any rights status. LIC-01 owner selection of the distribution model remains the prerequisite for a final distribution-specific review. All existing source holds remain active.

@@ -165,6 +165,31 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         })
         item["affected_edges"]+=1
         item["duplicate_payload_record_excess"]+=int(record_count-payload_count)
+    repeated_payload_group_counts_by_source_file={}
+    for dataset_id,source_file,multiplicity,group_count in db.execute("""
+        SELECT dataset_id,source_file,multiplicity,COUNT(*)
+        FROM (
+            SELECT dataset_id,source_file,edge_id,source_record_hash,
+                   COUNT(*) AS multiplicity
+            FROM edge_records
+            GROUP BY dataset_id,source_file,edge_id,source_record_hash
+            HAVING COUNT(*)>1
+        )
+        GROUP BY dataset_id,source_file,multiplicity
+        ORDER BY dataset_id,source_file,multiplicity
+    """):
+        key=dataset_id+"|"+source_file
+        item=repeated_payload_group_counts_by_source_file.setdefault(key,{
+            "repeated_payload_groups":0,
+            "rows_in_repeated_payload_groups":0,
+            "duplicate_payload_record_excess":0,
+            "multiplicity_distribution":{}
+        })
+        multiplicity=int(multiplicity); group_count=int(group_count)
+        item["repeated_payload_groups"]+=group_count
+        item["rows_in_repeated_payload_groups"]+=multiplicity*group_count
+        item["duplicate_payload_record_excess"]+=(multiplicity-1)*group_count
+        item["multiplicity_distribution"][str(multiplicity)]=group_count
     total=int(db.execute("SELECT COUNT(*) FROM edges").fetchone()[0])
     return {
         "schema_version":"1.0.0",
@@ -193,6 +218,7 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         "duplicate_payload_records_by_dataset":duplicate_payload_by_dataset,
         "duplicate_payload_records_by_source_file":duplicate_payload_by_source_file,
         "duplicate_payload_records_by_edge_source_file":duplicate_payload_by_edge_source,
+        "repeated_payload_group_counts_by_source_file":repeated_payload_group_counts_by_source_file,
         "edges_by_source_lineage":dict(sorted(lineage_edges.items())),
         "edges_by_source_dataset":dict(sorted(dataset_edges.items())),
         "edges_by_source_licence_id":dict(sorted(licence_edges.items())),

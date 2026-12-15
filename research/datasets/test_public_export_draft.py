@@ -9,7 +9,9 @@ from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.scan_public_package_privacy import scan_tree
 from research.datasets.build_private_candidate_package import load_schema
 from research.datasets.test_private_candidate_package_inspector import candidate
-from research.datasets.test_private_candidate_package import LINEAGE_REQUIREMENTS
+from research.datasets.test_private_candidate_package import (
+    LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
@@ -20,7 +22,7 @@ class PublicExportDraftTests(unittest.TestCase):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
-            result = build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+            result = build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             output = Path(public_tmp) / "public-draft.json"
             draft = json.loads(output.read_text(encoding="utf-8"))
             self.assertTrue(result["privacy_scan_passed"])
@@ -35,7 +37,7 @@ class PublicExportDraftTests(unittest.TestCase):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
-            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             text = (Path(public_tmp) / "public-draft.json").read_text(encoding="utf-8")
             for forbidden in (
                 "source_record_locator", "source_record_hash", "assertion_id",
@@ -53,7 +55,7 @@ class PublicExportDraftTests(unittest.TestCase):
         notice["licence_conditions"] = ["Preserve attribution.", "Share adaptations alike."]
         notice["source_references"] = [{"label": "repository", "value": "https://example.org/source"}]
         with tempfile.TemporaryDirectory() as public_tmp:
-            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             draft = json.loads((Path(public_tmp) / "public-draft.json").read_text())
             public_notice = draft["source_notices"][0]
             self.assertEqual(public_notice["attribution"], notice["attribution"])
@@ -66,7 +68,7 @@ class PublicExportDraftTests(unittest.TestCase):
         package["records"][0]["assertion"]["subject"]["form"] = "tampered"
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "structural inspection"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
     def test_existing_output_is_never_overwritten(self):
@@ -76,7 +78,7 @@ class PublicExportDraftTests(unittest.TestCase):
             target = Path(public_tmp) / "public-draft.json"
             target.write_text("preserve", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "new file"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertEqual(target.read_text(), "preserve")
 
     def test_path_traversal_is_rejected(self):
@@ -84,13 +86,13 @@ class PublicExportDraftTests(unittest.TestCase):
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "inside the configured root"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "../escape.json", LINEAGE_REQUIREMENTS)
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "../escape.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
 
     def test_repository_cannot_be_used_as_public_draft_root(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with self.assertRaisesRegex(ValueError, "outside the repository"):
-            build_public_draft(package, ASSERTION_SCHEMA, ROOT / "public-draft-test", "draft.json", LINEAGE_REQUIREMENTS)
+            build_public_draft(package, ASSERTION_SCHEMA, ROOT / "public-draft-test", "draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
 
     def test_private_repository_reference_causes_fail_closed_scan(self):
         private_tmp, package = candidate()
@@ -98,7 +100,7 @@ class PublicExportDraftTests(unittest.TestCase):
         package["source_notices"][0]["source_cautions"] = ["Private source Gwizdo/Boku-Datasets."]
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "privacy scanning"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
 
@@ -108,15 +110,15 @@ class PublicExportDraftTests(unittest.TestCase):
         package["source_notices"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
         with tempfile.TemporaryDirectory() as public_tmp:
             with self.assertRaisesRegex(ValueError, "structural inspection"):
-                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS)
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
 
     def test_public_draft_is_byte_deterministic(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)
         with tempfile.TemporaryDirectory() as left, tempfile.TemporaryDirectory() as right:
-            build_public_draft(package, ASSERTION_SCHEMA, left, "public-draft.json", LINEAGE_REQUIREMENTS)
-            build_public_draft(package, ASSERTION_SCHEMA, right, "public-draft.json", LINEAGE_REQUIREMENTS)
+            build_public_draft(package, ASSERTION_SCHEMA, left, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
+            build_public_draft(package, ASSERTION_SCHEMA, right, "public-draft.json", LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
             self.assertEqual(
                 (Path(left) / "public-draft.json").read_bytes(),
                 (Path(right) / "public-draft.json").read_bytes(),

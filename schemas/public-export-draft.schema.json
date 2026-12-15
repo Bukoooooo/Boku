@@ -32,9 +32,9 @@
       "additionalProperties": false,
       "required": ["output_channel", "distribution_model", "commercial_use", "jurisdiction"],
       "properties": {
-        "output_channel": {"enum": ["private_research", "public_repository", "web_application", "mobile_application", "public_download", "internal_service"]},
-        "distribution_model": {"enum": ["noncommercial", "commercial", "mixed", "undecided"]},
-        "commercial_use": {"enum": ["yes", "no", "unknown"]},
+        "output_channel": {"enum": ["public_repository", "web_application", "mobile_application", "public_download"]},
+        "distribution_model": {"enum": ["noncommercial", "commercial", "mixed"]},
+        "commercial_use": {"enum": ["yes", "no"]},
         "jurisdiction": {"type": "string", "minLength": 2, "maxLength": 128}
       }
     },

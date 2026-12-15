@@ -176,14 +176,14 @@ jobs:
           token = os.environ["HF_TOKEN"]
           api = HfApi(token=token)
 
-          base = api.dataset_info(repo_id, repo_type=repo_type)
+          base = api.dataset_info(repo_id)
           api.create_branch(repo_id, branch, repo_type=repo_type, revision=base.sha)
           api.upload_folder(
               repo_id=repo_id, repo_type=repo_type, folder_path=str(upload),
               path_in_repo=path_in_repo, revision=branch,
               commit_message="Publish verified private relation review batches",
           )
-          published = api.dataset_info(repo_id, repo_type=repo_type, revision=branch)
+          published = api.dataset_info(repo_id, revision=branch)
           expected = sorted(p.relative_to(upload).as_posix() for p in upload.rglob("*") if p.is_file())
           prefix = path_in_repo + "/"
           remote = sorted(

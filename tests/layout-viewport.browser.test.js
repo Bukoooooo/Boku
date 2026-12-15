@@ -193,7 +193,7 @@ test('Browse, Reading Library, practice, Collections, and Home remain reachable 
       await page.waitForFunction(() => {
         const summary = document.getElementById('summary')?.textContent || '';
         return /[\d,]+\s+total/i.test(summary);
-      }, { timeout: 15000 }).catch(() => {});
+      }, null, { timeout: 15000 }).catch(() => {});
       const destinations = [
         { button: 'tabBrowse', panel: 'wordBrowsePanel' },
         { button: 'tabReading', panel: 'readingSection' },

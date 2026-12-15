@@ -2167,3 +2167,22 @@ Source-notice, private package, inspection and public export tests passed. The c
 ## Source-specific licence notice coverage expanded (2026-12-15)
 
 Added focused checks that the OEWN notice carries its exact underlying `WNDB_License.txt` link, Etymology-DB notices use the data licence rather than the separate code licence, and CatVar notices preserve the OSL 1.1 legal-text link. The source-notice generator also validates the source licence register's versioned root structure, primary licence URLs and nested dependency references. The consolidated suite passed **344 tests in 2.214 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49537461858 (commit `5178a70455a9f7559ff6408eb6f18e6e92a4d075`). No source has been legally cleared.
+
+
+## Release-readiness completion view (2026-12-15)
+
+This is a gate view, not a single additive project percentage. The engineering work is complete; release approval remains dependent on real human and owner decisions.
+
+| Workstream | Progress | Current state |
+|---|---:|---|
+| Dataset research and structural audit | 100% | 10/10 research/audit gates passed |
+| Automated release-control tooling | 100% | 11/11 planned components implemented and CI-tested |
+| Consolidated synthetic verification | 100% | 344 tests passing |
+| Source licence and lineage decisions | 0% approved | 12 upstream requirements and 43 register conditions await qualified review |
+| Linguistic and audience decisions | 0% approved | No human decision records entered |
+| Product-owner release allowlist | 0% approved | No assertions approved for release |
+| Independent public-artifact privacy review | 0% | No real public draft exists |
+| Production authorization | 0% | Not issued |
+| Clean integration branch | 0% | Research branch remains diverged from `main`; no port attempted |
+
+A single overall percentage would be misleading because these gates are sequential and some require an explicit distribution-model decision and qualified external review. The current consolidated suite passed 344 tests at https://github.com/Bukoooooo/Boku/actions/runs/49537687829. The private review publisher remains manual-only and opt-in; no packet was uploaded.

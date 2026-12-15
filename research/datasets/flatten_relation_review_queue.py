@@ -78,8 +78,6 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any],
         raise ValueError("queue and lineage source_revision do not match")
 
     source_paths: dict[str, str] = {}
-    if snapshot_digest_index is not None and revision != snapshot_digest_index.get("__manifest_revision__"):
-        raise ValueError("lineage source_revision does not match pinned source manifest revision")
     for source_key, lineage_key in _SOURCE_PATH_KEYS.items():
         source_meta = lineage.get(lineage_key)
         if not isinstance(source_meta, dict):
@@ -213,8 +211,9 @@ def main() -> None:
     lineage = load_json(lineage_path)
     queue = load_json(queue_path)
     manifest = load_json(args.manifest)
+    if lineage.get("source_revision") != manifest["snapshot"]["revision"]:
+        parser.error("lineage source_revision does not match pinned source manifest revision")
     snapshot_digest_index = build_snapshot_digest_index(manifest)
-    snapshot_digest_index["__manifest_revision__"] = manifest["snapshot"]["revision"]
     records, summary = flatten_relation_queue(lineage, queue, snapshot_digest_index)
     write_jsonl_exclusive(args.output, records, [lineage_path, queue_path, args.manifest])
     print(json.dumps(summary, sort_keys=True))

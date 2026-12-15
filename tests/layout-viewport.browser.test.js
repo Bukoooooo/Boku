@@ -42,7 +42,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
   const results = [];
 
   try {
-    for (const width of [390, 600, 768, 950, 951, 1280, 1600]) {
+    for (const width of [390, 600, 601, 768, 950, 951, 1280, 1600]) {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
         serviceWorkers: 'block'
@@ -125,5 +125,37 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
     await new Promise(resolve => server.close(resolve));
   }
 
-  assert.deepEqual(results.map(item => item.width), [390, 600, 768, 950, 951, 1280, 1600]);
+  assert.deepEqual(results.map(item => item.width), [390, 600, 601, 768, 950, 951, 1280, 1600]);
+});
+
+
+test('resizing switches shell ownership without leaving stale layout classes or overflow', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    for (const width of [1280, 390, 600, 601, 950, 951, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForFunction(expected => {
+        const mobile = document.body.classList.contains('mobile-layout-101-active');
+        const desktop = document.body.classList.contains('layout-hybrid');
+        return expected <= 600 ? mobile && !desktop : desktop && !mobile;
+      }, width);
+      const state = await page.evaluate(() => ({
+        width: window.innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        mobile: document.body.classList.contains('mobile-layout-101-active'),
+        desktop: document.body.classList.contains('layout-hybrid')
+      }));
+      assert.ok(state.scrollWidth <= width + 1, width + 'px after resize has no horizontal overflow: ' + JSON.stringify(state));
+      assert.notEqual(state.mobile, state.desktop, width + 'px activates exactly one shell state');
+    }
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
 });

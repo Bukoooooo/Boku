@@ -7,7 +7,10 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const desktopBase = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-base.css'), 'utf8');
 const desktopControls = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-controls.css'), 'utf8');
-const allStyles = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)].map(match => match[1]).join('\\n') + '\\n' + desktopBase + '\\n' + desktopControls;
+const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
+  .map(match => match[1])
+  .join('\n');
+const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopControls;
 
 test('Hybrid Workspace is the only selectable desktop layout', () => {
   const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);
@@ -20,11 +23,8 @@ test('Hybrid Workspace is the only selectable desktop layout', () => {
 });
 
 test('legacy desktop layout implementations are removed from active CSS', () => {
-  const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
-    .map(match => match[1])
-    .join('\n');
-  assert.doesNotMatch(styles, /body\.layout-(?:sidebar|sidebar-compact|three-panel|tabbed|command-center|modular-workspace|focus|floating|crypto-dashboard|wireframe)\b/);
-  assert.match(styles, /body\.layout-hybrid\s*\{/);
+  assert.doesNotMatch(allStyles, /body\.layout-(?:sidebar|sidebar-compact|three-panel|tabbed|command-center|modular-workspace|focus|floating|crypto-dashboard|wireframe)\b/);
+  assert.match(allStyles, /body\.layout-hybrid\s*\{/);
 });
 
 test('desktop always applies Hybrid Workspace and migrates old saved layout choices', () => {
@@ -41,52 +41,46 @@ test('MobileLayOut101 remains independent of the desktop layout class', () => {
 });
 
 test('desktop workspace structure has one canonical grid definition and responsive override', () => {
-  const canonical = html.match(/<style id="canonical-hybrid-workspace-layout">([\s\S]*?)<\/style>/);
-  assert.ok(canonical, 'the canonical Hybrid Workspace stylesheet exists');
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-shell-base\.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/desktop-shell-controls\.css">/);
   assert.equal(
-    [...canonical.matchAll(/body\.layout-hybrid\s*\{/g)].length,
+    [...desktopBase.matchAll(/body\.layout-hybrid\s*\{/g)].length,
     3,
     'one base grid and two responsive layout overrides define the workspace'
   );
   assert.doesNotMatch(
-    allStyles.replace(canonical, ''),
+    allStyles.replace(desktopBase, ''),
     /body\.layout-hybrid\s*\{/,
     'no competing desktop workspace root definitions remain elsewhere'
   );
-  assert.match(canonical[1], /grid-template-areas:\s*"header header header" "left main side"/);
+  assert.match(desktopBase, /grid-template-areas:\s*"header header header" "left main side"/);
   for (const selector of ['> header', '> .layout-progress-panel', '> main', '> .layout-side-panel']) {
-    assert.ok(canonical[1].includes('body.layout-hybrid ' + selector), selector + ' is assigned to the canonical workspace');
+    assert.ok(desktopBase.includes('body.layout-hybrid ' + selector), selector + ' is assigned to the canonical workspace');
   }
   assert.doesNotMatch(html, /html:has\(body\.layout-hybrid\)\s*\{\s*zoom:/, 'workspace layout must not force browser zoom');
 });
 
-
-test('reference proportion pass keeps both side panels blank and matches the intended wider sizing', () => {
-  const pass = desktopControls;
-  assert.ok(pass.includes('workspace-proportion-test-pass'), 'the extracted desktop control stylesheet exists');
-  assert.ok(pass.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
-  assert.ok(pass.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
-  assert.ok(pass.includes('body.layout-hybrid > .layout-progress-panel > *'));
-  assert.ok(pass.includes('body.layout-hybrid > .layout-side-panel > *'));
-  assert.ok(pass.includes('display: none !important'));
+test('desktop proportions keep both side panels blank and match the intended sizing', () => {
+  assert.ok(desktopControls.includes('--workspace-left-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(desktopControls.includes('--workspace-right-width: clamp(240px, 19vw, 360px)'));
+  assert.ok(desktopControls.includes('body.layout-hybrid > .layout-progress-panel > *'));
+  assert.ok(desktopControls.includes('body.layout-hybrid > .layout-side-panel > *'));
+  assert.ok(desktopControls.includes('display: none !important'));
 });
 
 test('all desktop navigation destinations are visible in the top header', () => {
-  const pass = desktopControls;
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
   }
-  assert.ok(pass.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
-  assert.ok(pass.includes('display: inline-flex !important'));
-  assert.ok(pass.includes('flex-wrap: wrap'));
-  assert.ok(pass.includes('justify-content: center'));
+  assert.ok(desktopControls.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
+  assert.ok(desktopControls.includes('display: inline-flex !important'));
+  assert.ok(desktopControls.includes('flex-wrap: wrap'));
+  assert.ok(desktopControls.includes('justify-content: center'));
 });
 
 test('desktop WordCard column is narrower than the centre workspace with balanced gaps', () => {
-  const pass = desktopControls;
-  assert.ok(pass.includes('desktop-wordcard-width-test'), 'the extracted WordCard width rules exist');
-  assert.match(pass, /@media\s*\(min-width:\s*601px\)/);
-  assert.match(pass, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
-  assert.match(pass, /margin-left:\s*auto/);
-  assert.match(pass, /margin-right:\s*auto/);
+  assert.match(desktopControls, /@media\s*\(min-width:\s*601px\)/);
+  assert.match(desktopControls, /#wordHomeView \.home-primary\s*\{[\s\S]*?max-width:\s*920px/);
+  assert.match(desktopControls, /margin-left:\s*auto/);
+  assert.match(desktopControls, /margin-right:\s*auto/);
 });

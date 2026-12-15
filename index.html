@@ -2583,6 +2583,54 @@ body.layout-hybrid > .layout-side-panel {
  #wordBrowsePanel .desktop-browse-letters{grid-template-columns:repeat(14,minmax(0,1fr))}
 }
 </style>
+
+<style id="workspace-proportion-test-pass">
+/* First geometry pass: preserve both side rails as blank sizing surfaces. */
+@media (min-width: 601px) {
+  body.layout-hybrid {
+    --workspace-left-width: clamp(220px, 18vw, 300px);
+    --workspace-right-width: clamp(220px, 18vw, 300px);
+    grid-template-columns: var(--workspace-left-width) minmax(0, 1fr) var(--workspace-right-width);
+  }
+  body.layout-hybrid > .layout-progress-panel,
+  body.layout-hybrid > .layout-side-panel {
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  body.layout-hybrid > .layout-progress-panel > *,
+  body.layout-hybrid > .layout-side-panel > * {
+    display: none !important;
+  }
+  body.layout-hybrid > header .header-nav {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 0;
+  }
+  body.layout-hybrid > header .header-nav .navtabs-main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    gap: 7px;
+  }
+  body.layout-hybrid > header .header-nav .navtabs-main button {
+    flex: 0 1 auto;
+    width: auto;
+    white-space: nowrap;
+    text-align: center;
+  }
+  body.layout-hybrid .hybrid-hidden-nav-control {
+    display: inline-flex !important;
+  }
+  body.layout-hybrid > header .header-nav #addToggle {
+    display: none !important;
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

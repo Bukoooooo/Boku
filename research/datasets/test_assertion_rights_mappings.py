@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.validate_dataset_assertions import sample as assertion_sample
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 from research.datasets.validate_assertion_rights_mappings import record_digest, validate
 from research.datasets.validate_rights_decisions import SCOPE_FIELDS
 
@@ -19,7 +20,7 @@ SCOPE = {
     "dataset_version": "test-revision",
     "source_snapshot_sha256": "c" * 64,
     "source_partition": "fixture.tsv",
-    "transformation_id": "synthetic-normalizer-v1",
+    "transformation_id": TRANSFORMATION_ID,
     "output_channel": "web_application",
     "distribution_model": "noncommercial",
     "commercial_use": "no",
@@ -36,6 +37,7 @@ def assertion():
     row["source"]["source_record_locator"] = "row:1"
     row["source"]["source_record_hash"] = "a" * 64
     row["source"]["source_snapshot_sha256"] = SCOPE["source_snapshot_sha256"]
+    row["source"]["transformation_id"] = TRANSFORMATION_ID
     return row
 
 
@@ -64,6 +66,7 @@ def human_decision(row=None, role="linguistic_reviewer", status="accepted"):
         "source_record_locator": source["source_record_locator"],
         "source_record_hash": source["source_record_hash"],
         "source_snapshot_sha256": source["source_snapshot_sha256"],
+        "transformation_id": source["transformation_id"],
         "status": status,
         "reason_code": "SYNTHETIC_OK",
         "reviewer_role": role,
@@ -90,7 +93,7 @@ def mapping(row=None, rights=None, linguistic=None, audience=None):
         "assertion_source_identity": {
             key: source[key] for key in (
                 "dataset_id", "dataset_version", "source_file",
-                "source_record_locator", "source_record_hash", "source_snapshot_sha256"
+                "source_record_locator", "source_record_hash", "source_snapshot_sha256", "transformation_id"
             )
         },
         "scope": dict(rights["scope"]),

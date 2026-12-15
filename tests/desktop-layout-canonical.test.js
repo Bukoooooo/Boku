@@ -9,10 +9,13 @@ const desktopBase = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-bas
 const desktopProportions = fs.readFileSync(path.join(root, 'styles', 'desktop-shell-proportions.css'), 'utf8');
 const controlPanel = fs.readFileSync(path.join(root, 'styles', 'control-panel.css'), 'utf8');
 const responsiveOverrides = fs.readFileSync(path.join(root, 'styles', 'responsive-feature-overrides.css'), 'utf8');
+const readingLibraryStyles = fs.readFileSync(path.join(root, 'styles', 'reading-library.css'), 'utf8');
+const collectionStyles = fs.readFileSync(path.join(root, 'styles', 'collections.css'), 'utf8');
+const collectionStudyStyles = fs.readFileSync(path.join(root, 'styles', 'collection-study.css'), 'utf8');
 const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
   .map(match => match[1])
   .join('\n');
-const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel + '\n' + responsiveOverrides;
+const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel + '\n' + responsiveOverrides + '\n' + readingLibraryStyles + '\n' + collectionStyles + '\n' + collectionStudyStyles;
 
 test('Hybrid Workspace is the only selectable desktop layout', () => {
   const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);

@@ -101,6 +101,16 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         self.assertTrue(all(row["review_status"] == "requires_rights_or_editorial_review"
                             for row in result["review_conditions"]))
 
+
+    def test_missing_source_register_mapping_fails_closed(self):
+        manifest = {"sources": [{"id": "unmapped-dataset"}]}
+        with self.assertRaisesRegex(ValueError, "no source-license-register mapping"):
+            build_requirements(manifest, self.license_register)
+
+    def test_missing_source_register_entry_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "entry is missing"):
+            build_requirements(self.manifest, {"datasets": {}})
+
     def test_generation_is_deterministic(self):
         first = build_requirements(self.manifest, self.license_register)
         second = build_requirements(self.manifest, self.license_register)

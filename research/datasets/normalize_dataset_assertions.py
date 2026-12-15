@@ -232,6 +232,7 @@ def flag_review(dataset, path, row_no, raw, reason):
         "dataset_id":dataset,"dataset_version":OEWN_RELEASE_TAG if dataset == "open_english_wordnet" else revision,"source_file":path,
         "source_record_locator":f"row:{row_no}",
         "source_record_hash":stable_hash(raw),
+        "source_snapshot_sha256":SOURCE_SNAPSHOT_DIGESTS["open_english_wordnet" if dataset in {"oewn", "open_english_wordnet"} else dataset],
         "reason":reason,"status":"needs_review"
     })
 
@@ -244,6 +245,7 @@ def emit(assertion):
             "dataset_id":src["dataset_id"],"dataset_version":src["dataset_version"],
             "source_file":src["source_file"],"source_record_locator":src["source_record_locator"],
             "source_record_hash":src["source_record_hash"],
+            "source_snapshot_sha256":src["source_snapshot_sha256"],
             "reason":"Schema validation failed; see schema_path.","schema_validator":error.validator,
             "schema_path":list(error.absolute_schema_path),"status":"needs_review"
         })
@@ -618,6 +620,7 @@ def linguabase_definitions():
                         "dataset_id":"linguabase","dataset_version":revision,
                         "source_file":path,"source_record_locator":f"row:{row_no}",
                         "source_record_hash":stable_hash(raw),
+                        "source_snapshot_sha256":SOURCE_SNAPSHOT_DIGESTS["linguabase"],
                         "duplicate_group_hash":stable_hash(tier+"|"+key),
                         "duplicate_payload_class":duplicate_class,
                         "reason":("Exact repeated definition payload; retain every source locator and provenance."

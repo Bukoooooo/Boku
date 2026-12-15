@@ -44,7 +44,7 @@ def assertion_digest(assertion):
 
 
 def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions,
-            assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema):
+            assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema):
     errors = Counter()
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     owner_validator = Draft202012Validator(owner_schema, format_checker=FormatChecker())
@@ -61,7 +61,8 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
             assertion_index[aid] = assertion
 
     mapping_summary = validate_mappings(
-        assertions, rights_decisions, mappings, mapping_schema, assertion_schema, rights_schema
+        assertions, rights_decisions, mappings, human_decisions,
+        mapping_schema, assertion_schema, rights_schema, human_schema
     )
     closure_summary = validate_dependency_closure(
         rights_decisions, attestations, rights_schema, attestation_schema
@@ -134,6 +135,7 @@ def resolve(assertions, rights_decisions, mappings, attestations, owner_decision
         "assertion_rights_mappings_seen": len(mappings),
         "lineage_attestations_seen": len(attestations),
         "owner_decisions_seen": len(owner_decisions),
+        "human_review_decisions_seen": len(human_decisions),
         "owner_decision_status_counts": dict(sorted(status_counts.items())),
         "owner_approved_assertions_before_global_gates": owner_approved,
         "eligible_owner_approvals": eligible,
@@ -156,21 +158,23 @@ def main():
     parser.add_argument("--mappings", type=Path, required=True)
     parser.add_argument("--attestations", type=Path, required=True)
     parser.add_argument("--owner-decisions", type=Path, required=True)
+    parser.add_argument("--human-decisions", type=Path, required=True)
     parser.add_argument("--assertion-schema", type=Path, default=Path("schemas/dataset-assertion.schema.json"))
     parser.add_argument("--rights-schema", type=Path, default=Path("schemas/rights-decision.schema.json"))
     parser.add_argument("--mapping-schema", type=Path, default=Path("schemas/assertion-rights-mapping.schema.json"))
     parser.add_argument("--attestation-schema", type=Path, default=Path("schemas/lineage-dependency-attestation.schema.json"))
     parser.add_argument("--owner-schema", type=Path, default=Path("schemas/owner-allowlist-decision.schema.json"))
+    parser.add_argument("--human-schema", type=Path, default=Path("schemas/human-review-decision.schema.json"))
     args = parser.parse_args()
     try:
         schema_paths = [args.assertion_schema, args.rights_schema, args.mapping_schema,
-                        args.attestation_schema, args.owner_schema]
+                        args.attestation_schema, args.owner_schema, args.human_schema]
         schemas = [json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
                    for path in schema_paths]
         for schema in schemas:
             Draft202012Validator.check_schema(schema)
         inputs = [args.assertions, args.rights_decisions, args.mappings,
-                  args.attestations, args.owner_decisions]
+                  args.attestations, args.owner_decisions, args.human_decisions]
         records, parse_errors = [], 0
         for path in inputs:
             rows, count = read_jsonl(path)

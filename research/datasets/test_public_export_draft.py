@@ -1,0 +1,116 @@
+"""Synthetic-only tests for sanitized public export draft construction."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.datasets.build_public_export_draft import build_public_draft
+from research.datasets.inspect_private_candidate_package import inspect_package
+from research.datasets.scan_public_package_privacy import scan_tree
+from research.datasets.build_private_candidate_package import load_schema
+from research.datasets.test_private_candidate_package_inspector import candidate
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
+
+
+class PublicExportDraftTests(unittest.TestCase):
+    def test_valid_private_candidate_creates_sanitized_draft(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            result = build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            output = Path(public_tmp) / "public-draft.json"
+            draft = json.loads(output.read_text(encoding="utf-8"))
+            self.assertTrue(result["privacy_scan_passed"])
+            self.assertTrue(draft["privacy_scan_passed"])
+            self.assertFalse(draft["independent_privacy_review_complete"])
+            self.assertFalse(draft["source_notices_reviewed"])
+            self.assertFalse(draft["release_ready"])
+            self.assertFalse(draft["production_authorized"])
+            self.assertTrue(scan_tree(public_tmp)["public_package_privacy_pass"])
+
+    def test_private_provenance_and_decision_ids_are_stripped(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            text = (Path(public_tmp) / "public-draft.json").read_text(encoding="utf-8")
+            for forbidden in (
+                "source_record_locator", "source_record_hash", "assertion_id",
+                "assertion_content_sha256", "owner_approval_id", "rights_decision_id",
+                "linguistic_decision_sha256", "audience_decision_sha256", "reviewer_ref",
+            ):
+                self.assertNotIn(forbidden, text)
+            self.assertNotIn("row:1", text)
+            self.assertNotIn("a" * 64, text)
+
+    def test_notice_attribution_conditions_and_references_are_preserved(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        notice = package["source_notices"][0]
+        notice["licence_conditions"] = ["Preserve attribution.", "Share adaptations alike."]
+        notice["source_references"] = [{"label": "repository", "value": "https://example.org/source"}]
+        with tempfile.TemporaryDirectory() as public_tmp:
+            build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            draft = json.loads((Path(public_tmp) / "public-draft.json").read_text())
+            public_notice = draft["source_notices"][0]
+            self.assertEqual(public_notice["attribution"], notice["attribution"])
+            self.assertEqual(public_notice["licence_conditions"], notice["licence_conditions"])
+            self.assertEqual(public_notice["source_references"], notice["source_references"])
+
+    def test_tampered_private_candidate_is_rejected(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        package["records"][0]["assertion"]["subject"]["form"] = "tampered"
+        with tempfile.TemporaryDirectory() as public_tmp:
+            with self.assertRaisesRegex(ValueError, "structural inspection"):
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
+
+    def test_existing_output_is_never_overwritten(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            target = Path(public_tmp) / "public-draft.json"
+            target.write_text("preserve", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty for privacy scanning"):
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            self.assertEqual(target.read_text(), "preserve")
+
+    def test_path_traversal_is_rejected(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as public_tmp:
+            with self.assertRaisesRegex(ValueError, "inside the configured root"):
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "../escape.json")
+
+    def test_repository_cannot_be_used_as_public_draft_root(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with self.assertRaisesRegex(ValueError, "outside the repository"):
+            build_public_draft(package, ASSERTION_SCHEMA, ROOT / "public-draft-test", "draft.json")
+
+    def test_private_repository_reference_causes_fail_closed_scan(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        package["source_notices"][0]["source_cautions"] = ["Private source Gwizdo/Boku-Datasets."]
+        with tempfile.TemporaryDirectory() as public_tmp:
+            with self.assertRaisesRegex(ValueError, "privacy scanning"):
+                build_public_draft(package, ASSERTION_SCHEMA, public_tmp, "public-draft.json")
+            self.assertFalse((Path(public_tmp) / "public-draft.json").exists())
+
+    def test_public_draft_is_byte_deterministic(self):
+        private_tmp, package = candidate()
+        self.addCleanup(private_tmp.cleanup)
+        with tempfile.TemporaryDirectory() as left, tempfile.TemporaryDirectory() as right:
+            build_public_draft(package, ASSERTION_SCHEMA, left, "public-draft.json")
+            build_public_draft(package, ASSERTION_SCHEMA, right, "public-draft.json")
+            self.assertEqual(
+                (Path(left) / "public-draft.json").read_bytes(),
+                (Path(right) / "public-draft.json").read_bytes(),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

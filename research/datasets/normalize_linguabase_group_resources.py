@@ -65,7 +65,7 @@ def source_record(path,row_no,raw):
     return {
       "dataset_id":"linguabase","dataset_version":REVISION,
       "source_file":path,"source_record_locator":f"row:{row_no}",
-      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"licence_id":LICENCE,
+      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"licence_id":LICENCE,
       "attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,
       "source_url":SOURCE_URL
     }
@@ -275,7 +275,7 @@ def main():
                     item,issues=built
                     for issue in issues:
                         reviews.append({"source_file":path,"source_record_locator":f"row:{row_no}",
-                          "source_record_hash":sha(raw),**issue,"status":"needs_review"})
+                          "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,**issue,"status":"needs_review"})
                     if item:
                         errors=list(validator.iter_errors(item))
                         if errors:

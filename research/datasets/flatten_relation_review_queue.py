@@ -19,6 +19,11 @@ try:
 except ImportError:  # pragma: no cover - direct script execution
     from safe_output_path import ensure_distinct_output_path
 
+try:
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import build_snapshot_digest_index
+
 
 _SHA1 = re.compile(r"^[0-9a-f]{40}$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -56,7 +61,8 @@ def _safe_relative_source_path(value: Any, label: str) -> str:
     return value
 
 
-def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any],
+                           snapshot_digest_index: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Return source-row queue records and a privacy-safe aggregate summary."""
     if not isinstance(lineage, dict) or not isinstance(queue, dict):
         raise ValueError("lineage and queue must be JSON objects")
@@ -72,6 +78,8 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
         raise ValueError("queue and lineage source_revision do not match")
 
     source_paths: dict[str, str] = {}
+    if snapshot_digest_index is not None and revision != snapshot_digest_index.get("__manifest_revision__"):
+        raise ValueError("lineage source_revision does not match pinned source manifest revision")
     for source_key, lineage_key in _SOURCE_PATH_KEYS.items():
         source_meta = lineage.get(lineage_key)
         if not isinstance(source_meta, dict):
@@ -132,7 +140,7 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
                 if identity in identities:
                     raise ValueError(f"duplicate source-row identity for {source_key} {locator}")
                 identities.add(identity)
-                records.append({
+                record = {
                     "dataset_id": source_key,
                     "dataset_version": revision,
                     "source_file": source_file,
@@ -141,7 +149,13 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
                     "review_group_hash": pair_hash,
                     "reasons": normalized_reasons,
                     "status": "needs_review",
-                })
+                }
+                if snapshot_digest_index is not None:
+                    snapshot_digest = snapshot_digest_index.get(source_key)
+                    if snapshot_digest is None:
+                        raise ValueError(f"no pinned source snapshot digest for {source_key}")
+                    record["source_snapshot_sha256"] = snapshot_digest
+                records.append(record)
                 source_counts[source_key] += 1
                 source_files.add(source_file)
         if pair_nonempty_sources == 0:
@@ -191,14 +205,18 @@ def main() -> None:
     parser.add_argument("--lineage", required=True, help="Path to relation-lineage.json")
     parser.add_argument("--queue", required=True, help="Path to relation-review-queue.json")
     parser.add_argument("--output", required=True, help="New private JSONL output path; existing files are never overwritten")
+    parser.add_argument("--manifest", default="data/research/dataset_source_manifest_2026-12-12.json")
     args = parser.parse_args()
 
     lineage_path = Path(args.lineage)
     queue_path = Path(args.queue)
     lineage = load_json(lineage_path)
     queue = load_json(queue_path)
-    records, summary = flatten_relation_queue(lineage, queue)
-    write_jsonl_exclusive(args.output, records, [lineage_path, queue_path])
+    manifest = load_json(args.manifest)
+    snapshot_digest_index = build_snapshot_digest_index(manifest)
+    snapshot_digest_index["__manifest_revision__"] = manifest["snapshot"]["revision"]
+    records, summary = flatten_relation_queue(lineage, queue, snapshot_digest_index)
+    write_jsonl_exclusive(args.output, records, [lineage_path, queue_path, args.manifest])
     print(json.dumps(summary, sort_keys=True))
 
 

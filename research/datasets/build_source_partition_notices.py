@@ -12,10 +12,10 @@ LICENSE_REGISTER_KEYS = {
     "fixie": "English-Morpheme-Segmentation",
     "etymology_db": "Etymology-DB",
     "linguabase": "Linguabase",
-    "morphoseg": "MorphoSeg",
+    "morphoseg": "MorphoSeg-English",
     "morphynet": "MorphyNet",
-    "open_english_wordnet": "Open English WordNet",
-    "oewn": "Open English WordNet",
+    "open_english_wordnet": "Open-English-WordNet",
+    "oewn": "Open-English-WordNet",
     "unimorph": "UniMorph",
 }
 

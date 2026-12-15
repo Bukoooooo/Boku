@@ -1568,3 +1568,12 @@ Corrected in `research/datasets/compare_oewn_relation_graphs.py`:
 Historical artifact `16833409709` from run [49444912804](https://github.com/Bukoooooo/Boku/actions/runs/49444912804) contains the earlier hash-sample arrays. It contains no plaintext lexical forms or record IDs, but the hash arrays are not anonymization. The available GitHub connector does not expose artifact deletion, so this historical artifact has not been deleted by this audit. Its recorded expiry is 2027-01-14; the repository owner can delete it from the workflow run's Artifacts section if immediate removal is desired.
 
 The MorphoSeg role-audit artifact from run [49445704157](https://github.com/Bukoooooo/Boku/actions/runs/49445704157) was inspected and contains exactly `role-audit.json` and `role-audit.md`. The UniMorph field-audit artifact from run [49445789934](https://github.com/Bukoooooo/Boku/actions/runs/49445789934) contains exactly `field-audit.md`, with no row locator or hash JSON.
+
+
+OEWN hash-sample cleanup verification:
+- Updated workflow run [49446012013](https://github.com/Bukoooooo/Boku/actions/runs/49446012013) passed.
+- Artifact `16835740668` was downloaded and inspected. It contains exactly `relation-diff.json`; recursive key inspection found no hash arrays or locator-hash samples. The official release archive checksum remains as a public integrity pin, not a lexical-record fingerprint.
+
+A further low-risk queue exclusion was applied to `.github/workflows/linguabase-definition-duplicate-audit.yml`: the public artifact now contains only the aggregate JSON/Markdown reports and excludes the row-locator review queue. Commit `336f6f57ac7ab31419ff45841d4a34352b9850a8`. The post-change workflow run still needs artifact inspection.
+
+The targeted configuration count is now twelve. Two long-running normalization workflows (Linguabase semantic and group-resource previews) remain pending completion and artifact inspection.

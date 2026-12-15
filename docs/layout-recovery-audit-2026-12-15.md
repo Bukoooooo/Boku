@@ -265,6 +265,13 @@ CI run 49521184794 passed 83 tests with zero failures. It includes the real-brow
 
 The shared Browse search, alphabet, and compact tile rules were moved into `styles/browse-shared.css`. Desktop Browse card layout remains in `styles/desktop-browse.css`, and the mobile three-column Browse list remains in `styles/mobile-browse.css`. This makes the shared Browse controls and the two distinct result presentations separately owned.
 
+
+## Historical design baseline and Browse recovery
+
+A historical reference branch, `recovery/historical-design-baseline-2026-12-14`, was created from commit `b3fddfd1059f9fa26d89ec8bd3477ac54819617cd` (14 December 2026, 08:06). This is the last known snapshot immediately before the mobile-development work began. It already contains the Reading Library, practice area, and the earlier Browse search/alphabet/pagination structure.
+
+The later desktop Browse rebuild was introduced by PR #149 on 14 December and revised again in PR #154 on 15 December. The recovery branch is restoring the earlier Browse structure, but intentionally retains the later requirement that desktop Browse is a word-only index and clicking a word opens the full WordCard. The independent mobile Browse renderer and its three-column compact list remain untouched.
+
 ## Current status
 
 - [x] Audit branch created from current main.

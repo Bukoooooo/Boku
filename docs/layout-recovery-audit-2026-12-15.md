@@ -248,12 +248,12 @@ The base header navigation component styles were moved into `styles/navigation.c
 
 ## Measured stylesheet extraction progress
 
-At the latest branch snapshot after the dashboard, audio, WordCard, mobile, and Browse refinement extraction:
-- `index.html` is 277,645 characters, down from 435,279 on the original main snapshot.
-- Inline CSS is 19,363 characters across 3 remaining style blocks, down from approximately 178,925 across 10 style blocks.
-- The extracted stylesheet directory now contains 27 CSS files plus its ownership guide.
+At the latest branch snapshot after the foundation, WordCard metadata, and navigation extraction:
+- `index.html` is 267,593 characters, down from 435,279 on the original main snapshot.
+- Inline CSS is 9,094 characters in 1 remaining style block, down from approximately 178,925 across 10 style blocks.
+- The extracted stylesheet directory now contains 31 CSS files plus its ownership guide.
 
-This is a structural reduction of about 158,000 characters from the main HTML file and about 160,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is concentrated in the global base stylesheet, a compact WordCard metadata override, and a small header navigation refinement block.
+This is a structural reduction of about 168,000 characters from the main HTML file and about 170,000 characters from inline CSS. The reduction is primarily stylesheet extraction, not removal of app features. The remaining inline CSS is now the shared global base layer; the feature and shell refinements have dedicated stylesheet owners.
 
 
 ## Latest regression milestone
@@ -323,3 +323,7 @@ The remaining dashboard rail rules and shared speaker artwork were moved into `s
 ## Mobile header search restored to the mobile shell
 
 The extracted mobile search rules still referenced `body.layout-hybrid`, even though the mobile shell explicitly removes that desktop class. Those rules therefore could not reliably affect the mobile header. They now target `body.mobile-layout-101-active #mobileAppShell>header`, and the top spacing uses the actual safe-area inset rather than a fixed extra offset. A Playwright regression test checks that the mobile search row, search input, and Add Word control are visible, centered, and contained within a 390px viewport.
+
+## Word-building, responsive foundation, WordCard metadata, and navigation extracted
+
+The Word-building classroom rules were moved into `styles/word-building.css`; the iPhone-first shared responsive block was moved into `styles/responsive-foundation.css`; the WordCard metadata overrides were moved into `styles/wordcard-meta.css`; and the compact header navigation refinements were moved into `styles/navigation-refinements.css`. Each link replaces its original style block or section in the same order. The service-worker cache was advanced to `boku-dictionary-v157`, and the browser test verifies that all extracted files are precached.

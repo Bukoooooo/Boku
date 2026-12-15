@@ -126,6 +126,9 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
     record_hash = item.get("source_record_hash")
     if not isinstance(record_hash, str) or not HEX64.fullmatch(record_hash):
         raise ValueError("queue item contains a non-SHA-256 source_record_hash")
+    snapshot_hash = item.get("source_snapshot_sha256")
+    if not isinstance(snapshot_hash, str) or not HEX64.fullmatch(snapshot_hash):
+        raise ValueError("queue item contains a non-SHA-256 source_snapshot_sha256")
     status = item.get("status", "needs_review")
     if status is None:
         status = "needs_review"
@@ -138,6 +141,7 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
         "source_file": source_file,
         "source_record_locator": locator,
         "source_record_hash": record_hash,
+        "source_snapshot_sha256": snapshot_hash,
         "reason_bucket": reason_signature(item),
         "status": status,
     }
@@ -166,7 +170,7 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
             raise ValueError("duplicate source-row identity in input queue")
         seen.add(identity)
         key = (item["dataset_id"], item["dataset_version"], item["source_file"],
-               item["reason_bucket"], item.get("tier", ""))
+               item["source_snapshot_sha256"], item["reason_bucket"], item.get("tier", ""))
         groups[key].append(item)
 
     batches: list[dict[str, Any]] = []
@@ -185,8 +189,8 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
                 "dataset_id": key[0],
                 "dataset_version": key[1],
                 "source_file": key[2],
-                "reason_bucket": key[3],
-                "tier": key[4] or None,
+                "reason_bucket": key[4],
+                "tier": key[5] or None,
                 "item_count": len(chunk),
             })
     manifest = {

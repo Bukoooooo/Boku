@@ -88,6 +88,7 @@ jobs:
           import os
           import shutil
           from pathlib import Path
+          from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 
           temp = Path(os.environ["RUNNER_TEMP"])
           root = temp / "private-review-preflight"
@@ -110,7 +111,7 @@ jobs:
               "queue_source": queue_meta,
               "lineage_artifact_run_id": 49445417537,
               "source_snapshot_revision": source_manifest["snapshot"]["revision"],
-              "transformation_id": "boku-dataset-assertion-normalization-v1",
+              "transformation_id": TRANSFORMATION_ID,
               "pair_review_items": flattened["pair_review_items"],
               "source_row_review_records": flattened["source_row_review_records"],
               "source_row_records_by_dataset": flattened["source_row_records_by_dataset"],

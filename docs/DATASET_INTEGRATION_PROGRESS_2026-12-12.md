@@ -2221,3 +2221,20 @@ The private decision intake static tests now parse the embedded Python downloade
 
 
 Private decision intake now verifies the source Hugging Face repository is private and each downloaded branch resolves to a full immutable commit SHA. The complete suite passed **358 tests in 2.910 seconds**: [run 49560618224](https://github.com/Bukoooooo/Boku/actions/runs/49560618224). No real decision intake was run.
+
+
+## Full private-source reconciliation completed (2026-12-15)
+
+Integrated reconciliation run [49650778759](https://github.com/Bukoooooo/Boku/actions/runs/49650778759) completed successfully. All workflow stages passed, including private general-dataset normalization, Etymology-DB normalization, Linguabase semantic normalization, aggregate graph construction, repeated-payload sampling, endpoint and relation-pair comparisons, private staging cleanup, and aggregate-only artifact upload. Artifact [16936130593](https://github.com/Bukoooooo/Boku/actions/runs/49650778759/artifacts/16936130593) contains aggregate reports only and is retained until 2026-12-22.
+
+The resulting graph contains **4,685,550 input assertions**, of which **18,965 structural/non-edge assertions** were skipped and **4,666,585 edge assertions** were processed. These resolve to **4,628,037 unique edges**: 3,973,513 candidate-status edges and 654,524 review-status edges (2,180 conflict; 652,344 insufficient evidence). There are **zero accepted edges and zero rejected edges**. No edge has support from multiple distinct lineage groups or multiple source datasets, so the graph supplies no independent cross-source corroboration. Assertion kinds: 184,213 derivation; 33,454 inflection; 305,625 etymology; 158,477 broad family candidates; and 3,946,268 semantic relations.
+
+Linguabase semantic normalization alone produced 3,713,793 local semantic-relation assertions and 68,033 sense-label assertions, with zero schema-validation failures. Its review queue contains 32,264 issues. Of the semantic relation assertions, 645,302 are review-only (33,872 antonym, 223,807 association, 387,623 sense-association); the remaining rows are candidate status only, not approved content. Duplicate source keys and ambiguous/missing sense joins were retained for review rather than merged or selected.
+
+Repeated-payload analysis found 1,482 excess duplicate source-payload records: 1,391 in Etymology-DB and 91 in UniMorph. The private review sample contains 86 checksum-verified rows (44 Etymology-DB and 42 UniMorph), remains marked `needs_review`, and has zero automatic decisions. Public artifact summaries contain no lexical values, source hashes or row locators.
+
+Endpoint-form comparison found 745 overlaps between 11,220 general-source non-target endpoint-form hashes and 155,998 Etymology-DB endpoint-form hashes; these are hashes and not approved headwords. Relation-pair comparison found zero exact typed-pair overlap, 61 ordered endpoint-pair overlaps and 1,390 unordered endpoint-pair overlaps. Pair overlaps are manual-review leads only, not proof of equivalent relation meaning or independent evidence.
+
+The workflow's unconditional cleanup stage passed before artifact upload. Raw normalized assertions, private review queues, candidate fingerprints, row-level staging and the Hugging Face cache were removed from the runner. The aggregate artifact is temporary and expires after seven days. A second queued run [49651403215](https://github.com/Bukoooooo/Boku/actions/runs/49651403215) is separate and is not needed to establish the successful result above; its final status will be checked independently.
+
+This completes the full technical reconciliation pass, not the release process. Rights clearance remains unresolved for multiple upstream lineages; no linguistic/audience decisions, product-owner allowlist approvals, independent review of a real public draft, or production authorization have been recorded. No candidate words or relations were imported into Boku, and `main` and the live website were not modified.

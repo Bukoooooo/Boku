@@ -60,7 +60,9 @@ test('Create list from selected words sits between search controls and page navi
 });
 
 test('Desktop Browse restores the earlier search, alphabet, pagination, and word-only index', () => {
-  assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
+  assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
+  assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
+  assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);

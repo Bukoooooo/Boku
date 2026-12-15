@@ -3,7 +3,7 @@ import unittest
 import json
 from pathlib import Path
 
-from research.datasets.build_source_partition_notices import build_notices, LICENSE_REGISTER_KEYS
+from research.datasets.build_source_partition_notices import build_notices, validate_license_register, LICENSE_REGISTER_KEYS
 from research.datasets.build_lineage_dependency_requirements import build_requirements, SOURCE_REGISTER_KEYS
 from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
@@ -58,6 +58,20 @@ def assertion(source_file="english.tsv"):
 
 
 class SourcePartitionNoticeTests(unittest.TestCase):
+    def test_pinned_source_license_register_matches_schema(self):
+        validate_license_register(PINNED_REGISTER)
+
+    def test_source_license_register_missing_data_license_url_is_rejected(self):
+        invalid = json.loads(json.dumps(LICENSE_REGISTER))
+        del invalid['datasets']['MorphyNet']['license_url']
+        with self.assertRaisesRegex(ValueError, 'schema validation failed'):
+            validate_license_register(invalid)
+
+    def test_source_license_register_invalid_license_url_is_rejected(self):
+        invalid = json.loads(json.dumps(LICENSE_REGISTER))
+        invalid['datasets']['MorphyNet']['license_url'] = 'not-a-url'
+        with self.assertRaisesRegex(ValueError, 'schema validation failed'):
+            validate_license_register(invalid)
     def test_every_dataset_maps_to_an_existing_license_register_entry(self):
         source_ids = {row["id"] for row in PINNED_MANIFEST["sources"]}
         self.assertTrue(source_ids.issubset(LICENSE_REGISTER_KEYS))

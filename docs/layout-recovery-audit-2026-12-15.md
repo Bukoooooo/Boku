@@ -210,6 +210,16 @@ The three desktop Browse style blocks were moved, in their original order, into 
 
 The static regression tests now load the relevant extracted stylesheets instead of assuming all CSS lives inline in `index.html`. Browser validation is running again after this feature-level extraction.
 
+
+## Reading Library and Collections presentation separated
+
+The Reading Library, collection management, and dedicated collection study view styles have been extracted from the remaining global stylesheet into:
+- `styles/reading-library.css`
+- `styles/collections.css`
+- `styles/collection-study.css`
+
+These three ranges were cut at their feature comment boundaries and loaded in the same order as the original CSS. The HTML structure, content, navigation, and feature behaviour were not changed. The Reading Library and collection tests continue to cover the underlying vocabulary and interactions, while the style ownership test checks the new stylesheet links and offline cache.
+
 ## Current status
 
 - [x] Audit branch created from current main.

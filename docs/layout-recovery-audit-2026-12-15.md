@@ -288,3 +288,8 @@ The shared Browse search, alphabet, and compact tile rules were moved into `styl
 ## Non-negotiable boundary
 
 This audit and subsequent recovery work must not modify the live site or `main` without explicit approval. Mobile layout and desktop layout are separate products within Boku and must remain independently testable.
+
+
+## Theme stylesheet extraction
+
+The three reversible theme skins previously held in a dedicated inline style block have been moved unchanged into `styles/themes.css`. The stylesheet link replaces that style block at the same position in the document, preserving the cascade relative to the surrounding styles. The service-worker cache was incremented and now includes the theme stylesheet. No theme values, feature markup, or shell geometry were changed.

@@ -43,7 +43,7 @@ def assertion_digest(assertion):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions,
+def resolve(assertions, rights_decisions, mappings, attestations, owner_decisions, human_decisions,
             assertion_schema, rights_schema, mapping_schema, attestation_schema, owner_schema, human_schema):
     errors = Counter()
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())

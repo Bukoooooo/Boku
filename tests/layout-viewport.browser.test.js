@@ -221,3 +221,56 @@ test('Browse, Reading Library, practice, Collections, and Home remain reachable 
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('Browse renders the compact three-column mobile list and separate desktop word index', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const width of [390, 1280]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      const pageErrors = [];
+      page.on('pageerror', error => pageErrors.push(error.message));
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => {
+        const summary = document.getElementById('summary')?.textContent || '';
+        return /[\\d,]+\\s+total/i.test(summary);
+      }, null, { timeout: 15000 });
+      await page.evaluate(() => document.getElementById('tabBrowse')?.click());
+      if (width <= 600) {
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0, null, { timeout: 10000 });
+        const browse = await page.locator('#wordList').evaluate(element => ({
+          columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+          entries: element.querySelectorAll('.browse-word-entry').length,
+          fullCards: element.querySelectorAll('.word-card').length,
+          wordButtons: element.querySelectorAll('.browse-word-entry button[data-open-word]').length
+        }));
+        assert.equal(browse.columns, 3, 'mobile Browse uses exactly three compact columns');
+        assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
+        assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
+        assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');
+      } else {
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0, null, { timeout: 10000 });
+        const browse = await page.locator('#wordList').evaluate(element => ({
+          entries: element.querySelectorAll('.browse-word-tile').length,
+          wordButtons: element.querySelectorAll('.browse-word-open[data-desktop-word]').length,
+          collectionCheckboxes: element.querySelectorAll('input[data-collection-select]').length,
+          fullCards: element.querySelectorAll('.word-card').length
+        }));
+        assert.ok(browse.entries > 0, 'desktop Browse displays word-only entries');
+        assert.equal(browse.wordButtons, browse.entries, 'each desktop entry has a full-WordCard navigation control');
+        assert.equal(browse.collectionCheckboxes, browse.entries, 'each desktop entry has an independent collection checkbox');
+        assert.equal(browse.fullCards, 0, 'desktop Browse does not embed full WordCards in the index');
+      }
+      assert.deepEqual(pageErrors, [], width + 'px Browse renders without uncaught browser errors');
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

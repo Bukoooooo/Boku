@@ -45,6 +45,7 @@
         "dataset_version",
         "source_file",
         "source_record_locator",
+        "source_snapshot_sha256",
         "licence_id"
       ],
       "properties": {
@@ -67,6 +68,11 @@
         "source_record_hash": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the canonical pinned source-manifest snapshot descriptor, not a raw row or file hash."
         },
         "licence_id": {
           "type": "string",

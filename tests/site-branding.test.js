@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+
+test('Boku branding is consistent across the website, installable app, and README', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+
+  assert.match(html, /<title>Boku Dictionary<\\/title>/, 'browser tab uses the approved title');
+  assert.match(html, /<h1>Boku Dictionary<\\/h1>/, 'visible site heading uses the approved name');
+  assert.match(html, /<meta name="apple-mobile-web-app-title" content="Boku">/, 'iOS home-screen label uses Boku');
+  assert.equal(manifest.name, 'Boku Dictionary', 'installed app uses the full product name');
+  assert.equal(manifest.short_name, 'Boku', 'installed app uses the short product name');
+  assert.equal(
+    manifest.description,
+    'Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.',
+    'installed app description matches the website subtitle'
+  );
+  assert.ok(readme.startsWith('# Boku Dictionary'), 'README uses the approved product name');
+});

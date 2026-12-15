@@ -5,7 +5,7 @@ from pathlib import Path
 
 from research.datasets.prepare_private_review_batches import prepare_batches, write_batches_atomically
 from research.datasets.verify_private_review_batches import verify_batch_directory
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
 
 SNAPSHOT_DIGEST = load_snapshot_digest_index()["linguabase"]
@@ -15,7 +15,7 @@ DATASET_VERSION = build_dataset_version_index(json.loads(Path("data/research/dat
 def item(i, reason="duplicate"):
     return {"dataset_id":"linguabase","dataset_version":DATASET_VERSION,"source_file":"a.jsonl",
             "source_record_locator":f"row:{i}","source_record_hash":f"{i:064x}",
-            "source_snapshot_sha256":SNAPSHOT_DIGEST,"reason":reason,"status":"needs_review"}
+            "source_snapshot_sha256":SNAPSHOT_DIGEST,"transformation_id":TRANSFORMATION_ID,"reason":reason,"status":"needs_review"}
 
 
 class VerifyPrivateBatchesTests(unittest.TestCase):

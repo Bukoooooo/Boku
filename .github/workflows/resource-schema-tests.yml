@@ -6,6 +6,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "schemas/group-resource.schema.json"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "schemas/clue-bundle.schema.json"
       - "research/datasets/test_resource_schemas.py"
       - ".github/workflows/resource-schema-tests.yml"

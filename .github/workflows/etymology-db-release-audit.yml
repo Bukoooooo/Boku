@@ -9,6 +9,8 @@ on:
       - "research/datasets/inspect_etymology_db_release.py"
       - "research/datasets/etymology_release_integrity.py"
       - "research/datasets/test_etymology_release_integrity.py"
+      - "research/datasets/publish_private_etymology_graph_queue.py"
+      - "research/datasets/test_publish_private_etymology_graph_queue.py"
       - ".github/workflows/etymology-db-release-audit.yml"
 
 concurrency:
@@ -30,16 +32,24 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Parquet inspection dependencies
-        run: python -m pip install --disable-pip-version-check "requests>=2.31" "pyarrow>=18"
+        run: python -m pip install --disable-pip-version-check "requests>=2.31" "pyarrow>=18" "huggingface_hub>=0.30"
 
       - name: Test pinned release integrity checks
         run: python -m unittest research.datasets.test_etymology_release_integrity -v
+      - name: Test private graph queue privacy validation
+        run: python -m unittest research.datasets.test_publish_private_etymology_graph_queue -v
       - name: Download and inspect public Etymology-DB release
         run: python research/datasets/inspect_etymology_db_release.py
+      - name: Publish locator/hash graph queue to private Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/publish_private_etymology_graph_queue.py
       - name: Upload aggregate-only Etymology-DB report
         uses: actions/upload-artifact@v4
         with:
           name: boku-etymology-db-release-audit
-          path: etymology-db-release-audit/
+          path: |
+            etymology-db-release-audit/etymology-db-release-audit.json
+            etymology-db-release-audit/etymology-db-release-audit.md
           if-no-files-found: error
           retention-days: 30

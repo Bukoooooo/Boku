@@ -1916,3 +1916,14 @@ The earlier note that the connected GitHub capability could not delete Actions a
 **Total: 1,341 artifacts deleted and verified absent.** This includes the historical plaintext-bearing MorphyNet family and Etymology-DB English review artifacts previously inspected as IDs `16739560191` and `16744957235`; neither appears in the current retained-artifact listing. The two historical hash/locator-only artifacts previously inspected were also covered by the relevant cleanup target groups. The downloaded ZIP copies used for this audit are local inspection copies, not repository artifacts.
 
 The cleanup workflow did not delete the current aggregate inventory artifact `16835949220`. The current branch's latest artifacts were re-listed after cleanup and retained as aggregate-only outputs. This correction supersedes the earlier statement that administrator-side manual deletion was required.
+
+
+### OEWN hash-bearing artifact cleanup extension (2026-12-15)
+
+A second targeted historical pass found small superseded OEWN comparison artifacts that were below the earlier size threshold but still carried sample edge/key hashes. The cleanup workflow was tightened to remove all `boku-oewn-relation-graph-diff` artifacts and all superseded `boku-oewn-release-comparison` artifacts, while preserving the latest aggregate-only release comparison artifact `16836383021`.
+
+- Cleanup run [49474455189](https://github.com/Bukoooooo/Boku/actions/runs/49474455189) deleted 17 artifacts: 8 relation-graph-diff artifacts and 9 superseded release-comparison artifacts.
+- All 17 were verified absent through a fresh paginated artifact listing.
+- Verified retained: only release-comparison artifact `16836383021`; no relation-graph-diff artifacts remain.
+
+Cumulative cleanup is now **1,358 artifacts deleted and verified absent** across seven successful cleanup runs. The retained artifact set contains the one current aggregate-only OEWN release comparison; the older hash-bearing comparison files are no longer listed.

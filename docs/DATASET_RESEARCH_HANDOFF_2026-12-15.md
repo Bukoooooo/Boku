@@ -212,3 +212,12 @@ Source-partition notices now carry the private snapshot descriptor digest and ar
 The rights-mapping validator, owner resolver, private candidate builder, independent inspector, private review-batch preparer and private human-decision validator now all anchor snapshot digests to the canonical pinned source manifest. Previously generated private review packets without the field must be regenerated.
 
 The full consolidated suite passed **265 tests in 2.108 seconds**: https://github.com/Bukoooooo/Boku/actions/runs/49528381787 (commit `f26f7d5a57d395f9763cba56ce016ffc2640d81a`). No real human decisions or candidate packages were created.
+
+
+## Dataset-version pinning completed across private review and release gates (2026-12-15)
+
+A canonical dataset-version index is now derived from the pinned source manifest: the six datasets normalized against the private repository snapshot use that exact revision; Etymology-DB uses its pinned upstream commit; Open English WordNet uses its pinned release version. The source-version helper rejects malformed source inventories, missing versions and duplicate dataset IDs. Assertion mappings, owner allowlisting, private candidate construction, source notices, independent package inspection, private review queue preparation/validation and relation-review queue flattening now enforce exact manifest-pinned dataset versions as well as the per-source snapshot descriptor digest.
+
+The stricter controls initially exposed stale synthetic fixtures and private review packets that lacked or used incorrect snapshot/version metadata. Fixtures were corrected; the private relation preflight now succeeds using runner-local temporary storage and aggregate-only summaries. No raw private queue or row locator/hash was committed or exported.
+
+Consolidated CI passed **277 tests** at https://github.com/Bukoooooo/Boku/actions/runs/49529923049 (commit `359293a6c71f1edca8ccf482abff5f6468d74128`). Private relation queue preflight passed at https://github.com/Bukoooooo/Boku/actions/runs/49529923088; review batch integrity passed at https://github.com/Bukoooooo/Boku/actions/runs/49529807517; source notice tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49529910552; private review decision validation passed at https://github.com/Bukoooooo/Boku/actions/runs/49529918627. This is synthetic and structural verification against the pinned source manifest, not linguistic approval, legal clearance, or production authorization. No real human decisions, candidate package or public draft have been created.

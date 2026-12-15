@@ -194,6 +194,15 @@ The browser regression suite now asserts:
 
 Latest shell-boundary validation: CI run 49516108509, 72 tests passed, 0 failed.
 
+
+## Legacy responsive layer extracted without changing order
+
+The final 24,058 characters of the large global stylesheet were moved into `styles/responsive-feature-overrides.css`. The split was made at a complete CSS rule boundary, and the new stylesheet link occupies the original cascade position immediately after the remaining global style block. This preserves the original order relative to the later feature and shell stylesheets.
+
+The extracted layer contains the legacy responsive and Browse overrides. It is intentionally a migration staging file, not the final ownership destination. New rules must not be added to it. As each feature is audited, its rules should move into the owning desktop, mobile, Browse, WordCard, practice, or Library stylesheet.
+
+The remaining first global style block is now 136,123 characters. The separate responsive file is 24,058 CSS characters before its ownership comment. Existing tests were updated to read the extracted file so they continue to validate the actual declarations.
+
 ## Current status
 
 - [x] Audit branch created from current main.
@@ -207,7 +216,8 @@ Latest shell-boundary validation: CI run 49516108509, 72 tests passed, 0 failed.
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
-- [ ] Continue extracting and scoping the remaining mixed global mobile/desktop rules without changing the established visual design.
+- [x] Extract the trailing responsive/Browse override layer without changing cascade order.
+- [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
 - [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
 - [ ] Request review before merging.
 

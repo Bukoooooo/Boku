@@ -295,3 +295,30 @@ Evidence:
 - University of Wellington Paul Nation resources reuse statement: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources
 - University of Wellington Range download page, including BNC/COCA 25,000 list package: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-analysis-programs
 - Official BNC/COCA family-level methodology: https://www.wgtn.ac.nz/__data/assets/pdf_file/0004/1689349/Information-on-the-BNC_COCA-word-family-lists-20180705.pdf
+
+
+### Nation BNC/COCA Level 6 exact archive and reproducible snapshot lead (2026-12-16)
+
+A source-level follow-up located a reproducible third-party snapshot of the official Wellington Range archive in the public `Ryuya-dot-com/ldfreq` repository. Its resource notice identifies the original file as `BNC_COCA_25000.zip`, retrieved from the official Wellington download endpoint on 2026-10-06, and records archive SHA-256:
+
+`ac81c7a60e5c76cd2bbf0c59b0501808f0d4fa026b2936919dd54329a9bb6a69`
+
+The repository includes a rebuild script that checks this archive hash before extraction, checks expected source structure, and reproduces the following inventory:
+- `basewrd1.txt` through `basewrd25.txt`: 75,679 wordform/member rows across 25,000 headword families;
+- `basewrd31.txt` through `basewrd34.txt`: 29,798 separate supplementary rows for proper names, marginal words, transparent compounds and acronyms;
+- `basewrd26.txt` through `basewrd30.txt`: placeholder slots, excluded from the dictionary and supplementary tables.
+
+The conversion preserves source spellings, capitalization, order and indentation-defined family membership. It does not infer POS, senses, affix analyses, missing members or spelling corrections. The terminal Range field `0` is retained as a flag, not treated as a frequency. The repository's documentation describes the core list as Bauer–Nation Level 6 membership and distinguishes that inclusion level from frequency/range bands 1–25.
+
+The third-party resource notice maps this particular list data to **CC BY-SA 4.0**, citing the official Wellington statement that resources use CC BY-SA 4.0 or GPL v2/v3 as appropriate. This is a substantially more specific, reproducible licence claim than the earlier institutional umbrella statement alone. It is still a third-party mapping of the official terms to this particular resource, not a licence file fetched from the original archive or a direct rights-holder confirmation. The archive itself has not yet been downloaded and independently hashed in this Boku research environment. Treat the archive hash, file inventory and licence mapping as a strong reproducibility lead, not as an independently verified Boku mirror or legal clearance.
+
+Research consequence: Nation's list can now be specified much more precisely for future evaluation. It is a broad pedagogical family inventory, not a POS/sense-disambiguated derivational lexicon. Keep the 25 frequency/range bands separate from the supplementary lists, retain original family IDs/source line mapping if the archive is later obtained, and never convert family membership wholesale into derivation edges. The ShareAlike implications for any redistributed adaptation still require qualified rights review.
+
+Evidence:
+- Third-party source notice and archive hash: https://github.com/Ryuya-dot-com/ldfreq/blob/cc802e08103ba6dcfef9e878984ed8951ba95d0d/inst/licenses/resources/bnccoca/NOTICE.md
+- Reproducible extraction script and expected row-count checks: https://github.com/Ryuya-dot-com/ldfreq/blob/cc802e08103ba6dcfef9e878984ed8951ba95d0d/experiments/build-bnccoca.R
+- Resource schema, counts, licence and family-membership limitations: https://ryuya-dot-com.r-universe.dev/ldfreq/doc/manual.html
+- Official Wellington resources and reuse statement: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources
+- Official Range archive endpoint: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-analysis-programs/range/BNC_COCA_25000.zip
+
+Disposition: keep Nation BNC/COCA Level 6 as a research-only, separately versioned learner-family benchmark. The exact archive and a reproducible third-party conversion are now identified, but Boku has not independently downloaded, hashed or compared the archive, and no records are approved or imported.

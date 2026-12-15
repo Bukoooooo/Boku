@@ -53,8 +53,7 @@ class CandidateFormMetricsTests(unittest.TestCase):
             'relation-pair-reconciliation.json',
         ):
             self.assertIn(safe_path, upload_section)
-        self.assertIn('.cache/huggingface/hub', cleanup)
-        self.assertIn('.cache/huggingface/xet', cleanup)
+        self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup)
         for private_path in (
             'normalization-review-queue.json',
             'candidate-form-hashes.json',

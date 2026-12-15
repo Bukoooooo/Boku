@@ -280,3 +280,18 @@ These figures strengthen BAWF's potential as a learner-facing coverage and prior
 Evidence:
 - 2026 BAWF paper, database scope, Table 1/2, and school-text coverage analysis: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full
 - Full-text PMC mirror: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/
+
+
+
+### Nation BNC/COCA primary institutional reuse statement (2026-12-16)
+
+A further primary institutional check found the University of Wellington's Paul Nation resources landing page states that the resources may be used under **CC BY-SA 4.0 or GPL v2/v3, as appropriate to the resource**. The official vocabulary-analysis-programs page confirms that Range includes the BNC/COCA word-family lists and provides a Range package specifically containing the 25,000 BNC/COCA Level 6 lists (version 1.0.0). This materially improves the rights evidence compared with the earlier third-party-only licence lead.
+
+However, the institutional landing page does not map the licence choice to each individual resource on that page, and the downloaded Range archive/list payload and its own notice were not inspected in this pass. Therefore record the BNC/COCA list as **institutional CC BY-SA 4.0/GPL family-level terms, exact list-specific instrument still to verify**. The list is not simply unrestricted public-domain material. If BAWF reproduces the list's family/baseword memberships in its `ALTBASE Nation_2017` field, the CC BY-SA component may create a downstream attribution/share-alike compatibility question against BAWF's CC BY 4.0 project declaration. Do not conclude incompatibility without qualified review, but do not ignore the possible licence interaction.
+
+This reinforces the product-data separation rule: Nation Level 6 membership is a broad pedagogical family assignment that includes regular inflections and selected derivational affixes. Preserve it as a named family-definition layer, not as strict derivational edges.
+
+Evidence:
+- University of Wellington Paul Nation resources reuse statement: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources
+- University of Wellington Range download page, including BNC/COCA 25,000 list package: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-analysis-programs
+- Official BNC/COCA family-level methodology: https://www.wgtn.ac.nz/__data/assets/pdf_file/0004/1689349/Information-on-the-BNC_COCA-word-family-lists-20180705.pdf

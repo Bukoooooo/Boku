@@ -1898,3 +1898,21 @@ This was a targeted historical check of the artifacts available for download, no
 The repository Actions artifact listing returned 174 currently retained artifact records across two API pages at the time of this follow-up. The four previously downloaded historical IDs `16739560191`, `16744957235`, `16747055641`, and `16734120504` were not present in that current listing. Their downloaded ZIPs were still available in this audit workspace and confirmed the contents described above, but their present GitHub availability could not be established from the listing. They may have expired or been removed; this audit did not delete them, and does not claim they remain publicly accessible. Other older artifact records in the current listing were sampled: the OEWN triage and validation artifacts contained aggregate JSON/Markdown or validation summaries, the Etymology-DB release artifact sampled contained an empty candidate queue, and the dataset normalization preview contained only two locator/hash review items. The sampled locator/hash queues contain no plaintext lexical values, but their hashes remain sensitive identifiers rather than anonymization.
 
 The newest reconciliation workflow [49455569932](https://github.com/Bukoooooo/Boku/actions/runs/49455569932) also passed. Artifact `16842587688` was inspected and contains only three aggregate JSON reports, with no row-level queues or lexical values.
+
+
+### Correction: historical artifact cleanup was successfully executed
+
+The earlier note that the connected GitHub capability could not delete Actions artifacts is superseded. A repository workflow, `.github/workflows/cleanup-exposed-historical-artifacts.yml`, was already available and ran successfully with the repository's Actions token. Its successful runs verified deletion through fresh paginated artifact listings:
+
+| Cleanup run | Selected and verified absent | Breakdown |
+|---|---:|---|
+| [49453803138](https://github.com/Bukoooooo/Boku/actions/runs/49453803138) | 141 | 59 Etymology-DB English review, 38 MorphyNet family review, 29 MorphoSeg integration, 6 derivation relation, 4 MorphoSeg/Fixie role, 3 OEWN relation diff, 2 Etymology official audit |
+| [49454496471](https://github.com/Bukoooooo/Boku/actions/runs/49454496471) | 24 | Linguabase semantic/clue previews and Etymology normalization previews |
+| [49454855955](https://github.com/Bukoooooo/Boku/actions/runs/49454855955) | 82 | Dataset inventory, OEWN release comparison, Etymology release, Linguabase duplicate/payload/grouping/clue audits |
+| [49456817808](https://github.com/Bukoooooo/Boku/actions/runs/49456817808) | 4 | Dataset structural audits |
+| [49468112438](https://github.com/Bukoooooo/Boku/actions/runs/49468112438) | 1,051 | 1,049 legacy word-family research artifacts and 2 older dataset-integration inventories |
+| [49469943914](https://github.com/Bukoooooo/Boku/actions/runs/49469943914) | 39 | 34 legacy word-family research artifacts and 5 legacy word-family candidate artifacts |
+
+**Total: 1,341 artifacts deleted and verified absent.** This includes the historical plaintext-bearing MorphyNet family and Etymology-DB English review artifacts previously inspected as IDs `16739560191` and `16744957235`; neither appears in the current retained-artifact listing. The two historical hash/locator-only artifacts previously inspected were also covered by the relevant cleanup target groups. The downloaded ZIP copies used for this audit are local inspection copies, not repository artifacts.
+
+The cleanup workflow did not delete the current aggregate inventory artifact `16835949220`. The current branch's latest artifacts were re-listed after cleanup and retained as aggregate-only outputs. This correction supersedes the earlier statement that administrator-side manual deletion was required.

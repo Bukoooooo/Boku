@@ -4,6 +4,7 @@ from pathlib import Path
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 DATASET_NORMALIZER=Path("research/datasets/normalize_dataset_assertions.py")
 ETYM_NORMALIZER=Path("research/datasets/normalize_etymology_db.py")
+LINGUABASE_SEMANTICS=Path("research/datasets/normalize_linguabase_semantics.py")
 LINGUABASE_NORMALIZERS=[
     Path("research/datasets/normalize_linguabase_semantics.py"),
     Path("research/datasets/normalize_linguabase_clue_bundles.py"),
@@ -72,6 +73,13 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
         self.assertIn("Apache-2.0-code",source["licence_id"])
         self.assertEqual(values["ATTRIBUTION"],source["attribution"])
         self.assertEqual(values["LINEAGE"],source["lineage_group"])
+
+
+    def test_assertion_normalizers_bind_pinned_snapshot_descriptor(self):
+        for path in (DATASET_NORMALIZER, ETYM_NORMALIZER, LINGUABASE_SEMANTICS):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("source_snapshot_sha256", text, str(path))
+            self.assertIn("load_snapshot_digest_index", text, str(path))
 
     def test_all_linguabase_normalizers_match_reviewed_manifest(self):
         source=self.sources["linguabase"]

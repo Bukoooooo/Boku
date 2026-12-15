@@ -58,22 +58,27 @@ test('desktop workspace structure has one canonical grid definition and responsi
 
 
 test('first proportion pass keeps both side panels blank but preserves their sizing surfaces', () => {
-  const pass = html.match(/<style id="workspace-proportion-test-pass">([\\s\\S]*?)<\\/style>/);
-  assert.ok(pass, 'the isolated proportion test pass exists');
-  assert.match(pass[1], /--workspace-left-width:\\s*clamp\\(220px, 18vw, 300px\\)/);
-  assert.match(pass[1], /--workspace-right-width:\\s*clamp\\(220px, 18vw, 300px\\)/);
-  assert.match(pass[1], /\.layout-progress-panel > \\*/, 'left panel contents are visually blanked');
-  assert.match(pass[1], /\.layout-side-panel > \\*/, 'right panel contents are visually blanked');
-  assert.match(pass[1], /display:\\s*none\\s*!important/);
+  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start, 'the isolated proportion test pass exists');
+  const pass = html.slice(start, end);
+  assert.ok(pass.includes('--workspace-left-width: clamp(220px, 18vw, 300px)'));
+  assert.ok(pass.includes('--workspace-right-width: clamp(220px, 18vw, 300px)'));
+  assert.ok(pass.includes('body.layout-hybrid > .layout-progress-panel > *'));
+  assert.ok(pass.includes('body.layout-hybrid > .layout-side-panel > *'));
+  assert.ok(pass.includes('display: none !important'));
 });
 
 test('all desktop navigation destinations are visible in the top header', () => {
-  const pass = html.match(/<style id="workspace-proportion-test-pass">([\\s\\S]*?)<\\/style>/);
-  assert.ok(pass);
+  const start = html.indexOf('<style id="workspace-proportion-test-pass">');
+  const end = html.indexOf('</style>', start);
+  assert.ok(start >= 0 && end > start);
+  const pass = html.slice(start, end);
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.match(html, new RegExp('id="' + id + '"[^>]*class="[^"]*hybrid-hidden-nav-control'));
   }
-  assert.match(pass[1], /\.hybrid-hidden-nav-control\\s*\\{\\s*display:\\s*inline-flex\\s*!important/);
-  assert.match(pass[1], /flex-wrap:\\s*wrap/);
-  assert.match(pass[1], /justify-content:\\s*center/);
+  assert.ok(pass.includes('body.layout-hybrid .hybrid-hidden-nav-control'));
+  assert.ok(pass.includes('display: inline-flex !important'));
+  assert.ok(pass.includes('flex-wrap: wrap'));
+  assert.ok(pass.includes('justify-content: center'));
 });

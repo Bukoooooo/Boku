@@ -5,11 +5,13 @@
   "description": "Private mapping record binding one normalized assertion and its exact source-row identity to one scoped rights decision. Mapping records contain sensitive locators and must never be published.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["mapping_id", "assertion_id", "rights_decision_id", "assertion_source_identity", "scope"],
+  "required": ["mapping_id", "assertion_id", "rights_decision_id", "linguistic_decision_sha256", "audience_decision_sha256", "assertion_source_identity", "scope"],
   "properties": {
     "mapping_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
     "assertion_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{7,127}$"},
     "rights_decision_id": {"type": "string", "pattern": "^[a-f0-9]{32,64}$"},
+    "linguistic_decision_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "audience_decision_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "assertion_source_identity": {
       "type": "object",
       "additionalProperties": false,

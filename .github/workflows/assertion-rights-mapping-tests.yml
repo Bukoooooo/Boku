@@ -8,6 +8,8 @@ on:
       - "schemas/assertion-rights-mapping.schema.json"
       - "schemas/dataset-assertion.schema.json"
       - "schemas/rights-decision.schema.json"
+      - "schemas/human-review-decision.schema.json"
+      - "research/datasets/validate_private_review_decisions.py"
       - "research/datasets/validate_assertion_rights_mappings.py"
       - "research/datasets/test_assertion_rights_mappings.py"
       - "research/datasets/validate_dataset_assertions.py"

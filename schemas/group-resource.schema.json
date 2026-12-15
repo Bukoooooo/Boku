@@ -201,6 +201,7 @@
         "source_file",
         "source_record_locator",
         "source_record_hash",
+        "source_snapshot_sha256",
         "licence_id",
         "attribution_id",
         "lineage_group"

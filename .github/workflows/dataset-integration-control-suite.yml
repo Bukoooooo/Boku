@@ -54,4 +54,5 @@ jobs:
             research.datasets.test_public_package_privacy \
             research.datasets.test_public_export_draft \
             research.datasets.test_production_release_authorization \
-            research.datasets.test_private_review_publish_workflow
+            research.datasets.test_private_review_publish_workflow \
+            research.datasets.test_candidate_form_metrics

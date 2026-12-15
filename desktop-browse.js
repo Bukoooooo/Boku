@@ -39,7 +39,7 @@
  }
  function render(){
   if(!root)build();if(panel.classList.contains('hidden'))return;root.hidden=false;
-  const base=filteredWords();renderLetters(base);
+  const base=filteredWords();renderLetters(base);$('browseTitle').textContent=search.value.trim()?'Search results':filter.value==='all'?'Explore the words':'Category: '+(filter.options[filter.selectedIndex]?.text||'Selected');
   const matches=activeLetter?base.filter(item=>String(item.word).toLocaleUpperCase('en-US').startsWith(activeLetter)):base;
   const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));
   const start=page*pageSize,visible=matches.slice(start,start+pageSize);

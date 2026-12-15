@@ -108,6 +108,7 @@ test('mobile Browse and the full page keep the active theme background while scr
 });
 
 
+// Mobile remains compact; desktop Browse stays a word-only index.
 test('Mobile Browse displays a compact three-column word list while desktop Browse stays word-only', () => {
   assert.match(html, /@media\(max-width:600px\)\{[\s\S]*?body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)!important/);
   assert.match(html, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);

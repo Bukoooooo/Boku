@@ -140,6 +140,9 @@ def validate(assertions, decisions, mappings, human_decisions,
         if audience["reviewer_role"] != "audience_reviewer":
             errors["audience_reviewer_role_invalid"] += 1
             continue
+        if linguistic["reviewer_ref"] == audience["reviewer_ref"]:
+            errors["linguistic_and_audience_reviewers_not_independent"] += 1
+            continue
         if identity_from_human_decision(linguistic) != source_identity:
             errors["linguistic_decision_source_mismatch"] += 1
             continue

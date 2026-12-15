@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v156/);
+  assert.match(serviceWorker, /boku-dictionary-v157/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -169,7 +169,11 @@ test('theme presentation is extracted without changing its cascade position', ()
     wordcard: ['wordcard-controls.css', '.word-icon-button'],
     mobileShell: ['mobile-shell-refinements.css', '.header-search-row'],
     mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-browse-active'],
-    browse: ['browse-refinements.css', '#wordBrowsePanel .browse-heading']
+    browse: ['browse-refinements.css', '#wordBrowsePanel .browse-heading'],
+    wordBuilding: ['word-building.css', '.morph-grid'],
+    responsiveFoundation: ['responsive-foundation.css', 'env(safe-area-inset-bottom)'],
+    wordcardMeta: ['wordcard-meta.css', '.word-meta'],
+    navigationRefinements: ['navigation-refinements.css', '#addToggle']
   };
   for (const [name, [file, selector]] of Object.entries(ownedStyles)) {
     const css = fs.readFileSync(path.join(root, 'styles', file), 'utf8');

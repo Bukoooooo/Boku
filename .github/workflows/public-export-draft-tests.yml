@@ -6,6 +6,7 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "schemas/dataset-assertion.schema.json"
+      - "schemas/public-export-draft.schema.json"
       - "research/datasets/build_public_export_draft.py"
       - "research/datasets/test_public_export_draft.py"
       - "research/datasets/inspect_private_candidate_package.py"

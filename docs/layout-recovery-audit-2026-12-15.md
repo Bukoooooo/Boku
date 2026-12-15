@@ -225,6 +225,11 @@ These three ranges were cut at their feature comment boundaries and loaded in th
 
 The focused Prefix and Suffix practice selection and answer-field presentation rules were moved into `styles/practice.css`. The original rule declarations and ordering are unchanged. This separates practice feature presentation from the page-wide global stylesheet without changing the practice interface or logic.
 
+
+## Universal WordCard styles separated
+
+The WordCard control, active-card hierarchy, history preview, and Add WordCard presentation rules were moved into `styles/wordcard.css`. The extracted feature range includes the existing responsive WordCard rules and preserves their original order. This is a presentation-only move; the WordCard renderer, vocabulary data, interactions, and content remain unchanged.
+
 ## Current status
 
 - [x] Audit branch created from current main.

@@ -2659,7 +2659,7 @@ body.layout-hybrid > .layout-side-panel {
 @media (max-width:600px){#temporaryLayoutEditor{display:none!important}}
 </style>
 <style id="persistent-desktop-control-panel">
-@media (min-width:601px){
+@media (min-width:951px){
  body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
  #headerControls{position:relative!important;inset:auto!important;z-index:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
  #headerControls.hidden{display:grid!important}
@@ -5548,7 +5548,7 @@ function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)ret
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
 $('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';showWordBrowse()});
 function setSettingsOpen(opening){
- const panel=$('headerControls'),backdrop=$('settingsBackdrop'),isDesktop=window.matchMedia?window.matchMedia('(min-width: 601px)').matches:window.innerWidth>600;
+ const panel=$('headerControls'),backdrop=$('settingsBackdrop'),isDesktop=window.matchMedia?window.matchMedia('(min-width: 951px)').matches:window.innerWidth>950;
  if(isDesktop){
   panel.classList.remove('hidden');backdrop.classList.add('hidden');document.body.classList.remove('settings-open');
   $('settingsToggle').setAttribute('aria-expanded','true');
@@ -5564,7 +5564,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('headerControls'
 const controlPanelAnchor=document.createComment('Boku desktop control panel position');
 $('headerControls').parentNode.insertBefore(controlPanelAnchor,$('headerControls'));
 function syncControlPanelPlacement(){
- const panel=$('headerControls'),side=$('layoutSidePanel'),desktop=window.matchMedia?window.matchMedia('(min-width: 601px)').matches:window.innerWidth>600;
+ const panel=$('headerControls'),side=$('layoutSidePanel'),desktop=window.matchMedia?window.matchMedia('(min-width: 951px)').matches:window.innerWidth>950;
  if(desktop&&side){side.insertBefore(panel,side.firstChild);panel.classList.remove('hidden');$('settingsBackdrop').classList.add('hidden');document.body.classList.remove('settings-open');$('settingsToggle').setAttribute('aria-expanded','true');}
  else if(!desktop&&controlPanelAnchor.parentNode){controlPanelAnchor.parentNode.insertBefore(panel,controlPanelAnchor.nextSibling);panel.classList.add('hidden');$('settingsBackdrop').classList.add('hidden');$('settingsToggle').setAttribute('aria-expanded','false');}
 }

@@ -8,7 +8,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from research.datasets.validate_private_review_decisions import validate_decisions, strict_json_loads
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
 
 SCHEMA = json.loads(Path("schemas/human-review-decision.schema.json").read_text(encoding="utf-8"))
@@ -24,6 +24,7 @@ def valid_record():
         "source_record_locator": "row:123",
         "source_record_hash": "a" * 64,
         "source_snapshot_sha256": LINGUABASE_SNAPSHOT,
+        "transformation_id": TRANSFORMATION_ID,
         "status": "needs_more_evidence",
         "reason_code": "DUPLICATE_KEY",
         "reviewer_role": "linguistic_reviewer",
@@ -262,6 +263,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             "source_record_locator": record["source_record_locator"],
             "source_record_hash": record["source_record_hash"],
             "source_snapshot_sha256": record["source_snapshot_sha256"],
+            "transformation_id": TRANSFORMATION_ID,
             "status": "needs_review",
             "reason_code": "DUPLICATE_KEY",
         }
@@ -295,6 +297,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             "source_record_locator": record["source_record_locator"],
             "source_record_hash": record["source_record_hash"],
             "source_snapshot_sha256": "c" * 64,
+            "transformation_id": TRANSFORMATION_ID,
             "status": "needs_review",
             "reason_code": "DUPLICATE_KEY",
         }
@@ -328,6 +331,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             "source_record_locator": record["source_record_locator"],
             "source_record_hash": "b" * 64,
             "source_snapshot_sha256": record["source_snapshot_sha256"],
+            "transformation_id": TRANSFORMATION_ID,
             "status": "needs_review",
             "reason_code": "DUPLICATE_KEY",
         }

@@ -17,6 +17,8 @@ on:
       - "research/datasets/validate_assertion_rights_mappings.py"
       - "research/datasets/test_assertion_rights_mappings.py"
       - "research/datasets/resolve_owner_allowlist.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "research/datasets/test_owner_allowlist.py"
       - "research/datasets/validate_assertion_rights_mappings.py"
       - "research/datasets/validate_rights_dependency_closure.py"

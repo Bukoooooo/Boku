@@ -248,6 +248,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             "source_file": record["source_file"],
             "source_record_locator": record["source_record_locator"],
             "source_record_hash": "b" * 64,
+            "source_snapshot_sha256": record["source_snapshot_sha256"],
             "status": "needs_review",
             "reason_code": "DUPLICATE_KEY",
         }

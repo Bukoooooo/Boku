@@ -1,0 +1,413 @@
+/* Midnight Purple theme: a reversible visual skin, isolated from app behavior. */
+body.midnight-purple{
+ --bg:#101018;--panel:#191925;--panel2:#242438;--text:#f4f1ff;--muted:#aaa6c0;
+ --line:#39364f;--accent:#9d8bff;--good:#83ddb5;--bad:#ff929f;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(83,55,240,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(179,168,222,.10),transparent 34%),
+  linear-gradient(145deg,#101018 0%,#151321 48%,#101018 100%);
+ background-attachment:fixed;
+}
+body.midnight-purple:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(179,168,222,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.midnight-purple header{
+ background:linear-gradient(115deg,rgba(31,29,48,.97),rgba(22,22,35,.96) 55%,rgba(38,29,67,.94));
+ border-bottom:1px solid rgba(157,139,255,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.midnight-purple .brand img{filter:drop-shadow(0 5px 16px rgba(157,139,255,.20))}
+body.midnight-purple .header-nav{border-color:rgba(157,139,255,.20)}
+body.midnight-purple .navtabs button,
+body.midnight-purple header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ border-color:rgba(179,168,222,.17);color:#d9d4ef;
+}
+body.midnight-purple .navtabs button.active,
+body.midnight-purple header .header-nav button.active,
+body.midnight-purple button.primary{
+ background:linear-gradient(135deg,#5337f0,#2010e5 72%,#6c55f5);
+ border-color:#8c75d9;color:#fff;
+ box-shadow:0 5px 18px rgba(83,55,240,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.midnight-purple button:hover{border-color:#8c75d9;box-shadow:0 0 0 1px rgba(140,117,217,.10)}
+body.midnight-purple input,body.midnight-purple select{
+ background:linear-gradient(145deg,#211f31,#191927);border-color:#45405f;color:var(--text);
+}
+body.midnight-purple input:focus,body.midnight-purple select:focus,
+body.midnight-purple button:focus-visible{outline-color:#9d8bff}
+body.midnight-purple .toolbar,
+body.midnight-purple .toolbar.separated .field,
+body.midnight-purple .word-card,
+body.midnight-purple .word-history-panel,
+body.midnight-purple .lesson-panel,
+body.midnight-purple .add-panel,
+body.midnight-purple .home-explore{
+ background:linear-gradient(145deg,rgba(34,32,52,.97),rgba(23,23,37,.98));
+ border:1px solid rgba(179,168,222,.19);
+ box-shadow:0 12px 30px rgba(4,3,14,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.midnight-purple .featured-word-panel,
+body.midnight-purple .part-legend,
+body.midnight-purple .practice-row,
+body.midnight-purple .morph-card,
+body.midnight-purple .rule,
+body.midnight-purple .lesson-quiz{
+ background:linear-gradient(135deg,rgba(83,55,240,.13),rgba(35,33,54,.96) 48%,rgba(29,28,44,.98));
+ border:1px solid rgba(140,117,217,.24);
+}
+body.midnight-purple .word-card{border-radius:18px}
+body.midnight-purple .chunks{color:#b3a8de}
+body.midnight-purple .browse-word-tile,
+body.midnight-purple .topic-card{
+ background:linear-gradient(145deg,#242238,#1b1b2a);
+ border-color:rgba(179,168,222,.18);
+}
+body.midnight-purple .browse-word-tile:hover,
+body.midnight-purple .topic-card:hover{
+ background:linear-gradient(135deg,rgba(83,55,240,.24),#242238);
+ border-color:#8c75d9;color:#fff;
+}
+body.midnight-purple .browse-letter-heading{color:#b3a8de}
+body.midnight-purple .browse-alphabet{
+ background:rgba(25,25,37,.92);border-color:rgba(179,168,222,.18);
+}
+body.midnight-purple .tag{border-color:rgba(179,168,222,.26);background:rgba(179,168,222,.06)}
+body.midnight-purple .answer-input-wrap input,
+body.midnight-purple .practice-entry input{background:#11111c}
+body.midnight-purple .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#5337f0,#2010e5);color:#fff;border-color:#8c75d9;
+}
+body.midnight-purple .mobile-bottom-nav,
+body.midnight-purple .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(29,27,45,.98),rgba(17,17,28,.98));
+ border-color:rgba(157,139,255,.25);
+ box-shadow:0 -8px 28px rgba(4,3,14,.32);
+}
+body.midnight-purple .mobile-bottom-nav button.active{color:#b3a8de}
+body.midnight-purple .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(179,168,222,.17)}
+body.midnight-purple .mobile-more-panel button.primary{background:linear-gradient(135deg,#5337f0,#2010e5)}
+body.midnight-purple .header-controls{border-color:rgba(157,139,255,.20)}
+body.midnight-purple .word-family{border-color:rgba(179,168,222,.18)}
+body.midnight-purple .featured-word-panel .word-card{border-color:rgba(157,139,255,.48)}
+body.midnight-purple .word-pending-note{background:rgba(179,168,222,.07);border-color:rgba(179,168,222,.24)}
+@media(max-width:600px){
+ body.midnight-purple header{background:linear-gradient(155deg,rgba(13,14,25,.99),rgba(5,5,10,.98) 72%,rgba(23,46,105,.96))}
+ body.midnight-purple .word-card,body.midnight-purple .lesson-panel{border-radius:15px}
+}
+
+
+
+/* Ocean Blue theme: a reversible visual skin, isolated from app behavior. */
+body.ocean-blue{
+ --bg:#0d1520;--panel:#172536;--panel2:#20354a;--text:#eef7ff;--muted:#a9bfd3;
+ --line:#334b62;--accent:#70c7ff;--good:#83ddb5;--bad:#ff929f;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(23,106,168,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(169,205,232,.10),transparent 34%),
+  linear-gradient(145deg,#0d1520 0%,#132235 48%,#0d1520 100%);
+ background-attachment:fixed;
+}
+body.ocean-blue:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(169,205,232,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.ocean-blue header{
+ background:linear-gradient(115deg,rgba(16,34,52,.97),rgba(12,24,38,.96) 55%,rgba(22,47,70,.94));
+ border-bottom:1px solid rgba(112,199,255,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.ocean-blue .brand img{filter:drop-shadow(0 5px 16px rgba(112,199,255,.20))}
+body.ocean-blue .header-nav{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .navtabs button,
+body.ocean-blue header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ border-color:rgba(169,205,232,.17);color:#d8eaf7;
+}
+body.ocean-blue .navtabs button.active,
+body.ocean-blue header .header-nav button.active,
+body.ocean-blue button.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a 72%,#58a9e5);
+ border-color:#4e9ccc;color:#fff;
+ box-shadow:0 5px 18px rgba(23,106,168,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.ocean-blue button:hover{border-color:#4e9ccc;box-shadow:0 0 0 1px rgba(78,156,204,.10)}
+body.ocean-blue input,body.ocean-blue select{
+ background:linear-gradient(145deg,#1b2b3d,#191927);border-color:#3c5b75;color:var(--text);
+}
+body.ocean-blue input:focus,body.ocean-blue select:focus,
+body.ocean-blue button:focus-visible{outline-color:#70c7ff}
+body.ocean-blue .toolbar,
+body.ocean-blue .toolbar.separated .field,
+body.ocean-blue .word-card,
+body.ocean-blue .word-history-panel,
+body.ocean-blue .lesson-panel,
+body.ocean-blue .add-panel,
+body.ocean-blue .home-explore{
+ background:linear-gradient(145deg,rgba(25,43,61,.97),rgba(17,31,45,.98));
+ border:1px solid rgba(169,205,232,.19);
+ box-shadow:0 12px 30px rgba(3,10,18,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.ocean-blue .featured-word-panel,
+body.ocean-blue .part-legend,
+body.ocean-blue .practice-row,
+body.ocean-blue .morph-card,
+body.ocean-blue .rule,
+body.ocean-blue .lesson-quiz{
+ background:linear-gradient(135deg,rgba(23,106,168,.13),rgba(26,48,67,.96) 48%,rgba(20,39,56,.98));
+ border:1px solid rgba(78,156,204,.24);
+}
+body.ocean-blue .word-card{border-radius:18px}
+body.ocean-blue .chunks{color:#a9cde8}
+body.ocean-blue .browse-word-tile,
+body.ocean-blue .topic-card{
+ background:linear-gradient(145deg,#20354a,#172536);
+ border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .browse-word-tile:hover,
+body.ocean-blue .topic-card:hover{
+ background:linear-gradient(135deg,rgba(23,106,168,.24),#20354a);
+ border-color:#4e9ccc;color:#fff;
+}
+body.ocean-blue .browse-letter-heading{color:#a9cde8}
+body.ocean-blue .browse-alphabet{
+ background:rgba(16,34,52,.92);border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .tag{border-color:rgba(169,205,232,.26);background:rgba(169,205,232,.06)}
+body.ocean-blue .answer-input-wrap input,
+body.ocean-blue .practice-entry input{background:#0a111b}
+body.ocean-blue .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a);color:#fff;border-color:#4e9ccc;
+}
+body.ocean-blue .mobile-bottom-nav,
+body.ocean-blue .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(19,37,55,.98),rgba(9,19,30,.98));
+ border-color:rgba(112,199,255,.25);
+ box-shadow:0 -8px 28px rgba(3,10,18,.32);
+}
+body.ocean-blue .mobile-bottom-nav button.active{color:#a9cde8}
+body.ocean-blue .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(169,205,232,.17)}
+body.ocean-blue .mobile-more-panel button.primary{background:linear-gradient(135deg,#176aa8,#104a7a)}
+body.ocean-blue .header-controls{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .word-family{border-color:rgba(169,205,232,.18)}
+body.ocean-blue .featured-word-panel .word-card{border-color:rgba(112,199,255,.48)}
+body.ocean-blue .word-pending-note{background:rgba(169,205,232,.07);border-color:rgba(169,205,232,.24)}
+@media(max-width:600px){
+ body.ocean-blue header{background:linear-gradient(155deg,rgba(16,34,52,.99),rgba(9,19,30,.98) 72%,rgba(22,47,70,.96))}
+ body.ocean-blue .word-card,body.ocean-blue .lesson-panel{border-radius:15px}
+}
+
+
+
+/* Portfolio Noir theme: a reversible visual skin, isolated from app behavior. */
+body.portfolio-noir{
+ --bg:#020203;--panel:#101117;--panel2:#191c28;--text:#f7f3f8;--muted:#b5afbd;
+ --line:#30303a;--accent:#8c2be2;--good:#43aa99;--bad:#ff6b78;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(52,37,192,.25),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(145,6,213,.12),transparent 34%),
+  linear-gradient(145deg,#020203 0%,#101117 48%,#020203 100%);
+ background-attachment:fixed;
+}
+body.portfolio-noir:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(247,243,248,.13) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.portfolio-noir header{
+ background:linear-gradient(115deg,rgba(13,14,25,.98),rgba(5,5,10,.97) 55%,rgba(23,46,105,.95));
+ border-bottom:1px solid rgba(145,6,213,.30);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.portfolio-noir .brand img{filter:drop-shadow(0 5px 16px rgba(145,6,213,.24))}
+body.portfolio-noir .header-nav{border-color:rgba(145,6,213,.24)}
+body.portfolio-noir .navtabs button,
+body.portfolio-noir header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+ border-color:rgba(247,243,248,.12);color:#e9e1f0;
+}
+body.portfolio-noir .navtabs button.active,
+body.portfolio-noir header .header-nav button.active,
+body.portfolio-noir button.primary{
+ background:linear-gradient(120deg,#172e69 0%,#3425c0 52%,#9106d5 100%);
+ border-color:#9106d5;color:#fff;
+ box-shadow:0 5px 18px rgba(52,37,192,.32),inset 0 1px rgba(255,255,255,.18);
+}
+body.portfolio-noir button:hover{border-color:#9106d5;box-shadow:0 0 0 1px rgba(145,6,213,.14)}
+body.portfolio-noir input,body.portfolio-noir select{
+ background:linear-gradient(145deg,#15151d,#0b0b10);border-color:#383342;color:var(--text);
+}
+body.portfolio-noir input:focus,body.portfolio-noir select:focus,
+body.portfolio-noir button:focus-visible{outline-color:#8c2be2}
+body.portfolio-noir .toolbar,
+body.portfolio-noir .toolbar.separated .field,
+body.portfolio-noir .word-card,
+body.portfolio-noir .word-history-panel,
+body.portfolio-noir .lesson-panel,
+body.portfolio-noir .add-panel,
+body.portfolio-noir .home-explore{
+ background:linear-gradient(145deg,rgba(18,18,25,.98),rgba(8,8,12,.99));
+ border:1px solid rgba(247,243,248,.12);
+ box-shadow:0 12px 30px rgba(4,3,14,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.portfolio-noir .featured-word-panel,
+body.portfolio-noir .part-legend,
+body.portfolio-noir .practice-row,
+body.portfolio-noir .morph-card,
+body.portfolio-noir .rule,
+body.portfolio-noir .lesson-quiz{
+ background:linear-gradient(135deg,rgba(52,37,192,.18),rgba(22,20,34,.97) 48%,rgba(12,11,18,.99));
+ border:1px solid rgba(145,6,213,.28);
+}
+body.portfolio-noir .word-card{border-radius:18px}
+body.portfolio-noir .chunks{color:#d6b8ec}
+body.portfolio-noir .browse-word-tile,
+body.portfolio-noir .topic-card{
+ background:linear-gradient(145deg,#171722,#101117);
+ border-color:rgba(247,243,248,.12);
+}
+body.portfolio-noir .browse-word-tile:hover,
+body.portfolio-noir .topic-card:hover{
+ background:linear-gradient(135deg,rgba(52,37,192,.28),#171722);
+ border-color:#9106d5;color:#fff;
+}
+body.portfolio-noir .browse-letter-heading{color:#d6b8ec}
+body.portfolio-noir .browse-alphabet{
+ background:rgba(10,10,15,.94);border-color:rgba(247,243,248,.12);
+}
+body.portfolio-noir .tag{border-color:rgba(247,243,248,.16);background:rgba(247,243,248,.045)}
+body.portfolio-noir .answer-input-wrap input,
+body.portfolio-noir .practice-entry input{background:#07070a}
+body.portfolio-noir .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(120deg,#172e69,#3425c0 55%,#9106d5);color:#fff;border-color:#9106d5;
+}
+body.portfolio-noir .mobile-bottom-nav,
+body.portfolio-noir .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(12,12,18,.98),rgba(3,3,5,.99));
+ border-color:rgba(145,6,213,.30);
+ box-shadow:0 -8px 28px rgba(4,3,14,.32);
+}
+body.portfolio-noir .mobile-bottom-nav button.active{color:#d6b8ec}
+body.portfolio-noir .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(247,243,248,.12)}
+body.portfolio-noir .mobile-more-panel button.primary{background:linear-gradient(120deg,#172e69,#3425c0 55%,#9106d5)}
+body.portfolio-noir .header-controls{border-color:rgba(145,6,213,.24)}
+body.portfolio-noir .word-family{border-color:rgba(247,243,248,.12)}
+body.portfolio-noir .featured-word-panel .word-card{border-color:rgba(145,6,213,.52)}
+body.portfolio-noir .word-pending-note{background:rgba(247,243,248,.055);border-color:rgba(247,243,248,.16)}
+@media(max-width:600px){
+ body.portfolio-noir header{background:linear-gradient(155deg,rgba(13,14,25,.99),rgba(5,5,10,.98) 72%,rgba(23,46,105,.96))}
+ body.portfolio-noir .word-card,body.portfolio-noir .lesson-panel{border-radius:15px}
+}
+
+
+
+/* Ocean Blue theme: a reversible visual skin, isolated from app behavior. */
+body.ocean-blue{
+ --bg:#0d1520;--panel:#172536;--panel2:#20354a;--text:#eef7ff;--muted:#a9bfd3;
+ --line:#334b62;--accent:#70c7ff;--good:#43aa99;--bad:#ff6b78;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(23,106,168,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(169,205,232,.10),transparent 34%),
+  linear-gradient(145deg,#0d1520 0%,#132235 48%,#0d1520 100%);
+ background-attachment:fixed;
+}
+body.ocean-blue:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(169,205,232,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.ocean-blue header{
+ background:linear-gradient(115deg,rgba(16,34,52,.97),rgba(12,24,38,.96) 55%,rgba(22,47,70,.94));
+ border-bottom:1px solid rgba(112,199,255,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.ocean-blue .brand img{filter:drop-shadow(0 5px 16px rgba(112,199,255,.20))}
+body.ocean-blue .header-nav{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .navtabs button,
+body.ocean-blue header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+ border-color:rgba(169,205,232,.17);color:#d8eaf7;
+}
+body.ocean-blue .navtabs button.active,
+body.ocean-blue header .header-nav button.active,
+body.ocean-blue button.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a 72%,#58a9e5);
+ border-color:#4e9ccc;color:#fff;
+ box-shadow:0 5px 18px rgba(23,106,168,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.ocean-blue button:hover{border-color:#4e9ccc;box-shadow:0 0 0 1px rgba(78,156,204,.10)}
+body.ocean-blue input,body.ocean-blue select{
+ background:linear-gradient(145deg,#1b2b3d,#191927);border-color:#3c5b75;color:var(--text);
+}
+body.ocean-blue input:focus,body.ocean-blue select:focus,
+body.ocean-blue button:focus-visible{outline-color:#70c7ff}
+body.ocean-blue .toolbar,
+body.ocean-blue .toolbar.separated .field,
+body.ocean-blue .word-card,
+body.ocean-blue .word-history-panel,
+body.ocean-blue .lesson-panel,
+body.ocean-blue .add-panel,
+body.ocean-blue .home-explore{
+ background:linear-gradient(145deg,rgba(25,43,61,.97),rgba(17,31,45,.98));
+ border:1px solid rgba(169,205,232,.19);
+ box-shadow:0 12px 30px rgba(3,10,18,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.ocean-blue .featured-word-panel,
+body.ocean-blue .part-legend,
+body.ocean-blue .practice-row,
+body.ocean-blue .morph-card,
+body.ocean-blue .rule,
+body.ocean-blue .lesson-quiz{
+ background:linear-gradient(135deg,rgba(23,106,168,.13),rgba(26,48,67,.96) 48%,rgba(20,39,56,.98));
+ border:1px solid rgba(78,156,204,.24);
+}
+body.ocean-blue .word-card{border-radius:18px}
+body.ocean-blue .chunks{color:#a9cde8}
+body.ocean-blue .browse-word-tile,
+body.ocean-blue .topic-card{
+ background:linear-gradient(145deg,#20354a,#172536);
+ border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .browse-word-tile:hover,
+body.ocean-blue .topic-card:hover{
+ background:linear-gradient(135deg,rgba(23,106,168,.24),#20354a);
+ border-color:#4e9ccc;color:#fff;
+}
+body.ocean-blue .browse-letter-heading{color:#a9cde8}
+body.ocean-blue .browse-alphabet{
+ background:rgba(16,34,52,.92);border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .tag{border-color:rgba(169,205,232,.26);background:rgba(169,205,232,.06)}
+body.ocean-blue .answer-input-wrap input,
+body.ocean-blue .practice-entry input{background:#0a111b}
+body.ocean-blue .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a);color:#fff;border-color:#4e9ccc;
+}
+body.ocean-blue .mobile-bottom-nav,
+body.ocean-blue .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(19,37,55,.98),rgba(9,19,30,.98));
+ border-color:rgba(112,199,255,.25);
+ box-shadow:0 -8px 28px rgba(3,10,18,.32);
+}
+body.ocean-blue .mobile-bottom-nav button.active{color:#a9cde8}
+body.ocean-blue .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(169,205,232,.17)}
+body.ocean-blue .mobile-more-panel button.primary{background:linear-gradient(135deg,#176aa8,#104a7a)}
+body.ocean-blue .header-controls{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .word-family{border-color:rgba(169,205,232,.18)}
+body.ocean-blue .featured-word-panel .word-card{border-color:rgba(112,199,255,.48)}
+body.ocean-blue .word-pending-note{background:rgba(169,205,232,.07);border-color:rgba(169,205,232,.24)}
+@media(max-width:600px){
+ body.ocean-blue header{background:linear-gradient(155deg,rgba(16,34,52,.99),rgba(9,19,30,.98) 72%,rgba(22,47,70,.96))}
+ body.ocean-blue .word-card,body.ocean-blue .lesson-panel{border-radius:15px}
+}
+
+
+
+

@@ -52,6 +52,8 @@ class PrivateReviewPublishWorkflowTests(unittest.TestCase):
         self.assertIn('"contains_raw_lexical_payloads": False', assemble["run"])
         self.assertIn('"contains_source_record_locators_and_hashes": True', assemble["run"])
         self.assertIn('"automatic_decisions_made": False', assemble["run"])
+        self.assertIn("from research.datasets.source_snapshot_identity import TRANSFORMATION_ID", assemble["run"])
+        self.assertIn('"transformation_id": TRANSFORMATION_ID', assemble["run"])
         self.assertNotIn("private-review-queue.jsonl", assemble["run"])
 
 

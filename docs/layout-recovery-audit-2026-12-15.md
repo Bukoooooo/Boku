@@ -263,12 +263,12 @@ This is a structural reduction of about 68,000 characters from the main HTML fil
 - [x] Existing desktop/mobile separation and tests inspected.
 - [x] Unsafe whole-site rollback ruled out.
 - [x] Identify major feature-introduction and Browse restoration commits; exact visual target still needs screenshot comparison.
-- [x] Add a real-browser viewport/overlap regression suite (CI execution pending).
+- [x] Add a real-browser viewport/overlap and feature-navigation regression suite; successful CI runs validate the current shell transitions and key feature routes.
 - [x] Establish an explicit top-level mobile shell and restore the same feature DOM to the desktop shell on wider screens.
 - [ ] Continue isolating remaining shared and legacy CSS rules by shell and feature.
 - [x] Extract the mobile Browse three-column rules into `styles/mobile-browse.css` without changing their declarations.
 - [x] Extract desktop Browse presentation into `styles/desktop-browse.css` and move the mobile-only Collections-tab rule into mobile navigation styles.
-- [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css` and `styles/desktop-shell-controls.css`, preserving their stylesheet order.
+- [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css`, `styles/desktop-shell-proportions.css`, and `styles/control-panel.css`, preserving their stylesheet order.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
 - [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.

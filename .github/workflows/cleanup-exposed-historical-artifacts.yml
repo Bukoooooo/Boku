@@ -60,7 +60,10 @@ jobs:
               "boku-dataset-structural-audit",
           }
           legacy_branch = "research/word-family-expansion-2026-12-09"
-          legacy_artifact_name = "boku-word-family-research"
+          legacy_artifact_names = {
+              "boku-word-family-research",
+              "boku-word-family-candidates",
+          }
 
           def request(path, method="GET"):
               req = urllib.request.Request(base + path, headers=headers, method=method)
@@ -93,8 +96,7 @@ jobs:
                       )
                       or (
                           item.get("workflow_run", {}).get("head_branch") == legacy_branch
-                          and item["name"] == legacy_artifact_name
-                          and item["size_in_bytes"] > 100_000
+                          and item["name"] in legacy_artifact_names
                       )
                   )
               )
@@ -121,8 +123,7 @@ jobs:
               current_branch = current.get("workflow_run", {}).get("head_branch")
               eligible_old_branch_build = (
                   current_branch == legacy_branch
-                  and current["name"] == legacy_artifact_name
-                  and eligible_size
+                  and current["name"] in legacy_artifact_names
               )
               eligible_new_branch = current_branch == "research/dataset-integration-2026-12-12"
               if (

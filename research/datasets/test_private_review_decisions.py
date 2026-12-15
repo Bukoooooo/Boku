@@ -8,11 +8,12 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from research.datasets.validate_private_review_decisions import validate_decisions, strict_json_loads
-from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+from research.datasets.source_snapshot_identity import load_snapshot_digest_index, build_dataset_version_index
 
 
 SCHEMA = json.loads(Path("schemas/human-review-decision.schema.json").read_text(encoding="utf-8"))
 LINGUABASE_SNAPSHOT = load_snapshot_digest_index()["linguabase"]
+LINGUABASE_VERSION = build_dataset_version_index(json.loads(Path("data/research/dataset_source_manifest_2026-12-12.json").read_text()))["linguabase"]
 
 
 def valid_record():

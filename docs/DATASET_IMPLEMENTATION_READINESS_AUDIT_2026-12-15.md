@@ -2,13 +2,13 @@
 
 Date: 2026-12-15  
 Branch: `research/dataset-integration-2026-12-12`  
-Status: static repository audit plus one fail-closed validator improvement. No release builder, production data, `main`, or deployment was changed.
+Status: automated release-control foundations implemented and synthetic CI verified. No real source decisions, candidate package, production data, `main`, or deployment was changed.
 
 ## Executive finding
 
-The research branch already contains substantial foundations for a controlled pipeline: a versioned assertion schema, private human-decision schema, source-license register, source-manifest validation, private batch verification, output-path protection, source-specific export policy, and aggregate-only research workflows.
+The research branch now contains a substantial fail-closed control chain: canonical rights decisions, assertion-to-rights mapping, upstream dependency closure, explicit project-owner allowlisting, a private deterministic candidate-package builder with source notices, a separate package inspector, a baseline public-package privacy scanner, and a separate production-authorization schema/validator. The new controls have synthetic CI coverage.
 
-It does **not** yet contain a complete release builder, rights-decision ledger with distribution-scope enforcement, owner allowlist resolver, package inspector, or production authorization/deployment gate. The branch is not ready to produce a release candidate from real source data.
+This does **not** mean the dataset is cleared or release-ready. No real rights or lineage decisions have been entered, no real owner allowlist has been supplied, no real candidate package has been built, and no independent human privacy/legal review has occurred. The current builder creates private candidate packages only; a sanitized public release builder is not implemented. The research branch remains unsuitable for wholesale integration into `main`.
 
 ## Existing components verified
 
@@ -35,15 +35,23 @@ This correction does not create or imply any positive decision. It only prevents
 
 ## Remaining implementation gaps
 
-1. **Canonical decision model:** current human review decisions bind to a source row, but the release design also requires decisions to bind to exact normalized assertion IDs or immutable group membership snapshots. A mapping layer is still needed.
-2. **Rights decision records:** the source register and rights audits document source-level conditions, but a machine-enforced decision record is still needed for exact source revision, transformation, output type, distribution model, commercial-use assumption, jurisdiction, conditions and reviewer evidence.
-3. **Owner allowlist:** no verified release resolver currently requires every included assertion to have all applicable positive decisions and explicit owner selection.
-4. **Deterministic release builder:** current normalizers and graph builders are research tools, not a release package builder. There is no verified byte-for-byte release build contract.
-5. **Partition-level notice generation:** source attribution exists in research metadata, but a complete release-specific notice assembler with upstream obligations and fail-closed validation remains to be built.
-6. **Public artifact privacy scanner:** existing export policies and workflow discipline are useful but do not replace a package-wide scan for raw payloads, locators, hashes, secrets, reviewer identifiers and prohibited source partitions.
-7. **Independent package inspection:** no release-candidate inspection report currently binds a reviewer to exact artifact checksums.
-8. **Production authorization:** no release authorization record or protected production workflow should be added until the preceding gates and owner decisions exist.
-9. **Branch integration:** the current research branch is substantially diverged from `main`; selectively port approved code to a clean branch based on then-current `main`. Do not merge or rebase the research branch wholesale.
+1. **Manifest-derived dependency completeness:** the closure validator enforces the attestations supplied to it, but does not automatically convert every upstream dependency declaration in the pinned source manifest into a mandatory requirement. A missing attestation could therefore reflect an omitted dependency. Build a machine-readable dependency requirement manifest and enforce full coverage.
+2. **Real rights and lineage decisions:** no qualified reviewer has supplied real, exact-scope decisions for each source partition and distribution model. Unresolved historical inputs, especially mixed or poorly attributed lineage, remain holds.
+3. **Linguistic and audience review:** no real candidate assertion or relation has been accepted for Boku. Human review must cover spelling, POS, derivation versus inflection, semantic relation quality, age/audience suitability and editorial fit.
+4. **Actual owner allowlist:** the resolver exists, but no real project-owner decisions have been supplied. Only explicit assertion-level approvals for one named package can be included.
+5. **Notice review and public release builder:** notices can be assembled from the source manifest and licence register, but they remain unreviewed. The existing package builder is private-only and retains private provenance. A separate public sanitizer/builder must remove private locators, row hashes, review identifiers and prohibited payloads while preserving all required attribution and share-alike obligations.
+6. **Independent privacy inspection:** the automated scanner is a baseline detector, not a guarantee. A qualified independent reviewer must inspect the exact public artifact and its checksum. The private candidate package is expected to fail the public privacy scan.
+7. **Clean-branch integration:** the research branch is substantially diverged from `main`. Review the full file/workflow inventory and selectively port only approved changes to a clean branch based on the then-current `main`. Do not merge or rebase this branch wholesale.
+8. **Actual production authorization:** the authorization schema and validator exist, but no authorization record exists. The exact package and inspection digests, all gate results, four independent approval roles and rollback plan must be supplied before any production action.
+
+## Workflow and privacy observations
+
+- The new CI workflows exercise synthetic fixtures only. Passing tests establish engineering behavior, not rights clearance, linguistic approval, owner approval or production authorization.
+- Private mapping and decision ledgers contain sensitive locators, hashes, reviewer references and evidence references. Keep them in private storage; do not upload them as public repository artifacts.
+- The private candidate package is written only under `BOKU_PRIVATE_PACKAGE_ROOT`, which must resolve outside the repository. It is not a public artifact.
+- The privacy scanner intentionally rejects private candidate packages. Do not bypass it by weakening forbidden-field rules; implement a distinct, reviewed public export transformation.
+- The source notice generator preserves source conditions and upstream cautions but marks every notice as requiring qualified rights review.
+- Workflow review must be repeated on the clean integration branch. The present research branch contains specialized workflows and is not safe to integrate wholesale.
 
 ## Workflow and privacy observations
 
@@ -54,14 +62,14 @@ This correction does not create or imply any positive decision. It only prevents
 
 ## Recommended next implementation sequence
 
-1. Add a dedicated rights-decision schema and validator with exact scope matching.
-2. Add a normalized-assertion decision mapping that requires immutable assertion IDs and exact source snapshot/adapter versions.
-3. Build a read-only allowlist resolver that fails closed and has no default approvals.
-4. Add synthetic-only deterministic package builder tests.
-5. Add source-partition notice generation and package-wide privacy scans.
-6. Add negative fixtures for every gate, including scope mismatch, stale decisions, hidden upstream lineage, missing notices and artifact tampering.
-7. Run only against synthetic fixtures until the owner/reviewers explicitly clear real records and source partitions.
-8. Perform a clean-branch integration review and require separate explicit production approvals.
+1. Generate a machine-readable, source-manifest-derived dependency requirements inventory and require every declared upstream dependency to be resolved or explicitly held.
+2. Complete qualified rights and lineage review using private, exact-scope decision ledgers.
+3. Complete linguistic/editorial and audience review for candidate assertions and relations.
+4. Supply explicit project-owner allowlist decisions for a single named package scope.
+5. Review and approve source-partition notices, then build a separate sanitized public package transformation.
+6. Run the public privacy scanner and obtain independent human privacy inspection against the exact artifact digest.
+7. Create a clean integration branch from current `main` and selectively port only reviewed, approved engineering changes.
+8. Obtain the four-role production authorization record. Do not deploy or publish until this exists.
 
 ## Current safety status
 

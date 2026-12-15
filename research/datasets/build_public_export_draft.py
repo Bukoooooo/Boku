@@ -109,11 +109,15 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         for index, row in enumerate(public_rows, 1)
     ]
 
+    public_package_scope = allowlisted(
+        private_package["package_scope"],
+        ("output_channel", "distribution_model", "commercial_use", "jurisdiction"),
+    )
     public_identity_payload = {
         "package_schema_version": "1.0.0",
         "package_type": "sanitized_public_export_draft",
         "package_version": "draft-1",
-        "package_scope": private_package["package_scope"],
+        "package_scope": public_package_scope,
         "source_notices": public_notices,
         "records": records,
     }

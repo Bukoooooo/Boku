@@ -40,9 +40,9 @@ if revision != PINNED_DATASET_REVISION:
     raise SystemExit("HF_DATASET_REVISION must match the source-manifest pinned revision.")
 resolved_revision = api.dataset_info(REPO,revision=revision).sha
 try:
-    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import load_snapshot_digest_index
+    from source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 SOURCE_SNAPSHOT_DIGESTS = load_snapshot_digest_index()
 if resolved_revision != revision:
     raise SystemExit(f"HF dataset revision mismatch: requested {revision}, resolved {resolved_revision}.")
@@ -128,6 +128,7 @@ def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
         "source_file": path,
         "source_record_locator": f"row:{row_no}",
         "source_record_hash": stable_hash(raw),
+        "transformation_id": TRANSFORMATION_ID,
         "source_snapshot_sha256": SOURCE_SNAPSHOT_DIGESTS[
             "open_english_wordnet" if dataset in {"oewn", "open_english_wordnet"} else dataset
         ],
@@ -248,6 +249,7 @@ def emit(assertion):
             "source_file":src["source_file"],"source_record_locator":src["source_record_locator"],
             "source_record_hash":src["source_record_hash"],
             "source_snapshot_sha256":src["source_snapshot_sha256"],
+            "transformation_id": src["transformation_id"],
             "reason":"Schema validation failed; see schema_path.","schema_validator":error.validator,
             "schema_path":list(error.absolute_schema_path),"status":"needs_review"
         })
@@ -623,6 +625,7 @@ def linguabase_definitions():
                         "source_file":path,"source_record_locator":f"row:{row_no}",
                         "source_record_hash":stable_hash(raw),
                         "source_snapshot_sha256":SOURCE_SNAPSHOT_DIGESTS["linguabase"],
+                        "transformation_id": TRANSFORMATION_ID,
                         "duplicate_group_hash":stable_hash(tier+"|"+key),
                         "duplicate_payload_class":duplicate_class,
                         "reason":("Exact repeated definition payload; retain every source locator and provenance."

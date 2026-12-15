@@ -18,7 +18,8 @@
         "The supplementary catvar2.prep.signed resource is an LCS-only verb-preposition database. The original CatVar paper explicitly keeps it separate because verb-preposition clusters are not typically morphological relations; do not import it as word-family or prefix/suffix evidence.",
         "Keep main CatVar and the prep-verb supplement as separate source partitions. Do not conflate their cluster, pair, row or unique-word counts."
       ],
-      "integration_status": "blocked_pending_osl_external_deployment_and_embedded_source_rights_review"
+      "integration_status": "blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
+      "license_url": "https://spdx.org/licenses/OSL-1.1.html"
     },
     "English-Morpheme-Segmentation": {
       "license": "CC BY-SA 3.0",
@@ -88,7 +89,8 @@
           "private_mirror_verification_workflow_run_id": 49258928524
         }
       },
-      "verification_note": "All four Zenodo files were downloaded and verified against Zenodo's published sizes and MD5 checksums, then byte-compared with the pinned Hugging Face commit fd619a80317b66db947ca4a2b86b62dcb657c1ea; all four matched. Their SHA-256 values are recorded. The three dataset files in the private mirror were independently byte-verified against the same Hugging Face commit."
+      "verification_note": "All four Zenodo files were downloaded and verified against Zenodo's published sizes and MD5 checksums, then byte-compared with the pinned Hugging Face commit fd619a80317b66db947ca4a2b86b62dcb657c1ea; all four matched. Their SHA-256 values are recorded. The three dataset files in the private mirror were independently byte-verified against the same Hugging Face commit.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",
@@ -108,7 +110,9 @@
         "asset_url": "https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz",
         "size_bytes": 143436769,
         "sha256": "e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d"
-      }
+      },
+      "data_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "code_license_url": "https://www.apache.org/licenses/LICENSE-2.0"
     },
     "Linguabase": {
       "license": "CC0 1.0 Universal",
@@ -155,7 +159,8 @@
         "The v1.1 README identifies historical inputs including WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications.",
         "The release does not map those inputs to individual tables or rows; row-level source attribution for word_families and other relation-bearing tables remains unresolved."
       ],
-      "lineage_status": "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved"
+      "lineage_status": "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",
@@ -187,7 +192,8 @@
         "per_file_license_status": "not_documented",
         "source_assets_mit_scope": "unresolved_for_raw_data",
         "integration_status": "blocked_pending_source_provenance_and_rights"
-      }
+      },
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "MorphyNet": {
       "license": "CC BY-SA 3.0",
@@ -222,7 +228,8 @@
           "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper",
           "row_level_provenance_marker_available": false,
           "affected_english_rows_isolatable": false,
-          "version_scope_caveat": "The 2021 paper reports 200,365 English derivational entries and a 3% enrichment effect; the current upstream README and pinned Boku snapshot report 225,131 English derivational entries. Do not project the paper percentage onto the later snapshot or infer which rows are CogNet-enriched."
+          "version_scope_caveat": "The 2021 paper reports 200,365 English derivational entries and a 3% enrichment effect; the current upstream README and pinned Boku snapshot report 225,131 English derivational entries. Do not project the paper percentage onto the later snapshot or infer which rows are CogNet-enriched.",
+          "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         }
       },
       "public_distribution_gate": "Do not import or publicly deploy the English derivation file until qualified review resolves the CogNet CC BY-NC-SA 4.0 dependency, exact historical CogNet release, and Boku's intended use. The 2021 paper's 3% English enrichment effect is not a row-level fraction; the six-column file has no documented per-row enrichment marker, so affected rows cannot currently be isolated.",
@@ -238,13 +245,14 @@
         "evidence": "MorphyNet's 2021 paper cites CogNet and reports 3% English derivation enrichment. CogNet v2.0 is a strong historical candidate because it contains 8.1 million cognate pairs and the pinned archive predates the MorphyNet release; however, the MorphyNet paper does not explicitly identify the exact CogNet release/build input.",
         "row_level_source_flag_available": false,
         "integration_gate": "Do not import the English derivation file into public or commercial Boku outputs until CogNet compatibility and Boku's non-commercial status are reviewed. The six-column derivation rows do not expose a documented per-row CogNet enrichment marker, so affected rows cannot currently be isolated."
-      }
+      },
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",
       "source": "Open English WordNet, derived from Princeton WordNet",
       "upstream": "https://github.com/globalwordnet/english-wordnet",
-      "license_url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/LICENSE.md",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "evidence": "The official 2025-edition archive was compared against the pinned private mirror at revision 7251b0194967b607fb8126efce2d09b7c068e7ca. All 73/73 JSON files match byte-for-byte, with 128,009 entry keys and 107,519 synset keys; no duplicate keys occur across files. The official archive is 9,986,555 bytes with SHA-256 7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51, tag 2025-edition, commit dc343f2683279ecbb13fab4e2fd778d7b162d287. The separate 2026-edition comparison found a changed file layout and record payloads; it is not the pinned mirror version.",
       "conditions": [
         "Attribute both Princeton WordNet and the Open English WordNet team.",
@@ -273,7 +281,8 @@
         "notice_2026": "Open English Wordnet 2026 Copyright 2026 by the Open English Wordnet team.",
         "difference": "The 31-line WNDB_License.txt files are identical except line 5, which changes the Open English Wordnet copyright year from 2023 to 2026. Both retain the CC BY 4.0 declaration and the WordNet 3.1 / Copyright 2011 Princeton notice.",
         "interpretation": "Preserve the exact 2025 notice associated with the pinned 2025 source. Do not rewrite its 2023 copyright line to 2025. The notice comparison does not itself provide legal clearance."
-      }
+      },
+      "source_notice_url": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/WNDB_License.txt"
     },
     "UniMorph": {
       "license": "CC BY-SA 3.0",
@@ -286,7 +295,8 @@
       ],
       "integration_status": "review_required",
       "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
-      "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review."
+      "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   }
 }

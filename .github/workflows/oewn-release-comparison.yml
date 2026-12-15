@@ -42,6 +42,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boku-oewn-release-comparison
-          path: oewn-release-comparison/
+          path: |
+            oewn-release-comparison/release-comparison.json
+            oewn-release-comparison/release-comparison.md
           if-no-files-found: error
           retention-days: 30

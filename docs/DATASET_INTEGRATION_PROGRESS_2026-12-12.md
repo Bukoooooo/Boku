@@ -1789,7 +1789,7 @@ The source-license register and dataset source manifest now explicitly record th
 
 ## Legacy manual-research artifact inventory (retention decision pending)
 
-A full paginated inventory of the remaining 1,264 GitHub Actions artifacts shows that nearly all remaining large storage is concentrated in the earlier `research/word-family-expansion-2026-12-09` branch:
+A full paginated inventory after the first cleanup pass showed that nearly all remaining large storage is concentrated in the earlier `research/word-family-expansion-2026-12-09` branch:
 - `boku-word-family-research`: 1,083 artifacts, 157,959,814,271 bytes reported in total (about 157.96 GB decimal / 147.05 GiB), with the largest single artifact about 509 MB.
 - `boku-word-family-candidates`: 5 artifacts, 19,356,101 bytes in total.
 

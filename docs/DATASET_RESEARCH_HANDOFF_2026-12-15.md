@@ -158,3 +158,8 @@ The assertion mapping validator now also invokes the canonical private human-dec
 
 
 Production authorization validation was tightened further: the project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer must now be four distinct pseudonymous reviewers, not merely four role labels. The validator's updated synthetic test passed at https://github.com/Bukoooooo/Boku/actions/runs/49519383376.
+
+
+## Consolidated suite verification
+
+A new consolidated CI workflow ran all 13 dataset integration test modules together and passed **133 tests in 1.034 seconds**, including a freshness check for the 28-item lineage requirement inventory. Run: https://github.com/Bukoooooo/Boku/actions/runs/49519470009. This is the final synthetic engineering verification; it does not replace real human review, rights decisions or production authorization.

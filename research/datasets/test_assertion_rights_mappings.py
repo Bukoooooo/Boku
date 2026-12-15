@@ -97,7 +97,7 @@ def mapping(row=None, rights=None, linguistic=None, audience=None):
     }
 
 
-def run(rows=None, decisions=None, mappings=None, human_decisions=None):
+def run(rows=None, decisions=None, mappings=None, human_decisions=None, snapshot_digest_index=None):
     row = assertion()
     rights = decision()
     linguistic = human_decision(row, role="linguistic_reviewer")
@@ -144,6 +144,13 @@ class AssertionRightsMappingTests(unittest.TestCase):
         )
         self.assertEqual(summary["error_categories"]["assertion_source_partition_scope_mismatch"], 1)
 
+
+
+    def test_snapshot_digest_must_match_pinned_source_manifest(self):
+        matching = run(snapshot_digest_index={"example-source": "c" * 64})
+        self.assertEqual(matching["valid_mappings"], 1)
+        mismatched = run(snapshot_digest_index={"example-source": "d" * 64})
+        self.assertEqual(mismatched["error_categories"]["assertion_source_snapshot_not_manifest_pinned"], 1)
 
     def test_rights_snapshot_must_match_assertion_snapshot_descriptor(self):
         row = assertion()

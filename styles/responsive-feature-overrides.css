@@ -1,0 +1,377 @@
+/* Extracted responsive and Browse override tail from the legacy global stylesheet. Keep rule order unchanged until feature-level migration is complete. */
+.browse-selectable-word.is-selected{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+.browse-selectable-word.is-selected .browse-word-tile{color:var(--text);font-weight:750}
+@media(max-width:600px){
+ #wordToolbar:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) 116px;align-items:end;gap:8px;padding:9px;margin:8px 0 10px}
+ #wordToolbar .field:first-child{grid-column:2;grid-row:1}
+ #wordToolbar .field:nth-child(2){grid-column:1;grid-row:1}
+ #wordToolbar .field label{font-size:10px;margin:0 0 4px}
+ #wordToolbar input,#wordToolbar select{width:100%;min-width:0;height:38px;min-height:38px;padding:6px 8px;font-size:12px}
+ #wordSearchField .browse-alphabet{grid-column:1/-1;grid-row:2;gap:4px;padding:6px;margin:0}
+ #wordSearchField .browse-alphabet button{flex:0 0 30px;width:30px;min-width:30px;height:31px;min-height:31px;padding:4px;font-size:11px}
+ #wordSearchField .browse-alphabet button.alphabet-all{flex-basis:38px;width:38px;min-width:38px}
+}
+
+
+
+/* Unified mobile navigation: keep every destination in the header and remove duplicate lower panels. */
+@media(max-width:600px){
+ body{padding-bottom:env(safe-area-inset-bottom)!important}
+ header .header-nav{display:block!important;position:static!important;top:auto!important;width:100%;max-width:none;margin:8px 0 0!important;padding:8px 0 2px!important;border-top:1px solid var(--line);background:transparent;overflow:visible!important}
+ header .header-nav .navtabs-main{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:6px!important;width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 1px 7px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ header .header-nav .navtabs-main::-webkit-scrollbar{display:none}
+ header .header-nav .navtabs-main button,
+ header .header-nav .navtabs-main .hybrid-hidden-nav-control{display:inline-flex!important;flex:0 0 auto!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;min-height:38px!important;max-width:none!important;margin:0!important;padding:8px 11px!important;border-radius:10px;white-space:nowrap!important;text-align:center;font-size:12px!important;line-height:1.2}
+ header .header-nav #tabCheat{order:0!important}
+ header .header-nav #addToggle{margin-left:0!important}
+ header .settings-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;margin:6px 0 0 auto;padding:6px 10px;font-size:12px}
+ #settingsToggle{display:inline-flex!important}
+ #addWordAction{display:none!important}
+ #mobileBottomNav,#mobileMorePanel,#mobileSettingsPage{display:none!important}
+ .mobile-bottom-nav,.mobile-more-panel,.mobile-settings-page{display:none!important}
+ #layoutSidePanel,.layout-side-panel{display:none!important}
+ body.layout-hybrid>.layout-side-panel{display:none!important}
+}
+
+/* MobileLayOut101: a single, independent mobile workspace. */
+@media(max-width:600px){
+ body.mobile-layout-101-active main{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 10px 24px!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101.mobile-layout-101{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101 > section,
+ #MobileLayOut101 > .home-layout,
+ #MobileLayOut101 > .lesson-panel{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101 #layoutProgressPanel,
+ #MobileLayOut101 #layoutSidePanel,
+ #MobileLayOut101 #cryptoDashboardRail,
+ #layoutProgressPanel,
+ #layoutSidePanel,
+ #cryptoDashboardRail,
+ .layout-progress-panel,
+ .layout-side-panel{
+  display:none!important;
+ }
+ #headerControls .field:has(#layout){display:none!important}
+ body.mobile-layout-101-active.layout-hybrid main{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
+
+/* MobileLayOut101: four primary tabs above, remaining destinations in the bottom app bar. */
+@media(max-width:600px){
+ body.mobile-layout-101-active{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ body.mobile-layout-101-active main{padding-bottom:20px!important}
+ header .header-nav{display:block!important}
+ header .header-nav .navtabs-main{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:center!important;justify-content:center!important;align-items:center!important;gap:7px!important;width:100%!important;overflow:visible!important}
+ header .header-nav #tabBuild,
+ header .header-nav #tabPartPractice,
+ header .header-nav #tabTransform,
+ header .header-nav #tabCheat,
+ header .header-nav #addToggle{display:none!important}
+ #settingsToggle{display:none!important}
+ #layoutSidePanel,.layout-side-panel{display:none!important}
+ #mobileBottomNav.mobile-bottom-nav{
+  display:grid!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:1000!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;
+  padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  background:var(--panel)!important;border-top:1px solid var(--line)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.2)!important
+ }
+ #mobileBottomNav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:54px!important;padding:4px 1px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--muted)!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+ #mobileBottomNav button .nav-icon{font-size:18px!important;line-height:1!important}
+ #mobileBottomNav button.active{background:var(--panel2)!important;color:var(--accent)!important;font-weight:800!important}
+}
+/* MobileLayOut101: keep the dictionary search visible on the home screen. */
+@media(max-width:600px){
+ header .header-search-row{
+  display:flex!important;align-items:center!important;justify-content:stretch!important;
+  width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+  margin:8px 0 4px!important;padding:0!important;gap:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-sizing:border-box!important
+ }
+ header .header-word-search{
+  display:block!important;position:relative!important;inset:auto!important;
+  flex:1 1 100%!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;transform:none!important
+ }
+ header .header-word-search input{
+  display:block!important;width:100%!important;height:44px!important;min-height:44px!important;
+  padding:10px 14px!important;border:1px solid var(--line)!important;
+  border-radius:12px!important;background:var(--panel2)!important;
+  font-size:15px!important;box-sizing:border-box!important
+ }
+ #mobileBottomNav button[data-mobile-target="tabBuild"] span:last-child{
+  white-space:normal!important;text-align:center!important;max-width:100%;
+  font-size:8px!important;line-height:1.05!important
+ }
+}
+@media(min-width:601px){#mobileBottomNav{display:none!important}}
+
+/* MobileLayOut101 refinements: true viewport-centered navigation and a five-item bottom bar. */
+@media(max-width:600px){
+ body.mobile-layout-101-active header .header-nav{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:12px 0 0!important;padding:10px 0 0!important;
+  box-sizing:border-box!important;text-align:center!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main{
+  display:grid!important;grid-template-columns:repeat(4,max-content)!important;
+  justify-content:center!important;justify-items:center!important;align-items:center!important;
+  width:100%!important;max-width:none!important;margin:0 auto!important;
+  gap:7px 9px!important;overflow:visible!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main>button{
+  justify-self:center!important;min-width:0!important;max-width:100%!important
+ }
+ #mobileBottomNav.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #mobileBottomNav [data-mobile-action="add"]{display:none!important}
+ #wordToolbar:not(.hidden){display:flex!important;flex-wrap:wrap!important}
+ #wordSearchField .browse-alphabet{flex:1 0 100%!important;width:100%!important;max-width:none!important}
+ .browse-alphabet{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:5px!important;width:100%!important;box-sizing:border-box!important;
+  overflow:visible!important;overscroll-behavior:initial!important;
+  justify-content:stretch!important;padding:8px!important
+ }
+ .browse-alphabet button{
+  min-width:0!important;width:100%!important;min-height:36px!important;
+  padding:4px 2px!important;flex:none!important
+ }
+ /* Keep original WordCards visible if the compact mobile renderer fails. */
+}
+
+/* Blue Graphite borrows Multiverse's black-to-slate background and dark header, with blue accents instead of purple or coral. */
+body.blue-graphite{
+ --bg:#080b12!important;--panel:#111827!important;--panel2:#1e293b!important;
+ --text:#f8fafc!important;--muted:#aab6c8!important;
+ --line:rgba(203,213,225,.18)!important;--accent:#05AFF2!important;
+ background:linear-gradient(135deg,#000000 0%,#0b1220 48%,#1E293B 100%)!important;
+ background-attachment:fixed!important
+}
+body.blue-graphite:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;
+ pointer-events:none!important;opacity:.18!important;
+ background:radial-gradient(circle at 15% 12%,rgba(5,175,242,.18),transparent 27%),
+ radial-gradient(circle at 88% 30%,rgba(68,148,190,.20),transparent 30%),
+ radial-gradient(circle at 45% 100%,rgba(92,113,173,.16),transparent 35%)!important
+}
+body.blue-graphite header{
+ background:linear-gradient(105deg,rgba(0,0,0,.96),rgba(18,29,46,.96) 72%,rgba(30,41,59,.96))!important;
+ border-bottom:1px solid rgba(5,175,242,.30)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.30)!important
+}
+body.blue-graphite .brand img{filter:drop-shadow(0 4px 14px rgba(5,175,242,.18))!important}
+body.blue-graphite header p{color:#aeb9c9!important}
+body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
+
+
+/* MobileLayOut101: center the navigation container itself, not only its children. */
+@media(max-width:600px){
+ body.mobile-layout-101-active header .header-nav{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:12px 0 0!important;padding:10px 0 0!important;
+  box-sizing:border-box!important;text-align:center!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main{
+  display:grid!important;grid-template-columns:repeat(4,max-content)!important;
+  justify-content:center!important;justify-items:center!important;align-items:center!important;
+  width:100%!important;max-width:none!important;margin:0 auto!important;
+  gap:7px 9px!important;overflow:visible!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main>button{
+  justify-self:center!important;min-width:0!important;max-width:100%!important
+ }
+}
+
+/* Mobile Browse recovery: keep the alphabet strip swipeable and make compact word rows visible. */
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet{
+  display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+  gap:4px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;
+  overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
+  white-space:nowrap!important;touch-action:pan-x!important;
+ }
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet button{
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  min-height:32px!important;height:32px!important;padding:4px!important;
+ }
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet button.alphabet-all{
+  flex-basis:40px!important;width:40px!important;min-width:40px!important;
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;gap:7px!important;width:100%!important;min-width:0!important;
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-selectable-word{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  min-width:0!important;max-width:100%!important;
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-tile{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-width:0!important;width:100%!important;
+ }
+}
+
+/* Browse is a true word list: compact entries and persistent multi-select controls. */
+#wordBrowsePanel #wordList .browse-selectable-word{
+ display:flex!important;align-items:center;gap:9px;min-width:0;
+ padding:7px 9px;background:var(--panel);border:1px solid var(--line);
+ border-radius:10px;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease
+}
+#wordBrowsePanel #wordList .browse-word-select-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ flex:0 0 auto;min-width:76px;min-height:34px;padding:5px 8px;
+ border:1px solid var(--line);border-radius:8px;background:var(--panel2);
+ color:var(--muted);font-size:11px;font-weight:650;cursor:pointer
+}
+#wordBrowsePanel #wordList .browse-word-select-button .select-mark{
+ display:inline-grid;place-items:center;width:17px;height:17px;border-radius:5px;
+ border:1px solid currentColor;font-size:12px;line-height:1
+}
+#wordBrowsePanel #wordList .browse-word-select-button.selected{
+ color:var(--text);background:color-mix(in srgb,var(--accent) 18%,var(--panel2));
+ border-color:var(--accent)
+}
+#wordBrowsePanel #wordList .browse-word-tile{
+ flex:1 1 auto;min-width:0;min-height:34px;padding:4px 5px;
+ border:0;background:transparent;text-align:left;font-size:14px;font-weight:600
+}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected{
+ background:color-mix(in srgb,var(--accent) 12%,var(--panel))!important;
+ border-color:var(--accent)!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important
+}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected .browse-word-tile{font-weight:800}
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordBrowsePanel #wordList{grid-template-columns:1fr!important}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-selectable-word{gap:8px;padding:7px 8px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-select-button{min-width:82px;min-height:38px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-tile{min-height:38px;font-size:14px}
+}
+
+
+/* Reliable Browse list: native checkboxes use the existing delegated change handler. */
+#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+#wordBrowsePanel #wordList .browse-selectable-word{display:flex!important;align-items:center;gap:12px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+#wordBrowsePanel #wordList .browse-word-checkbox{display:inline-flex;align-items:center;gap:6px;flex:0 0 88px;min-height:36px;font-size:12px;font-weight:650;cursor:pointer}
+#wordBrowsePanel #wordList .browse-word-checkbox input{width:19px;height:19px;min-width:19px;min-height:19px;margin:0;accent-color:var(--accent);cursor:pointer}
+#wordBrowsePanel #wordList .browse-word-tile{flex:1;min-width:0;min-height:36px;padding:4px 6px;border:0;background:transparent;text-align:left;font-size:14px;font-weight:650}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected{background:color-mix(in srgb,var(--accent) 14%,var(--panel))!important;border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected .browse-word-tile{font-weight:800}
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordBrowsePanel #wordList{grid-template-columns:1fr!important}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-selectable-word{display:flex!important;visibility:visible!important;opacity:1!important}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-checkbox{flex-basis:84px;min-height:42px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-checkbox input{width:21px;height:21px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-tile{display:block!important;visibility:visible!important;opacity:1!important;min-height:42px}
+}
+
+
+/* Mobile Browse rebuilt as an independent, compact dictionary interface. */
+#wordBrowsePanel .browse-search-section{display:block;margin:0 0 12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#wordBrowsePanel .browse-search-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+#wordBrowsePanel .browse-search-heading label{font-size:13px;color:var(--muted)}
+#wordBrowsePanel .browse-search-heading span{font-size:13px;font-weight:700;color:var(--accent);text-align:right}
+#wordBrowsePanel .browse-search-combined{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,36%);gap:0;min-width:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+#wordBrowsePanel #search{width:100%;min-width:0;height:46px;border:0;border-radius:0;background:transparent;padding:10px 12px}
+#wordBrowsePanel #filter{width:100%;min-width:0;height:46px;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--panel2);padding:8px 24px 8px 9px;font-size:13px!important}
+#wordBrowsePanel .browse-alphabet{display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;touch-action:pan-x;margin:9px 0 0;padding:5px 1px 7px;border:0;background:transparent;white-space:nowrap}
+#wordBrowsePanel .browse-alphabet button{flex:0 0 auto;min-width:32px;min-height:34px;padding:5px 8px;font-size:13px;font-weight:750}
+#wordBrowsePanel .browse-alphabet button.active{background:var(--accent);border-color:var(--accent);color:#101a32}
+#wordBrowsePanel .browse-create-list-area{margin:0 0 10px}
+#wordBrowsePanel .browse-create-list{display:block;width:100%;min-height:48px;margin:0;padding:11px 14px;border-radius:11px;font-size:15px;font-weight:800}
+#wordBrowsePanel .browse-create-list:disabled{opacity:.55;cursor:not-allowed}
+#wordBrowsePanel .browse-selection-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 0;color:var(--muted);font-size:12px}
+#wordBrowsePanel .browse-selection-tools button{min-height:30px;padding:3px 8px;font-size:11px}
+#wordBrowsePanel .summary{margin:7px 2px;font-size:12px;color:var(--muted)}
+#wordBrowsePanel .browse-pagination{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#wordBrowsePanel .browse-pagination button{min-height:36px;padding:6px 12px;font-size:13px}
+#wordBrowsePanel .browse-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 28px}
+#wordBrowsePanel .browse-word-entry{display:flex;align-items:center;gap:6px;min-width:0;min-height:46px;padding:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#wordBrowsePanel .browse-word-entry.is-selected{border-color:var(--accent);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
+#wordBrowsePanel .browse-word-entry input{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:0;padding:0;accent-color:var(--accent);appearance:auto;-webkit-appearance:auto}
+#wordBrowsePanel .browse-word-entry button{flex:1;min-width:0;min-height:32px;padding:4px 2px;border:0;background:transparent;text-align:left;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#wordBrowsePanel .browse-word-entry button:hover{border:0;color:var(--accent)}
+#wordBrowsePanel .browse-empty{grid-column:1/-1;padding:18px 12px;background:var(--panel);border-radius:10px;color:var(--muted);text-align:center}
+#wordBrowsePanel #wireframeCategory{display:none!important}
+#wordBrowsePanel .browse-heading,#wordBrowsePanel .collection-toolbar{display:none!important}
+#headerWordSearchWrap{transition:none}
+body.mobile-browse-active #headerWordSearchWrap,body.browse-view-active #headerWordSearchWrap{display:none!important}
+body.browse-view-active .header-search-row{display:none!important}
+@media(max-width:600px){
+ #wordBrowsePanel{margin-top:0;padding:0}
+ #wordBrowsePanel .browse-search-section{padding:10px;border-radius:12px}
+ #wordBrowsePanel .browse-search-combined{grid-template-columns:minmax(0,1fr) 124px}
+ #wordBrowsePanel .browse-alphabet{gap:4px}
+ #wordBrowsePanel .browse-alphabet button{min-width:31px;padding:4px 7px}
+ #wordBrowsePanel .browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #wordBrowsePanel .browse-word-entry{min-height:43px;padding:5px 6px;gap:5px}
+ #wordBrowsePanel .browse-word-entry button{font-size:13px}
+}
+
+
+/* Browse polish: keep the alphabet strip compact and prevent theme gaps on long pages. */
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordToolbar.toolbar.separated:not(.hidden){
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  padding:0!important;margin:0 0 12px!important;box-sizing:border-box!important
+ }
+ body.mobile-layout-101-active #wordSearchField.browse-search-section{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow:hidden!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet{
+  display:flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;
+  align-items:center!important;gap:5px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:44px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
+  padding:4px 2px 7px!important;margin:8px 0 0!important;
+  touch-action:pan-x!important;overscroll-behavior-x:contain!important;
+  scrollbar-width:none!important;-webkit-overflow-scrolling:touch
+ }
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet::-webkit-scrollbar{display:none!important}
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet button{
+  display:inline-flex!important;flex:0 0 32px!important;align-items:center!important;
+  justify-content:center!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:32px!important;min-height:32px!important;
+  padding:0!important;box-sizing:border-box!important
+ }
+ html,body.mobile-layout-101-active{
+  background-color:var(--bg)!important;
+  background-image:none!important
+ }
+ body.mobile-layout-101-active main,
+ body.mobile-layout-101-active #MobileLayOut101,
+ body.mobile-layout-101-active #wordBrowsePanel{
+  background-color:var(--bg)!important;
+  background-image:none!important
+ }
+}
+

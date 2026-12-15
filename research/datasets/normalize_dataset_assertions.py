@@ -983,6 +983,12 @@ def main():
         "assertion_jsonl_written":bool(out_path),
         "schema_validation":"every emitted assertion is checked against dataset-assertion.schema.json",
         "automatic_approval":False,
+        "candidate_forms_approved":False,
+        "rights_clearance_confirmed":False,
+        "human_linguistic_review_complete":False,
+        "audience_review_complete":False,
+        "owner_release_approval_complete":False,
+        "production_authorized":False,
         "blocked_sources":{"etymology_db":"Handled by the separate upstream-verified Etymology-DB normalization preview workflow; not yet merged into the general private-HF normalizer.",
                            "open_english_wordnet":"Sense-linked definitions and synset semantic relations are parsed; sense-level assertions remain unreviewed."},
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
@@ -1033,7 +1039,7 @@ def main():
     lines += ["","## Unique non-target candidate forms by source, assertion kind and part of speech","","| Source / kind / POS | Unique forms |","|---|---:|"]
     for key, value in sorted(report["candidate_endpoint_form_counts"]["unique_non_target_forms_by_source_kind_and_pos"].items()):
         lines.append(f"| {key} | {value:,} |")
-    lines += ["","Counts are POS-specific; a form tagged with multiple parts of speech appears in each relevant POS count. These remain unreviewed candidates, not approved headwords.","","## Parser issues",""]
+    lines += ["","Counts are POS-specific; a form tagged with multiple parts of speech appears in each relevant POS count. These remain unreviewed candidates, not approved headwords.","","**Approval status:** no candidate forms are approved, rights-cleared, human-reviewed, owner-approved or authorized for production import.","","## Parser issues",""]
     lines += [f"- {k}: {v:,}" for k,v in sorted(issues.items())] or ["- None detected."]
     lines += ["","## Review queue", "", f"- Items requiring source-row review: {len(review_items):,}", "",
               "The companion JSON queue contains dataset version, file, row locator, source-row hash and reason, but no source word forms.", "",

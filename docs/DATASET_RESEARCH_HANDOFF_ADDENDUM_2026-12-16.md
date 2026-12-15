@@ -322,3 +322,27 @@ Evidence:
 - Official Range archive endpoint: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources/vocabulary-analysis-programs/range/BNC_COCA_25000.zip
 
 Disposition: keep Nation BNC/COCA Level 6 as a research-only, separately versioned learner-family benchmark. The exact archive and a reproducible third-party conversion are now identified, but Boku has not independently downloaded, hashed or compared the archive, and no records are approved or imported.
+
+
+### BAWF V1 binary asset retrieval: exact Git object identities and compressed sizes (2026-12-16)
+
+The GitHub file interface was retried using its Base64 encoding mode. Unlike the earlier UTF-8-only attempt, this successfully returned all four official BAWF V1 compressed CSV payloads as Base64. The payloads were decoded in-memory only far enough to count their exact compressed byte lengths. No dataset content was written to the Boku repository or to a public artifact.
+
+| Official asset | Compressed bytes | GitHub blob SHA |
+|---|---:|---|
+| `BAWF__freq_and_familair_families.csv.gz` | 3,024,345 | `90524e1e15b90e109c7660db300d0878fbb0a678` |
+| `BAWF_FINAL.csv.gz` | 15,156,179 | `6e7e14916a908f6a338166a5bc257309b6acddd4` |
+| `BAWF_Compound_Words_FINAL__Main_Compound.csv.gz` | 1,798,814 | `54d14fb7739c339b4bc8903b6f9dfd73603295d1` |
+| `BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz` | 3,155,882 | `239858affbf116e1519fa0be0d61ad70d20ca70b` |
+
+The Base64 payload for the first file has the expected gzip magic bytes. The current execution environment does not expose `Blob`, `Response`, `atob`, or a usable gzip decompression primitive, so the compressed payload could not yet be decompressed and parsed in this pass. Accordingly, no SHA-256 of the compressed bytes, uncompressed size, CSV headers, record counts, duplicate counts, or Boku overlap is claimed. GitHub blob SHAs are object identifiers, not substitutes for SHA-256 checksums.
+
+This resolves the earlier claim that the connector categorically could not retrieve the binary assets: it can return the binary data encoded as Base64. The remaining blocker is a compatible decompression/inspection runtime or another authorized binary-capable execution path. The four exact Git object identities and compressed sizes now provide stable retrieval targets for that next step.
+
+Evidence:
+- Curated familiar-family asset: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/BAWF__freq_and_familair_families.csv.gz
+- Full database asset: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/BAWF_FINAL.csv.gz
+- Main compound asset: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/BAWF_Compound_Words_FINAL__Main_Compound.csv.gz
+- Compound family-size statistics asset: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz
+
+Disposition: BAWF remains research-only. Retrieval is now demonstrated, but no file has passed content inspection, provenance/rights review, or Boku overlap analysis. No records are approved or imported.

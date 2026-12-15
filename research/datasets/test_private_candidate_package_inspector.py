@@ -89,6 +89,17 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
         self.assertEqual(summary["error_categories"]["notice_dataset_missing_from_lineage_inventory"], 1)
 
+
+    def test_forged_lineage_inventory_is_rejected(self):
+        tmp, package = candidate()
+        self.addCleanup(tmp.cleanup)
+        forged = copy.deepcopy(LINEAGE_REQUIREMENTS)
+        forged["sources"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
+        summary = inspect_package(
+            package, ASSERTION_SCHEMA, forged, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER
+        )
+        self.assertEqual(summary["error_categories"]["lineage_inventory_not_canonical"], 1)
+
     def test_rights_scope_source_mismatch_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

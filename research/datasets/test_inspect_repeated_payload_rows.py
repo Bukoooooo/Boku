@@ -121,9 +121,7 @@ class RepeatedPayloadRowReviewTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "source.parquet"
-            table = pa.Table.from_pylist([record], schema=pa.schema([
-                (name, pa.string()) for name in ETYMOLOGY_COLUMNS
-            ]))
+            table = pa.Table.from_pylist([record])
             pq.write_table(table, path)
             groups = [{
                 "dataset_id": "etymology_db",

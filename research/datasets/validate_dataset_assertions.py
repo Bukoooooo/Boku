@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
-from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
+try:
+    from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
+except ModuleNotFoundError:
+    from source_snapshot_identity import TRANSFORMATION_ID
 
 def sample():
     return {

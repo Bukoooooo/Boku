@@ -258,3 +258,25 @@ Updated disposition: prioritize retrieval of the publisher/author-hosted `Data_S
 Evidence:
 - Primary article's list size, broad family construction, supplementary-material reference, and CC BY article notice: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
 - Supplementary record naming `Data_Sheet_1.XLSX`, file size and CC BY 4.0 metadata (secondary host): https://www.researchgate.net/publication/306425629_Supplementary_Material
+
+
+
+### BAWF paper table-level coverage figures (2026-12-16)
+
+A further extraction from the 2026 paper's full text confirms the headline database size and adds the published table-level counts:
+- 319,999 wordforms excluding compounds;
+- 57,945 compounds;
+- 163,781 unique GPT-suggested base words;
+- 157,739 unique GPT-suggested roots;
+- 1,437 unique Greek/Latin roots;
+- 76,749 non-compound wordforms with Greek/Latin roots;
+- 1,016 unique prefixes and 69,286 prefixed wordforms;
+- 1,125 unique suffixes and 94,448 suffixed wordforms.
+
+The curated familiar-family list is approximately 16,000 families (the paper reports about 15,991). Its familiar-word filter uses GPT-estimated familiarity above 3.5, which the authors associate with approximately 90% of speakers knowing the words. The paper's school-text coverage analysis estimates that approximately 2,100–3,100 familiar families reach 90% token coverage and 4,100–7,900 reach 95%, depending on corpus. These are coverage estimates for the examined school-text corpora, with compounds, words absent from Wiktionary, proper nouns and abbreviations excluded; they should not be generalized to all English texts or to Boku's full user population.
+
+These figures strengthen BAWF's potential as a learner-facing coverage and prioritization benchmark, but do not upgrade its model-generated morphology to verified lexical facts. The paper itself labels the baseword/root outputs GPT-suggested and the prefix/suffix inventory GPT-generated. The very high count of unique base words/roots relative to the curated familiar subset also reinforces that the broad full database is a discovery resource, not a pre-curated learner dictionary.
+
+Evidence:
+- 2026 BAWF paper, database scope, Table 1/2, and school-text coverage analysis: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full
+- Full-text PMC mirror: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/

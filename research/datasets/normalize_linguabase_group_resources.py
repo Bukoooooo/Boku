@@ -14,9 +14,9 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_paths
 
 try:
-    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 except ModuleNotFoundError:
-    from source_snapshot_identity import load_snapshot_digest_index
+    from source_snapshot_identity import load_snapshot_digest_index, TRANSFORMATION_ID
 
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"
@@ -65,7 +65,7 @@ def source_record(path,row_no,raw):
     return {
       "dataset_id":"linguabase","dataset_version":REVISION,
       "source_file":path,"source_record_locator":f"row:{row_no}",
-      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"licence_id":LICENCE,
+      "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,"licence_id":LICENCE,
       "attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,
       "source_url":SOURCE_URL
     }
@@ -261,7 +261,7 @@ def main():
                     for item,issue in built:
                         if issue:
                             reviews.append({"source_file":path,"source_record_locator":f"row:{row_no}",
-                              "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,**issue,"status":"needs_review"})
+                              "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,**issue,"status":"needs_review"})
                         if item:
                             errors=list(validator.iter_errors(item))
                             if errors:
@@ -275,7 +275,7 @@ def main():
                     item,issues=built
                     for issue in issues:
                         reviews.append({"source_file":path,"source_record_locator":f"row:{row_no}",
-                          "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,**issue,"status":"needs_review"})
+                          "source_record_hash":sha(raw),"source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,"transformation_id":TRANSFORMATION_ID,**issue,"status":"needs_review"})
                     if item:
                         errors=list(validator.iter_errors(item))
                         if errors:

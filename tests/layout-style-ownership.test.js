@@ -25,6 +25,12 @@ test('mobile Browse stylesheet is scoped only to the mobile shell', () => {
   }
 });
 
+test('Prefix and Suffix practice presentation has its own stylesheet', () => {
+  assert.match(html, /<link rel="stylesheet" href="\.\/styles\/practice\.css">/);
+  const practiceCss = fs.readFileSync(path.join(root, 'styles', 'practice.css'), 'utf8');
+  assert.match(practiceCss, /practice-row|practice-entry|lesson-tools/);
+});
+
 test('Reading Library and collection presentation have feature-owned stylesheets', () => {
   for (const name of ['reading-library', 'collections', 'collection-study']) {
     assert.match(html, new RegExp('<link rel="stylesheet" href="\\\\./styles/' + name + '\\\\.css">'));
@@ -58,7 +64,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /spelling-trainer-v144/);
+  assert.match(serviceWorker, /spelling-trainer-v145/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-shell\.css'/);
@@ -67,6 +73,7 @@ test('mobile stylesheets are included in the offline app cache', () => {
   assert.match(serviceWorker, /'\.\/styles\/reading-library\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/collections\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/collection-study\.css'/);
+  assert.match(serviceWorker, /'\.\/styles\/practice\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-base\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/desktop-shell-proportions\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/control-panel\.css'/);

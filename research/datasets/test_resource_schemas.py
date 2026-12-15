@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from jsonschema import Draft202012Validator
 from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
+from research.datasets.source_snapshot_identity import TRANSFORMATION_ID
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE={

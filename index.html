@@ -2458,62 +2458,7 @@ body.browse-view-active .header-search-row{display:none!important}
 }
 </style>
 
-<style id="canonical-hybrid-workspace-layout">
-/* The single desktop workspace: top header, progress panel, main workspace, study tools. */
-body.layout-hybrid {
-  display: grid;
-  grid-template-columns: clamp(270px, 19vw, 320px) minmax(0, 1fr) clamp(280px, 20vw, 340px);
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "header header header" "left main side";
-  align-items: stretch;
-  gap: 0;
-  min-height: 100vh;
-  padding: 0;
-}
-body.layout-hybrid > header { grid-area: header; min-width: 0; }
-body.layout-hybrid > .layout-progress-panel {
-  grid-area: left;
-  min-width: 0;
-  position: relative;
-  top: auto;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-body.layout-hybrid > main {
-  grid-area: main;
-  min-width: 0;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-body.layout-hybrid > .layout-side-panel {
-  grid-area: side;
-  min-width: 0;
-  position: relative;
-  top: auto;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-@media (max-width: 1250px) and (min-width: 951px) {
-  body.layout-hybrid {
-    grid-template-columns: 240px minmax(0, 1fr) 260px;
-  }
-}
-@media (max-width: 950px) {
-  body.layout-hybrid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 100vh;
-  }
-  body.layout-hybrid > header { order: 1; }
-  body.layout-hybrid > .layout-progress-panel { order: 2; }
-  body.layout-hybrid > main { order: 3; }
-  body.layout-hybrid > .layout-side-panel { order: 4; }
-}
-</style>
+<link rel="stylesheet" href="./styles/desktop-shell-base.css">
 
 <style id="desktop-browse-rebuild">
 @media(max-width:600px){#tabCollectionsHeader{display:none!important}}
@@ -2547,110 +2492,12 @@ body.layout-hybrid > .layout-side-panel {
 }
 </style>
 
-<style id="workspace-proportion-test-pass">
-/* First geometry pass: preserve both side rails as blank sizing surfaces. */
-@media (min-width: 601px) {
-  body[class~="layout-hybrid"] {
-    --workspace-left-width: clamp(240px, 19vw, 360px);
-    --workspace-right-width: clamp(240px, 19vw, 360px);
-    grid-template-columns: var(--workspace-left-width) minmax(0, 1fr) var(--workspace-right-width);
-  }
-  body.layout-hybrid > .layout-progress-panel,
-  body.layout-hybrid > .layout-side-panel {
-    align-self: stretch;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-  body.layout-hybrid > .layout-progress-panel > *,
-  body.layout-hybrid > .layout-side-panel > * {
-    display: none !important;
-  }
-  body.layout-hybrid > header .header-nav {
-    width: 100%;
-    max-width: 100%;
-    margin: 12px auto 0;
-  }
-  body.layout-hybrid > header .header-nav .navtabs-main {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    overflow: visible;
-    gap: 7px;
-  }
-  body.layout-hybrid > header .header-nav .navtabs-main button {
-    flex: 0 1 auto;
-    width: auto;
-    white-space: nowrap;
-    text-align: center;
-  }
-  body.layout-hybrid .hybrid-hidden-nav-control {
-    display: inline-flex !important;
-  }
-  body.layout-hybrid > header .header-nav #addToggle {
-    display: none !important;
-  }
-}
-</style>
+<link rel="stylesheet" href="./styles/desktop-shell-controls.css">
 
-<style id="desktop-wordcard-width-test">
-/* Keep the active WordCard and viewing history narrower than the centre workspace. */
-@media (min-width: 601px) {
-  #wordHomeView .home-primary {
-    width: 100%;
-    max-width: 920px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-</style>
 
-<style id="temporary-layout-editor-styles">
-@media (min-width:601px) {
- #headerControls .layout-editor{grid-column:1/-1;display:grid;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
- #headerControls .layout-editor-heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
- #headerControls .layout-editor-heading small,#headerControls .layout-editor>small{color:var(--muted);font-size:12px}
- #headerControls .layout-editor-control label{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px}
- #headerControls .layout-editor-control output{font-variant-numeric:tabular-nums;color:var(--accent)}
- #headerControls .layout-editor input[type=range]{width:100%;max-width:none}
- #headerControls #layoutEditorReset{justify-self:start;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
- body.layout-hybrid>.layout-progress-panel,body.layout-hybrid>.layout-side-panel{height:var(--workspace-side-height,100vh)}
- #wordHomeView .home-primary{max-width:var(--workspace-wordcard-width,920px)}
-}
-@media (max-width:600px){#temporaryLayoutEditor{display:none!important}}
-</style>
-<style id="persistent-desktop-control-panel">
-@media (min-width:951px){
- body.layout-hybrid>.layout-side-panel{position:sticky!important;top:0!important;align-self:start!important;height:var(--workspace-side-height,100vh)!important;max-height:100vh!important;overflow-y:auto!important;overscroll-behavior:contain}
- #headerControls{position:relative!important;inset:auto!important;z-index:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
- #headerControls.hidden{display:grid!important}
- #settingsBackdrop{display:none!important}
- body.settings-open{overflow:auto!important}
- #headerControls .settings-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 0 10px;border-bottom:1px solid var(--line)}
- #headerControls .settings-modal-heading strong{display:block;font-size:18px}
- #headerControls .control-panel-intro{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.4}
- #headerControls #settingsClose{display:none!important}
- #headerControls .control-section-title{margin:3px 0 -3px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
- #headerControls .field{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
- #headerControls .field select,#headerControls .field input[type=range]{width:100%;max-width:100%;min-width:0}
- #headerControls .setting-check{display:flex;align-items:center;justify-content:space-between;gap:10px}
- #headerControls .layout-editor{display:grid;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
- #headerControls .layout-editor-heading{display:flex;flex-direction:column;gap:2px}
- #headerControls .layout-editor-heading small,#headerControls .layout-editor>small{color:var(--muted);font-size:11px}
- #headerControls .layout-editor-control label{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:12px}
- #headerControls .layout-editor-control output{flex:0 0 auto;color:var(--accent);font-variant-numeric:tabular-nums}
- #headerControls .layout-editor input[type=range]{width:100%;max-width:none}
- #headerControls #layoutEditorReset{justify-self:start;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:12px}
- #headerControls .layout-editor-control input{padding:0}
- .layout-side-panel>.side-panel-heading{margin-top:2px}
- .word-card .word{font-size:var(--boku-wordcard-font-size,26px)!important}
- .word-card .chunks{font-size:var(--boku-wordcard-chunk-size,19px)!important}
- .word-card{padding:var(--boku-wordcard-padding,18px)!important}
-}
-@media(max-width:600px){#headerControls .control-panel-intro{display:none}}
-</style>
+
+
+
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

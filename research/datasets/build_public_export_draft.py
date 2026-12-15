@@ -19,8 +19,9 @@ except ModuleNotFoundError:
 SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id", "synset_id")
 RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle", "semantic_label")
 NOTICE_FIELDS = (
-    "dataset_name", "source_partition", "licence_id",
-    "licence_display", "attribution", "source_references", "review_condition_ids", "licence_conditions", "integration_status",
+    "dataset_name", "source_partition", "licence_id", "licence_url", "source_notice_url",
+    "licence_display", "attribution", "source_references", "upstream_dependency_references",
+    "review_condition_ids", "licence_conditions", "integration_status",
     "source_cautions", "upstream_dependency_notes",
 )
 

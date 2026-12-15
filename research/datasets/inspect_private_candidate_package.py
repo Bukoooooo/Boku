@@ -100,6 +100,9 @@ def inspect_package(package, assertion_schema):
             errors["notice_overstates_rights_or_authorization"] += 1
         if notice.get("notice_review_status") != "requires_qualified_rights_review":
             errors["notice_review_status_invalid"] += 1
+        review_ids = notice.get("review_condition_ids")
+        if not isinstance(review_ids, list) or len(review_ids) != len(set(review_ids)):
+            errors["notice_review_condition_references_invalid"] += 1
     if notice_keys != expected_notices:
         errors["source_notice_coverage_mismatch"] += 1
 

@@ -53,5 +53,3 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run WordCard tests
         run: node --test tests/*.test.js
-      - name: Run real-browser layout tests
-        run: node --test tests/layout-viewport.browser.test.js

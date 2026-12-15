@@ -38,7 +38,7 @@
   letterNav.innerHTML='<button type="button" data-desktop-letter="" class="'+(!activeLetter?'active':'')+'" aria-pressed="'+(!activeLetter)+'">All</button>'+letters.map(letter=>'<button type="button" data-desktop-letter="'+letter+'" '+(totals.has(letter)?'':'disabled')+' class="'+(activeLetter===letter?'active':'')+'" aria-label="'+letter+', '+(totals.get(letter)||0)+' words" aria-pressed="'+(activeLetter===letter)+'">'+letter+'</button>').join('');
  }
  function render(){
-  if(!root)build();if(panel.classList.contains('hidden'))return;
+  if(!root)build();if(panel.classList.contains('hidden'))return;root.hidden=false;
   const base=filteredWords();renderLetters(base);
   const matches=activeLetter?base.filter(item=>String(item.word).toLocaleUpperCase('en-US').startsWith(activeLetter)):base;
   const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));

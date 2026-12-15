@@ -20,6 +20,11 @@ try:
 except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
 
+try:
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import load_snapshot_digest_index
+
 UPSTREAM_REPOSITORY = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
 UPSTREAM_DATE = "2023-12-05"
@@ -30,6 +35,7 @@ LICENCE = "CC-BY-SA-3.0"
 ATTRIBUTION = "Etymology-DB project; Wiktionary-derived data"
 LINEAGE = "wiktionary-etymology"
 SOURCE_FILE = "upstream:etymology-db.parquet"
+SOURCE_SNAPSHOT_SHA256 = load_snapshot_digest_index()["etymology_db"]
 COLUMNS = ["term_id","lang","term","reltype","related_term_id","related_lang",
            "related_term","position","group_tag","parent_tag","parent_position"]
 SYMMETRIC = {"cognate_of","doublet_with","etymologically_related_to"}
@@ -148,6 +154,7 @@ def build_assertion(row, row_no, row_hash, target_words, related_id_status):
             "source_file":SOURCE_FILE,
             "source_record_locator":f"row:{row_no}",
             "source_record_hash":row_hash,
+            "source_snapshot_sha256":SOURCE_SNAPSHOT_SHA256,
             "licence_id":LICENCE,
             "attribution_id":ATTRIBUTION,
             "lineage_group":LINEAGE,

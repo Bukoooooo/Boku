@@ -19,7 +19,7 @@ SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id",
 RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle")
 NOTICE_FIELDS = (
     "dataset_name", "dataset_version", "source_partition", "licence_id",
-    "licence_display", "attribution", "source_references", "licence_conditions", "integration_status",
+    "licence_display", "attribution", "source_references", "review_condition_ids", "licence_conditions", "integration_status",
     "source_cautions", "upstream_dependency_notes",
 )
 

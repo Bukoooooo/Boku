@@ -2001,3 +2001,8 @@ Added a deterministic notice assembler and eight synthetic tests. Notices are ge
 ## Public-package privacy scan milestone verified (2026-12-15)
 
 Added a recursive public-package privacy scanner and nine synthetic tests. It rejects forbidden private fields, source-row locators, 64-character digests, private repository references, symlinks and unsupported file types, and returns aggregate-only results. The private candidate package is expected to fail the public scan and remains private. CI passed at https://github.com/Bukoooooo/Boku/actions/runs/49514200898. Independent package inspection is still required; the scanner cannot guarantee detection of every sensitive-data representation.
+
+
+## Independent private candidate inspection milestone verified (2026-12-15)
+
+Added a separate inspector for private candidate packages with seven synthetic tests. It verifies assertion integrity, deterministic ordering, source and rights scope consistency, notice coverage and that the package remains candidate-only and unauthorized. CI passed: https://github.com/Bukoooooo/Boku/actions/runs/49514454394. This is a structural check only. Human review, independent privacy inspection, rights clearance and explicit production authorization remain separate gates.

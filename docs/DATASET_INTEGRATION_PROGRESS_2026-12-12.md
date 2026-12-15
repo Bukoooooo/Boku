@@ -1794,3 +1794,12 @@ A full paginated inventory of the remaining 1,264 GitHub Actions artifacts shows
 - `boku-word-family-candidates`: 5 artifacts, 19,356,101 bytes in total.
 
 A representative run for these artifacts is [48272057865](https://github.com/Bukoooooo/Boku/actions/runs/48272057865), on the legacy manual-research branch. The inspected bundles contain lexical candidate graphs and source-enriched review material. They are not part of the current dataset-integration workflow and were deliberately excluded from the 258-artifact cleanup so historical research would not be erased without a separate retention decision. The current dataset-integration artifact families are now small aggregate-only outputs; no large row-level queues remain in the targeted current families.
+
+
+## Complete current-branch workflow artifact-path scan (2026-12-15)
+
+All 56 workflow YAML files on the dataset-integration branch were scanned; 33 contain an artifact-upload step. The current upload paths were checked for source-bearing output exposure. The reviewed workflows now upload summary JSON/Markdown, schema metadata, language-code mapping, or other aggregate reports only. Workflows that generate row-level Linguabase queues either publish them to the private Hugging Face review branch or remove the local queue before artifact upload. Etymology-DB source-bearing review CSVs are published privately; public artifacts contain only summaries and the language-code mapping. OEWN graph comparison removes linkage-hash samples before writing its public aggregate report, and its raw review queue is not in the upload path.
+
+This is a current-workflow configuration scan plus sampled artifact inspection, not a full byte-by-byte review of every historical artifact. The 1,083 legacy manual-research bundles and five candidate bundles remain explicitly outside this current-branch conclusion.
+
+The cleanup workflow is now guarded to delete only matching artifacts whose originating workflow run is on `research/dataset-integration-2026-12-12`. Guarded verification run [49456515837](https://github.com/Bukoooooo/Boku/actions/runs/49456515837) succeeded and selected zero additional artifacts.

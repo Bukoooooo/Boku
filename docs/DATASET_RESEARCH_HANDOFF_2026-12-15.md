@@ -169,3 +169,6 @@ The dependency inventory was refined after a semantic audit: it now separates **
 
 
 The final notice integration now carries the 19 review-condition IDs into each source notice, private candidate package, and sanitized public draft. The private inspector rejects duplicate or malformed condition references. The consolidated suite passed after these changes: **136 tests in 2.183 seconds**, https://github.com/Bukoooooo/Boku/actions/runs/49520530048.
+
+
+A source-grouped human review worklist is available at `docs/DATASET_LINEAGE_REVIEW_ASSIGNMENT_MATRIX_2026-12-15.md`. It lists the 12 upstream dependency requirements and 19 separate notice conditions with their exact inventory IDs and leaves all dispositions unreviewed.

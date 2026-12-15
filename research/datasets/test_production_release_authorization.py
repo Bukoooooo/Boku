@@ -87,6 +87,13 @@ class ProductionReleaseAuthorizationTests(unittest.TestCase):
         result = validate(row, SCHEMA)
         self.assertEqual(result["error_categories"]["distribution_commercial_use_mismatch"], 1)
 
+
+    def test_production_approval_roles_require_distinct_people(self):
+        row = authorization()
+        row["approvals"][1]["reviewer_ref"] = row["approvals"][0]["reviewer_ref"]
+        result = validate(row, SCHEMA)
+        self.assertEqual(result["error_categories"]["production_approval_reviewers_not_independent"], 1)
+
     def test_not_authorized_decision_never_authorizes(self):
         row = authorization()
         row["status"] = "not_authorized"

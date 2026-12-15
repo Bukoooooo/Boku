@@ -322,7 +322,8 @@ test('desktop Browse filters by letter and search, paginates, and opens full Wor
     await page.waitForFunction(word => {
       const home = document.getElementById('wordHomeView');
       const card = document.getElementById('featuredWordCard');
-      return home && !home.classList.contains('hidden') && card && card.textContent.includes(word);
+      const openedWord = card?.querySelector('.word-card .word-open')?.dataset.openWord;
+      return home && !home.classList.contains('hidden') && openedWord && openedWord.toLocaleLowerCase('en-US') === String(word).toLocaleLowerCase('en-US');
     }, selectedWord, { timeout: 5000 });
     assert.deepEqual(pageErrors, [], 'desktop Browse interactions produce no uncaught browser errors');
     await context.close();

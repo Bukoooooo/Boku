@@ -223,6 +223,36 @@ test('Browse, Reading Library, practice, Collections, and Home remain reachable 
   }
 });
 
+test('Browse renderer switches correctly when resizing across the mobile breakpoint', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
+    assert.ok(await page.locator('#wordList .browse-word-entry').count() > 0, 'mobile compact list is active initially');
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+    assert.equal(await page.locator('#wordList .browse-word-entry').count(), 0, 'mobile entries are replaced by the desktop word index');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
+    assert.equal(await page.locator('#wordList .browse-word-open[data-desktop-word]').count(), 0, 'desktop entries are replaced by the mobile compact list');
+    assert.deepEqual(pageErrors, [], 'cross-breakpoint Browse switching produces no uncaught browser errors');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
 test('Browse renders the compact three-column mobile list and separate desktop word index', async () => {
   const server = await startServer();
   const address = server.address();

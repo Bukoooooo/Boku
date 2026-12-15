@@ -23,9 +23,9 @@ except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
     from linguabase_definition_policy import classify_definition_group
 try:
-    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
+    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason, catvar_family_candidate_allowed
 except ModuleNotFoundError:
-    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
+    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason, catvar_family_candidate_allowed
 try:
     from research.datasets.candidate_form_metrics import candidate_endpoint_signature
 except ModuleNotFoundError:
@@ -895,6 +895,15 @@ def linguabase_family_candidates():
 def catvar_family_candidates():
     for path in ["CatVar/catvar-master/catvar21.signed",
                  "CatVar/catvar-master/catvar2.prep.signed"]:
+        if not catvar_family_candidate_allowed(path):
+            # The separate LCS verb-preposition supplement is explicitly not
+            # morphological family evidence. Count its rows for audit visibility,
+            # but never parse them into family-candidate assertions.
+            with open(getfile(path),encoding="utf-8",errors="replace") as h:
+                for line in h:
+                    if line.strip():
+                        source_metrics["catvar_preposition_supplement_rows_excluded"] += 1
+            continue
         with open(getfile(path),encoding="utf-8",errors="replace") as h:
             for row_no,line in enumerate(h,1):
                 members=[]

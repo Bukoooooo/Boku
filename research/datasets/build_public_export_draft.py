@@ -94,9 +94,16 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
         row["dataset_id"], row["dataset_version"], row["source_partition"], row["source_snapshot_sha256"], row["transformation_id"]
     )):
         key = (notice["dataset_id"], notice["dataset_version"], notice["source_partition"], notice["source_snapshot_sha256"], notice["transformation_id"])
+        source_meta = source_index.get(notice["dataset_id"])
+        if source_meta is None:
+            raise ValueError("source notice dataset is absent from the pinned source manifest")
         public_notices.append({
             "notice_ref": notice_refs[key],
             **{field: notice[field] for field in NOTICE_FIELDS if field in notice},
+            "source_release": source_meta.get("upstream_release") or source_meta.get("version"),
+            "source_revision": source_meta.get("upstream_commit"),
+            "private_dataset_snapshot_version_exported": False,
+            "private_source_snapshot_digest_exported": False,
             "notice_review_status": "requires_qualified_rights_review",
             "rights_cleared": False,
         })

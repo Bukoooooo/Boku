@@ -7,10 +7,12 @@ from pathlib import Path
 
 from research.datasets.build_private_candidate_package import build_package, load_schema
 from research.datasets.build_lineage_dependency_requirements import build_requirements
+from research.datasets.source_snapshot_identity import build_snapshot_digest_index
 from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
 from research.datasets.test_rights_dependency_closure import attestation
 from research.datasets.test_owner_allowlist import owner_decision
 PACKAGE_MANIFEST = {
+    "snapshot": {"repository": "synthetic-fixture", "revision": "a" * 40},
     "sources": [{
         "id": "morphynet",
         "name": "Synthetic MorphyNet source",
@@ -39,6 +41,9 @@ SCHEMAS = [
 
 def fixture():
     row, rights = assertion(), decision()
+    snapshot_digest = build_snapshot_digest_index(PACKAGE_MANIFEST)["morphynet"]
+    row["source"]["source_snapshot_sha256"] = snapshot_digest
+    rights["scope"]["source_snapshot_sha256"] = snapshot_digest
     row["source"].update({
         "dataset_id": "morphynet",
         "dataset_version": "v1",

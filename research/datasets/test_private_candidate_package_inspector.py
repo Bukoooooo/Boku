@@ -34,14 +34,14 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["records"][0]["assertion"]["subject"]["form"] = "altered"
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["assertion_content_digest_mismatch"], 1)
 
     def test_missing_source_notice_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["source_notices"] = []
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["source_notice_coverage_mismatch"], 1)
 
     def test_duplicate_assertion_is_detected(self):
@@ -49,21 +49,21 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         package["records"].append(copy.deepcopy(package["records"][0]))
         package["assertion_count"] = 2
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["duplicate_assertion_id"], 1)
 
     def test_production_authorization_must_remain_false(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["production_authorized"] = True
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["production_authorization_flag_must_be_false"], 1)
 
     def test_notice_cannot_claim_rights_clearance(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["source_notices"][0]["rights_cleared"] = True
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["notice_overstates_rights_or_authorization"], 1)
 
 
@@ -71,7 +71,7 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["source_notices"][0]["review_condition_ids"] = ["cond:synthetic:001", "cond:synthetic:001"]
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["notice_review_condition_references_invalid"], 1)
 
 
@@ -79,14 +79,14 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["source_notices"][0]["review_condition_ids"] = ["cond:morphynet:forged"]
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["notice_review_condition_inventory_mismatch"], 1)
 
     def test_notice_for_unknown_inventory_dataset_is_detected(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["source_notices"][0]["dataset_id"] = "unknown-dataset"
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["notice_dataset_missing_from_lineage_inventory"], 1)
 
 
@@ -104,7 +104,7 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
         package["records"][0]["rights_scope"]["dataset_version"] = "other-version"
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertEqual(summary["error_categories"]["rights_scope_source_mismatch"], 1)
 
 

@@ -372,3 +372,48 @@ test('the installable app service worker successfully precaches every release as
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('mobile header search and Add Word remain visible inside the mobile shell', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.body.classList.contains('mobile-layout-101-active') && window.BokuBrowseBridge);
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector('#mobileAppShell > header');
+      const row = header?.querySelector('.header-search-row');
+      const searchWrap = header?.querySelector('#headerWordSearchWrap');
+      const input = header?.querySelector('#headerWordSearch');
+      const add = header?.querySelector('#addWordAction');
+      const rect = element => {
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return { left: box.left, right: box.right, top: box.top, width: box.width, height: box.height, display: style.display };
+      };
+      return {
+        header: rect(header),
+        row: rect(row),
+        searchWrap: rect(searchWrap),
+        input: rect(input),
+        add: rect(add),
+        viewport: window.innerWidth,
+        topPadding: parseFloat(getComputedStyle(header).paddingTop)
+      };
+    });
+    assert.equal(layout.row.display, 'block', 'mobile search row is displayed');
+    assert.notEqual(layout.searchWrap.display, 'none', 'mobile search field is displayed');
+    assert.notEqual(layout.add.display, 'none', 'Add Word remains visible');
+    assert.ok(layout.row.width > 0 && layout.row.height > 0, 'mobile search control has a rendered size');
+    assert.ok(layout.row.left >= -1 && layout.row.right <= layout.viewport + 1, 'mobile search control fits inside the viewport');
+    assert.ok(Math.abs((layout.row.left + layout.row.right) / 2 - layout.viewport / 2) <= 2, 'mobile search control is centered');
+    assert.ok(layout.add.left >= layout.row.left && layout.add.right <= layout.row.right, 'Add Word button sits inside the search control');
+    assert.ok(layout.topPadding >= 7, 'mobile header retains its top safe-area spacing');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

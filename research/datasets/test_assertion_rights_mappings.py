@@ -162,6 +162,21 @@ class AssertionRightsMappingTests(unittest.TestCase):
         mismatched = run(snapshot_digest_index={"example-source": "d" * 64})
         self.assertEqual(mismatched["error_categories"]["assertion_source_snapshot_not_manifest_pinned"], 1)
 
+
+    def test_rights_transformation_must_match_assertion_transform(self):
+        row = assertion()
+        rights = decision()
+        rights["scope"]["transformation_id"] = "other-transform"
+        ling = human_decision(row, role="linguistic_reviewer")
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(
+            rows=[row],
+            decisions=[rights],
+            mappings=[mapping(row, rights, ling, aud)],
+            human_decisions=[ling, aud],
+        )
+        self.assertEqual(summary["error_categories"]["assertion_transformation_scope_mismatch"], 1)
+
     def test_rights_snapshot_must_match_assertion_snapshot_descriptor(self):
         row = assertion()
         rights = decision()

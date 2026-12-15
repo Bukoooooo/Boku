@@ -1101,7 +1101,7 @@ body.hyperspace-graphite #mobileSettingsPage .mobile-settings-header{background:
 .side-panel-tip{background:linear-gradient(145deg,var(--panel2),var(--panel))}
 
 /* Hybrid workspace: full-width header above three columns sharing the central content height. */
-body.layout-hybrid{display:grid;grid-template-columns:224px minmax(0,1fr) 304px;grid-template-rows:auto auto;grid-template-areas:"header header header" "left main side";align-items:stretch;column-gap:0;min-height:0;padding:0}
+
 body.layout-hybrid header{grid-column:1/-1;grid-row:1;position:relative;z-index:30;width:100%;padding:18px max(18px,calc((100vw - 1440px)/2));background:var(--panel);border:0;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.10)}
 body.layout-hybrid .header-inner{width:100%;max-width:1440px;margin:0 auto}
 body.layout-hybrid .brand{gap:12px}
@@ -1126,13 +1126,13 @@ body.layout-hybrid .side-panel-card button{min-height:40px;padding:8px 10px}
 body.layout-hybrid #cryptoDashboardRail{display:none!important}
 body.layout-hybrid .collection-study-page{grid-column:1/-1}
 @media(max-width:1120px) and (min-width:951px){
- body.layout-hybrid{grid-template-columns:minmax(0,1fr) 250px}
+ 
  body.layout-hybrid .layout-side-panel{padding:18px 12px}
  body.layout-hybrid main{padding-left:20px;padding-right:20px}
  body.layout-hybrid .header-nav button{padding:7px 9px;font-size:11px}
 }
 @media(max-width:950px){
- body.layout-hybrid{display:flex;flex-direction:column;align-items:stretch;padding:0}
+ 
  body.layout-hybrid header{position:relative;width:100%;height:auto;overflow:visible;padding:18px 16px 14px}
  body.layout-hybrid .header-nav .navtabs-main{justify-content:center}
  body.layout-hybrid .header-nav #addToggle{margin-left:0}
@@ -1306,7 +1306,7 @@ body.blue-graphite :focus-visible{outline-color:#05AFF2}
 
 
 /* Hybrid workspace: full-width header over left navigation, central work area and right tools rail. */
-body.layout-hybrid{display:grid;grid-template-columns:minmax(0,1fr) 304px;grid-template-rows:auto auto;grid-template-areas:"header header" "main side";align-items:stretch;column-gap:0;min-height:0;padding:0}
+
 body.layout-hybrid>header{grid-area:header;position:relative;z-index:30;width:100%;height:auto;overflow:visible}
 body.layout-hybrid>.header-nav{grid-area:left;display:block;position:relative;top:auto;align-self:stretch;width:100%;height:auto;max-height:none;overflow:visible;margin:0;padding:18px 13px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--panel) 92%,transparent)}
 body.layout-hybrid>.header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;overflow:visible}
@@ -1360,9 +1360,9 @@ body.layout-hybrid .side-panel-tools{background:linear-gradient(155deg,var(--pan
 body.layout-hybrid .side-panel-eyebrow{font-size:9px;letter-spacing:1.2px}
 body.layout-hybrid #cryptoDashboardRail{display:none!important}
 body.layout-hybrid>.collection-study-page{grid-column:1/-1;grid-row:2}
-@media(max-width:1250px) and (min-width:951px){body.layout-hybrid{grid-template-columns:196px minmax(0,1fr) 268px}body.layout-hybrid>main{padding-left:18px;padding-right:18px}body.layout-hybrid>.header-nav{padding-left:10px;padding-right:10px}body.layout-hybrid>.layout-side-panel{padding-left:10px;padding-right:10px}}
+@media(max-width:1250px) and (min-width:951px){body.layout-hybrid>main{padding-left:18px;padding-right:18px}body.layout-hybrid>.header-nav{padding-left:10px;padding-right:10px}body.layout-hybrid>.layout-side-panel{padding-left:10px;padding-right:10px}}
 @media(max-width:950px){
- body.layout-hybrid{display:flex;flex-direction:column;align-items:stretch;min-height:100vh}
+ 
  body.layout-hybrid>header{width:100%;height:auto;overflow:visible}
  body.layout-hybrid>.header-nav{position:relative;top:auto;width:100%;max-height:none;overflow:visible;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
  body.layout-hybrid>.header-nav .navtabs-main{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -1378,7 +1378,7 @@ body.layout-hybrid>.collection-study-page{grid-column:1/-1;grid-row:2}
 
 
 /* Hybrid learning layout: navigation and search stay in the full-width header. */
-body.layout-hybrid{grid-template-columns:252px minmax(0,1fr) 292px;grid-template-areas:"header header header" "left main side";align-items:stretch}
+
 body.layout-hybrid>header .header-inner{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0}
 body.layout-hybrid>header .brand{justify-content:center}
 body.layout-hybrid>header .settings-toggle{position:absolute;right:clamp(16px,3vw,42px);top:14px;margin:0}
@@ -1399,15 +1399,12 @@ body.layout-hybrid .side-panel-heading strong{font-size:17px}
 body.layout-hybrid .side-panel-card h2{font-size:17px}
 body.layout-hybrid .side-panel-card>button{min-height:38px;font-size:12px}
 body.layout-hybrid #cryptoDashboardHome{display:none!important}
-@media(max-width:1250px) and (min-width:951px){body.layout-hybrid{grid-template-columns:224px minmax(0,1fr) 270px}body.layout-hybrid>.layout-progress-panel{padding-left:10px;padding-right:10px}}
-@media(max-width:950px){body.layout-hybrid{display:flex;flex-direction:column;min-height:100vh}body.layout-hybrid>.layout-side-panel{order:4;width:100%;border-left:0;border-top:1px solid var(--line)}body.layout-hybrid>main{order:3}body.layout-hybrid>header{order:1}body.layout-hybrid>header .settings-toggle{position:static;align-self:flex-end;margin:8px 0 0}body.layout-hybrid .header-search-row{max-width:720px}}
+@media(max-width:1250px) and (min-width:951px){body.layout-hybrid>.layout-progress-panel{padding-left:10px;padding-right:10px}}
+@media(max-width:950px){body.layout-hybrid>.layout-side-panel{order:4;width:100%;border-left:0;border-top:1px solid var(--line)}body.layout-hybrid>main{order:3}body.layout-hybrid>header{order:1}body.layout-hybrid>header .settings-toggle{position:static;align-self:flex-end;margin:8px 0 0}body.layout-hybrid .header-search-row{max-width:720px}}
 @media(max-width:600px){body.layout-hybrid>.layout-progress-panel{display:none!important}body.layout-hybrid>header .header-nav .navtabs-main{justify-content:center;gap:5px}body.layout-hybrid>header .header-nav .navtabs-main button{font-size:11px;padding:7px 9px}body.layout-hybrid .header-search-row{gap:7px}body.layout-hybrid #addToggle{min-width:96px;padding:8px 10px;font-size:12px}}
 
 /* Hybrid proportions and precise header alignment, December 2026 */
-body.layout-hybrid{
-  grid-template-columns:clamp(290px,18vw,340px) minmax(0,1fr) clamp(310px,19vw,360px);
-  column-gap:10px;
-}
+
 body.layout-hybrid>.layout-side-panel{
   padding:22px 17px;
 }
@@ -1460,18 +1457,18 @@ body.layout-hybrid #addWordAction{
   transform:none;
 }
 @media(min-width:1501px){
-  body.layout-hybrid{grid-template-columns:340px minmax(0,1fr) 360px}
+  
 }
 @media(max-width:1500px) and (min-width:1251px){
-  body.layout-hybrid{grid-template-columns:300px minmax(0,1fr) 320px}
+  
 }
 @media(max-width:1250px) and (min-width:951px){
-  body.layout-hybrid{grid-template-columns:270px minmax(0,1fr) 290px}
+  
   body.layout-hybrid .header-word-search{width:min(600px,calc(100% - 180px))}
   body.layout-hybrid #addWordAction{left:calc(50% + 312px)}
 }
 @media(max-width:950px){
-  body.layout-hybrid{column-gap:0}
+  
   body.layout-hybrid .header-search-row{
     display:flex;
     align-items:center;
@@ -1505,14 +1502,12 @@ body.layout-hybrid #addWordAction{
 
 
 /* Make Hybrid's default visual scale match 170% browser zoom. */
-html:has(body.layout-hybrid){
-  zoom:1.7;
-}
+
 @media(max-width:950px){
-  html:has(body.layout-hybrid){zoom:1.25}
+  
 }
 @media(max-width:600px){
-  html:has(body.layout-hybrid){zoom:1}
+  
 }
 
 
@@ -2497,6 +2492,63 @@ body.browse-view-active .header-search-row{display:none!important}
  #wordBrowsePanel #wordList .desktop-browse-word{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;font-weight:650;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
  #wordBrowsePanel #wordList .desktop-browse-word:hover{background:var(--panel2);border-color:var(--accent);transform:translateY(-1px)}
  #wordBrowsePanel #wordList .desktop-browse-word:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+</style>
+
+<style id="canonical-hybrid-workspace-layout">
+/* The single desktop workspace: top header, progress panel, main workspace, study tools. */
+body.layout-hybrid {
+  display: grid;
+  grid-template-columns: clamp(270px, 19vw, 320px) minmax(0, 1fr) clamp(280px, 20vw, 340px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "header header header" "left main side";
+  align-items: stretch;
+  gap: 0;
+  min-height: 100vh;
+  padding: 0;
+}
+body.layout-hybrid > header { grid-area: header; min-width: 0; }
+body.layout-hybrid > .layout-progress-panel {
+  grid-area: left;
+  min-width: 0;
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+body.layout-hybrid > main {
+  grid-area: main;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body.layout-hybrid > .layout-side-panel {
+  grid-area: side;
+  min-width: 0;
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+@media (max-width: 1250px) and (min-width: 951px) {
+  body.layout-hybrid {
+    grid-template-columns: 240px minmax(0, 1fr) 260px;
+  }
+}
+@media (max-width: 950px) {
+  body.layout-hybrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100vh;
+  }
+  body.layout-hybrid > header { order: 1; }
+  body.layout-hybrid > .layout-progress-panel { order: 2; }
+  body.layout-hybrid > main { order: 3; }
+  body.layout-hybrid > .layout-side-panel { order: 4; }
 }
 </style>
 

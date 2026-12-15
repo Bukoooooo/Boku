@@ -235,3 +235,8 @@ The separate public export draft builder now creates an allowlisted, determinist
 
 
 The inventory completeness audit corrected a keyword-filter omission and two source-register key mismatches. The generator now includes every one of the 43 source-register conditions; MorphoSeg-English and Open-English-WordNet notices now resolve to their correct register entries. Package creation and independent inspection compare against a freshly generated inventory and reject missing, forged or misassigned condition IDs. This strengthens completeness against the pinned registers only; reviewers must still investigate undisclosed upstream inputs.
+
+
+## Source inventory fail-closed verification
+
+Notice generation now verifies the full source-register condition inventory before creating notices. The generator fails closed on unknown/duplicate source IDs and missing licence-register mappings or entries. All eight source dataset mappings are tested. The consolidated synthetic suite passed 149 tests: https://github.com/Bukoooooo/Boku/actions/runs/49523573273. The inventory remains 12 upstream dependencies plus 43 review conditions; none are clearances.

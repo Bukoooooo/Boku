@@ -14,9 +14,9 @@ except ModuleNotFoundError:
     from validate_private_review_decisions import validate_decisions
 
 try:
-    from research.datasets.source_snapshot_identity import build_snapshot_digest_index
+    from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 except ModuleNotFoundError:
-    from source_snapshot_identity import build_snapshot_digest_index
+    from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 SCOPE_FIELDS = (
     "dataset_id", "dataset_version", "source_snapshot_sha256", "source_partition",
@@ -66,7 +66,7 @@ def identity_from_human_decision(decision):
 
 
 def validate(assertions, decisions, mappings, human_decisions,
-             mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index=None):
+             mapping_schema, assertion_schema, rights_schema, human_schema, snapshot_digest_index=None, dataset_version_index=None):
     mapping_validator = Draft202012Validator(mapping_schema, format_checker=FormatChecker())
     assertion_validator = Draft202012Validator(assertion_schema, format_checker=FormatChecker())
     rights_validator = Draft202012Validator(rights_schema, format_checker=FormatChecker())
@@ -195,6 +195,11 @@ def validate(assertions, decisions, mappings, human_decisions,
             if expected_snapshot is None or source_identity["source_snapshot_sha256"] != expected_snapshot:
                 errors["assertion_source_snapshot_not_manifest_pinned"] += 1
                 continue
+        if dataset_version_index is not None:
+            expected_version = dataset_version_index.get(source_identity["dataset_id"])
+            if expected_version is None or source_identity["dataset_version"] != expected_version:
+                errors["assertion_dataset_version_not_manifest_pinned"] += 1
+                continue
         valid_mappings += 1
 
     summary = {
@@ -245,7 +250,8 @@ def main():
         mappings, m_errors = read_jsonl(args.mappings)
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
         snapshot_digest_index = build_snapshot_digest_index(manifest)
-        summary = validate(assertions, decisions, mappings, human_decisions, *schemas, snapshot_digest_index)
+        dataset_version_index = build_dataset_version_index(manifest)
+        summary = validate(assertions, decisions, mappings, human_decisions, *schemas, snapshot_digest_index, dataset_version_index)
         parse_errors = a_errors + d_errors + h_errors + m_errors
         summary["invalid_json_lines"] = parse_errors
         summary["error_count"] += parse_errors

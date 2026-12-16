@@ -184,6 +184,46 @@ The lineage attestation schema now requires exactly one upstream requirement ID 
 
 The dedicated inventory and coverage workflow passed **22 inventory tests** and **16 coverage tests** in [run 49814220756](https://github.com/Bukoooooo/Boku/actions/runs/49814220756). The full dataset control suite passed **721 tests** in [run 49814777956](https://github.com/Bukoooooo/Boku/actions/runs/49814777956). These checks validate the fail-closed software behavior only; no human rights or lineage decisions have been made.
 
+## Latest private mirror coverage and structural audit
+
+The latest metadata-only audit of the private Hugging Face mirror completed successfully ([run 49813934408](https://github.com/Bukoooooo/Boku/actions/runs/49813934408)). At pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca), it found 8 collections, 190 files and approximately 5.63 GiB. It inspected 133 data files and obtained 111 record counts, with zero inspection errors. Raw source payloads were neither committed nor uploaded as artifacts.
+
+Coverage against the 10,927-word Boku vocabulary and 254-word curated-family set:
+
+| Dataset / feature partition | Unique words | Boku overlap | Boku coverage | Curated-family overlap |
+|---|---:|---:|---:|---:|
+| CatVar | 74,097 | 10,514 | 96.22% | 233 |
+| CatVar prep-verb supplement | 261 | 137 | 1.25% | 0 |
+| Fixie segmentation | 8,740 | 2,844 | 26.03% | 134 |
+| Linguabase family | 1,414,313 | 10,927 | 100% | 254 |
+| Linguabase vocabulary core | 395,225 | 10,829 | 99.10% | 244 |
+| Linguabase vocabulary full | 1,927,707 | 10,927 | 100% | 254 |
+| MorphoSeg current splits | 360,498 | 8,733 | 79.92% | 217 |
+| MorphoSeg historical `val` | 28,388 | 426 | 3.90% | 12 |
+| MorphyNet | 258,466 | 10,342 | 94.65% | 244 |
+| Open English WordNet 2025 | 127,311 | 10,204 | 93.38% | 236 |
+| UniMorph derivation | 258,466 | 10,342 | 94.65% | 244 |
+| UniMorph inflection | 578,293 | 9,986 | 91.39% | 209 |
+| UniMorph segmentation | 575,485 | 9,984 | 91.37% | 209 |
+
+These are lexical set-coverage counts, not counts of valid relations or approved new headwords. Linguabase family coverage includes broad etymological kin and must not be interpreted as 100% derivational-family correctness. CatVar's strong vocabulary overlap does not override its OSL-1.1 and embedded-source rights block. The prep-verb supplement remains a separate non-morphological partition.
+
+### Duplicate lineage and relation evidence
+
+The audit found **222,638 unique directed derivation pairs** shared by MorphyNet and UniMorph. Every UniMorph derivation pair appears in MorphyNet; MorphyNet has one additional pair. This confirms the two exports are non-independent for derivation evidence. Never add their pair counts together or count them as two corroborating sources.
+
+UniMorph inflection and segmentation word sets overlap by 575,414 words (99.49% Jaccard), so they are closely overlapping feature partitions rather than independent lexical expansions.
+
+### MorphoSeg split leakage
+
+The MorphoSeg mirror contains canonical `train`, `validation` and `test` partitions plus a historical `val` partition. The historical `val` shares 21,828 unique words with current train (7.39% Jaccard); 20,115 of those shared words have different annotation sets. It is not a clean holdout and must not be merged with the current validation partition.
+
+Even the canonical partitions share word forms: train/test 588, train/validation 546, and test/validation 76. All shared words in those canonical comparisons have identical annotation sets. Any future evaluation must deduplicate or group by word across splits before treating them as independent train/test samples. Keep historical `val` separate.
+
+### Mirror integrity scope
+
+The pinned Open English WordNet mirror matches the official 2025-edition archive file-for-file (73/73 files); it is not the 2026 edition. The private Etymology-DB mirror contains only `wiktionary_codes.csv`; the 2023-12 relation export was separately acquired from the official upstream release for ephemeral research and was not copied into the mirror. These scope differences must remain explicit in future coverage reports.
+
 ## Readiness decision
 
 - Research normalization: successful.

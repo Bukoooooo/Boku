@@ -29,6 +29,11 @@ class EsdbPinnedAuditTests(unittest.TestCase):
         self.assertEqual(result["duplicate_normalized_forms_excess"], 2)
         self.assertEqual(result["lowercase_alphabetic_apostrophe_hyphen_forms"], 1)
 
+    def test_capitalization_variants_are_counted_as_one_normalized_form(self):
+        result = summarize_word_list(["Apple", "APPLE"], set(), set())
+        self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 1)
+        self.assertEqual(result["unique_raw_capitalized_forms_excluded"], 2)
+
     def test_pinned_payload_size_and_blob_must_match(self):
         with self.assertRaises(ValueError):
             verify_pinned_payload(b"not the pinned output")

@@ -77,6 +77,15 @@ def split_dependency_components(label):
     return matches if len(matches) > 1 else [label]
 
 
+def dependency_resolution_gate(contexts):
+    text = " ".join(contexts).casefold()
+    if ("not enumerated" in text or "does not map those inputs to individual tables or rows" in text):
+        return "component_enumeration_required"
+    if ("not proven" in text or "unproven" in text or "exact build-input release" in text):
+        return "source_provenance_required"
+    return "none"
+
+
 def condition_type(label):
     lower = label.casefold()
     if any(term in lower for term in ("credit", "attribution", "share alike", "share adapted", "licence", "license", "non-commercial", "noncommercial", "cc by-sa", "cc-by-sa", "osl 1.1", "preserve notices")):
@@ -154,11 +163,17 @@ def build_requirements(manifest, license_register):
                         "dependent_dataset_id": dataset_id,
                         "dependency_label": component,
                         "dependency_contexts": [],
+                        "resolution_gate": "none",
                         "declared_by": [],
                         "review_status": "requires_lineage_review",
                     }
                 if context not in entries[key]["dependency_contexts"]:
                     entries[key]["dependency_contexts"].append(context)
+                gate = dependency_resolution_gate(entries[key]["dependency_contexts"])
+                if gate == "component_enumeration_required" or (
+                    gate == "source_provenance_required" and entries[key]["resolution_gate"] == "none"
+                ):
+                    entries[key]["resolution_gate"] = gate
                 if declared_by not in entries[key]["declared_by"]:
                     entries[key]["declared_by"].append(declared_by)
 
@@ -184,7 +199,7 @@ def build_requirements(manifest, license_register):
         })
     return {
         "schema_version": "1.0.0",
-        "generator_version": "lineage-requirements-v3",
+        "generator_version": "lineage-requirements-v4",
         "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
         "source_license_register_file": "research/datasets/source_license_register.json",
         "requirements": requirements,

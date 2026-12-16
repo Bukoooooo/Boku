@@ -30,6 +30,16 @@ OUT = ROOT / "dataset-audit" / "bawf"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+def decode_csv_payload(raw: bytes) -> tuple[str, str]:
+    """Decode source CSV text without silently corrupting non-UTF-8 characters."""
+    try:
+        return raw.decode("utf-8-sig"), "utf-8-sig"
+    except UnicodeDecodeError:
+        # The pinned upstream BAWF CSV exports contain Windows-1252 punctuation.
+        # Keep this fallback explicit and report it in the aggregate audit.
+        return raw.decode("cp1252"), "cp1252"
+
+
 def norm(value: object) -> str:
     return str(value or "").strip().casefold()
 
@@ -64,7 +74,7 @@ def inspect_file(key: str, meta: dict, boku_vocab: set[str], boku_families: set[
     payload = fetch_pinned(meta)
     sha256 = hashlib.sha256(payload).hexdigest()
     raw = gzip.decompress(payload)
-    text = raw.decode("utf-8-sig")
+    text, text_encoding = decode_csv_payload(raw)
     reader = csv.DictReader(io.StringIO(text, newline=""))
     headers = reader.fieldnames or []
     lowered = {h.casefold(): h for h in headers}
@@ -97,6 +107,7 @@ def inspect_file(key: str, meta: dict, boku_vocab: set[str], boku_families: set[
         "compressed_sha256": sha256,
         "git_blob_sha1_verified": meta["git_blob"],
         "uncompressed_bytes": len(raw),
+        "text_encoding": text_encoding,
         "row_count_excluding_header": rows,
         "header_columns": headers,
         "word_column": word_col,

@@ -12,8 +12,8 @@ body.boku-home-view .boku-promo-shell{display:block!important}
 .boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
 .boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
 .boku-stack-card.is-center{z-index:3;transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;cursor:default}
-.boku-stack-card-content{width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 38%,#45464d);border-radius:20px;background:linear-gradient(145deg,#202126 0%,#18191e 55%,#141519 100%);box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)}
-.boku-stack-card.is-center .boku-stack-card-content{border-color:color-mix(in srgb,var(--accent) 48%,#5a5b63);box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06)}
+.boku-stack-card-content{width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--boku-gold,#f5bd19) 34%,#45464d);border-radius:20px;background:linear-gradient(145deg,#202126 0%,#18191e 55%,#141519 100%);box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)}
+.boku-stack-card.is-center .boku-stack-card-content{border-color:color-mix(in srgb,var(--boku-gold,#f5bd19) 44%,#5a5b63);box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06)}
 .boku-stack-card:not(.is-center) .boku-stack-card-content{pointer-events:none}
 .boku-stack-card .word-card{display:flex;flex-direction:column;width:100%;min-width:0;min-height:100%;height:100%;max-width:none;margin:0;padding:clamp(26px,3.2vw,54px);overflow-y:auto;border:0;border-radius:20px;background:transparent;box-shadow:none}
 .boku-stack-card .word-head{gap:16px}
@@ -27,7 +27,7 @@ body.boku-home-view .boku-promo-shell{display:block!important}
 .boku-stack-card .answer-check{min-width:52px}
 .boku-stack-card .feedback{font-size:14px}
 .boku-stack-card .family-tree-toggle{margin-top:auto;padding-top:18px}
-.boku-stack-card.is-left:focus-visible,.boku-stack-card.is-right:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.boku-stack-card.is-left:focus-visible,.boku-stack-card.is-right:focus-visible{outline:3px solid var(--boku-gold,#f5bd19);outline-offset:5px}
 .boku-stack-state-sink{display:none!important}
 @media(max-width:950px){
  .boku-three-card-home .boku-wordcard-stack-stage{height:min(720px,calc(100svh - 150px));min-height:500px}

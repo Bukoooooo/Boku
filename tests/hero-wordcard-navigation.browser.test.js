@@ -38,6 +38,13 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
     const stage = page.locator('.hero-wordcard-stage');
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
+    const activeCard = page.locator('#featuredWordCard .word-card');
+    const originalCardBox = await activeCard.boundingBox();
+    await page.locator('#layoutCardWidth').evaluate(node => { node.value = '70'; node.dispatchEvent(new Event('input', { bubbles: true })); });
+    await page.locator('#layoutCardHeight').evaluate(node => { node.value = '420'; node.dispatchEvent(new Event('input', { bubbles: true })); });
+    const adjustedCardBox = await activeCard.boundingBox();
+    assert.ok(adjustedCardBox.width < originalCardBox.width, 'WordCard width slider resizes the hero WordCard');
+    assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
     const homeCopy = await page.locator('[data-hero-slide="0"] .hero-copy').boundingBox();
     const cardStage = await stage.boundingBox();
     assert.ok(homeCopy.x + homeCopy.width <= cardStage.x + 2, 'hero copy does not overlap the WordCard');

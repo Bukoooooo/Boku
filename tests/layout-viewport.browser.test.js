@@ -256,7 +256,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
   }
 });
 
-test('Browse renders the compact three-column mobile list and separate desktop word index', async () => {
+test('Browse renders the compact two-column mobile list and separate desktop word index', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -285,7 +285,7 @@ test('Browse renders the compact three-column mobile list and separate desktop w
           wordFontSize: getComputedStyle(element.querySelector('.browse-word-entry button')).fontSize,
           wordWrap: getComputedStyle(element.querySelector('.browse-word-entry button')).overflowWrap
         }));
-        assert.equal(browse.columns, 3, 'mobile Browse uses exactly three compact columns');
+        assert.equal(browse.columns, 2, 'mobile Browse uses exactly two compact columns');
         assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
         assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');
@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v167');
+      const cache = await caches.open('boku-dictionary-v171');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -530,6 +530,29 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       }, null, { timeout: 20000 });
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
+      if (viewport.width > 600) {
+        const shelfColumns = await page.locator('#bokuWordShelfGrid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        assert.equal(shelfColumns, 4, 'Boku Library shelf uses four desktop columns');
+        const shelfCard = await page.locator('#bokuWordShelfGrid .word-card').first().boundingBox();
+        assert.ok(Math.abs(shelfCard.width - shelfCard.height) < 3, 'Boku Library shelf WordCards use square SecondaryCardView dimensions');
+      }
+
+      await page.evaluate(() => {
+        const bridge = window.BokuBrowseBridge;
+        const preferred = ['beautiful', 'because', 'different', 'important', 'necessary'];
+        const records = preferred.map(word => bridge.words.find(item => item.word.toLowerCase() === word)).filter(Boolean);
+        const chosen = records.length >= 4 ? records : bridge.words.slice(0, 5);
+        chosen.forEach(item => bridge.openWord(item.word));
+      });
+      await page.locator('#toggleWordHistory').click();
+      await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .secondary-card-view').length >= 4);
+      const historyColumns = await page.locator('#wordHistoryList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      assert.equal(historyColumns, viewport.width > 600 ? 4 : 2,
+        'history uses four desktop columns and two mobile columns');
+      const secondaryBox = await page.locator('#wordHistoryList .secondary-card-view .word-card').first().boundingBox();
+      assert.ok(Math.abs(secondaryBox.width - secondaryBox.height) < 3,
+        'SecondaryCardView history cards retain square proportions');
+      await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-history.png') });
 
       await page.locator('#tabBrowse').click();
       if (viewport.width <= 600) {
@@ -537,13 +560,17 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       } else {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
       }
+      const browseColumns = await page.locator('#wordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      assert.equal(browseColumns, viewport.width > 600 ? 4 : 2, 'Browse uses four desktop columns and two mobile columns');
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-browse.png') });
       await context.close();
     }
     const screenshots = [
       'boku-mobile-home.png',
+      'boku-mobile-history.png',
       'boku-mobile-browse.png',
       'boku-desktop-home.png',
+      'boku-desktop-history.png',
       'boku-desktop-browse.png'
     ];
     for (const filename of screenshots) {
@@ -557,7 +584,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 });
 
 
-test('desktop Browse uses six columns and WordCard dimensions are adjustable', async () => {
+test('desktop Browse uses four columns and WordCard dimensions are adjustable', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -575,7 +602,7 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     const columns = await page.locator('#wordList').evaluate(element =>
       getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
-    assert.equal(columns, 6, 'desktop Browse presents six word columns');
+    assert.equal(columns, 4, 'desktop Browse presents four word columns');
 
     await page.locator('#layoutCardWidth').evaluate(element => {
       element.value = '72';

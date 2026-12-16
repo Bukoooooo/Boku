@@ -42,9 +42,9 @@ header .header-word-search input{width:100%}
 #wordList .browse-empty{grid-column:1/-1;padding:24px;text-align:center}
 
 
-/* Browse uses the same six-across word grid rhythm as Vocabulary Topics. */
+/* Desktop Browse uses four columns, matching the shared card rhythm. */
 @media (min-width:951px){
- #wordList.browse-word-grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+ #wordList.browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
  #wordList.browse-word-grid .browse-word-tile{min-width:0;}
 }
 @media (min-width:601px) and (max-width:950px){

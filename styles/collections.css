@@ -23,3 +23,7 @@
 @media(max-width:600px){.collection-create-row{display:grid;grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}}
 
 
+
+/* Collections overview uses four compact cards per desktop row. */
+@media(min-width:951px){.collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:950px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

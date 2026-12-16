@@ -59,7 +59,7 @@ function fill(){
   return;
  }
  shelf.innerHTML=words.slice(0,14).map(word=>{
-  try{return '<div class="boku-shelf-card">'+renderWordCard(word)+'</div>';}
+  try{return '<div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+renderWordCard(word)+'</div>';}
   catch(error){return '';}
  }).join('');
  if(typeof bindWordCardActions==='function')bindWordCardActions(shelf);

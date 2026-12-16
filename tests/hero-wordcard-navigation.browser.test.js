@@ -25,7 +25,7 @@ function startServer() {
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-test('hero WordCard is visible only on Home and practice words use five desktop columns', async () => {
+test('hero WordCard is visible only on Home and practice words use four desktop columns', async () => {
   const server = await startServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
@@ -49,13 +49,24 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
     assert.ok(await stage.boundingBox(), 'the featured WordCard has a measurable stage');
 
+    for (const tabId of ['tabBrowse', 'tabTopics', 'tabReading', 'tabCollectionsHeader', 'tabBuild', 'tabTransform', 'tabCheat']) {
+      await page.locator('#' + tabId).evaluate(node => node.click());
+      await page.waitForFunction(() => document.querySelector('.boku-promo-shell')?.classList.contains('hidden'));
+      assert.equal(await page.locator('#bokuWordShelf').evaluate(node => node.classList.contains('hidden')), true,
+        'Boku Library shelf is hidden in ' + tabId);
+      await page.locator('#tabWords').evaluate(node => node.click());
+      await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
+      assert.equal(await page.locator('#bokuWordShelf').evaluate(node => node.classList.contains('hidden')), false,
+        'Boku Library shelf returns on Home after ' + tabId);
+    }
+
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'none');
     await page.locator('#practiceCategoryGrid [data-practice-group]').first().click();
     await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
     const columns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert.equal(columns, 5, 'desktop practice list has five columns');
+    assert.equal(columns, 4, 'desktop practice list has four columns');
 
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches);

@@ -79,3 +79,13 @@
 #wordToolbar:not(.hidden){display:block!important;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 #wordToolbar #wordSearchField{display:block;width:100%;min-width:0}
 #wordSearchField .browse-alphabet{width:100%;min-width:0;margin:0}
+
+
+/* Browse and topic word tiles use a consistent four-column desktop rhythm. */
+@media(min-width:951px){
+ #wordList.browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:601px) and (max-width:950px){
+ #wordList.browse-word-grid,.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

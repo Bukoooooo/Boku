@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v167/);
+  assert.match(serviceWorker, /boku-dictionary-v171/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -195,6 +195,29 @@ test('theme presentation is extracted without changing its cascade position', ()
 });
 
 
+
+test('SecondaryCardView styling is linked and cached for offline use', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/secondary-card-view.css">'));
+  const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
+  assert.match(secondaryCss, /aspect-ratio:\s*1\s*\/\s*1/);
+  assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card\{[^}]*aspect-ratio:1\/1/);
+  const practiceCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
+  assert.match(practiceCss, /#practiceWordList\.practice-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(practiceCss, /\.boku-word-shelf-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  const browseSharedCss = fs.readFileSync(path.join(root, 'styles', 'browse-shared.css'), 'utf8');
+  assert.match(browseSharedCss, /#wordList\.browse-word-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  const marketHome = fs.readFileSync(path.join(root, 'boku-market-home.js'), 'utf8');
+  assert.match(marketHome, /boku-shelf-card secondary-card-view/);
+  assert.match(html, /visibleEntries\.map\(renderSecondaryCardView\)/);
+  assert.match(html, /data-secondary-card-view="true"/);
+  assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
+  assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
+  assert.match(serviceWorker, /boku-dictionary-v171/);
+});
+
 test('every linked stylesheet exists and is included in the offline cache', () => {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
   const stylesheets = tags
@@ -224,7 +247,7 @@ test('hero WordCard is home-only and compact home/practice refinements are loade
   const refinementCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
   assert.match(heroScript, /boku-home-view/);
   assert.match(heroScript, /boku:word-home/);
-  assert.match(refinementCss, /#practiceWordList\.practice-list\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(refinementCss, /#practiceWordList\.practice-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(refinementCss, /\.boku-shelf-card \.word\{font-size:14px/);
   assert.ok(serviceWorker.includes("'./boku-hero-wordcard.js'"));
   assert.ok(serviceWorker.includes("'./styles/home-practice-refinements.css'"));

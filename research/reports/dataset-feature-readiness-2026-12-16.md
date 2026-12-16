@@ -23,6 +23,23 @@ The eight-source dataset collection has substantial potential coverage for morph
 | Synset relations | Open English WordNet 254,352 semantic relation assertions | Princeton WordNet lineage and redistribution/notice review; preserve synset/sense distinctions |
 | CatVar family candidates | 12,699 in-scope candidate edges | Withheld pending OSL-1.1 external-deployment and embedded-source rights review |
 
+## Source integration status
+
+The pinned source-license register makes an important distinction between technical availability and release readiness:
+
+| Dataset | Register status | Licence / principal gate |
+|---|---|---|
+| CatVar | Blocked | OSL-1.1 external-deployment and embedded-source rights review |
+| Fixie English Morpheme Segmentation | Review required | CC BY-SA 3.0; MorphyNet/Wiktionary lineage and attribution/share-alike |
+| Etymology-DB | Official snapshot acquired for research only | CC BY-SA 3.0 data; preserve attribution and share-alike |
+| Linguabase | Candidate, subject to data validation | CC0 declared, but third-party historical inputs and row-level provenance unresolved |
+| MorphoSeg-English | Review required | CC BY-SA 3.0; Wiktionary lineage and separate asset provenance |
+| MorphyNet | Review required | CC BY-SA 3.0 notice does not resolve the CogNet CC BY-NC-SA 4.0 derivation-enrichment dependency |
+| Open English WordNet | Review required | CC BY 4.0 plus underlying Princeton WordNet terms; redistribution review |
+| UniMorph | Review required | CC BY-SA 3.0; derivation-export provenance must be separated from inflection provenance |
+
+A source marked technically available or a source file verified byte-for-byte is not thereby cleared for Boku redistribution or production use.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

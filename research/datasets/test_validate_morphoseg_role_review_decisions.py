@@ -45,6 +45,27 @@ class MorphoSegRoleDecisionValidationTests(unittest.TestCase):
         self.assertFalse(result["automatic_role_resolution"])
         self.assertNotIn(PAIR, json.dumps(result))
 
+    def test_invalid_decision_is_not_counted_as_valid_or_decided(self):
+        row = self.valid_row()
+        row["review_decision"] = "unsupported_choice"
+        self.write_decision(row)
+        result = validate(self.decisions, self.packet)
+        self.assertEqual(result["decision_rows"], 1)
+        self.assertEqual(result["valid_rows"], 0)
+        self.assertEqual(result["decided_pairs"], 0)
+        self.assertEqual(result["undecided_pairs"], 1)
+        self.assertEqual(result["decision_counts"], {})
+
+    def test_valid_decision_counts_exclude_invalid_json_lines(self):
+        row = self.valid_row()
+        self.decisions.write_text(json.dumps(row) + "\\n{invalid json}\\n", encoding="utf-8")
+        result = validate(self.decisions, self.packet)
+        self.assertEqual(result["decision_rows"], 2)
+        self.assertEqual(result["valid_rows"], 1)
+        self.assertEqual(result["decided_pairs"], 1)
+        self.assertEqual(result["undecided_pairs"], 0)
+        self.assertEqual(result["decision_counts"], {"accept_fixie": 1})
+
     def test_unknown_pair_is_rejected(self):
         row = self.valid_row()
         row["pair_id"] = "b" * 64

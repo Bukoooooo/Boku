@@ -62,7 +62,7 @@ Important integrity findings:
 - **UniMorph inflection and segmentation word sets overlap 99.49%** (575,414 shared words). They are distinct feature types, not independent lexical coverage.
 - **Linguabase private mirror is mixed/modified, not a clean upstream snapshot:** 60 files compared, 8 match v1.0, 20 match v1.1 and 40 match neither release or are modified. Of 22 canonical TSVs compared by decompressed content, only 6 match v1.1 and 16 mismatch. File-level provenance for the private vocabulary and core-family files remains unresolved.
 - **Fixie passed byte-identity checks:** all 3 mirrored data files compared match the pinned upstream commit exactly.
-- **MorphoSeg historical `val` is not a clean holdout:** it shares 21,828 words with current train, and only 1,713 of those shared words have identical annotation sets while 20,115 differ. Keep historical `val` separate from the canonical train/validation/test splits.
+- **MorphoSeg splits contain repeated examples:** canonical test/train share 588 words (all 588 annotation sets identical), train/validation share 546 (all identical), and test/validation share 76 (all identical). Historical `val` shares 21,828 words with current train, but only 1,713 have identical annotation sets while 20,115 differ. Preserve split provenance, deduplicate exact repeats, and review conflicting annotations; none of these overlaps should be counted as independent evaluation evidence without re-partitioning.
 
 The Etymology-DB relation export is not part of the private mirror coverage table because the mirror contains only `wiktionary_codes.csv`; its official relation export was acquired and audited separately. The coverage report is aggregate-only and emits no source word lists or raw records.
 

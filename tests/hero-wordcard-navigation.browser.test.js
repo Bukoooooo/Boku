@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 function startServer() {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) return res.writeHead(403).end('Forbidden');
     fs.readFile(filename, (error, data) => {

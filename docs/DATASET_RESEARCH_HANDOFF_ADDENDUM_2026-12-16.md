@@ -872,3 +872,25 @@ Against Boku's 10,927-word vocabulary:
 - The dataset has 184 rule rows and 221,840 letter-sound pair rows.
 
 **Decision:** Lira Phonics is a useful supplemental candidate, not a universal syllabification authority. It covers only about half of Boku's vocabulary, is General American, and uses heuristic syllable divisions. Before any integration, determine the exact cause of the 74-group discrepancy, verify the syllable-index-to-grapheme reconstruction including silent letters and multi-phoneme graphemes, separate pronunciation variants, and manually review a stratified sample. Its `word_family` field is a rime family; prefixes/suffixes remain heuristic and are not morphological evidence. Automatic approval and production import remain false.
+
+
+### BAWF all-five-asset audit and composite-source rights review
+
+The remaining-assets schema audit passed in run 49743968801. All three additional files were verified against pinned commit `be24901b2083e7662bef5a1e53588f5d5a12e24f`, including expected byte lengths and Git blob SHA-1 values:
+- Main compound export: 57,945 rows, 44 columns.
+- Compound/family-size statistics: 57,945 rows, 92 columns.
+- Alternative-baseword and Wiktionary-etymology export: 320,011 rows, 10 columns.
+
+The alternative-baseword file's nonempty source columns are:
+- Nation 2017: 67,856 rows.
+- Brysbaert et al. 2016: 38,046 rows.
+- Batsuren et al. 2021/MorphyNet: 105,369 rows.
+- Wiktionary Greek/Latin etymology root 1: 100,612 rows; root 2: 69,433 rows. Meaning columns have 100,596 and 69,329 nonempty rows respectively.
+
+This is a composite source-rights issue, not just a generic CC BY notice:
+- The official Nation BNC/COCA description gives citation and methodology but the official PDF reviewed does not state a reuse licence. A secondary package reports CC BY-SA 4.0, but that is not sufficient authoritative evidence; keep this column unresolved.
+- Brysbaert et al. 2016 is an open-access CC BY article and identifies its lemma/family data as supplementary material. Preserve attribution and verify the supplementary file's licence scope in any redistribution review.
+- MorphyNet is CC BY-SA 3.0.
+- Wiktionary is CC BY-SA 4.0.
+
+The source register now contains a dedicated BAWF entry with the pinned audit, per-file row counts, source-specific conditions and a blocked/research-only integration status. Do not treat the BAWF publisher's CC BY 4.0 declaration as clearing all third-party inputs, and do not republish the composite alternative-baseword file as CC BY-only without qualified review. No BAWF rows have been approved or imported.

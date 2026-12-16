@@ -623,3 +623,25 @@ Evidence:
 - Third-party source register reporting CC BY 4.0 and OSF item ch48r (rights lead only, not source-owner clearance): https://www.braincove.io/data-sources/
 
 Disposition: high-priority candidate for a single-word acquisition/learning-priority enrichment layer. Study scope, direct-human sample, AI extension sizes, and methodological cautions verified from the paper. OSF file inventory and exact data-file licence still require direct confirmation. No source data imported or approved; no production or live-site changes.
+
+
+### Green et al. 2025 AoA: source-node licence and raw-data reconciliation (2026-12-16)
+
+A further provenance check found a stronger source-level rights record for the direct human print ratings. The Item Response Warehouse (IRW) table page for green_2025_aoa explicitly records **CC BY 4.0** and identifies the original source data as OSF node https://osf.io/ch48r/. Its publicly available conversion script states that the OSF node is CC BY 4.0 and identifies the exact raw file as Crowdsourced Data/Complete Raw Data.csv. This is materially stronger than relying on the article's “free for research and education” wording or on the publisher's separate article licence. For the human-response table, CC BY 4.0 is therefore a credible, source-linked reuse basis, subject to preserving attribution and verifying the source node's live licence record before release. It does not automatically license the separate AI-generated estimate files or every upstream Kuperman/ECP component.
+
+The IRW script also resolves important count differences:
+- The source raw file has **3,938 HIT rows from 1,405 workers**, while the paper's analyzed Study 1 reports **3,826 participant submissions from 1,351 unique workers**.
+- The script reconstructs 11,074 distinct word stimuli with two response types (reading and writing), long-formatted as word × measure × rater observations.
+- The IRW table page reports 871,712 retained response rows and 11,074 “respondents”. In this table's special stimulus-norms shape, id is the **word**, not a human respondent; the actual human worker identifier is in rater. Therefore, 11,074 is the word count, not the number of human participants. The table page's summary label should not be repeated as a participant count.
+- The IRW script's raw conversion comments identify 873,918 potential ratings in the source export, with repeated words across HITs separated by trial_hit. The paper reports 790,024 valid estimates after the authors' cleaning. These are different processing stages and must not be treated as contradictory counts without comparing cleaning rules and row-level inclusion.
+- The IRW notes document a source-form issue: the spelling “Not Applicable” checkbox shared a name with its slider and was not exported separately; for word slot 30 the reading NA box is missing. The IRW keeps unknown responses as missing and carries a dontknow indicator. This is relevant if Boku ever uses the raw response data to recompute means.
+
+The IRW table's CC BY 4.0 licence and source pointer make it a credible alternative route for the **raw human reading/writing responses**, but Boku should still prefer the authors' official aggregate spreadsheet for the final word-level estimates if its exact file-level terms are verified. If recomputing values from raw responses, use the authors' published cleaning/analysis procedure, preserve the NA handling, and do not mistake the IRW long-formatted response table for the final norms spreadsheet.
+
+Evidence:
+- IRW table page with CC BY 4.0, source OSF node, row structure and codebook: https://itemresponsewarehouse.org/tables/green_2025_aoa/
+- IRW transformation script with exact source file, raw HIT/worker counts, CC BY 4.0 node statement and response handling: https://github.com/ben-domingue/irw/blob/main/data/green_2025_aoa.py
+- IRW data standard and source-licence policy: https://itemresponsewarehouse.org/standard.html
+- Original publisher article and its analyzed sample/cleaning details: https://link.springer.com/article/10.3758/s13428-025-02843-8
+
+Disposition: source-linked CC BY 4.0 evidence established for the IRW-hosted raw human-response table; exact OSF node licence should be checked again before production. AI-generated norms and other supplementary files remain separate rights questions. Raw counts and IRW respondent-label ambiguity documented. No data imported or approved, no production or live-site changes.

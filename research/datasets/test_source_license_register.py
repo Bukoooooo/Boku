@@ -79,8 +79,10 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertFalse(record["snapshot"]["production_import"])
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
         self.assertEqual(record["snapshot"]["boku_unambiguous_count_mismatches"], 16)
-        self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 10)
+        self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 8)
         self.assertEqual(record["snapshot"]["boku_manual_estimate_matches"], 52)
+        self.assertEqual(record["snapshot"]["boku_vocabulary_words_missing_syllable_count"], 1153)
+        self.assertEqual(record["snapshot"]["boku_missing_count_words_with_lira_data"], 503)
 
     def test_oewn_private_mirror_is_pinned_to_exact_2025_release(self):
         record = self.data["datasets"]["Open-English-WordNet"]

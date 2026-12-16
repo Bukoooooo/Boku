@@ -21,7 +21,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
 
     def test_external_register_has_exact_candidate_scope(self):
         self.assertEqual(self.external["schema_version"], 1)
-        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics"})
+        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics", "ESDB-SCOWL", "Simple-English-Dictionary"})
         self.assertTrue(self.external["purpose"].startswith("Research-only"))
 
     def test_external_candidates_are_not_private_mirrored_collections(self):
@@ -35,6 +35,22 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
                 self.assertTrue(record["evidence"])
                 self.assertTrue(record["conditions"])
                 self.assertEqual(record["integration_status"], "review_required")
+
+    def test_esdb_is_a_pinned_plain_word_list_candidate_not_approved_headwords(self):
+        record = self.external["datasets"]["ESDB-SCOWL"]
+        self.assertEqual(record["upstream_commit"], "92f7c7b7943e0f51d29a267cb5f402d5ed78f28b")
+        self.assertEqual(record["snapshot"]["generated_output_commit"], "fb126c0b3666c73ee6e2e76a0302c3725cca0ac7")
+        self.assertEqual(record["snapshot"]["novel_lowercase_spelling_candidates"], 69440)
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
+        self.assertFalse(record["snapshot"]["production_import"])
+        self.assertIn("plain word-list", record["conditions"][0])
+
+    def test_wordnet_derived_dictionary_is_not_cleared_by_mit_code_license(self):
+        record = self.external["datasets"]["Simple-English-Dictionary"]
+        self.assertIn("code only", record["license"])
+        self.assertEqual(record["integration_status"], "review_required")
+        self.assertIn("exact_corpus_version", record["review_gate"])
+        self.assertIn("not an independent", " ".join(record["conditions"]))
 
     def test_bawf_component_licensing_and_duplicate_audit_are_preserved(self):
         record = self.external["datasets"]["BAWF"]

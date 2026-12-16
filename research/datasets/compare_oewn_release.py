@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
+from oewn_strict_json import strict_json_loads
+
 from oewn_vocabulary_impact import (build_boku_impact_review_queue, compare_boku_entries, compare_boku_synsets, load_boku_vocabulary_words)
 
 HF_REPO="Gwizdo/Boku-Datasets"
@@ -42,7 +44,7 @@ def download_release():
         return tmp.name,size,digest.hexdigest()
 
 def read_json_bytes(data):
-    return json.loads(data.decode("utf-8"))
+    return strict_json_loads(data.decode("utf-8"))
 
 def compare_json(official, private):
     if isinstance(official,dict) and isinstance(private,dict):
@@ -74,7 +76,7 @@ def main():
     for private_path in private_paths:
         local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=private_path,
             revision=HF_REVISION,token=TOKEN)
-        private_objects[Path(private_path).name]=json.loads(Path(local).read_text(encoding="utf-8"))
+        private_objects[Path(private_path).name]=strict_json_loads(Path(local).read_text(encoding="utf-8"))
     report_files=[]
     official_entry_keys=0; official_synset_keys=0
     exact_file_matches=0
@@ -132,7 +134,7 @@ def main():
           "shared_record_payload_matches":matches,"shared_record_payload_differences":len(shared)-matches}
     global_entry_comparison=compare_maps(official_entries,private_entries)
     global_synset_comparison=compare_maps(official_synsets,private_synsets)
-    vocabulary_data=json.loads(Path("vocabulary.json").read_text(encoding="utf-8"))
+    vocabulary_data=strict_json_loads(Path("vocabulary.json").read_text(encoding="utf-8"))
     boku_words=load_boku_vocabulary_words(vocabulary_data)
     boku_vocabulary_impact=compare_boku_entries(boku_words,official_entries,private_entries)
     boku_synset_impact=compare_boku_synsets(boku_words,official_entries,private_entries,official_synsets,private_synsets)
@@ -190,7 +192,7 @@ def main():
         private_status = "published"
     published = hf_hub_download(repo_id=HF_REPO, repo_type="dataset", filename=private_path,
                                 revision=private_branch, token=TOKEN, force_download=True)
-    published_queue = json.loads(Path(published).read_text(encoding="utf-8"))
+    published_queue = strict_json_loads(Path(published).read_text(encoding="utf-8"))
     if published_queue.get("summary") != boku_review_queue.get("summary"):
         raise RuntimeError("Private OEWN impact queue failed post-upload summary verification.")
     print(json.dumps({"private_review_queue_path": private_path,

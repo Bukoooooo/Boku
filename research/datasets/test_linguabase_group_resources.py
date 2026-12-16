@@ -98,6 +98,33 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         self.assertNotEqual(first["resource_id"],second["resource_id"])
         self.assertEqual(first["group"]["headword_sense"],second["group"]["headword_sense"])
 
+    def test_duplicate_normalized_members_are_preserved_but_flagged(self):
+        category_raw={"category":"demo","n_members":3,"members":"alpha,Alpha,beta",
+                      "members_core":"alpha","members_loose":"beta"}
+        category=list(category_resources("x",20,category_raw,{"alpha"}))
+        full=[(item,issue) for item,issue in category
+              if item and item["group"]["membership_tier"]=="full"][0]
+        self.assertEqual(full[1]["reason"],"duplicate_normalized_member_forms")
+        self.assertIn("Duplicate normalized member forms",full[0]["validation"]["review_reason"])
+
+        topic_raw={"headword":"alpha","sense":"sense","description":"demo",
+                   "members":["alpha"," ALPHA "],"member_count":2}
+        topic,issues=topic_resource("x",21,topic_raw,{"alpha"})
+        self.assertEqual(issues[0]["reason"],"duplicate_normalized_topic_members")
+        self.assertIn("Duplicate normalized topic members",topic["validation"]["review_reason"])
+
+        pair_raw={"topic_a":"warm","topic_b":"cold","topic_a_members":["alpha"],
+                  "topic_b_members":[" ALPHA "],"score":0.8}
+        pair,issues=opposite_pair_resource("x",22,pair_raw,{"alpha"})
+        self.assertEqual(issues[0]["reason"],"duplicate_or_overlapping_opposite_topic_members")
+        self.assertIn("overlapping",pair["validation"]["review_reason"])
+
+        antonym_raw={"category":"demo","axis":"temperature","opposite_names":["cold"],
+                     "opposite_members":["alpha:5"," ALPHA :6"]}
+        antonym,issues=category_antonym_resource("x",23,antonym_raw,{"alpha"})
+        self.assertEqual(issues[0]["reason"],"duplicate_normalized_antonym_members")
+        self.assertIn("Duplicate normalized antonym members",antonym["validation"]["review_reason"])
+
     def test_non_target_groups_are_not_exported(self):
         raw={"category":"demo","n_members":1,"members":"gamma",
              "members_core":"gamma","members_loose":"gamma"}

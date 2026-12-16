@@ -1081,3 +1081,10 @@ The pinned comparison against the public Boku vocabulary (10,927 entries) found 
 The source is now recorded as `ESDB-SCOWL` in `research/datasets/external_candidate_source_register.json`, separate from the eight-source private manifest and with `review_required` status. Its audit is run [49820270342](https://github.com/Bukoooooo/Boku/actions/runs/49820270342). No raw source payloads were committed, no records were approved, and no production import or change to `main` or the live website occurred.
 
 Recommended future use is limited to a controlled spelling-candidate pipeline: regenerate a pinned plain list with explicit dialect/size/category filters, preserve the complete notice, classify lemmas versus inflections/variants/proper names/abbreviations, and route uncertain forms to human review. ESDB does not supply definitions or morphological family evidence.
+
+
+## Final expanded regression checkpoint after ESDB register integration (2026-12-16)
+
+The ESDB/SCOWL external-candidate record, exact pinned aggregate metrics and regression safeguards are now included in the separate external-candidate register. The complete dataset integration control suite passed **733 tests** in [run 49836399845](https://github.com/Bukoooooo/Boku/actions/runs/49836399845), and the dedicated source-license register tests passed in [run 49836399881](https://github.com/Bukoooooo/Boku/actions/runs/49836399881), both on commit `4f03edc9922866df60cd1d35cb4f70b968ac002c`. The ESDB checks assert source/output pins, audit run and SHA-256, candidate counts, notice scope, zero approvals and no production import.
+
+This supersedes the earlier 732-test checkpoint for the current branch head. It verifies the checked-in research controls and tests; it does not approve any ESDB candidate, establish qualified rights clearance, or satisfy linguistic/editorial, audience, product-owner or production-authorization gates. No raw source payloads were committed, and no merge, production import, deployment or change to `main` or the live site occurred.

@@ -38,6 +38,7 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 .boku-stack-card:not(.is-center) .boku-stack-card-content{pointer-events:none}
 /* Put the left preview's text toward its exposed inner edge so both side words can be seen. */
 .boku-stack-card.is-left .word-card{text-align:right}
+.boku-stack-card.is-left .word-open{text-align:right}
 .boku-stack-card.is-left .word-head,.boku-stack-card.is-left .word-meta,
 .boku-stack-card.is-left .chunks-row,.boku-stack-card.is-left .answer-row{justify-content:flex-end}
 .boku-stack-card.is-left .definition{align-self:flex-end;text-align:right}

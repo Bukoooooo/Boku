@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from research.datasets.build_private_candidate_package import build_package, load_schema
+from research.datasets.build_private_candidate_package import build_package, load_schema, strict_json_loads
 from research.datasets.build_lineage_dependency_requirements import build_requirements
 from research.datasets.source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
@@ -81,6 +81,12 @@ def build(root, output_name="candidate.json", rows=None, rights=None, maps=None,
 
 
 class PrivateCandidatePackageTests(unittest.TestCase):
+    def test_duplicate_json_keys_in_package_inputs_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"package_type":"candidate","package_type":"release"}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"records":[{"assertion_id":"one","assertion_id":"two"}]}')
+
     def test_valid_gates_build_private_candidate(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = build(tmp)

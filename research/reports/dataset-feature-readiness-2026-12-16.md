@@ -188,7 +188,7 @@ The dedicated inventory and coverage workflow passed **22 inventory tests** and 
 
 The latest metadata-only audit of the private Hugging Face mirror completed successfully ([run 49813934408](https://github.com/Bukoooooo/Boku/actions/runs/49813934408)). At pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca), it found 8 collections, 190 files and approximately 5.63 GiB. It inspected 133 data files and obtained 111 record counts, with zero inspection errors. Raw source payloads were neither committed nor uploaded as artifacts.
 
-Coverage against the 10,927-word Boku vocabulary and 254-word curated-family set:
+Coverage against the 10,927-word Boku vocabulary and 254-word curated-family set. The earlier Linguabase normalizer's 10,993 target count is the union of these sets: 10,927 vocabulary words plus 66 family-only anchors (188 of the 254 family words already occur in the vocabulary). This reconciles the two denominators:
 
 | Dataset / feature partition | Unique words | Boku overlap | Boku coverage | Curated-family overlap |
 |---|---:|---:|---:|---:|

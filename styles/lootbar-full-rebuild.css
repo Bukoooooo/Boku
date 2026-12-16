@@ -145,3 +145,9 @@ body.layout-hybrid .boku-shelf-card .word{display:block;max-width:100%;font-size
  body.layout-hybrid .header-nav .navtabs-main{gap:1px!important}
  body.layout-hybrid .header-nav .navtabs-main button{padding:6px 7px!important;font-size:10px!important;min-height:36px!important}
 }
+
+
+/* A direct pause/resume control for touch, keyboard, and mouse users. */
+body.layout-hybrid .boku-hero-autoplay-toggle{position:absolute;z-index:6;left:14px;bottom:10px;display:grid;place-items:center;width:28px;height:24px;padding:0;border:1px solid #ffffff35;border-radius:4px;background:#08090dcc;color:#f3e6c0;font-size:12px;line-height:1;cursor:pointer}
+body.layout-hybrid .boku-hero-autoplay-toggle:focus-visible{outline:2px solid var(--boku-gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.layout-hybrid .boku-hero-autoplay-toggle{display:none}}

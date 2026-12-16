@@ -24,7 +24,7 @@ A pinned generated US-English output was compared locally in-memory with Boku's 
 
 These are spelling-list surface forms, not 69,440 approved dictionary headwords. They include inflections, abbreviations, variants and other forms that need lexical filtering. The output list has no POS, definition, sense, etymology or word-family metadata. Do not add the 69,440 count to Boku's approved vocabulary total. The reproducible pinned audit supersedes the earlier 20,941 capitalization figure: it distinguishes 20,967 unique raw capitalized/uppercase forms from 20,875 normalized forms (11,259 alphabetic-only and 9,708 containing nonalphabetic characters). The 8,720 novel lowercase forms containing apostrophes are held in a separate pool and are not included in the 69,440 main candidate count.
 
-A further cross-check against the same public Boku snapshot found that 65 of the novel forms already occur in the 40 existing curated word-family groups, and 543 have both POS and syllable entries in `word-metadata.json` despite not appearing in `vocabulary.json`. Only 5 of the 65 family-overlap forms have POS/syllable metadata; 60 family-linked forms lack those metadata fields. These are useful prioritization signals only; neither existing family membership nor metadata presence is an approval to add a WordCard. The metadata/family cross-check does not increase the 69,440 unique spelling-candidate count.
+The reproducible aggregate audit also cross-checked the 69,440 novel lowercase forms against Boku's 11,473-entry `word-metadata.json`: 543 candidates already have both POS and syllable metadata despite not appearing in `vocabulary.json`. Of the 65 novel forms already present in the 40 curated word-family groups, only 5 have both POS and syllable metadata; 60 lack those metadata fields. These are useful prioritization signals only; neither existing family membership nor metadata presence is an approval to add a WordCard. The metadata/family cross-check does not increase the 69,440 unique spelling-candidate count.
 
 ## Exact source identity
 
@@ -38,7 +38,7 @@ A further cross-check against the same public Boku snapshot found that 65 of the
 - File size: 1,024,457 bytes
 - Git blob: `2f851e84a7f58f928f0ca852ee3c156381a8ca54`
 - SHA-256: `148a0f38631a989759b7852b35d274185c865084cd7c3b656e36200e3a6dd43a`
-- Reproducible aggregate audit: [run 49819750441](https://github.com/Bukoooooo/Boku/actions/runs/49819750441)
+- Reproducible aggregate audit: [run 49820228517](https://github.com/Bukoooooo/Boku/actions/runs/49820228517), including POS/syllable metadata cross-check
 - Companion notice: `Copyright`, 7,178 bytes, blob `efca59787cec3cae06819a52eb8397a5ee81c8ac`
 
 The generated-output repository explains that its commits correspond to commits in the source repository, making it possible to identify which source revision produced each output. The generated output itself is a plain word list, not the full ESDB database.

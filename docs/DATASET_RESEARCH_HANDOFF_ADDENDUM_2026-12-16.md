@@ -804,3 +804,14 @@ All three are pinned to upstream commit `be24901b2083e7662bef5a1e53588f5d5a12e24
 Added unit tests for compressed and uncompressed CSV handling and connected the audit and tests to `.github/workflows/dataset-inventory.yml`. The schema audit has been added to the research branch, but it is not considered complete until the queued dataset workflow passes and its aggregate artifact is inspected. The corrected principal BAWF audit is still running as run 49742820605; the schema-audit workflow is queued behind it as run 49743968801.
 
 No data approvals or imports were made. No changes were made to `main` or the live website.
+
+
+### Principal BAWF audit results
+
+The successful aggregate report from run 49742820605 is stored as the GitHub Actions artifact `boku-dataset-integration-audit` (30-day retention). It confirms both principal files against pinned upstream commit `be24901b2083e7662bef5a1e53588f5d5a12e24f`:
+- Curated familiar-family export: 50,326 rows; 50,280 unique nonblank wordforms; 9,542 wordforms overlap Boku's 10,927-word vocabulary (87.32%); 40,738 are outside that vocabulary.
+- Full word-family export: 319,999 rows; 319,936 unique nonblank wordforms; 10,456 overlap Boku (95.69%); 309,480 are outside Boku's vocabulary.
+- The decoder reports `cp1252-surrogateescape` for both files, preserving undefined source bytes. Pinned Git blob SHA-1 and byte-length checks passed.
+- Both exports include AI-assisted word-part/root/affix fields and baseword assignments. These aggregate counts do not validate those analyses. No candidate was approved, and the raw source rows were not exported.
+
+The Boku-wide coverage report also reconfirms that Linguabase's family vocabulary and full vocabulary sets contain all 10,927 Boku vocabulary words, while the cleaned core vocabulary set covers 10,829 (99.10%). This is lexical coverage only, not evidence that every word-family edge is morphologically valid. MorphyNet and UniMorph English derivation sets are effectively the same relation inventory: 222,638 shared directed pairs, one additional MorphyNet pair, and no UniMorph-only pairs. They must be treated as non-independent sources and their counts must not be added together.

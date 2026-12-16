@@ -95,6 +95,15 @@
       "review_status": "requires_lineage_review"
     },
     {
+      "requirement_id": "req:morphynet:003",
+      "dependent_dataset_id": "morphynet",
+      "dependency_label": "CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC; exact component resources and record-level lineage are not enumerated",
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
+    },
+    {
       "requirement_id": "req:open_english_wordnet:001",
       "dependent_dataset_id": "open_english_wordnet",
       "dependency_label": "Princeton WordNet",
@@ -374,6 +383,13 @@
       "review_status": "requires_rights_or_editorial_review"
     },
     {
+      "condition_id": "cond:morphynet:009",
+      "dataset_id": "morphynet",
+      "condition": "CogNet v2.0's README states it was built from wordnets and dictionaries within the UKC resource, but does not map those inputs to named resources or records; verify their provenance and rights as transitive upstream lineage.",
+      "condition_type": "provenance_or_scope_caution",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
       "condition_id": "cond:open_english_wordnet:001",
       "dataset_id": "open_english_wordnet",
       "condition": "Attribute both Princeton WordNet and the Open English WordNet team.",
@@ -503,7 +519,8 @@
       "dataset_id": "morphynet",
       "requirement_ids": [
         "req:morphynet:001",
-        "req:morphynet:002"
+        "req:morphynet:002",
+        "req:morphynet:003"
       ],
       "review_condition_ids": [
         "cond:morphynet:001",
@@ -513,7 +530,8 @@
         "cond:morphynet:005",
         "cond:morphynet:006",
         "cond:morphynet:007",
-        "cond:morphynet:008"
+        "cond:morphynet:008",
+        "cond:morphynet:009"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false

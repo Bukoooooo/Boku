@@ -50,3 +50,59 @@ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-col
 @media(min-width:601px){
  .secondary-card-view>.word-card .family-tree-toggle{display:none!important}
 }
+
+
+/* Browse uses the same compact SecondaryWordCardViewer as the other word-card shelves. */
+#wordList.browse-word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:12px}
+#wordList .browse-word-entry{position:relative;display:block;min-width:0}
+#wordList .browse-word-entry>.secondary-card-view{width:100%;min-width:0}
+#wordList .browse-word-entry .browse-card-select{position:absolute;z-index:5;top:15px;left:15px;width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+#wordList .browse-word-entry .word-card .word-open{padding-left:24px}
+#wordList .browse-word-entry.is-selected>.secondary-card-view>.word-card{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+@media(min-width:601px) and (max-width:950px){
+ #wordList.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #practiceCategoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ #wordList.browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ #wordList .browse-word-entry .browse-card-select{top:12px;left:12px}
+ #wordList .browse-word-entry .word-card .word-open{padding-left:22px}
+ #practiceCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Center the complete navigation workspace, not just the Home section. */
+body.layout-hybrid>main{width:100%;max-width:1500px;margin:0 auto!important;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
+body.layout-hybrid>main>#MobileLayOut101{width:100%;max-width:1180px;margin:0 auto;box-sizing:border-box}
+body.layout-hybrid #MobileLayOut101>section{width:100%;max-width:1180px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+body.layout-hybrid #wordSection{width:100%;max-width:1180px;margin:22px auto 0!important;padding:0 20px;box-sizing:border-box}
+body.layout-hybrid #wordBrowsePanel{width:100%;max-width:1180px;margin:0 auto}
+body.layout-hybrid #wordSection .boku-word-shelf{width:100%;max-width:1180px}
+
+/* Restore the colourful shortcut row directly below the Main WordCard. */
+body.layout-hybrid .market-shortcuts{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;max-width:1180px;margin:0 auto 18px}
+body.layout-hybrid .market-shortcut-icon{color:#17191e}
+body.layout-hybrid .market-shortcut:nth-child(1) .market-shortcut-icon{background:#f5c447}
+body.layout-hybrid .market-shortcut:nth-child(2) .market-shortcut-icon{background:#f6a23a}
+body.layout-hybrid .market-shortcut:nth-child(3) .market-shortcut-icon{background:#ed6c9d}
+body.layout-hybrid .market-shortcut:nth-child(4) .market-shortcut-icon{background:#9c73ed;color:#fff}
+body.layout-hybrid .market-shortcut:nth-child(5) .market-shortcut-icon{background:#55a9ef;color:#fff}
+@media(min-width:951px) and (max-width:1200px){body.layout-hybrid .market-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){
+ body.layout-hybrid #MobileLayOut101>section{width:100%}
+ body.layout-hybrid #wordSection{width:100%;padding:0 13px;margin-top:16px!important}
+ body.layout-hybrid .market-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+}
+
+/* Restore the same colourful shortcut treatment at desktop and mobile sizes. */
+body.layout-hybrid .market-shortcut{display:flex;align-items:center;gap:11px;min-width:0;min-height:65px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+body.layout-hybrid .market-shortcut:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--panel2)}
+body.layout-hybrid .market-shortcut-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;font-size:17px}
+body.layout-hybrid .market-shortcut-copy{min-width:0}
+body.layout-hybrid .market-shortcut-copy strong{display:block;font-size:12px;line-height:1.25}
+body.layout-hybrid .market-shortcut-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.2}
+@media(max-width:950px){
+ body.layout-hybrid .market-shortcut{min-height:58px;padding:9px;gap:8px}
+ body.layout-hybrid .market-shortcut-icon{flex-basis:32px;width:32px;height:32px;font-size:16px}
+ body.layout-hybrid .market-shortcut-copy strong{font-size:11px}
+ body.layout-hybrid .market-shortcut-copy small{font-size:9px}
+}

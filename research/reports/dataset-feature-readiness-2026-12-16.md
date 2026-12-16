@@ -42,7 +42,7 @@ A source marked technically available or a source file verified byte-for-byte is
 
 ## Fixie and MorphoSeg segmentation reconciliation
 
-The latest dedicated role audit completed successfully:
+The latest dedicated role audit completed successfully ([run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011)); the associated full control suite passed 673 tests ([run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964)).
 
 - Fixie covers 2,871 target words, with one row per word and no malformed or token-alignment mismatch rows.
 - MorphoSeg contributes 9,550 target rows across 8,795 unique words. There are 685 words with multiple source rows, 81 rows with missing segment-role labels (94 missing labels), and one segment/role length mismatch.

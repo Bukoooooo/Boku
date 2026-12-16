@@ -368,7 +368,7 @@ def main():
                     counts["duplicate_rows_preserved_review_only"]+=1
                 if duplicate_inventory:
                     if sense_key in senses_by_word_all.get(word_key,set()):
-                        reason="sense_inventory_word_key_duplicated_label_present_in_conflicting_rows"
+                        reason="sense_inventory_word_key_duplicated_label_present"
                     else:
                         reason="sense_inventory_word_key_duplicated_label_absent_from_all_rows"
                     review.append(review_item(path,row_no,raw,reason,rh))

@@ -639,7 +639,7 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
       assert.equal(state.cardVisible, true, width + 'px active WordCard is the featured hero');
       assert.equal(state.historyVisible, true, width + 'px recently viewed WordCards are visible');
-      assert.equal(state.shortcutsVisible, true, width + 'px LootBar-style category row is visible');
+      assert.equal(state.shortcutsVisible, false, width + 'px removed category shortcuts stay hidden');
       assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
       assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
       assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');

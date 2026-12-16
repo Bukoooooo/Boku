@@ -897,3 +897,22 @@ The source register now contains a dedicated BAWF entry with the pinned audit, p
 
 
 **Additional BAWF training-data dependency:** the BAWF V1 paper states that the database was generated using a fine-tuned GPT-4 model trained on MorphoLex and augmented with Wiktionary-derived data. MorphoLex-en's own repository declares CC BY-NC-SA 4.0. The BAWF release does not provide row-level provenance or a way to isolate the contribution of MorphoLex training from generated analyses. This does not prove every output is a derivative, but it is a material unresolved rights dependency; the publisher's CC BY 4.0 notice alone does not settle it. Keep BAWF research-only until this is reviewed. Evidence: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full and https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md.
+
+
+### Lira Phonics written-syllable alignment test
+
+A conservative alignment check was added and passed in workflow run 49745581648. It matches each grapheme/phoneme path against the syllable-indexed letter-sound pairs. It does **not** guess where silent letters belong; those groups are held for review.
+
+Across 35,831 distinct word/pronunciation groups:
+- 30,903 reconstructed exactly with no silent graphemes.
+- 4,222 contain silent graphemes and need explicit rule-based review.
+- 170 have a path-to-pair mismatch.
+- 536 have a syllable-count mismatch.
+
+Within the 6,164 Boku word/pronunciation groups:
+- 5,088 reconstructed exactly without silent graphemes.
+- 915 require silent-grapheme review.
+- 73 have a path-to-pair mismatch.
+- 88 have a syllable-count mismatch.
+
+This yields 4,872 unique Boku words with an exact conservative reconstruction (44.59% of the 10,927-word vocabulary). The larger 53.95% lexical coverage figure should therefore not be presented as equivalent to reliable written-syllable coverage. Even the 44.59% subset is only structurally aligned, not manually validated as linguistically correct; the source itself describes its syllable division as heuristic. No raw source rows were exported and no records were approved.

@@ -76,6 +76,8 @@ UniMorph adds 33,496 in-scope segmentation rows, but two source rows have malfor
 
 MorphyNet's transitive lineage has an additional blocker: the [pinned CogNet v2.0 README](https://github.com/kbatsuren/CogNet/blob/819c3aeb373ec66621a7ea6b74ff082a91d8b03a/README.md) declares CC BY-NC-SA 4.0 and says CogNet was built from wordnets and dictionaries within the UKC resource, without identifying the component resources or record-level lineage. This is in addition to the unresolved question of which CogNet release MorphyNet used. The manifest and rights register now track this as a separate requirement; it is not cleared.
 
+Open English WordNet has a newer core release (2026-12-11). Its published metadata reports 136,018 words, 107,535 synsets and 348,517 relations, compared with 135,969 words, 107,519 synsets and 355,064 relations for 2025. Boku's exact 2025 snapshot remains pinned; the 2026 archive has not been imported or normalized. Treat the refresh as a separate versioned audit, not an in-place update.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

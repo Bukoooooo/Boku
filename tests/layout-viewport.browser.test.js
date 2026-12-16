@@ -73,6 +73,8 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
         ];
         return {
           viewport: window.innerWidth,
+          zoom: getComputedStyle(document.documentElement).zoom,
+          workspaceDisplay: getComputedStyle(document.body).display,
           documentWidth: document.documentElement.scrollWidth,
           bodyWidth: document.body.scrollWidth,
           mobileActive: document.body.classList.contains('mobile-layout-101-active'),
@@ -99,6 +101,13 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
       assert.ok(metrics.documentWidth <= width + 1, width + 'px viewport has no document horizontal overflow: ' + JSON.stringify(metrics));
       assert.ok(metrics.bodyWidth <= width + 1, width + 'px viewport has no body horizontal overflow: ' + JSON.stringify(metrics));
       assert.deepEqual(pageErrors, [], width + 'px viewport loads without uncaught browser errors');
+      assert.equal(metrics.zoom, width >= 961 ? '1.6' : '1', width + 'px applies the desktop-only 160 percent zoom profile');
+      if (width >= 961 && width <= 1520) {
+        assert.equal(metrics.workspaceDisplay, 'flex', width + 'px reflows the desktop workspace into the stacked 160 percent layout');
+      }
+      if (width >= 1521) {
+        assert.equal(metrics.workspaceDisplay, 'grid', width + 'px retains the three-column desktop workspace when enough room is available');
+      }
 
       if (width <= 600) {
         assert.equal(metrics.mobileActive, true, width + 'px uses the mobile shell');

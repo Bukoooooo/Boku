@@ -88,7 +88,9 @@
    slot.addEventListener('keydown',event=>{
     if(slot.dataset.position==='center')return;
     if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();navigate(slot.dataset.position==='left'?-1:1);}
-   });\n   stage.appendChild(slot);\n   slots[position]=slot;
+   });
+   stage.appendChild(slot);
+   slots[position]=slot;
   });
  }
  function rebuild(){

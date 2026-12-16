@@ -35,7 +35,6 @@ class SourceLicenseRegisterTests(unittest.TestCase):
             "data_unavailable_in_mirror",
             "official_snapshot_acquired_research_only",
             "blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
-            "review_required",
         }
         for name, record in self.data["datasets"].items():
             with self.subTest(dataset=name):
@@ -45,6 +44,19 @@ class SourceLicenseRegisterTests(unittest.TestCase):
                 self.assertIn(record["integration_status"], allowed_statuses)
                 self.assertIsInstance(record.get("evidence"), str)
                 self.assertGreater(len(record["evidence"].strip()), 20)
+
+
+    def test_bawf_composite_source_is_pinned_and_not_approved(self):
+        record = self.data["datasets"]["BAWF"]
+        self.assertEqual(record["upstream_commit"], "be24901b2083e7662bef5a1e53588f5d5a12e24f")
+        self.assertEqual(record["integration_status"], "review_required")
+        self.assertEqual(record["review_gate"], "composite_source_rights_and_linguistic_review_required")
+        conditions = " ".join(record["conditions"])
+        self.assertIn("Nation", conditions)
+        self.assertIn("CC BY-SA 3.0", conditions)
+        self.assertIn("CC BY-SA 4.0", conditions)
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
+        self.assertFalse(record["snapshot"]["raw_rows_exported"])
 
     def test_oewn_private_mirror_is_pinned_to_exact_2025_release(self):
         record = self.data["datasets"]["Open-English-WordNet"]

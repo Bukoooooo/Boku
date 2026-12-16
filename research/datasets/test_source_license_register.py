@@ -66,6 +66,17 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
 
+
+    def test_lira_phonics_candidate_is_pinned_and_not_approved(self):
+        record = self.data["datasets"]["Lira-Phonics"]
+        self.assertEqual(record["upstream_commit"], "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3")
+        self.assertEqual(record["integration_status"], "review_required")
+        self.assertEqual(record["review_gate"], "syllable_quality_and_manual_validation_required")
+        self.assertEqual(record["upstream_dependencies"]["CMUdict_0_7b"]["license"], "BSD 2-clause")
+        self.assertEqual(record["snapshot"]["records_approved"], 0)
+        self.assertFalse(record["snapshot"]["production_import"])
+        self.assertFalse(record["snapshot"]["raw_rows_exported"])
+
     def test_oewn_private_mirror_is_pinned_to_exact_2025_release(self):
         record = self.data["datasets"]["Open-English-WordNet"]
         snapshot = record["verified_upstream_snapshot"]

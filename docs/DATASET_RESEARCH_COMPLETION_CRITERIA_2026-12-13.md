@@ -112,3 +112,8 @@ The external-candidate register now contains four sources, all outside the priva
 The complete dataset integration control suite passed **732 tests** in [run 49820892053](https://github.com/Bukoooooo/Boku/actions/runs/49820892053), and the source-license register tests passed in [run 49820891521](https://github.com/Bukoooooo/Boku/actions/runs/49820891521). The ESDB pinned aggregate audit passed in [run 49820228517](https://github.com/Bukoooooo/Boku/actions/runs/49820228517).
 
 These additions improve research reproducibility and source triage but do not change the completion boundary: automated research gates can be complete while qualified rights review, human linguistic/editorial review, audience review and owner release decisions remain outstanding. No data was imported and production authorization remains false.
+
+
+## Final expanded regression checkpoint (2026-12-16)
+
+After adding the ESDB/SCOWL pinned-source record and safeguards to the external-candidate register, the complete dataset integration control suite passed **733 tests** in [run 49836399845](https://github.com/Bukoooooo/Boku/actions/runs/49836399845), and dedicated source-license register tests passed in [run 49836399881](https://github.com/Bukoooooo/Boku/actions/runs/49836399881), on commit `4f03edc9922866df60cd1d35cb4f70b968ac002c`. This supersedes the prior 732-test checkpoint. It does not change any human review, rights, owner approval or production authorization gate. The research branch remains isolated from `main`; no import or deployment occurred.

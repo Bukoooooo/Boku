@@ -1,0 +1,40 @@
+# Additional morphology-source screening, part 7 (2026-12-17)
+
+## UniMorph English repository: direct file-count and duplication audit
+
+**Repository:** https://github.com/unimorph/eng  
+**README blob:** `197564dd6bb45b2bcdad08428446ad2a5db6138d`  
+**Derivations blob:** `16f721ea85638b32cde27b20ead61365df38d078`  
+**Segmentations blob:** `b1db231a4427de06992cbf590abc6326188dfc5b`  
+**Repository README declaration:** English; source Wikipedia; CC BY-SA 3.0.
+
+A direct content inspection found:
+
+### `eng.derivations.tsv`
+- 225,130 data rows plus a header.
+- 222,941 unique source-target word pairs.
+- 2,189 duplicate pair rows.
+- Four columns: source form, target form, POS transition, and affix string.
+- POS transition values include a substantial set with unknown `U` tags (including U:N, U:U, U:ADJ, U:V and other variants).
+- Some pairs require semantic/etymological review rather than automatic morphological acceptance; for example, the first row is `moon` → `month` tagged N:N with `-th`.
+
+The 225,130-row size is effectively the same scale as the already-audited MorphyNet English derivation export (225,131 relationships). This is a strong shared-lineage/possible reformat warning, not evidence of an independent additional 225k edges. The official README's short source label and the public files do not by themselves resolve exact upstream row-level provenance. Do not add these rows to MorphyNet totals or treat UniMorph as independent confirmation until the exact source/derivation history is established. A direct normalized pair-by-pair comparison against the pinned MorphyNet export remains the decisive next test.
+
+### `eng.segmentations`
+- 649,594 data rows in the inspected file.
+- Four tab-separated columns: lemma, surface form, UniMorph feature bundle, and segmentation.
+- It includes repeated forms across POS/feature bundles and many rows with `-` (no segmentation), so 649,594 is a paradigm/form-row count, not unique vocabulary.
+- This local file count differs greatly from the UniMorph website's currently displayed English count of 115,523 forms and 22,765 paradigms. The website count and repository file may reflect different snapshots, definitions or generated artefacts; pin and reconcile before use.
+
+### Boku recommendation
+- Keep UniMorph's inflectional forms as a possible inflection cross-check, not new WordCards.
+- Keep `eng.derivations.tsv` out of accepted family links until its overlap with MorphyNet is quantified and unknown-POS / questionable edges are triaged.
+- Record the README's CC BY-SA 3.0 declaration and preserve attribution/share-alike obligations if data are adapted or redistributed.
+- Do not infer independent provenance from the UniMorph project name: the derivational row count strongly suggests a duplicate or closely related representation of MorphyNet's already-audited English relationship pool.
+
+**Assessment:** `inflection_file_candidate_pending_snapshot_reconciliation; derivations_duplicate_lineage_suspected; no_import`. No data were imported. No changes to `main` or the live site.
+
+## Sources
+- UniMorph English repository: https://github.com/unimorph/eng
+- UniMorph current language statistics: https://unimorph.github.io/
+- UniMorph project overview: https://unimorph.github.io/software/

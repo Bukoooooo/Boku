@@ -410,3 +410,19 @@ Evidence:
 - PMC BioC supplementary API scope and format: https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/FAIR-SMART/
 
 Disposition: a publisher-native storage route and an institutional rights lead are now documented, but the supplementary XLSX has still not been retrieved or inspected. Do not assign CC0 to the workbook based on the institutional article record. No dataset rows or family memberships have been imported or approved.
+
+### Related Brysbaert 2019 prevalence dataset: useful enrichment, separate rights blocker (2026-12-16)
+
+A related but distinct resource was identified: Brysbaert, Mandera, McCormick and Keuleers (2019), “Word prevalence norms for 62,000 English lemmas” (DOI 10.3758/s13428-018-1077-9). The paper reports prevalence measurements for **61,858 English words**, collected through an online crowdsourcing study with more than 220,000 participants. Prevalence is a learner-relevant measure of how many people know a word and can help prioritize vocabulary difficulty, but it is not a word-family or derivational dataset.
+
+The Ghent University institutional bibliography record is particularly important for rights: it explicitly displays **“No license (in copyright)”** for this 2019 publication. Its institutional download list exposes only the paper PDF, not the underlying prevalence table. Therefore, the 2019 raw prevalence values must not be copied into Boku or redistributed without a separately verified permission/licence. The fact that a third-party CLDF conversion of the data is labelled CC BY 4.0 does not itself establish that the converter had authority to relicense the underlying source data; treat that conversion as a discovery/research lead only until its rights chain is checked.
+
+The 2019 norms must also be kept distinct from the 2016 Brysbaert 61,800-lemma stimulus list and its 18,269 maximal family memberships. Similar authorship and similar scale do not mean the two resources are identical. The 2019 dataset contains prevalence scores and is best viewed as a potential ranking/learner-prioritization enrichment; the 2016 supplement is the broad family-membership benchmark. Neither should be used to manufacture strict derivational edges.
+
+Evidence:
+- PubMed record: 61,858 English words and study scale: https://pubmed.ncbi.nlm.nih.gov/29967979/
+- Publisher paper and methods describing the 61,858-word stimulus list: https://link.springer.com/content/pdf/10.3758/s13428-018-1077-9.pdf
+- Ghent University institutional record explicitly states “No license (in copyright)” and lists only the PDF: https://biblio.ugent.be/publication/8647817
+- Third-party CLDF adaptation and its CC BY 4.0 statement (not source-owner clearance): https://norare.clld.org/contributions/Brysbaert-2019-Prevalence
+
+Disposition: valuable potential learner-priority signal, but not cleared for reuse. No prevalence data imported, no word relations approved, and no production change.

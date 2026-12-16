@@ -51,9 +51,20 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
     reasons: Counter[str] = Counter()
     datasets: Counter[str] = Counter()
     source_files: set[tuple[str, str, str]] = set()
-    identities: set[tuple[str, str, str, str, str, str, str, str]] = set()
     errors: list[dict[str, Any]] = []
-    duplicate_identities = 0
+    identity_fields = (
+        "dataset_id", "dataset_version", "source_file", "source_record_locator",
+        "source_snapshot_sha256", "transformation_id", "reviewer_role", "policy_version",
+    )
+    identity_counts = Counter(
+        tuple(record.get(field) for field in identity_fields)
+        for record in records
+        if isinstance(record, dict) and all(isinstance(record.get(field), str) for field in identity_fields)
+    )
+    duplicate_identity_set = {
+        identity for identity, count in identity_counts.items() if count > 1
+    }
+    duplicate_identities = len(duplicate_identity_set)
     source_queue_matches = 0
 
     for line_number, record in enumerate(records, start=1):
@@ -75,12 +86,6 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
             record["source_record_locator"], record["source_record_hash"],
             record["source_snapshot_sha256"], record["transformation_id"],
         )
-        if source_rows is not None and source_identity not in source_rows:
-            errors.append({"line_number": line_number, "category": "source_row_not_in_queue"})
-            continue
-        if source_rows is not None:
-            source_queue_matches += 1
-
         identity = (
             record["dataset_id"],
             record["dataset_version"],
@@ -91,11 +96,15 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any],
             record["reviewer_role"],
             record["policy_version"],
         )
-        if identity in identities:
-            duplicate_identities += 1
+        if identity in duplicate_identity_set:
             errors.append({"line_number": line_number, "category": "duplicate_decision_identity"})
             continue
-        identities.add(identity)
+        if source_rows is not None and source_identity not in source_rows:
+            errors.append({"line_number": line_number, "category": "source_row_not_in_queue"})
+            continue
+        if source_rows is not None:
+            source_queue_matches += 1
+
         statuses[record["status"]] += 1
         reasons[record["reason_code"]] += 1
         datasets[record["dataset_id"]] += 1

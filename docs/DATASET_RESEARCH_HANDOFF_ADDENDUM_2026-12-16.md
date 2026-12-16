@@ -894,3 +894,6 @@ This is a composite source-rights issue, not just a generic CC BY notice:
 - Wiktionary is CC BY-SA 4.0.
 
 The source register now contains a dedicated BAWF entry with the pinned audit, per-file row counts, source-specific conditions and a blocked/research-only integration status. Do not treat the BAWF publisher's CC BY 4.0 declaration as clearing all third-party inputs, and do not republish the composite alternative-baseword file as CC BY-only without qualified review. No BAWF rows have been approved or imported.
+
+
+**Additional BAWF training-data dependency:** the BAWF V1 paper states that the database was generated using a fine-tuned GPT-4 model trained on MorphoLex and augmented with Wiktionary-derived data. MorphoLex-en's own repository declares CC BY-NC-SA 4.0. The BAWF release does not provide row-level provenance or a way to isolate the contribution of MorphoLex training from generated analyses. This does not prove every output is a derivative, but it is a material unresolved rights dependency; the publisher's CC BY 4.0 notice alone does not settle it. Keep BAWF research-only until this is reviewed. Evidence: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full and https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md.

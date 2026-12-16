@@ -157,7 +157,7 @@ Validation:
 
 The external-candidate register now tracks four sources separately from the private eight-dataset mirror: BAWF, Lira Phonics, ESDB/SCOWL and the Simple English Dictionary mirror. The register schema and dedicated regression tests passed as part of the 724-test control suite.
 
-- ESDB/SCOWL is a pinned plain-word-list candidate with 69,440 novel lowercase surface forms against the 10,927-word Boku baseline. These are not approved headwords; POS, sense, definition and family metadata are absent. The maintainer's permission notice applies only to qualifying plain word lists and requires preservation of the copyright and permission notice.
+- ESDB/SCOWL is a pinned plain-word-list candidate with 69,440 novel lowercase surface forms against the 10,927-word Boku baseline; a reproducible pinned audit verified the source output Git blob and SHA-256 in [run 49819750441](https://github.com/Bukoooooo/Boku/actions/runs/49819750441). It also found 8,720 novel apostrophe-bearing forms held separately and 65 overlaps with existing curated family groups. These are not approved headwords; POS, sense, definition and family metadata are absent. The maintainer's permission notice applies only to qualifying plain word lists and requires preservation of the copyright and permission notice.
 - The Simple English Dictionary mirror remains review-only/excluded pending exact NLTK WordNet corpus-version, generated-output snapshot and Princeton notice verification. Its MIT code licence does not clear embedded WordNet-derived data or establish independent evidence relative to OEWN.
 - Neither supplemental source is part of the eight-source candidate graph or private mirror coverage totals. No records were imported.
 

@@ -426,3 +426,25 @@ Evidence:
 - Third-party CLDF adaptation and its CC BY 4.0 statement (not source-owner clearance): https://norare.clld.org/contributions/Brysbaert-2019-Prevalence
 
 Disposition: valuable potential learner-priority signal, but not cleared for reuse. No prevalence data imported, no word relations approved, and no production change.
+
+### NoRaRe v2.0 row-level prevalence representation verified (2026-12-16)
+
+The current NoRaRe CLDF release was inspected at the repository metadata/schema level, rather than relying only on its web-app landing page. The v2.0 CLDF metadata declares CC BY 4.0 for the **derived NoRaRe CLDF distribution** and records its provenance from concepticon/norare-data v2.0, Concepticon v3.5.0 and Glottolog v5.4. Its metadata describes 205,507 word-form rows and 935,014 norm/rating/relation observations across the complete multi-dataset release.
+
+The v2.0 variable table explicitly includes two entries for Brysbaert-2019-Prevalence:
+- ENGLISH_KNOWN_PERCENTAGE: percentage/proportion of words known across 220,000 participants (the variable metadata describes a decimal bounded 0–1);
+- ENGLISH_PREVALENCE: normalized prevalence measure, described as the number of people who know the word across 220,000 participants.
+
+This confirms that the NoRaRe release contains both an unnormalized known-percentage field and a normalized prevalence field, and that the dataset has been mapped into a shared language/variable/word schema. The metadata and variable definitions are directly verified from the v2.0 repository files. The full measurement table was not retrieved in this pass, so no row count specific to this source, word coverage, values, or Boku overlap is claimed.
+
+Rights interpretation remains cautious: NoRaRe's v2.0 CLDF package explicitly declares CC BY 4.0, while the Ghent University record for the original 2019 publication says “No license (in copyright).” The CC BY 4.0 declaration applies to the NoRaRe-derived distribution and its curated packaging, but does not by itself conclusively settle whether every third-party source observation was authorized for onward redistribution. Before using the Brysbaert values in Boku, retain both records and obtain a source-specific rights determination or permission. Do not silently flatten the NoRaRe licence into a blanket clearance for all underlying source datasets.
+
+This improves the retrieval picture: if rights are resolved, the NoRaRe v2.0 CLDF release is a versioned and schema-described route to the two prevalence variables, potentially easier to process than the original article supplement. It is not a derivational dataset and should only support learner-priority/familiarity features, never word-family edges.
+
+Evidence:
+- NoRaRe v2.0 CLDF metadata file (license, upstream versions and table extents): https://github.com/concepticon/norare-cldf/blob/v2.0/cldf/Wordlist-metadata.json
+- NoRaRe v2.0 variable definitions: https://github.com/concepticon/norare-cldf/blob/v2.0/cldf/variables.csv
+- NoRaRe v2.0 Zenodo release: https://zenodo.org/records/24714030
+- Original Brysbaert 2019 institutional record with no source licence: https://biblio.ugent.be/publication/8647817
+
+Disposition: schema-level availability confirmed, full values not yet inspected, source-specific redistribution rights unresolved. No prevalence values imported or approved.

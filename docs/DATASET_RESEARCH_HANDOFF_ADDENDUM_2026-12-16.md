@@ -856,3 +856,19 @@ Evidence:
 Evidence: https://github.com/stevenwinnick/RhymeNet
 
 **Current decision:** keep the existing authentic-syllable requirement separate from morphology and visual word-chunking. If the Lira Phonics dataset is considered for integration, compare the pinned revision's words against Boku's 10,927-word vocabulary, inspect the 570 unknown-type cases and variant handling, determine whether `letter_sound_pairs` can reconstruct written syllable boundaries without duplicated or missing graphemes, and manually review a stratified sample of syllable boundaries. No source approval or import is implied by this discovery.
+
+
+### Lira Phonics candidate audit: first pinned coverage result
+
+The research-only audit completed successfully in workflow run 49744676472, using pinned revision `0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3`. It verified and SHA-256 recorded all three Parquet files (words, letter-sound pairs, rules), without exporting raw rows.
+
+Against Boku's 10,927-word vocabulary:
+- 5,895 words are present (53.95% coverage); 5,032 are not covered.
+- The 36,002 pronunciation rows represent 34,809 unique words.
+- 326 Boku words have multiple pronunciation variants in this source; the maximum number of variants for a word is four.
+- The matched Boku words account for 6,238 word/pronunciation rows in `words.parquet` and 6,164 distinct word/pronunciation groups in `letter_sound_pairs.parquet`; this discrepancy requires follow-up before using the pair table to reconstruct written syllable boundaries.
+- 557 unique words have at least one `unknown` syllable type. The card's stated 570 figure may count pronunciation rows/variants rather than unique spellings; the audit should report both measures.
+- 7,282 unique words have a null `syllable_division` pattern; the publisher's schema says this is expected for one-syllable words, so the next audit should separate monosyllables from multisyllabic rows lacking a pattern.
+- The dataset has 184 rule rows and 221,840 letter-sound pair rows.
+
+**Decision:** Lira Phonics is a useful supplemental candidate, not a universal syllabification authority. It covers only about half of Boku's vocabulary, is General American, and uses heuristic syllable divisions. Before any integration, determine the exact cause of the 74-group discrepancy, verify the syllable-index-to-grapheme reconstruction including silent letters and multi-phoneme graphemes, separate pronunciation variants, and manually review a stratified sample. Its `word_family` field is a rime family; prefixes/suffixes remain heuristic and are not morphological evidence. Automatic approval and production import remain false.

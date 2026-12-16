@@ -1,0 +1,93 @@
+# Dataset integration reconciliation report
+
+Date: 2026-12-16  
+Branch: `research/dataset-integration-2026-12-12`  
+Scope: private-source normalization and aggregate-only research audit. This report contains aggregate counts only.
+
+## Validation runs
+
+- Linguabase semantic normalization preview: [run 49794095029](https://github.com/Bukoooooo/Boku/actions/runs/49794095029) — success.
+- Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030) — success.
+- Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007) — success.
+
+All normalization and reconciliation steps completed. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
+
+## Candidate graph
+
+| Measure | Result |
+|---|---:|
+| Input assertions | 4,685,550 |
+| Non-edge or structural assertions skipped | 18,965 |
+| Edge assertions | 4,666,585 |
+| Unique edges | 4,628,037 |
+| Unique candidate edges | 3,973,513 |
+| Unique review edges | 654,524 |
+| Accepted edges | 0 |
+| Rejected edges | 0 |
+| Conflicts | 2,180 |
+| Insufficient-evidence edges | 652,344 |
+| Schema failures in component normalizers | 0 |
+
+Unique edges by assertion kind: semantic relation 3,946,268; etymology 305,625; derivation 184,213; family candidate 158,477; inflection 33,454.
+
+**Critical evidence limitation:** every unique edge has support from exactly one source dataset and one lineage group. There are zero candidate edges with multiple distinct lineage groups and zero edges supported by multiple dataset IDs. The current candidate graph therefore provides no independently corroborated exact edges. Candidate status is not acceptance.
+
+## Semantic normalization
+
+The fresh Linguabase semantic preview covers 10,993 target words and reports zero schema failures.
+
+| Assertion type | Total | Review-only |
+|---|---:|---:|
+| Antonym | 803,636 | 33,872 |
+| Association | 1,419,260 | 223,807 |
+| Sense association | 1,490,897 | 387,623 |
+| Sense label | 68,033 | 13,640 |
+
+There are 32,264 locator/hash-only review items. Duplicate source keys, duplicate labels and ambiguous or unmatched sense joins are retained as review-only evidence; duplicate lists are not merged or selected. The corrected reason code `sense_inventory_word_key_duplicated_label_present` appears in the fresh output. No raw lexical values are included in the public artifact and no semantic assertion is approved.
+
+## Etymology and cross-source comparison
+
+Etymology-DB normalization produced 330,467 candidate assertions and 9,319 endpoint review items, with zero schema failures. Its source commit and file checksum were verified by the workflow.
+
+UniMorph and Etymology-DB comparison:
+
+- Typed relation-pair overlap: 0.
+- Ordered endpoint-pair overlap: 61 (Jaccard 0.00026876).
+- Unordered endpoint-pair overlap: 1,390. This is a broad manual-review lead only.
+- Review-only overlap: 1 ordered endpoint pair and 34 unordered endpoint pairs.
+
+Endpoint-form overlap between UniMorph and Etymology-DB is 745 unique normalized single-token forms. Form overlap is not relation corroboration. Relation labels, directions, POS and senses are not interchangeable.
+
+## Duplicate payload review
+
+The workflow detected 1,482 excess repeated source-payload records affecting 1,413 unique edges: 1,391 excess Etymology-DB records and 91 UniMorph records. A private packet containing 86 source rows across 40 sampled repeated-payload groups was checksum-verified and byte-verified. It remains `needs_review`; zero automatic decisions were made. Public output contains no lexical forms, row locators or hashes.
+
+## Rights and release gates
+
+The general normalization preview continues to flag these blockers:
+
+- 184,213 derivation assertions with unresolved CogNet noncommercial lineage.
+- 169,180 Linguabase family assertions with unresolved upstream rights.
+- 254,352 Open English WordNet semantic relation assertions pending redistribution review.
+- 12,699 CatVar family assertions withheld pending OSL-1.1 review.
+- Additional source/assertion-kind allowlist exclusions and duplicate-definition issues remain in the private normalization review.
+
+The aggregate graph is an evidence-audit artifact, not a rights clearance decision. Licence identifiers in source assertions do not independently settle upstream provenance, compatibility or redistribution rights.
+
+## Current release decision
+
+- Rights clearance: incomplete.
+- Human linguistic review: incomplete.
+- Audience review: incomplete.
+- Owner release approval: incomplete.
+- Production import authorization: false.
+
+No data should be merged into the live Boku vocabulary or family database from these candidate outputs.
+
+## Next research actions
+
+1. Resolve source provenance and redistribution rights per upstream lineage, starting with CogNet/MorphyNet/UniMorph derivations, Linguabase family data, and Open English WordNet.
+2. Review the private repeated-payload sample and decide duplicate handling only with source-row evidence.
+3. Separate potentially useful inflection, derivation, etymology, roots/affixes, definitions and semantic relations into distinct review streams.
+4. Design a controlled corroboration workflow. Exact edge matches must not be called independent unless their upstream lineage is demonstrably independent.
+5. Complete human linguistic and audience review before any owner release decision.

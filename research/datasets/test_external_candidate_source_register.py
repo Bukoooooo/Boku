@@ -56,6 +56,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
     def test_lira_phonics_candidate_is_pinned_and_not_approved(self):
         record = self.external["datasets"]["Lira-Phonics"]
         self.assertEqual(record["upstream_commit"], "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3")
+        self.assertEqual(record["snapshot"]["audit_run_id"], 49747664469)
         self.assertEqual(record["review_gate"], "syllable_quality_and_manual_validation_required")
         self.assertEqual(record["upstream_dependencies"]["CMUdict_0_7b"]["license"], "BSD 2-clause")
         self.assertEqual(record["snapshot"]["boku_vocabulary_words_missing_syllable_count"], 1153)

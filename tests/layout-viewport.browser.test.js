@@ -578,3 +578,35 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('Browse grid reflows naturally across the 160 percent desktop zoom profile', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const columnCounts = {};
+  try {
+    for (const width of [1280, 1600, 2400]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
+      await page.locator('#tabBrowse').click();
+      await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+      columnCounts[width] = await page.locator('#wordList').evaluate(element =>
+        getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+      );
+      assert.ok(columnCounts[width] >= 1, width + 'px Browse retains at least one readable word column');
+      await context.close();
+    }
+    assert.ok(columnCounts[1280] < 6, '1280px at 160 percent zoom reflows below the normal six-column desktop grid');
+    assert.ok(columnCounts[1600] < columnCounts[1280], 'the narrower effective three-panel workspace reduces Browse columns further');
+    assert.ok(columnCounts[2400] > columnCounts[1600], 'a wider effective viewport restores additional Browse columns');
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

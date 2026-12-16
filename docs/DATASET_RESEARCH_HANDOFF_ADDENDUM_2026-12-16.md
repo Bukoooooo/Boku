@@ -593,3 +593,33 @@ Evidence:
 - OSF project linked by the paper/dashboard: https://tinyurl.com/3e828fj8
 
 Disposition: dataset existence, scale, method, human validation sample, dashboard and two workbook objects verified. Workbook rows/columns and exact dataset licence remain unverified. No workbook data imported or approved. No production or live-site changes.
+
+
+### 2025 English single-word print age-of-acquisition norms: high-priority Boku enrichment candidate (2026-12-16)
+
+A substantial single-word companion resource was identified: Green, Kong, Brysbaert and Keogh (2025), “Crowdsourced and AI-generated age-of-acquisition (AoA) norms for vocabulary in print: Extending the Kuperman et al. (2012) norms,” *Behavior Research Methods*, DOI 10.3758/s13428-025-02843-8.
+
+The paper reports three distinct data components that must not be collapsed:
+1. **Direct human print AoA:** 11,074 early-acquired Kuperman lemmas, with separate reading and writing age estimates. The study collected 790,024 estimates (388,568 reading and 401,860 writing) from 1,351 unique workers; the average number of valid unique ratings per word was 35.61. The study focused on words with receptive AoA below age 10, so it is not a complete adult/advanced vocabulary list.
+2. **Zero-shot GPT-4o estimates:** estimates generated for the Study 1 word set, used to compare AI predictions with the new human print norms. The authors report correlations around .65–.75 with human/Kuperman norms, but individual-word differences can be several years.
+3. **Extended AI estimates:** the English Crowdsourcing Project contains approximately 62,000 words; the authors release AI estimates for **25,079 words known by at least 95% of ECP participants**. They also add reading/writing estimates for 28,054 Kuperman words. The fine-tuned model was trained on 2,000 Kuperman estimates. The three estimate types (receptive understanding, reading, writing) and the distinction between zero-shot GPT-4o and fine-tuned GPT-4.1 outputs must remain explicit.
+
+The paper describes multiple versions of the human data: raw records; a cleaned version removing values at age 3 and below; and an analysis version replacing per-word outliers defined as 2.5 standard deviations from the mean. Boku should not choose a processed version without documenting its cleaning rule and retaining the raw-source identity. The authors specifically warn that AI-generated estimates can differ by several years for individual words and are **not suitable for high-stakes educational testing or clinical decisions**. Their suggested educational use is teacher guidance when selecting vocabulary, not assessment of a child's age-appropriate knowledge.
+
+The article says all resources are available through OSF and can be used freely for research and education. A third-party source register (Braincove) identifies the Green et al. 2025 AI AoA source as CC BY 4.0 and points to OSF item ch48r; this is a useful corroborating rights lead, but it is not the source owner's own file-level licence record. The publisher's CC BY 4.0 statement applies to the article and is not, by itself, the data licence. The OSF project and file-level metadata still need direct inspection before production redistribution. The study also relies on Kuperman norms and English Crowdsourcing Project source material; the provenance and terms of each component should be preserved rather than assuming all inputs have identical terms.
+
+Boku relevance:
+- This is the strongest candidate found in this pass for a **single-word learning-priority / acquisition metadata layer**, because it distinguishes receptive understanding from reading and correct spelling.
+- The human reading and writing estimates could be especially useful for spelling-practice sequencing, but only for the 11,074 covered early-acquired words and with their adult retrospective-estimate caveats.
+- The 25,079 ECP extension is AI-estimated and filtered to high-prevalence words; it may broaden coverage but must be marked as predicted, not human-observed.
+- AoA is not objective spelling difficulty, a curriculum grade, a definition, POS, frequency, or morphology. It must never create word-family or syllable data.
+- Keep receptive, reading, and writing values in separate fields. Do not average them into a single “difficulty” score.
+
+Evidence:
+- Publisher paper and study design, sample, methods, warnings and OSF availability: https://link.springer.com/article/10.3758/s13428-025-02843-8
+- PubMed bibliographic record: https://pubmed.ncbi.nlm.nih.gov/41053302/
+- OSF project linked by the paper: https://tinyurl.com/3ck778nr
+- Third-party Item Response Warehouse record for the human reading/writing table (871,712 response records, 11,074 respondents): https://itemresponsewarehouse.org/tables/green_2025_aoa/
+- Third-party source register reporting CC BY 4.0 and OSF item ch48r (rights lead only, not source-owner clearance): https://www.braincove.io/data-sources/
+
+Disposition: high-priority candidate for a single-word acquisition/learning-priority enrichment layer. Study scope, direct-human sample, AI extension sizes, and methodological cautions verified from the paper. OSF file inventory and exact data-file licence still require direct confirmation. No source data imported or approved; no production or live-site changes.

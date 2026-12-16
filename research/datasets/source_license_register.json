@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "Upstream license and provenance register for datasets mirrored in Gwizdo/Boku-Datasets. This is a research control, not legal advice or a declaration that all sources are approved for redistribution.",
+  "purpose": "Upstream license and provenance register for datasets mirrored in Gwizdo/Boku-Datasets and explicitly tracked external research candidates. This is a research control, not legal advice or a declaration that all sources are approved for redistribution.",
   "datasets": {
     "CatVar": {
       "license": "Open Software License 1.1",
@@ -331,7 +331,7 @@
         "Compound exports remain separate from derivational morphology. Family-size statistics are not independent lexical evidence.",
         "No raw BAWF rows are committed to Boku and no records are approved for import."
       ],
-      "integration_status": "research_only_composite_source_rights_and_linguistic_review_required",
+      "integration_status": "review_required",
       "snapshot": {
         "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
         "pinned_audit_run_id": 49743968801,
@@ -365,7 +365,8 @@
         "raw_rows_exported": false,
         "approved_records": 0
       },
-      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_gate": "composite_source_rights_and_linguistic_review_required"
     }
   }
 }

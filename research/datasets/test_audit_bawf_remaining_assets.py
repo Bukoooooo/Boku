@@ -1,7 +1,7 @@
 import gzip
 import unittest
 
-from research.datasets.audit_bawf_remaining_assets import inspect_csv_payload
+from research.datasets.audit_bawf_remaining_assets import compare_word_key_sets, inspect_csv_payload
 
 
 class RemainingBawfAssetTests(unittest.TestCase):
@@ -11,8 +11,25 @@ class RemainingBawfAssetTests(unittest.TestCase):
         self.assertEqual(result["header_columns"], ["compound", "component"])
         self.assertEqual(result["row_count_excluding_header"], 1)
         self.assertEqual(result["nonempty_cells_by_column"], {"compound": 1, "component": 1})
+        self.assertEqual(result["unique_word_key_values"], 0)
+        self.assertIsNone(result["word_key_field"])
         self.assertNotIn("bluebird", str(result))
         self.assertFalse(result["raw_source_rows_exported"])
+
+
+    def test_word_key_comparison_exports_counts_not_values(self):
+        result = compare_word_key_sets(
+            {"cat", "dog", "bird"},
+            {"dog", "bird", "fish"},
+            "left.csv",
+            "right.csv",
+        )
+        self.assertEqual(result["overlapping_unique_word_keys"], 2)
+        self.assertEqual(result["left_only_unique_word_keys"], 1)
+        self.assertEqual(result["right_only_unique_word_keys"], 1)
+        self.assertFalse(result["exact_set_match"])
+        self.assertNotIn("cat", str(result))
+        self.assertFalse(result["raw_word_keys_exported"])
 
     def test_plain_csv_asset_reports_empty_rows(self):
         raw = b"base,alternative\nlight,\n,\n"
@@ -20,6 +37,7 @@ class RemainingBawfAssetTests(unittest.TestCase):
         self.assertEqual(result["row_count_excluding_header"], 2)
         self.assertEqual(result["blank_rows"], 1)
         self.assertEqual(result["nonempty_cells_by_column"], {"base": 1, "alternative": 0})
+        self.assertEqual(result["unique_word_key_values"], 0)
 
 
 if __name__ == "__main__":

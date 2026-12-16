@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
-from morphoseg_audit_utils import source_row_number
+from morphoseg_audit_utils import source_row_number, review_pair_id
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -206,7 +206,7 @@ for word in shared_words:
                 role_unresolved_pairs += 1
                 queue_word(word, "role_alignment_unresolved_on_exact_surface_match")
                 role_review_pairs.append({
-                    "pair_id": digest(f"{word}\\0{frow['hash']}\\0{mrow['hash']}"),
+                    "pair_id": review_pair_id(REVISION, word, frow["row"], frow["hash"], mrow["split"], mrow["row"], mrow["hash"]),
                     "word": word,
                     "reason_code": "role_alignment_unresolved_on_exact_surface_match",
                     "fixie": {"row": frow["row"], "surface_segments": list(frow["surface"]),
@@ -224,7 +224,7 @@ for word in shared_words:
                     role_conflict_counts[f"{a}->{b}"] += 1
                 queue_word(word, "role_conflict_on_exact_surface_segmentation")
                 role_review_pairs.append({
-                    "pair_id": digest(f"{word}\\0{frow['hash']}\\0{mrow['hash']}"),
+                    "pair_id": review_pair_id(REVISION, word, frow["row"], frow["hash"], mrow["split"], mrow["row"], mrow["hash"]),
                     "word": word,
                     "reason_code": "role_conflict_on_exact_surface_segmentation",
                     "conflicting_positions": [
@@ -244,6 +244,9 @@ for word in shared_words:
     if not matched_pairs:
         different_words.add(word)
         queue_word(word, "different_surface_segmentation_for_shared_target_word")
+
+if len({item["pair_id"] for item in role_review_pairs}) != len(role_review_pairs):
+    raise SystemExit("Private role-review packet contains duplicate source-pair identifiers.")
 
 review_items = []
 for word, item in sorted(queue_by_word.items()):

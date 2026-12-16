@@ -584,7 +584,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 });
 
 
-test('desktop Browse uses six columns and WordCard dimensions are adjustable', async () => {
+test('desktop Browse uses four columns and WordCard dimensions are adjustable', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -602,7 +602,7 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     const columns = await page.locator('#wordList').evaluate(element =>
       getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
-    assert.equal(columns, 6, 'desktop Browse presents six word columns');
+    assert.equal(columns, 4, 'desktop Browse presents four word columns');
 
     await page.locator('#layoutCardWidth').evaluate(element => {
       element.value = '72';

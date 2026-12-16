@@ -27,6 +27,14 @@ class PublicPackagePrivacyTests(unittest.TestCase):
         self.assertTrue(summary["public_package_privacy_pass"])
         self.assertEqual(summary["finding_count"], 0)
 
+    def test_duplicate_json_keys_fail_privacy_scan(self):
+        summary = self.scan('{"source_record_locator":"private-row","source_record_locator":"public"}')
+        self.assertEqual(summary["finding_categories"]["invalid_json"], 1)
+        self.assertFalse(summary["public_package_privacy_pass"])
+        summary = self.scan('{"reviewer_ref":"private-reviewer","reviewer_ref":"public"}\\n', "records.jsonl")
+        self.assertEqual(summary["finding_categories"]["invalid_jsonl_line"], 1)
+        self.assertFalse(summary["public_package_privacy_pass"])
+
     def test_private_json_keys_are_rejected(self):
         summary = self.scan(json.dumps({
             "source_record_locator": "row:17",

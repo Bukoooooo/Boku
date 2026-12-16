@@ -40,6 +40,24 @@ The pinned source-license register makes an important distinction between techni
 
 A source marked technically available or a source file verified byte-for-byte is not thereby cleared for Boku redistribution or production use.
 
+## Etymology-DB root and affix relation inventory
+
+The pinned Etymology-DB snapshot contains these Boku-scoped relation rows:
+
+| Source relation label | Rows |
+|---|---:|
+| `has_prefix` | 26,101 |
+| `has_suffix` | 26,616 |
+| `has_root` | 2,925 |
+| `has_affix` | 10,547 |
+| `has_confix` | 3,076 |
+| `has_prefix_with_root` | 84,491 |
+| `group_affix_root` | 1,497 |
+| `group_derived_root` | 9,483 |
+| `group_related_root` | 7,932 |
+
+These are source relation-row counts, not unique approved roots or affixes. The upstream parser uses an ambiguous `has_prefix_with_root` label for prefix-root and suffix-root parsing; the adapter deliberately preserves it verbatim and does not guess which role was intended. The `group_*` relations encode hierarchy and must remain structural group data rather than being flattened into ordinary word-to-word edges.
+
 ## Fixie and MorphoSeg segmentation reconciliation
 
 The latest dedicated role audit completed successfully ([run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011)); the associated full control suite passed 673 tests ([run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964)).

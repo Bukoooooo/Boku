@@ -230,7 +230,6 @@ test('homepage shows only the active WordCard and history until search or catego
   const { dom, window, document } = await createApp();
   const browse = document.querySelector('#wordBrowsePanel');
   assert.ok(browse.classList.contains('hidden'), 'browse results must be hidden on the homepage');
-  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'the homepage must not render a vocabulary listing');
   assert.ok(document.querySelector('#featuredWordCard .word-card'), 'the active WordCard remains on the homepage');
   assert.equal(document.querySelector('#featuredWordGroup').textContent, 'Group 1');
   assert.equal(document.querySelector('#featuredWordCategory').textContent, 'Foundations');

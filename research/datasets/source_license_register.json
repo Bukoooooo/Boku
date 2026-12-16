@@ -400,6 +400,50 @@
           "note": "No row-level provenance or isolation of the training contribution is documented; treat as an unresolved noncommercial/share-alike dependency."
         }
       }
+    },
+    "Lira-Phonics": {
+      "license": "CC BY 4.0 for dataset annotations; CMUdict pronunciation source retains BSD 2-clause notice",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "Lira Phonics English phonics and syllabification dataset",
+      "upstream": "https://huggingface.co/datasets/tysonchernen/lira-phonics",
+      "upstream_commit": "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3",
+      "conditions": [
+        "Attribute the Lira Phonics dataset and identify the exact pinned revision; indicate modifications.",
+        "Preserve the CMUdict BSD 2-clause copyright and licence notice for pronunciation-derived content.",
+        "Do not treat syllable division as authoritative: the publisher describes the division as heuristic and pronunciation as General American.",
+        "The word_family field denotes a phonological rime family, not a morphological family.",
+        "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
+        "Keep silent-grapheme cases, path/pair mismatches and syllable-count mismatches out of any automatic syllabification import.",
+        "The current conservative audit structurally reconstructs only 4,872 Boku words (44.59% of vocabulary) without guessing silent-letter placement; this is not human linguistic approval.",
+        "No records are approved for production import."
+      ],
+      "integration_status": "review_required",
+      "review_gate": "syllable_quality_and_manual_validation_required",
+      "upstream_dependencies": {
+        "CMUdict_0_7b": {
+          "license": "BSD 2-clause",
+          "license_url": "https://opensource.org/license/bsd-2-clause",
+          "repository": "https://github.com/cmusphinx/cmudict",
+          "role": "Pronunciation source for Lira Phonics; preserve the original copyright and licence notice."
+        }
+      },
+      "snapshot": {
+        "upstream_commit": "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3",
+        "audit_run_id": 49745967323,
+        "pronunciation_rows": 36002,
+        "unique_words": 34809,
+        "letter_sound_pair_rows": 221840,
+        "rule_rows": 184,
+        "enabled_rule_rows": 177,
+        "boku_vocabulary_words": 10927,
+        "boku_lexical_overlap": 5895,
+        "boku_lexical_coverage_pct": 53.95,
+        "boku_words_with_exact_conservative_syllable_reconstruction": 4872,
+        "boku_exact_reconstruction_coverage_pct": 44.59,
+        "records_approved": 0,
+        "production_import": false,
+        "raw_rows_exported": false
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 name: Dataset integration control suite
+# Includes the pinned ESDB aggregate-audit regression tests.
 
 on:
   push:

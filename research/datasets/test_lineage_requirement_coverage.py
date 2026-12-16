@@ -137,6 +137,20 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         self.assertEqual(result["error_categories"]["duplicate_requirements_source"], 2)
         self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
 
+    def test_malformed_source_requirement_ids_fail_closed_without_crashing(self):
+        inventory = requirements()
+        inventory["sources"][0]["requirement_ids"] = [REQ1, {"unexpected": "not a string ID"}]
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertEqual(result["error_categories"]["requirements_source_ids_invalid"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
+
+    def test_non_object_requirements_manifest_fails_closed(self):
+        rights, attestations = fixtures()
+        result = run(rights, attestations, [])
+        self.assertEqual(result["error_categories"]["requirements_manifest_invalid"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 0)
+
     def test_missing_source_inventory_entry_fails(self):
         inventory = requirements()
         inventory["sources"] = [row for row in inventory["sources"] if row["dataset_id"] != "downstream"]

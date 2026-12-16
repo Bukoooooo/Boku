@@ -43,7 +43,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
   const results = [];
 
   try {
-    for (const width of [390, 600, 601, 768, 950, 951, 1280, 1600]) {
+    for (const width of [390, 600, 601, 768, 950, 951, 1280, 1600, 2000, 2001, 2400]) {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
         serviceWorkers: 'block'
@@ -73,6 +73,8 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
         ];
         return {
           viewport: window.innerWidth,
+          zoom: getComputedStyle(document.documentElement).zoom,
+          workspaceDisplay: getComputedStyle(document.body).display,
           documentWidth: document.documentElement.scrollWidth,
           bodyWidth: document.body.scrollWidth,
           mobileActive: document.body.classList.contains('mobile-layout-101-active'),
@@ -99,6 +101,13 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
       assert.ok(metrics.documentWidth <= width + 1, width + 'px viewport has no document horizontal overflow: ' + JSON.stringify(metrics));
       assert.ok(metrics.bodyWidth <= width + 1, width + 'px viewport has no body horizontal overflow: ' + JSON.stringify(metrics));
       assert.deepEqual(pageErrors, [], width + 'px viewport loads without uncaught browser errors');
+      assert.equal(metrics.zoom, width >= 961 ? '1.6' : '1', width + 'px applies the desktop-only 160 percent zoom profile');
+      if (width >= 961 && width <= 1520) {
+        assert.equal(metrics.workspaceDisplay, 'flex', width + 'px reflows the desktop workspace into the stacked 160 percent layout');
+      }
+      if (width >= 1521) {
+        assert.equal(metrics.workspaceDisplay, 'grid', width + 'px retains the three-column desktop workspace when enough room is available');
+      }
 
       if (width <= 600) {
         assert.equal(metrics.mobileActive, true, width + 'px uses the mobile shell');
@@ -141,7 +150,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
     await new Promise(resolve => server.close(resolve));
   }
 
-  assert.deepEqual(results.map(item => item.width), [390, 600, 601, 768, 950, 951, 1280, 1600]);
+  assert.deepEqual(results.map(item => item.width), [390, 600, 601, 768, 950, 951, 1280, 1600, 2000, 2001, 2400]);
 });
 
 
@@ -400,14 +409,15 @@ test('the installable app service worker successfully precaches every release as
         responsiveFoundation: await has('./styles/responsive-foundation.css'),
         wordcardMeta: await has('./styles/wordcard-meta.css'),
         navigationRefinements: await has('./styles/navigation-refinements.css'),
-        base: await has('./styles/base.css')
+        base: await has('./styles/base.css'),
+        zoomProfile: await has('./styles/zoom-160-layout.css')
       };
     });
     assert.deepEqual(cached, {
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, base: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, base: true, zoomProfile: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
@@ -563,6 +573,38 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     assert.equal(settings.savedHeight, '460');
 
     await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('Browse grid reflows naturally across the 160 percent desktop zoom profile', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const columnCounts = {};
+  try {
+    for (const width of [1280, 1600, 2400]) {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        serviceWorkers: 'block'
+      });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
+      await page.locator('#tabBrowse').click();
+      await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
+      columnCounts[width] = await page.locator('#wordList').evaluate(element =>
+        getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
+      );
+      assert.ok(columnCounts[width] >= 1, width + 'px Browse retains at least one readable word column');
+      await context.close();
+    }
+    assert.ok(columnCounts[1280] < 6, '1280px at 160 percent zoom reflows below the normal six-column desktop grid');
+    assert.ok(columnCounts[1600] <= columnCounts[1280], 'the three-panel workspace does not gain columns at a narrower effective width: ' + JSON.stringify(columnCounts));
+    assert.ok(columnCounts[2400] >= columnCounts[1600], 'a wider effective viewport does not reduce Browse columns: ' + JSON.stringify(columnCounts));
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

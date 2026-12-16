@@ -1,0 +1,77 @@
+/* 160% browser-zoom layout profile.
+   Scale desktop UI and translate the workspace breakpoints to their 160%-zoom
+   viewport equivalents. The dedicated mobile app remains unchanged. */
+@media (min-width: 961px) {
+  html { zoom: 1.6; }
+}
+
+/* At 160% zoom, 950 CSS px corresponds to 1520 physical viewport px. */
+@media (max-width: 1520px) and (min-width: 961px) {
+  body.layout-hybrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100vh;
+  }
+  body.layout-hybrid > header { order: 1; }
+  body.layout-hybrid > .layout-progress-panel { order: 2; }
+  body.layout-hybrid > main { order: 3; }
+  body.layout-hybrid > .layout-side-panel { order: 4; }
+  body.layout-hybrid .header-nav {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    margin: 12px 0 0;
+    padding: 10px 0;
+    border: 0;
+    box-shadow: none;
+  }
+  body.layout-hybrid main {
+    width: 100%;
+    max-width: none;
+    margin: 12px auto;
+    padding: 0 16px 42px;
+  }
+  body.layout-hybrid .layout-side-panel {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    padding: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* The 1120px desktop refinement breakpoint scales to 1792px. */
+@media (max-width: 1792px) and (min-width: 961px) {
+  body.layout-hybrid .layout-side-panel { padding: 18px 12px; }
+  body.layout-hybrid main { padding-left: 20px; padding-right: 20px; }
+  body.layout-hybrid .header-nav button { padding: 7px 9px; font-size: 11px; }
+}
+
+/* At 160% zoom, 1250px corresponds to 2000px of physical viewport width. */
+@media (max-width: 2000px) and (min-width: 1793px) {
+  body.layout-hybrid {
+    grid-template-columns: 240px minmax(0, 1fr) 260px;
+  }
+}
+
+/* Above the translated 1250px breakpoint, keep viewport-based panel widths
+   proportional to the effective 160%-zoom viewport, not the physical viewport. */
+@media (min-width: 2001px) {
+  body.layout-hybrid {
+    grid-template-columns: clamp(270px, 11.875vw, 320px) minmax(0, 1fr) clamp(280px, 12.5vw, 340px);
+  }
+}
+
+@media (max-width: 600px) {
+  html { zoom: 1; }
+}

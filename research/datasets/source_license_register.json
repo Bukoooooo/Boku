@@ -160,7 +160,14 @@
         "The release does not map those inputs to individual tables or rows; row-level source attribution for word_families and other relation-bearing tables remains unresolved."
       ],
       "lineage_status": "publisher_declared_cc0_but_third_party_rights_and_table_level_provenance_unresolved",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "doi_discrepancy": {
+        "publisher_download_citation": "10.5281/zenodo.20788427",
+        "hf_readme_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e",
+        "conflicting_reports_page_citation": "10.5281/zenodo.20788428",
+        "status": "unresolved_possible_reports_page_typo_not_proven",
+        "note": "Official download page and current Hugging Face README cite 20788427; IDEA.org reports page cites 20788428. Zenodo metadata for 20788428 was not directly accessible."
+      }
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

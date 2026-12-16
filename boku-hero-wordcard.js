@@ -85,7 +85,10 @@
    const content=document.createElement('div');
    content.className='boku-stack-card-content';
    slot.appendChild(content);
-   slot.addEventListener('keydown',event=>{\n    if(slot.dataset.position==='center')return;\n    if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();navigate(slot.dataset.position==='left'?-1:1);}\n   });\n   stage.appendChild(slot);\n   slots[position]=slot;
+   slot.addEventListener('keydown',event=>{
+    if(slot.dataset.position==='center')return;
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();navigate(slot.dataset.position==='left'?-1:1);}
+   });\n   stage.appendChild(slot);\n   slots[position]=slot;
   });
  }
  function rebuild(){

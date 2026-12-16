@@ -5,6 +5,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { chromium } = require('playwright');
 const root = path.join(__dirname, '..');
+const outputDir = path.join(root, 'test-results');
 function startServer() {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
@@ -30,6 +31,8 @@ test('three WordCards rotate through the dictionary without hiding the rest of B
     await page.goto('http://127.0.0.1:' + server.address().port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
     await page.waitForFunction(() => document.querySelectorAll('.boku-stack-card .word-card').length === 3);
+    fs.mkdirSync(outputDir, { recursive: true });
+    await page.screenshot({ path: path.join(outputDir, 'boku-three-wordcard-desktop.png'), fullPage: true });
     const cards = page.locator('.boku-stack-card');
     assert.equal(await cards.count(), 3);
     assert.equal(await page.locator('.hero-copy, .hero-art, .boku-hero-dots, .boku-hero-autoplay-toggle').count(), 0);
@@ -46,7 +49,7 @@ test('three WordCards rotate through the dictionary without hiding the rest of B
     const right = page.locator('.boku-stack-card.is-right');
     const rightWord = await right.getAttribute('data-word');
     const box = await right.boundingBox();
-    await right.click({ position: { x: box.width * .25, y: box.height / 2 } });
+    await right.click({ position: { x: box.width * .17, y: box.height / 2 } });
     await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, rightWord);
     assert.equal(await page.locator('.boku-stack-card.is-left').getAttribute('data-word'), originalCenter);
     await page.waitForTimeout(700);
@@ -63,6 +66,7 @@ test('three WordCards rotate through the dictionary without hiding the rest of B
     for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
       await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(outputDir, viewport.width === 390 ? 'boku-three-wordcard-mobile.png' : 'boku-three-wordcard-tablet.png'), fullPage: true });
       const stage = await page.locator('[data-wordcard-stack]').boundingBox();
       const carousel = await page.locator('.boku-hero-carousel').boundingBox();
       assert.ok(stage && carousel && stage.width <= carousel.width + 1 && stage.height <= carousel.height + 1);

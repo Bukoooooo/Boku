@@ -38,3 +38,10 @@ The 225,130-row size is effectively the same scale as the already-audited Morphy
 - UniMorph English repository: https://github.com/unimorph/eng
 - UniMorph current language statistics: https://unimorph.github.io/
 - UniMorph project overview: https://unimorph.github.io/software/
+
+
+### Reconciliation with Boku's existing pinned audit
+
+The existing source manifest pins the same UniMorph English file blobs inspected here (derivations blob `16f721ea85638b32cde27b20ead61365df38d078`; segmentations blob `b1db231a4427de06992cbf590abc6326188dfc5b`) at repository commit `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b`. Boku's existing feature-readiness report records 33,496 in-scope UniMorph segmentation rows, including two malformed field-count rows, after target-scope filtering. That is not inconsistent with the raw file's 649,594 rows, but the scope filter must remain explicit.
+
+There is one count that needs reconciliation before quoting exact derivation overlap: the direct raw TSV count above yields 222,941 unique source-target pairs, while the existing Boku report states 222,638 directed pairs in its normalized comparison. The 303-pair difference may reflect normalization or eligibility filters, but that has not been proven in this pass. Preserve both as differently scoped observations and rerun the comparison against the pinned MorphyNet artifact before using an exact overlap percentage or declaring all raw pairs identical.

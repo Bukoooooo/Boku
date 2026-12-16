@@ -143,9 +143,9 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         second = copy.deepcopy(first)
         second["source_record_hash"] = "b" * 64
         summary, errors = validate_decisions([first, second], SCHEMA)
-        self.assertEqual(summary["valid_unique_decisions"], 1)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
         self.assertEqual(summary["duplicate_decision_identities"], 1)
-        self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
+        self.assertEqual(sum(e["category"] == "duplicate_decision_identity" for e in errors), 2)
 
     def test_decision_must_match_exact_source_queue_row_and_hash(self):
         record = valid_record()

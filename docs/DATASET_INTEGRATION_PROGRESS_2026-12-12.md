@@ -2254,3 +2254,14 @@ The separate ESDB/SCOWL supplemental audit is pinned to upstream source commit `
 The complete dataset integration control suite passed **733 tests** in [run 49836399845](https://github.com/Bukoooooo/Boku/actions/runs/49836399845), and dedicated source-licence register tests passed in [run 49836399881](https://github.com/Bukoooooo/Boku/actions/runs/49836399881), on commit `4f03edc9922866df60cd1d35cb4f70b968ac002c`. This supersedes the prior 732-test checkpoint. Later commits in the research branch update documentation only; no dataset or application import is implied by these tests.
 
 **Current boundary:** automated reconciliation, aggregate reporting, ESDB candidate registration and regression controls are complete for the audited snapshot. Rights/distribution review, source-specific linguistic decisions, audience suitability, product-owner taxonomy/scope decisions and explicit production authorization remain open. No raw private payloads were committed; no candidate was accepted or imported; no merge or deployment was performed by this research work. The research branch remains separate from `main` and the live Boku website.
+
+
+## Additional external lexical-source screening (2026-12-16)
+
+A focused follow-up screen identified three external learner/dictionary resources and recorded their intended use and limitations in `docs/ADDITIONAL_LEXICAL_SOURCE_SCREENING_2026-12-16.md`:
+
+- **EnglishCue** publishes a 2,525-row topic/CEFR vocabulary dataset and a 1,000+ verb-form dataset, each explicitly declared CC BY 4.0 with commercial reuse allowed subject to attribution. These are promising learner-content and inflection-coverage candidates, but the download links are dynamic; no immutable snapshot or byte-level schema/quality audit has yet been completed. Phrase rows must remain separate from single-word WordCards.
+- **Wordset** provides a collaborative dictionary with definitions, POS, examples and synonyms, but its own README says it began from Princeton WordNet and was modified by volunteers. Treat it as a definition/sense comparison source, not independent OEWN corroboration; review CC BY-SA 4.0, WordNet attribution and content suitability.
+- **WortUniversum** reports 11,539 UK-English lemmas with CEFR/curriculum tags, pronunciation, inflections and semantic enrichment under CC BY-SA 4.0. It is a composite of sources already represented in Boku's research and is better suited to coverage benchmarking than independent evidence or direct ingestion.
+
+No new dataset payloads were downloaded or committed in this screen. These sources do not increase Boku's approved vocabulary count, and no records were imported. All three remain research-only candidates; `main`, production data and the live site were not changed.

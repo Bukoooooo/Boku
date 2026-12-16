@@ -1,6 +1,8 @@
 """Guard research-only external source candidates separately from private mirrors."""
 import json
 import unittest
+
+import jsonschema
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
@@ -13,6 +15,9 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
     def setUpClass(cls):
         cls.external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
         cls.private = json.loads(PRIVATE.read_text(encoding="utf-8"))
+        schema_path = ROOT / "schemas/source-license-register.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.validate(instance=cls.external, schema=schema)
 
     def test_external_register_has_exact_candidate_scope(self):
         self.assertEqual(self.external["schema_version"], 1)

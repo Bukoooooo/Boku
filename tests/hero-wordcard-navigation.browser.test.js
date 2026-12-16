@@ -18,7 +18,7 @@ function startServer() {
     fs.readFile(filename, (error, data) => {
       if (error) return res.writeHead(404).end('Not found');
       const extension = path.extname(filename);
-      res.writeHead(200).end(data);
+      res.writeHead(200, { 'Content-Type': extension === '.css' ? 'text/css' : extension === '.js' ? 'text/javascript' : extension === '.json' ? 'application/json' : 'text/html' }).end(data);
     });
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));

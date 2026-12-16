@@ -167,6 +167,20 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             continue
         by_scope[scope_key(attestation["dependent_scope"])].append(attestation)
 
+    duplicate_requirement_attestations = {}
+    for scope_id, rows in by_scope.items():
+        requirement_counts = Counter(
+            requirement_id
+            for row in rows
+            for requirement_id in row.get("dependency_requirement_ids", [])
+        )
+        duplicates = {requirement_id for requirement_id, count in requirement_counts.items() if count > 1}
+        if duplicates:
+            errors["duplicate_requirement_attestation"] += sum(
+                requirement_counts[requirement_id] for requirement_id in duplicates
+            )
+            duplicate_requirement_attestations[scope_id] = duplicates
+
     complete_scopes = 0
     cleared_scopes = [decision for decision in decision_by_scope.values()
                       if decision["status"] == "cleared_for_scope"]
@@ -198,6 +212,7 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
         if "no_dependencies_confirmed" in statuses:
             errors["no_dependency_claim_conflicts_with_manifest"] += 1
         covered = set()
+        duplicate_ids = duplicate_requirement_attestations.get(key, set())
         for row in rows:
             if row["dependency_status"] == "no_dependencies_confirmed":
                 continue
@@ -205,7 +220,7 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             unknown = ids - expected
             if unknown:
                 errors["attestation_references_unknown_requirement"] += len(unknown)
-            covered.update(ids & expected)
+            covered.update((ids & expected) - duplicate_ids)
             if row["dependency_status"] == "unresolved_dependency":
                 errors["manifest_dependency_unresolved"] += 1
         missing = expected - covered

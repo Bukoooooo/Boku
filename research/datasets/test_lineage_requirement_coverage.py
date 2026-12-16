@@ -120,12 +120,22 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         result = run([decision(upstream, did="b" * 32)], [], requirements(()))
         self.assertEqual(result["error_categories"]["cleared_scope_missing_dependency_dispositions"], 1)
 
-    def test_duplicate_requirement_id_fails(self):
+    def test_duplicate_requirement_id_fails_closed_for_affected_dataset(self):
         inventory = requirements()
         inventory["requirements"].append(dict(inventory["requirements"][0]))
         rights, attestations = fixtures()
         result = run(rights, attestations, inventory)
-        self.assertGreater(result["error_categories"]["duplicate_requirement_id"], 0)
+        self.assertEqual(result["error_categories"]["duplicate_requirement_id"], 2)
+        self.assertEqual(result["error_categories"]["requirements_inventory_inconsistent_for_dataset"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
+
+    def test_duplicate_source_inventory_ids_invalidate_every_source_row(self):
+        inventory = requirements()
+        inventory["sources"].append(dict(inventory["sources"][0]))
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertEqual(result["error_categories"]["duplicate_requirements_source"], 2)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
 
     def test_missing_source_inventory_entry_fails(self):
         inventory = requirements()

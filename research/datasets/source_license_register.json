@@ -442,7 +442,15 @@
         "boku_exact_reconstruction_coverage_pct": 44.59,
         "records_approved": 0,
         "production_import": false,
-        "raw_rows_exported": false
+        "raw_rows_exported": false,
+        "boku_metadata_words_with_syllable_count": 10320,
+        "boku_words_compared_with_lira": 5648,
+        "boku_unambiguous_matching_counts": 5622,
+        "boku_unambiguous_count_mismatches": 16,
+        "boku_variant_count_disagreements": 10,
+        "boku_manual_estimate_matches": 52,
+        "boku_manual_estimate_mismatches": 0,
+        "boku_cmudict_based_matches": 5570
       },
       "evidence": "Hugging Face dataset card declares CC BY 4.0 for annotations and identifies CMUdict 0.7b as the pronunciation source. Exact pinned revision and all three Parquet files were SHA-256 recorded by research workflow run 49745967323; aggregate coverage and conservative grapheme/syllable alignment were inspected."
     }

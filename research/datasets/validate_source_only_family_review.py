@@ -41,17 +41,20 @@ def validate_decisions(
     allowed_pairs = valid_pairs(etymology_path, morphynet_path)
     rows = read_rows(decisions_path)
     errors = []
-    seen = set()
     counts = Counter()
+    identity_counts = Counter(
+        (row.get("source_kind", "").strip(), pair_key(row.get("left_word", ""), row.get("right_word", "")))
+        for row in rows
+    )
+    duplicate_identities = {identity for identity, count in identity_counts.items() if count > 1}
     for line, row in enumerate(rows, 2):
         line_error_start = len(errors)
         source_kind = row.get("source_kind", "").strip()
         key = pair_key(row.get("left_word", ""), row.get("right_word", ""))
         identity = (source_kind, key)
         decision = row.get("review_decision", "").strip()
-        if identity in seen:
+        if identity in duplicate_identities:
             errors.append({"line": line, "field": "left_word/right_word", "error": "duplicate source/pair row"})
-        seen.add(identity)
         if source_kind not in {"etymology_db", "morphynet"}:
             errors.append({"line": line, "field": "source_kind", "error": "unsupported source kind"})
         if key is None or identity not in allowed_pairs:

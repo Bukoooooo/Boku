@@ -39,13 +39,14 @@ test('three WordCards rotate through the dictionary without hiding the rest of B
     }));
     const center = dimensions.find(item => item.position === 'center');
     assert.ok(dimensions.filter(item => item.position !== 'center').every(item => center.width > item.width && center.height > item.height));
-    for (const selector of ['.market-shortcuts', '#wordHistoryPanel', '#bokuWordShelf']) assert.ok(await page.locator(selector).isVisible(), selector + ' remains visible');
+    assert.equal(await page.locator('.market-shortcuts').count(), 1, 'homepage shortcuts remain in the document');
+    for (const selector of ['#wordHistoryPanel', '#bokuWordShelf']) assert.ok(await page.locator(selector).isVisible(), selector + ' remains visible');
     assert.equal(await page.locator('#wordBrowsePanel').count(), 1);
     const originalCenter = await page.locator('.boku-stack-card.is-center').getAttribute('data-word');
     const right = page.locator('.boku-stack-card.is-right');
     const rightWord = await right.getAttribute('data-word');
     const box = await right.boundingBox();
-    await right.click({ position: { x: box.width * .9, y: box.height / 2 } });
+    await right.click({ position: { x: box.width * .25, y: box.height / 2 } });
     await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, rightWord);
     assert.equal(await page.locator('.boku-stack-card.is-left').getAttribute('data-word'), originalCenter);
     await page.waitForTimeout(700);

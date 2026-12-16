@@ -5,7 +5,7 @@ body.mobile-layout-101-active #mobileAppShell>main{width:100%!important;max-widt
 .boku-three-card-home{display:none;position:relative;width:100%;margin:0;padding:0;overflow:visible;background:transparent;border:0}
 body.boku-home-view .boku-three-card-home{display:block}
 body:not(.boku-home-view) .boku-three-card-home{display:none!important}
-body.boku-home-view #wordSection{display:none!important}
+body.boku-home-view #wordSection,body.boku-home-view #wordHistoryPanel,body.boku-home-view #bokuWordShelf,body.boku-home-view .market-shortcuts{display:none!important}
 body.boku-home-view .boku-promo-shell{display:block!important}
 .boku-three-card-home .boku-wordcard-stack-stage{position:relative;width:100%;height:min(820px,calc(100svh - 142px));min-height:560px;margin:0 auto;overflow:hidden;isolation:isolate;perspective:1600px;touch-action:pan-y}
 .boku-stack-card{position:absolute;top:50%;left:50%;width:min(1500px,88%);height:94%;max-height:790px;overflow:hidden;border-radius:20px;transform-origin:center center;transition:transform .62s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease;will-change:transform;cursor:pointer}

@@ -16,7 +16,7 @@ REQ2 = "req:downstream:002"
 
 def requirements(ids=(REQ1, REQ2)):
     rows = [{"requirement_id": rid, "dependent_dataset_id": "downstream",
-             "dependency_label": "Synthetic declared dependency", "declared_by": ["fixture"],
+             "dependency_label": "Synthetic declared dependency", "resolution_gate": "none", "declared_by": ["fixture"],
              "review_status": "requires_lineage_review"} for rid in ids]
     return {
         "requirements": rows,
@@ -57,6 +57,15 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         result = run(rights, attestations)
         self.assertEqual(result["error_count"], 0)
         self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 2)
+
+    def test_resolved_attestation_cannot_clear_open_component_enumeration_gate(self):
+        inventory = requirements()
+        inventory["requirements"][0]["resolution_gate"] = "component_enumeration_required"
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertEqual(result["error_categories"]["dependency_resolution_gate_unmet"], 1)
+        self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
 
     def test_missing_requirement_attestation_fails(self):
         rights, attestations = fixtures([REQ1])

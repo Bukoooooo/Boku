@@ -1040,3 +1040,6 @@ This section supersedes the earlier proposed next step to compare Lira against B
 - Count agreement is not independent validation because both Boku's non-estimated counts and Lira use CMUdict-derived pronunciation data. Lira's divisions are heuristic and General American; its `word_family` field is a phonological rime family, not a morphological family.
 
 **Current Lira disposition:** a useful research-only candidate for prioritising manual syllable review and potentially supplying candidate counts/segments for up to 369 currently missing-count words. Do not automatically overwrite Boku metadata or treat its boundaries as authoritative. Preserve the dataset's CC BY 4.0 attribution and CMUdict BSD 2-clause notice. No records were approved or imported.
+
+
+Final regression checkpoint after pinning the BAWF README licence evidence: source-license/external-candidate register tests passed in run 49749710915, and the full dataset integration control suite passed in run 49749711013, both on commit `a86feaee6e962c79c9c33060d0a68cc77d4d3f84`. The private eight-source audit remains green in run 49748896661.

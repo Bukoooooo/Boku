@@ -78,6 +78,18 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
 
+
+    def test_esdb_plain_word_list_is_pinned_and_review_only(self):
+        record = self.external["datasets"]["ESDB-SCOWL"]
+        self.assertEqual(record["upstream_commit"], "92f7c7b7943e0f51d29a267cb5f402d5ed78f28b")
+        self.assertEqual(record["snapshot"]["generated_output_commit"], "fb126c0b3666c73ee6e2e76a0302c3725cca0ac7")
+        self.assertEqual(record["snapshot"]["audit_run_id"], 49820270342)
+        self.assertEqual(record["snapshot"]["lowercase_non_apostrophe_novel_candidates"], 69440)
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
+        self.assertFalse(record["snapshot"]["production_import"])
+        self.assertIn("not labelled SPDX MIT", record["license"])
+        self.assertIn("plain word lists", " ".join(record["conditions"]))
+
     def test_lira_phonics_candidate_is_pinned_and_not_approved(self):
         record = self.external["datasets"]["Lira-Phonics"]
         self.assertEqual(record["upstream_commit"], "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3")

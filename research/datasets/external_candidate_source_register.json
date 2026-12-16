@@ -192,10 +192,19 @@
         "lowercase_forms_without_apostrophes": 79455,
         "existing_boku_overlap": 10015,
         "novel_lowercase_spelling_candidates": 69440,
-        "capitalized_or_uppercase_forms_excluded": 20941,
+        "capitalized_or_uppercase_forms_excluded": 20967,
         "approved_records": 0,
         "raw_rows_exported": false,
-        "production_import": false
+        "production_import": false,
+        "audit_run_id": 49819750441,
+        "sha256": "148a0f38631a989759b7852b35d274185c865084cd7c3b656e36200e3a6dd43a",
+        "unique_normalized_forms": 107222,
+        "duplicate_normalized_forms_excess": 1920,
+        "unique_normalized_capitalized_or_uppercase_forms_excluded": 20875,
+        "unique_alpha_only_capitalized_or_uppercase_forms_excluded": 11259,
+        "capitalized_or_uppercase_forms_with_nonalpha_chars_excluded": 9708,
+        "novel_lowercase_forms_with_apostrophes": 8720,
+        "novel_candidates_already_in_curated_family_groups": 65
       }
     },
     "Simple-English-Dictionary": {

@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import urllib.request
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,6 +43,10 @@ OUT = Path("dataset-audit/bawf")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+def norm_word(value: str) -> str:
+    return unicodedata.normalize("NFKC", value).strip().casefold()
+
+
 def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
     raw = gzip.decompress(payload) if is_gzip else payload
     decoded, encoding = decode_csv_payload(raw)
@@ -50,6 +55,11 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
     nonempty_by_column = [0] * len(headers)
     rows = 0
     blank_rows = 0
+    word_key_field = next((header for header in headers if header.strip().casefold() == "word"), None)
+    word_key_index = headers.index(word_key_field) if word_key_field is not None else None
+    word_keys = set()
+    rows_with_word_key = 0
+    blank_word_key_rows = 0
     for row in reader:
         rows += 1
         if not any(cell.strip() for cell in row):
@@ -57,6 +67,13 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
         for index, cell in enumerate(row[:len(headers)]):
             if cell.strip():
                 nonempty_by_column[index] += 1
+        if word_key_index is not None:
+            value = row[word_key_index].strip() if word_key_index < len(row) else ""
+            if value:
+                rows_with_word_key += 1
+                word_keys.add(norm_word(value))
+            else:
+                blank_word_key_rows += 1
     return {
         "source_file": filename,
         "gzip": is_gzip,
@@ -68,7 +85,28 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
         "row_count_excluding_header": rows,
         "blank_rows": blank_rows,
         "nonempty_cells_by_column": dict(zip(headers, nonempty_by_column)),
+        "word_key_field": word_key_field,
+        "rows_with_word_key": rows_with_word_key,
+        "unique_word_key_values": len(word_keys),
+        "duplicate_word_key_rows": rows_with_word_key - len(word_keys),
+        "blank_word_key_rows": blank_word_key_rows,
+        "_word_keys": word_keys,
         "raw_source_rows_exported": False,
+    }
+
+
+def compare_word_key_sets(left: set[str], right: set[str], left_name: str, right_name: str) -> dict:
+    overlap = left & right
+    return {
+        "left_asset": left_name,
+        "right_asset": right_name,
+        "left_unique_word_keys": len(left),
+        "right_unique_word_keys": len(right),
+        "overlapping_unique_word_keys": len(overlap),
+        "left_only_unique_word_keys": len(left - right),
+        "right_only_unique_word_keys": len(right - left),
+        "exact_set_match": left == right,
+        "raw_word_keys_exported": False,
     }
 
 
@@ -97,6 +135,11 @@ def fetch_and_inspect(key: str, meta: dict) -> dict:
 
 
 def main() -> None:
+    files = {key: fetch_and_inspect(key, meta) for key, meta in FILES.items()}
+    main_word_keys = files["main_compounds"].pop("_word_keys")
+    stats_word_keys = files["word_family_size_stats"].pop("_word_keys")
+    for result in files.values():
+        result.pop("_word_keys", None)
     report = {
         "audit": "BAWF remaining-assets pinned schema-only audit",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -105,7 +148,11 @@ def main() -> None:
         "audit_scope": "Three remaining assets; schema and aggregate counts only",
         "records_approved": 0,
         "raw_source_rows_exported": False,
-        "files": {key: fetch_and_inspect(key, meta) for key, meta in FILES.items()},
+        "files": files,
+        "compound_and_family_stats_word_key_comparison": compare_word_key_sets(
+            main_word_keys, stats_word_keys,
+            FILES["main_compounds"]["name"], FILES["word_family_size_stats"]["name"],
+        ),
     }
     target = OUT / "bawf_remaining_assets_schema_report.json"
     target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")

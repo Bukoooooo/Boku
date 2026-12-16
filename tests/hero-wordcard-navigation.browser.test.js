@@ -57,6 +57,10 @@ test('three oversized WordCards form a clickable, home-only stacked carousel', a
     await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, rightWord);
     assert.equal(await page.locator('.boku-stack-card.is-left').getAttribute('data-word'), initialCenter, 'the previous centre card moves into the left preview');
     await page.waitForTimeout(700);
+    const nextRightWord = await page.locator('.boku-stack-card.is-right').getAttribute('data-word');
+    assert.notEqual(nextRightWord, rightWord, 'the carousel loads the next dictionary WordCard beyond the initial three');
+    assert.notEqual(nextRightWord, initialCenter, 'the newly revealed side card is a different WordCard');
+    await page.waitForTimeout(700);
     await page.locator('.boku-stack-card.is-left').focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(700);

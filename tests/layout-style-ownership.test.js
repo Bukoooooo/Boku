@@ -195,6 +195,21 @@ test('theme presentation is extracted without changing its cascade position', ()
 });
 
 
+
+test('SecondaryCardView styling is linked and cached for offline use', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="./styles/secondary-card-view.css">'));
+  const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
+  assert.match(secondaryCss, /aspect-ratio:\s*1\s*\/\s*1/);
+  assert.match(secondaryCss, /\.word-history-list[^{}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /#wordList\.browse-word-grid[^{}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /\.collection-grid[^{}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(html, /visibleEntries\.map\(renderSecondaryCardView\)/);
+  assert.match(html, /data-secondary-card-view="true"/);
+  assert.match(html, /data-market-target,\[data-boku-target\]/);
+  assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
+  assert.match(serviceWorker, /boku-dictionary-v168/);
+});
+
 test('every linked stylesheet exists and is included in the offline cache', () => {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
   const stylesheets = tags

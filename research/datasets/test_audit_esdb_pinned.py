@@ -34,6 +34,17 @@ class EsdbPinnedAuditTests(unittest.TestCase):
         self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 1)
         self.assertEqual(result["unique_raw_capitalized_forms_excluded"], 2)
 
+    def test_titlecase_uppercase_and_mixed_case_are_separated(self):
+        result = summarize_word_list(["Apple", "NASA", "iPhone"], set(), set())
+        self.assertEqual(result["unique_title_case_forms_excluded"], 1)
+        self.assertEqual(result["unique_all_uppercase_forms_excluded"], 1)
+        self.assertEqual(result["unique_mixed_case_forms_excluded"], 1)
+
+    def test_hyphenated_lowercase_forms_remain_separate_candidates(self):
+        result = summarize_word_list(["mother-in-law"], set(), set())
+        self.assertEqual(result["novel_lowercase_spelling_candidates"], 1)
+        self.assertEqual(result["novel_candidates_with_hyphens"], 1)
+
     def test_pinned_payload_size_and_blob_must_match(self):
         with self.assertRaises(ValueError):
             verify_pinned_payload(b"not the pinned output")

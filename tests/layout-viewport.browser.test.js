@@ -418,6 +418,47 @@ test('the installable app service worker successfully precaches every release as
   }
 });
 
+test('mobile LootBar carousel is styled and shows only its active slide', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelectorAll('.boku-hero-slide').length === 3);
+    const state = await page.evaluate(() => {
+      const carousel = document.querySelector('.boku-hero-carousel');
+      const slides = [...document.querySelectorAll('.boku-hero-slide')];
+      const active = slides.find(slide => slide.classList.contains('is-active'));
+      const inactive = slides.filter(slide => !slide.classList.contains('is-active'));
+      const rect = carousel.getBoundingClientRect();
+      return {
+        carouselHeight: rect.height,
+        carouselWidth: rect.width,
+        position: getComputedStyle(carousel).position,
+        activePosition: getComputedStyle(active).position,
+        activeOpacity: getComputedStyle(active).opacity,
+        inactiveOpacity: inactive.map(slide => getComputedStyle(slide).opacity),
+        categoryDisplay: getComputedStyle(document.querySelector('.boku-category-row')).display,
+        announcementBackground: getComputedStyle(document.querySelector('.boku-announcement')).backgroundColor
+      };
+    });
+    assert.ok(state.carouselHeight >= 220 && state.carouselHeight <= 240, 'mobile carousel has a compact fixed height');
+    assert.ok(state.carouselWidth > 300, 'mobile carousel fills the available width');
+    assert.equal(state.position, 'relative', 'mobile carousel establishes the slide positioning context');
+    assert.equal(state.activePosition, 'absolute', 'mobile slides overlap instead of stacking vertically');
+    assert.equal(state.activeOpacity, '1', 'the active mobile slide is visible');
+    assert.ok(state.inactiveOpacity.every(value => value === '0'), 'inactive mobile slides remain hidden');
+    assert.notEqual(state.categoryDisplay, 'none', 'mobile category shortcuts remain visible');
+    assert.notEqual(state.announcementBackground, 'rgba(0, 0, 0, 0)', 'announcement strip receives the new theme');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
 test('mobile header search and Add Word remain visible inside the mobile shell', async () => {
   const server = await startServer();
   const address = server.address();

@@ -530,6 +530,12 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       }, null, { timeout: 20000 });
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
+      if (viewport.width > 600) {
+        const shelfColumns = await page.locator('#bokuWordShelfGrid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        assert.equal(shelfColumns, 4, 'Boku Library shelf uses four desktop columns');
+        const shelfCard = await page.locator('#bokuWordShelfGrid .word-card').first().boundingBox();
+        assert.ok(Math.abs(shelfCard.width - shelfCard.height) < 3, 'Boku Library shelf WordCards use square SecondaryCardView dimensions');
+      }
 
       await page.evaluate(() => {
         const bridge = window.BokuBrowseBridge;

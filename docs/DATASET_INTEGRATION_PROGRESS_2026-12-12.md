@@ -2277,3 +2277,6 @@ A second external-source screen is documented in `docs/ADDITIONAL_LEXICAL_SOURCE
 - **Carryword English Vocabulary** reports 2,138 sense-level synonym entries under MIT, generated with AI assistance and automated/per-entry semantic audit. Candidate for future synonym QA only, not morphological families.
 
 These are screening findings, not new approved vocabulary. Record units differ and sources overlap; do not sum their row counts or treat synonym, semantic, topic or inflection links as derivational families. No payloads or records were imported. No changes to `main` or the live website.
+
+
+A schema-level follow-up found that Word Atlas records include POS-tagged senses, English definitions/examples, collocations, estimated CEFR/topic tags, and a `fam` word-family array. This makes it a possible low-confidence family-candidate cross-check, not just a coverage benchmark; its own README says the content is AI-generated and not fully manually reviewed, so no family edge should be accepted without independent validation. Openjam's schema and file inventory also show documentation drift: `word_forms` exists in the schema and data files but is omitted from the SQL README inventory, while that README still calls key files “coming in v0.1.0” despite the integration guide describing v0.7.0. This is now explicitly recorded as a release-pinning/provenance gate.

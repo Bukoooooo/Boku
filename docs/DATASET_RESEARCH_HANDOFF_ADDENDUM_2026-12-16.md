@@ -929,3 +929,6 @@ The follow-up Lira audit (run 49745967323) also checked duplicate pronunciation 
 
 
 The BAWF paper also quantifies the limits of its model output: GPT-4.1 was fine-tuned on approximately 6,000 MorphoLex-coded words; on 65,900 overlapping words, exact agreement with MorphoLex was 73% overall, 81% for basewords and 79% for roots. The paper reports 72% overall agreement after excluding training words and explicitly says the output contains errors/noise and was not exhaustively human-corrected. These are agreement figures against another database, not accuracy guarantees. This supports keeping BAWF's AI-generated analyses in a candidate/review queue rather than importing them as confirmed family edges. Source: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full.
+
+
+Lira Phonics has now been added to the external-candidate section of the source-license register with its pinned revision, CC BY 4.0 annotation notice, CMUdict BSD 2-clause dependency, coverage figures, and explicit manual-validation gate. It remains `review_required`; this does not add it to the eight-source private dataset manifest or any production export.

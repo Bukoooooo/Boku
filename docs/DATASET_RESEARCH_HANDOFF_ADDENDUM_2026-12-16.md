@@ -973,3 +973,6 @@ Thus Lira could provide a *candidate* count and structurally reconstructed spell
 
 
 The separated external-candidate register passed its JSON Schema and content checks in run 49748105023, and the complete dataset integration control suite passed in run 49748105059. The private source register is again exactly the eight mirrored collections. A fresh private dataset audit is running as 49747843259 to reconfirm the inventory/coverage stages against that restored scope.
+
+
+Both registers now have separate JSON Schemas and regression tests: the private register is constrained to the eight mirrored collections, while the external-candidate register is constrained to BAWF and Lira Phonics. External-candidate schema/content tests passed in runs 49748281020 and 49748105023; the private register's schema/content tests passed again in run 49748300045. The complete control suite has also passed after the external-candidate split (run 49748273095); the latest full-suite rerun is in progress.

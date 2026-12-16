@@ -58,6 +58,15 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         self.assertEqual(result["error_count"], 0)
         self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 2)
 
+    def test_missing_or_unknown_resolution_gate_invalidates_source_inventory(self):
+        inventory = requirements()
+        del inventory["requirements"][0]["resolution_gate"]
+        rights, attestations = fixtures()
+        result = run(rights, attestations, inventory)
+        self.assertEqual(result["error_categories"]["requirement_resolution_gate_invalid"], 1)
+        self.assertEqual(result["error_categories"]["requirements_inventory_inconsistent_for_dataset"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
+
     def test_resolved_attestation_cannot_clear_open_component_enumeration_gate(self):
         inventory = requirements()
         inventory["requirements"][0]["resolution_gate"] = "component_enumeration_required"

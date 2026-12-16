@@ -51,7 +51,10 @@ def load_boku() -> tuple[set[str], set[str]]:
 
 
 def summarize_word_list(
-    lines: list[str], boku_vocabulary: set[str], boku_family_words: set[str]
+    lines: list[str],
+    boku_vocabulary: set[str],
+    boku_family_words: set[str],
+    boku_metadata: dict | None = None,
 ) -> dict:
     exact_counts = Counter()
     normalized_counts = Counter()
@@ -101,6 +104,22 @@ def summarize_word_list(
     novel = lowercase_no_apostrophe - boku_vocabulary
     lowercase_with_apostrophes = lowercase_forms - lowercase_no_apostrophe
     novel_with_apostrophes = lowercase_with_apostrophes - boku_vocabulary
+    metadata = boku_metadata or {}
+    metadata_words = {normalize(word): row for word, row in metadata.items() if normalize(word)}
+    metadata_matches = novel & set(metadata_words)
+    pos_matches = {
+        word for word in metadata_matches
+        if isinstance(metadata_words[word], dict)
+        and isinstance(metadata_words[word].get("pos"), list)
+        and bool(metadata_words[word].get("pos"))
+    }
+    syllable_matches = {
+        word for word in metadata_matches
+        if isinstance(metadata_words[word], dict)
+        and isinstance(metadata_words[word].get("syllables"), int)
+        and not isinstance(metadata_words[word].get("syllables"), bool)
+    }
+    both_metadata_matches = pos_matches & syllable_matches
     return {
         "source_lines": len(lines),
         "unique_exact_nonblank_forms": len(exact_counts),
@@ -120,6 +139,11 @@ def summarize_word_list(
         "novel_lowercase_spelling_candidates": len(novel),
         "existing_boku_vocabulary_overlap": len(lowercase_no_apostrophe & boku_vocabulary),
         "novel_candidates_already_in_curated_family_groups": len(novel & boku_family_words),
+        "novel_candidates_with_existing_metadata": len(metadata_matches),
+        "novel_candidates_with_pos_metadata": len(pos_matches),
+        "novel_candidates_with_syllable_metadata": len(syllable_matches),
+        "novel_candidates_with_both_pos_and_syllable_metadata": len(both_metadata_matches),
+        "family_overlap_candidates_with_both_pos_and_syllable_metadata": len((novel & boku_family_words) & both_metadata_matches),
         "novel_candidates_with_hyphens": sum("-" in form for form in novel),
         "novel_lowercase_forms_with_apostrophes": len(novel_with_apostrophes),
         "rejected_shape_line_counts": dict(sorted(rejected_shapes.items())),
@@ -144,11 +168,16 @@ def verify_pinned_payload(payload: bytes) -> dict:
     }
 
 
-def build_report(payload: bytes, boku_vocabulary: set[str], boku_family_words: set[str]) -> dict:
+def build_report(
+    payload: bytes,
+    boku_vocabulary: set[str],
+    boku_family_words: set[str],
+    boku_metadata: dict | None = None,
+) -> dict:
     identity = verify_pinned_payload(payload)
     text = payload.decode("utf-8-sig")
     lines = text.splitlines()
-    summary = summarize_word_list(lines, boku_vocabulary, boku_family_words)
+    summary = summarize_word_list(lines, boku_vocabulary, boku_family_words, boku_metadata)
     return {
         "audit": "ESDB/SCOWL pinned plain word-list aggregate audit",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -163,6 +192,7 @@ def build_report(payload: bytes, boku_vocabulary: set[str], boku_family_words: s
         "boku_baseline": {
             "vocabulary_words": len(boku_vocabulary),
             "curated_family_forms": len(boku_family_words),
+            "metadata_word_entries": len(boku_metadata or {}),
         },
         "summary": summary,
         "rights_boundary": {
@@ -180,7 +210,9 @@ def main() -> None:
     with urllib.request.urlopen(request, timeout=90) as response:
         payload = response.read()
     vocabulary, family_words = load_boku()
-    report = build_report(payload, vocabulary, family_words)
+    metadata = json.loads((ROOT / "word-metadata.json").read_text(encoding="utf-8"))
+    metadata.pop("_sources", None)
+    report = build_report(payload, vocabulary, family_words, metadata)
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / "esdb_aggregate_report.json"
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

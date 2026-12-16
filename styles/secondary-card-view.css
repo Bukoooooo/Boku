@@ -11,8 +11,8 @@
 .secondary-card-view>.word-card .actions button{font-size:10px;min-height:26px;padding:4px 6px}
 .secondary-card-view>.word-card .answer-row{margin-top:auto}
 .secondary-card-view>.word-card .answer-input-wrap input{min-width:0;min-height:34px;font-size:11px;padding-top:4px;padding-bottom:4px}
-.secondary-card-view>.word-card .family-tree-toggle{margin-top:4px;padding-top:5px}
-.secondary-card-view>.word-card .family-tree-toggle>summary{min-height:24px;padding:3px 6px;font-size:9px}
+.secondary-card-view>.word-card .family-tree-toggle{margin-top:0;padding-top:0}
+.secondary-card-view>.word-card .family-tree-toggle>summary{min-height:20px;padding:2px 5px;font-size:8px}
 .word-history-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:12px}
 .word-history-list>.secondary-card-view{min-width:0}
 .word-history-list>.secondary-card-view>.word-card{padding:14px}

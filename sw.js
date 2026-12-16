@@ -37,6 +37,7 @@ const APP_FILES = [
   './styles/desktop-shell-base.css',
   './styles/desktop-shell-proportions.css',
   './styles/control-panel.css',
+  './styles/zoom-160-layout.css',
   './word-card.js',
   './novel-library.js',
   './novel-glossaries.json',

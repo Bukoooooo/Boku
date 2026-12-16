@@ -366,3 +366,87 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
         "raw_source_rows_exported": False,
     }
 
+
+
+def load_boku_vocab() -> set[str]:
+    data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
+    return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
+
+
+def load_boku_syllable_metadata() -> dict:
+    data = json.loads((ROOT / "word-metadata.json").read_text(encoding="utf-8"))
+    return {
+        key: value for key, value in data.items()
+        if not key.startswith("_") and isinstance(value, dict)
+    }
+
+
+def download_table(filename: str) -> tuple[list[dict], dict]:
+    path = Path(hf_hub_download(
+        repo_id=REPO_ID,
+        filename=filename,
+        repo_type="dataset",
+        revision=REVISION,
+    ))
+    table = pq.read_table(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    meta = {
+        "path": filename,
+        "bytes": path.stat().st_size,
+        "sha256": digest,
+        "schema": [{"name": field.name, "type": str(field.type)} for field in table.schema],
+    }
+    return table.to_pylist(), meta
+
+
+def main() -> None:
+    boku_vocab = load_boku_vocab()
+    boku_metadata = load_boku_syllable_metadata()
+    words, words_meta = download_table("data/words.parquet")
+    pairs, pairs_meta = download_table("data/letter_sound_pairs.parquet")
+    rules, rules_meta = download_table("data/rules.parquet")
+
+    report = {
+        "audit": "Lira Phonics candidate coverage and structure audit",
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "source_repository": REPO_ID,
+        "source_revision": REVISION,
+        "source_card_license": "CC BY 4.0 for annotations; CMUdict source data is BSD 2-clause",
+        "boku_vocabulary_words": len(boku_vocab),
+        "files": {
+            "words": words_meta,
+            "letter_sound_pairs": pairs_meta,
+            "rules": rules_meta,
+        },
+        "words_summary": summarize_words(words, boku_vocab),
+        "boku_syllable_count_agreement": summarize_boku_syllable_count_agreement(
+            words, boku_metadata, boku_vocab
+        ),
+        "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
+        "written_syllable_alignment_summary": summarize_written_syllable_alignment(
+            words, pairs, boku_vocab
+        ),
+        "rule_rows": len(rules),
+        "enabled_rule_rows": sum(1 for row in rules if row.get("enabled") is True),
+        "disabled_rule_rows": sum(1 for row in rules if row.get("enabled") is False),
+        "records_approved": 0,
+        "production_import": False,
+        "raw_source_rows_exported": False,
+        "interpretation": [
+            "Syllable divisions are publisher-described as heuristic and General American.",
+            "The word_family field is a phonological rime family, not a morphological family.",
+            "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
+            "Compare matched pronunciation groups, not raw variant row counts, when reconciling words and letter-sound pairs.",
+            "The null syllable_division field is expected for monosyllables; multisyllabic nulls need separate review.",
+            "Letter-sound syllable indices require reconstruction tests before written syllable chunks can be trusted.",
+            "Boku's existing syllable counts are primarily CMUdict vowel-phoneme counts, so agreement with Lira is a lineage consistency check, not independent validation.",
+            "Silent graphemes are not assigned to written syllables by guesswork.",
+        ],
+    }
+    target = OUT / "lira_phonics_candidate_aggregate.json"
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    main()

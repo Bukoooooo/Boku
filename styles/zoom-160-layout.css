@@ -64,6 +64,14 @@
   }
 }
 
+/* Above the translated 1250px breakpoint, keep viewport-based panel widths
+   proportional to the effective 160%-zoom viewport, not the physical viewport. */
+@media (min-width: 2001px) {
+  body.layout-hybrid {
+    grid-template-columns: clamp(270px, 11.875vw, 320px) minmax(0, 1fr) clamp(280px, 12.5vw, 340px);
+  }
+}
+
 @media (max-width: 600px) {
   html { zoom: 1; }
 }

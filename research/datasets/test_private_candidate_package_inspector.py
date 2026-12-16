@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from research.datasets.inspect_private_candidate_package import inspect_package
+from research.datasets.inspect_private_candidate_package import inspect_package, strict_json_loads
 from research.datasets.resolve_owner_allowlist import assertion_digest
 from research.datasets.build_private_candidate_package import load_schema
 from research.datasets.test_private_candidate_package import (
@@ -24,6 +24,12 @@ def candidate():
 
 
 class PrivateCandidateInspectorTests(unittest.TestCase):
+    def test_duplicate_json_keys_in_inspected_package_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"candidate_only":true,"candidate_only":false}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"source_notices":[{"rights_cleared":false,"rights_cleared":true}]}')
+
     def test_valid_private_candidate_passes_inspection(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)

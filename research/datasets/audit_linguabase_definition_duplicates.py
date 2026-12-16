@@ -31,6 +31,12 @@ with open("word-families.json",encoding="utf-8") as handle:
 family_words={normalize_word(word) for group in families.get("groups",[])
               for word in group.get("words",[]) if normalize_word(word)}
 target_words=vocab_words|family_words
+target_scope={
+    "vocabulary_word_count":len(vocab_words),
+    "curated_family_anchor_word_count":len(family_words),
+    "family_only_anchor_word_count":len(family_words-vocab_words),
+    "target_union_word_count":len(target_words),
+}
 
 def download(path):
     return hf_hub_download(repo_id=REPO,filename=path,repo_type="dataset",
@@ -70,6 +76,7 @@ report={
         "exact_definition_hash":"sha256(json.dumps(source_definition,ensure_ascii=False))",
     },
     "target_word_count":len(target_words),
+    "target_scope":target_scope,
     "core_words_present":len(core_word_keys),
     "full_fallback_words_absent_from_core":len({normalize_word(w) for _,w,_ in full_rows}),
     "tiers":{"core":core_summary,"full_fallback":full_summary},
@@ -94,6 +101,8 @@ md=[
     "",
     f"Source revision: `{revision}`",
     f"Target words in scope: {len(target_words):,}",
+    f"Vocabulary words: {len(vocab_words):,}",
+    f"Curated family anchors: {len(family_words):,} ({len(family_words-vocab_words):,} family-only)",
     "",
     "| Tier | Target rows | Word keys | Duplicate word keys | Same definition repeated | Normalization variants | Multiple distinct definitions |",
     "|---|---:|---:|---:|---:|---:|---:|",
@@ -103,6 +112,6 @@ for tier in ("core","full_fallback"):
     md.append(f"| {tier} | {x['target_rows_seen']:,} | {x['target_word_keys_with_rows']:,} | {x['duplicate_word_key_count']:,} | {x['same_definition_repeated_group_count']:,} | {x['normalization_equivalent_variant_group_count']:,} | {x['multiple_distinct_definition_group_count']:,} |")
 md.extend(["","All queue entries are hash/locator-only. Multiple distinct definitions are not automatically conflicts. No rows were selected or merged."])
 (out/"definition-duplicate-audit.md").write_text("\n".join(md)+"\n",encoding="utf-8")
-print(json.dumps({"target_word_count":len(target_words),"core":core_summary,"full_fallback":full_summary,
+print(json.dumps({"target_word_count":len(target_words),"target_scope":target_scope,"core":core_summary,"full_fallback":full_summary,
                   "review_queue_items":len(core_queue)+len(full_queue),
                   "raw_lexical_forms_exported":False},indent=2))

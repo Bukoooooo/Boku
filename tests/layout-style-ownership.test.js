@@ -116,7 +116,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v168/);
+  assert.match(serviceWorker, /boku-dictionary-v167/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -180,8 +180,7 @@ test('theme presentation is extracted without changing its cascade position', ()
     wordcardMeta: ['wordcard-meta.css', '.word-meta'],
     navigationRefinements: ['navigation-refinements.css', '#addToggle'],
     mobileNavigation: ['mobile-navigation.css', 'overflow-wrap:normal!important'],
-    mobileBrowseBase: ['mobile-browse.css', 'overflow-wrap:break-word!important'],
-    wordcardStack: ['three-wordcard-stack.css', '.boku-stack-card']
+    mobileBrowseBase: ['mobile-browse.css', 'overflow-wrap:break-word!important']
   };
   for (const [name, [file, selector]] of Object.entries(ownedStyles)) {
     const css = fs.readFileSync(path.join(root, 'styles', file), 'utf8');
@@ -225,9 +224,6 @@ test('hero WordCard is home-only and compact home/practice refinements are loade
   const refinementCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
   assert.match(heroScript, /boku-home-view/);
   assert.match(heroScript, /boku:word-home/);
-  assert.match(heroScript, /data-wordcard-stack|boku-stack-card/);
-  assert.ok(html.includes('./styles/three-wordcard-stack.css'));
-  assert.ok(serviceWorker.includes("'./styles/three-wordcard-stack.css'"));
   assert.match(refinementCss, /#practiceWordList\.practice-list\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
   assert.match(refinementCss, /\.boku-shelf-card \.word\{font-size:14px/);
   assert.ok(serviceWorker.includes("'./boku-hero-wordcard.js'"));

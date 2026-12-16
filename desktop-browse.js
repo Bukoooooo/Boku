@@ -52,13 +52,13 @@
   const selected=bridge.collectionSelection||new Set();
   list.innerHTML=visible.map(item=>{
    const spelling=String(item.word),key=bridge.normalizeWordKey(spelling),checked=selected.has(key);
-   return '<div class="browse-word-tile"><input type="checkbox" data-collection-select="'+escape(key)+'" '+(checked?'checked':'')+' aria-label="Select '+escape(spelling)+'"><button type="button" class="browse-word-open" data-desktop-word="'+escape(spelling)+'" aria-label="Open '+escape(spelling)+' WordCard">'+escape(spelling)+'</button></div>';
+   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><input type="checkbox" data-collection-select="'+escape(key)+'" '+(checked?'checked':'')+' aria-label="Select '+escape(spelling)+'"><div class="secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
   }).join('')||'<p class="muted browse-empty">No words match this filter.</p>';
   pageInfo.textContent='Page '+(page+1)+' of '+pages;
   previous.disabled=page===0;next.disabled=page>=pages-1;
   pagination.classList.toggle('hidden',pages<=1);
   selectPage.classList.toggle('hidden',visible.length===0);
-  bridge.updateSelection();
+  bridge.bindCardActions(list);\n  bridge.updateSelection();
  }
  search.addEventListener('input',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});
  filter.addEventListener('change',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});

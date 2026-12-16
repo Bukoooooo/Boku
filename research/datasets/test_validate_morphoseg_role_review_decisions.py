@@ -78,6 +78,24 @@ class MorphoSegRoleDecisionValidationTests(unittest.TestCase):
         self.decisions.write_text(json.dumps(row) + "\n" + json.dumps(row) + "\n", encoding="utf-8")
         result = validate(self.decisions, self.packet)
         self.assertIn("duplicate_pair_decision", {e["error"] for e in result["errors"]})
+        self.assertEqual(result["valid_rows"], 0)
+        self.assertEqual(result["decided_pairs"], 0)
+        self.assertEqual(result["undecided_pairs"], 1)
+        self.assertEqual(result["decision_counts"], {})
+
+    def test_conflicting_duplicate_decisions_invalidate_both_choices(self):
+        first = self.valid_row()
+        second = self.valid_row()
+        second["review_decision"] = "accept_morphoseg"
+        second["decision_evidence"] = "Alternative source evidence checked."
+        self.decisions.write_text(
+            json.dumps(first) + "\n" + json.dumps(second) + "\n", encoding="utf-8"
+        )
+        result = validate(self.decisions, self.packet)
+        self.assertEqual(result["valid_rows"], 0)
+        self.assertEqual(result["decided_pairs"], 0)
+        self.assertEqual(result["undecided_pairs"], 1)
+        self.assertEqual(result["decision_counts"], {})
 
     def test_utc_offset_timestamp_is_rejected(self):
         row = self.valid_row()

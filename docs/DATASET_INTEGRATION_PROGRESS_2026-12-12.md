@@ -2280,3 +2280,14 @@ These are screening findings, not new approved vocabulary. Record units differ a
 
 
 A schema-level follow-up found that Word Atlas records include POS-tagged senses, English definitions/examples, collocations, estimated CEFR/topic tags, and a `fam` word-family array. This makes it a possible low-confidence family-candidate cross-check, not just a coverage benchmark; its own README says the content is AI-generated and not fully manually reviewed, so no family edge should be accepted without independent validation. Openjam's schema and file inventory also show documentation drift: `word_forms` exists in the schema and data files but is omitted from the SQL README inventory, while that README still calls key files “coming in v0.1.0” despite the integration guide describing v0.7.0. This is now explicitly recorded as a release-pinning/provenance gate.
+
+
+## Learner dictionary and corpus-source screening (2026-12-16)
+
+A third external-source screen is recorded in `docs/ADDITIONAL_LEXICAL_SOURCE_SCREENING_2026-12-16_PART3.md`:
+
+- **TKG English Learner's Dictionary** declares CC0 1.0 for original dictionary data and reports 5,097 entries, all passed through its multi-model review pipeline, with zero drafts in its 2026-12-14 run. It is a useful headword/phrase and learner-definition comparison source, but its publisher explicitly says most entries have not been checked by humans. Frequency bands are editorial estimates, not CEFR or corpus counts.
+- **Nonkid** offers 5,000 common words with POS, plain-English definitions and examples, plus 2,646 confused-word pairs, under CC BY 4.0. Definitions are AI-assisted and grounded on OEWN, with automated checks; treat as coverage/style comparison and confusables evidence, not independent OEWN corroboration.
+- **Lingevo OANC-derived lists** provide 31,754 written lemma/POS/frequency rows, 11,155 spoken word forms and collocations for 6,323 headwords. The publisher says OANC-derived lists may be commercially reused with credit, but warns the corpus is small, American/journalistic and automatically tagged. Use as supplemental frequency/collocation evidence, not family relations.
+
+No source row counts are additive to ESDB/MorphyNet totals; phrases, lemmas, inflections and relations remain separate. No payloads were imported and no live or main-branch files were changed.

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "purpose": "Research-only register of external candidate sources that are not part of the eight private mirrored collections. Entries are not approved for import or redistribution.",
+  "datasets": {
+    "BAWF": {
+      "license": "CC BY 4.0 declared by the publisher; component-level rights are not fully cleared",
+      "source": "BAWF Morphological Database V1",
+      "upstream": "https://github.com/CGG-PROJECTS/BAWF_V1",
+      "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
+      "evidence": "The publisher's paper/site declares CC BY 4.0. Pinned audit verified five BAWF CSV assets: two principal word-family exports (50,326 and 319,999 rows), two compound/family-stat exports (57,945 rows each), and one alternative-baseword/Wiktionary-etymology export (320,011 rows). The latter names Nation 2017, Brysbaert et al. 2016, Batsuren et al. 2021/MorphyNet, and Wiktionary in separate columns.",
+      "conditions": [
+        "Preserve BAWF publisher attribution and the declared CC BY 4.0 notice.",
+        "The BAWF V1 paper says its fine-tuned GPT-4 model was trained on MorphoLex. MorphoLex is licensed CC BY-NC-SA 4.0. No row-level provenance or isolation of this training contribution is documented, so treat it as an additional unresolved dependency; do not assume model-generated outputs automatically clear the source's noncommercial/share-alike conditions.",
+        "Do not assume the top-level BAWF CC BY 4.0 declaration clears third-party material incorporated into alternative-baseword and etymology columns.",
+        "The official Nation BNC/COCA list description and citation were located, but the official PDF/description reviewed did not state a reuse licence. A secondary package reports CC BY-SA 4.0, which is not sufficient by itself to clear the source. Keep the Nation-derived column rights unresolved pending authoritative confirmation.",
+        "Brysbaert et al. 2016 is an open-access CC BY article and its supplementary material contains the lemma/family data; retain the original citation and confirm the supplement's exact licence scope in any redistribution review.",
+        "The Batsuren et al. 2021/MorphyNet source is CC BY-SA 3.0. Preserve its attribution and share-alike obligations; do not assume it can be republished solely under BAWF's CC BY 4.0 notice.",
+        "Wiktionary-derived etymology/root/meaning fields are under CC BY-SA 4.0 source terms. Preserve attribution and share-alike obligations; keep these columns separately traceable.",
+        "BAWF's Baseword and GPT-assisted root/affix fields are candidate analyses, not explicit POS/sense-typed morphological relations. No automatic family-edge approvals.",
+        "Compound exports remain separate from derivational morphology. Family-size statistics are not independent lexical evidence.",
+        "No raw BAWF rows are committed to Boku and no records are approved for import."
+      ],
+      "integration_status": "review_required",
+      "snapshot": {
+        "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
+        "pinned_audit_run_id": 49746612277,
+        "assets": [
+          {
+            "file": "BAWF_FINAL.csv.gz",
+            "rows": 319999,
+            "scope": "principal word-family export"
+          },
+          {
+            "file": "BAWF__freq_and_familair_families.csv.gz",
+            "rows": 50326,
+            "scope": "curated familiar-family export"
+          },
+          {
+            "file": "BAWF_Compound_Words_FINAL__Main_Compound.csv.gz",
+            "rows": 57945,
+            "scope": "compound export"
+          },
+          {
+            "file": "BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz",
+            "rows": 57945,
+            "scope": "compound/family-size statistics"
+          },
+          {
+            "file": "BAWF_alt_basewords_Wiktionary_etymology.csv",
+            "rows": 320011,
+            "scope": "alternative basewords and etymology; composite upstream sources"
+          }
+        ],
+        "raw_rows_exported": false,
+        "approved_records": 0,
+        "compound_and_family_stats_unique_word_keys": 57943,
+        "compound_and_family_stats_word_key_sets_match": true,
+        "compound_and_family_stats_conflicting_duplicate_word_keys_per_file": 2,
+        "alternative_basewords_unique_word_keys": 319948,
+        "alternative_basewords_identical_duplicate_rows": 63,
+        "alternative_basewords_conflicting_duplicate_rows": 0
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_gate": "composite_source_rights_and_linguistic_review_required",
+      "upstream_dependencies": {
+        "Nation_2017_BNC_COCA": {
+          "upstream": "https://www.wgtn.ac.nz/__data/assets/pdf_file/0005/1857641/about-bnc-coca-vocabulary-list.pdf",
+          "license_status": "unresolved_official_description_does_not_state_reuse_license",
+          "note": "A secondary package reports CC BY-SA 4.0, but the official list description reviewed does not state a licence. Do not rely on the secondary label as clearance."
+        },
+        "Brysbaert_2016": {
+          "upstream": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full",
+          "license_status": "article_cc_by_version_and_supplement_scope_to_confirm",
+          "note": "The article's licence statement says Creative Commons Attribution (CC BY) but does not specify the version on the page reviewed; the word-family data are supplementary material. Retain attribution and confirm the supplement's exact licence scope."
+        },
+        "MorphyNet_Batsuren_2021": {
+          "upstream": "https://github.com/kbatsuren/MorphyNet",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "note": "Alternative-baseword column is attributed to Batsuren et al. 2021/MorphyNet; share-alike and attribution obligations require separate review."
+        },
+        "Wiktionary": {
+          "upstream": "https://en.wiktionary.org/",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "note": "Greek/Latin etymology and meaning columns are attributed to Wiktionary; preserve source attribution and share-alike obligations."
+        },
+        "MorphoLex": {
+          "upstream": "https://github.com/hugomailhot/MorphoLex-en",
+          "license": "CC BY-NC-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "dependency": "The BAWF V1 paper states that the fine-tuned GPT-4 model was trained on MorphoLex.",
+          "row_level_provenance": "not available",
+          "note": "No row-level provenance or isolation of the training contribution is documented; treat as an unresolved noncommercial/share-alike dependency."
+        }
+      }
+    },
+    "Lira-Phonics": {
+      "license": "CC BY 4.0 for dataset annotations; CMUdict pronunciation source retains BSD 2-clause notice",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "Lira Phonics English phonics and syllabification dataset",
+      "upstream": "https://huggingface.co/datasets/tysonchernen/lira-phonics",
+      "upstream_commit": "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3",
+      "conditions": [
+        "Attribute the Lira Phonics dataset and identify the exact pinned revision; indicate modifications.",
+        "Preserve the CMUdict BSD 2-clause copyright and licence notice for pronunciation-derived content.",
+        "Do not treat syllable division as authoritative: the publisher describes the division as heuristic and pronunciation as General American.",
+        "The word_family field denotes a phonological rime family, not a morphological family.",
+        "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
+        "Keep silent-grapheme cases, path/pair mismatches and syllable-count mismatches out of any automatic syllabification import.",
+        "The current conservative audit structurally reconstructs only 4,872 Boku words (44.59% of vocabulary) without guessing silent-letter placement; this is not human linguistic approval.",
+        "No records are approved for production import."
+      ],
+      "integration_status": "review_required",
+      "review_gate": "syllable_quality_and_manual_validation_required",
+      "upstream_dependencies": {
+        "CMUdict_0_7b": {
+          "license": "BSD 2-clause",
+          "license_url": "https://opensource.org/license/bsd-2-clause",
+          "repository": "https://github.com/cmusphinx/cmudict",
+          "role": "Pronunciation source for Lira Phonics; preserve the original copyright and licence notice."
+        }
+      },
+      "snapshot": {
+        "upstream_commit": "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3",
+        "audit_run_id": 49745967323,
+        "pronunciation_rows": 36002,
+        "unique_words": 34809,
+        "letter_sound_pair_rows": 221840,
+        "rule_rows": 184,
+        "enabled_rule_rows": 177,
+        "boku_vocabulary_words": 10927,
+        "boku_lexical_overlap": 5895,
+        "boku_lexical_coverage_pct": 53.95,
+        "boku_words_with_exact_conservative_syllable_reconstruction": 4872,
+        "boku_exact_reconstruction_coverage_pct": 44.59,
+        "records_approved": 0,
+        "production_import": false,
+        "raw_rows_exported": false,
+        "boku_metadata_words_with_syllable_count": 10320,
+        "boku_words_compared_with_lira": 5392,
+        "boku_unambiguous_matching_counts": 5368,
+        "boku_unambiguous_count_mismatches": 16,
+        "boku_variant_count_disagreements": 8,
+        "boku_manual_estimate_matches": 52,
+        "boku_manual_estimate_mismatches": 0,
+        "boku_cmudict_based_matches": 5570,
+        "boku_metadata_total_word_entries": 11473,
+        "boku_vocabulary_metadata_words_with_syllable_count": 9774,
+        "boku_vocabulary_words_missing_syllable_count": 1153,
+        "boku_missing_count_words_with_lira_data": 503,
+        "boku_missing_count_words_with_unambiguous_lira_count": 503,
+        "boku_missing_count_words_with_unknown_syllable_type": 29,
+        "boku_missing_count_words_with_silent_graphemes": 100,
+        "boku_missing_count_words_with_division_pattern": 438
+      },
+      "evidence": "Hugging Face dataset card declares CC BY 4.0 for annotations and identifies CMUdict 0.7b as the pronunciation source. Exact pinned revision and all three Parquet files were SHA-256 recorded by research workflow run 49745967323; aggregate coverage and conservative grapheme/syllable alignment were inspected."
+    }
+  }
+}

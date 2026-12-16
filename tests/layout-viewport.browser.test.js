@@ -531,6 +531,23 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
 
+      await page.evaluate(() => {
+        const bridge = window.BokuBrowseBridge;
+        const preferred = ['beautiful', 'because', 'different', 'important', 'necessary'];
+        const records = preferred.map(word => bridge.words.find(item => item.word.toLowerCase() === word)).filter(Boolean);
+        const chosen = records.length >= 4 ? records : bridge.words.slice(0, 5);
+        chosen.forEach(item => bridge.openWord(item.word));
+      });
+      await page.locator('#toggleWordHistory').click();
+      await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .secondary-card-view').length >= 4);
+      const historyColumns = await page.locator('#wordHistoryList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      assert.equal(historyColumns, viewport.width > 600 ? 4 : 2,
+        'history uses four desktop columns and two mobile columns');
+      const secondaryBox = await page.locator('#wordHistoryList .secondary-card-view .word-card').first().boundingBox();
+      assert.ok(Math.abs(secondaryBox.width - secondaryBox.height) < 3,
+        'SecondaryCardView history cards retain square proportions');
+      await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-history.png') });
+
       await page.locator('#tabBrowse').click();
       if (viewport.width <= 600) {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
@@ -542,8 +559,10 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
     }
     const screenshots = [
       'boku-mobile-home.png',
+      'boku-mobile-history.png',
       'boku-mobile-browse.png',
       'boku-desktop-home.png',
+      'boku-desktop-history.png',
       'boku-desktop-browse.png'
     ];
     for (const filename of screenshots) {

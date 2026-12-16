@@ -770,7 +770,9 @@ No BAWF data bytes have been added to Boku. No family edges have been approved, 
 
 ### BAWF pinned metadata-only audit implementation
 
-The pinned BAWF audit now verifies the downloaded compressed-file byte length and Git blob object ID before decompression. Its CSV decoder tries strict UTF-8 with BOM handling, then strict Windows-1252, then Windows-1252 with Python's lossless `surrogateescape` fallback for undefined code points. The final fallback preserves undecodable source bytes rather than replacing or dropping them. The audit emits only aggregate counts, headers, encoding labels, and checksums; it does not export raw source rows.
+The pinned BAWF audit now verifies the downloaded compressed-file byte length and Git blob object ID before decompression.
+Scope note: the current automated BAWF comparison intentionally covers the two principal word-family files (`BAWF_FINAL.csv.gz` and the curated familiar-family CSV). The two compound exports and the alternative Wiktionary baseword file remain outside this audit and must not be described as inspected or compared until a separate schema-aware pass is implemented.
+ Its CSV decoder tries strict UTF-8 with BOM handling, then strict Windows-1252, then Windows-1252 with Python's lossless `surrogateescape` fallback for undefined code points. The final fallback preserves undecodable source bytes rather than replacing or dropping them. The audit emits only aggregate counts, headers, encoding labels, and checksums; it does not export raw source rows.
 
 Three decoder tests now cover UTF-8 BOM handling, Windows-1252 punctuation, and undefined Windows-1252 byte preservation. The dataset integration control suite passed on commit `bb043fb3783a4d2883b6a6380a4dedcb9dd532ce` (run 49742820590). The pinned BAWF metadata-only audit is queued as run 49742820605. An earlier audit run failed at BAWF decoding after the private-dataset inspection and Boku coverage comparison had both succeeded (run 49741599826). Do not mark BAWF comparison complete until the latest audit run passes and its aggregate report is inspected.
 

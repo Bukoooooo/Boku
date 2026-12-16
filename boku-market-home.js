@@ -20,9 +20,10 @@ function show(i){
  });
 }
 function pause(){if(timer){clearInterval(timer);timer=null;}}
-function restart(){
+function restart(explicitResume=false){
  pause();
- if(!userPaused&&!reducedMotion&&!document.hidden&&!carousel.matches(':focus-within')&&!carousel.matches(':hover')){
+ const interactionPaused=carousel.matches(':focus-within')||carousel.matches(':hover');
+ if(!userPaused&&!reducedMotion&&!document.hidden&&(!interactionPaused||explicitResume)){
   timer=setInterval(()=>show(active+1),6500);
  }
 }
@@ -32,7 +33,7 @@ if(autoplayToggle)autoplayToggle.addEventListener('click',()=>{
  autoplayToggle.setAttribute('aria-label',userPaused?'Play automatic highlights':'Pause automatic highlights');
  autoplayToggle.title=userPaused?'Play automatic highlights':'Pause automatic highlights';
  autoplayToggle.textContent=userPaused?'▶':'Ⅱ';
- restart();
+ restart(!userPaused);
 });
 dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.heroDot));restart();}));
 carousel.querySelector('.hero-prev')?.addEventListener('click',()=>{show(active-1);restart();});

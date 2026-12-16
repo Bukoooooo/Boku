@@ -11,9 +11,11 @@ class StrictOewnJsonTests(unittest.TestCase):
             {"entries": [{"lemma": "sample", "senses": [{"id": "1"}]}]},
         )
 
-    def test_duplicate_root_key_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
-            strict_json_loads('{"release":"2025","release":"2026"}')
+    def test_duplicate_root_key_is_rejected_without_echoing_the_key(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key") as caught:
+            strict_json_loads('{"private_lexical_form":"sampleword","private_lexical_form":"otherword"}')
+        self.assertNotIn("sampleword", str(caught.exception))
+        self.assertNotIn("otherword", str(caught.exception))
 
     def test_duplicate_nested_key_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):

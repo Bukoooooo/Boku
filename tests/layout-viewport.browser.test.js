@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v161');
+      const cache = await caches.open('boku-dictionary-v162');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -401,6 +401,7 @@ test('the installable app service worker successfully precaches every release as
         wordcardMeta: await has('./styles/wordcard-meta.css'),
         navigationRefinements: await has('./styles/navigation-refinements.css'),
         cleanWordcardHome: await has('./styles/clean-wordcard-home.css'),
+        lootbarInspiredHome: await has('./styles/lootbar-inspired-home.css'),
         base: await has('./styles/base.css')
       };
     });
@@ -408,7 +409,7 @@ test('the installable app service worker successfully precaches every release as
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, base: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
@@ -571,7 +572,7 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
 });
 
 
-test('clean desktop workspace keeps WordCard featured and navigation horizontal', async () => {
+test('LootBar-inspired desktop home features WordCard, shortcuts and compact history', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -585,20 +586,24 @@ test('clean desktop workspace keeps WordCard featured and navigation horizontal'
         const nav = document.querySelector('body.layout-hybrid .header-nav');
         const card = document.querySelector('#featuredWordCard .word-card');
         const history = document.getElementById('wordHistoryPanel');
+        const shortcuts = document.querySelector('.market-shortcuts');
         return {
-          navPosition: getComputedStyle(nav).position,
           navDirection: getComputedStyle(nav.querySelector('.navtabs-main')).flexDirection,
-          cardVisible: Boolean(card && card.getBoundingClientRect().width > 0),
-          cardWidth: card?.getBoundingClientRect().width || 0,
+          cardVisible: Boolean(card && card.getBoundingClientRect().width > 400),
           historyVisible: Boolean(history && getComputedStyle(history).display !== 'none'),
-          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('clean-wordcard-home.css'))
+          shortcutsVisible: Boolean(shortcuts && getComputedStyle(shortcuts).display !== 'none'),
+          leftRail: getComputedStyle(document.getElementById('layoutProgressPanel')).display,
+          rightRail: getComputedStyle(document.getElementById('layoutSidePanel')).display,
+          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css'))
         };
       });
-      assert.equal(state.navPosition, 'relative', width + 'px desktop navigation is in the top header, not a fixed left rail');
       assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
-      assert.ok(state.cardVisible && state.cardWidth > 400, width + 'px active WordCard remains the featured centrepiece');
-      assert.ok(state.historyVisible, width + 'px viewing history remains visible beneath the active WordCard');
-      assert.equal(state.stylesheet, true, width + 'px clean workspace stylesheet is loaded');
+      assert.equal(state.cardVisible, true, width + 'px active WordCard is the featured hero');
+      assert.equal(state.historyVisible, true, width + 'px recently viewed WordCards are visible');
+      assert.equal(state.shortcutsVisible, true, width + 'px category shortcut row is visible');
+      assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
+      assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
+      assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
       await context.close();
     }
   } finally {

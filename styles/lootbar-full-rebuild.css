@@ -62,7 +62,7 @@ body.layout-hybrid .boku-shelf-heading>button{border:0;background:transparent;co
 body.layout-hybrid .boku-word-shelf-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 body.layout-hybrid .boku-shelf-card .word-card{height:100%;min-width:0;padding:10px;border:1px solid #2a2a30;border-radius:6px;background:#19191e;box-shadow:none}
 body.layout-hybrid .boku-shelf-card .word{font-size:17px}body.layout-hybrid .boku-shelf-card .word-meta{font-size:9px;gap:5px}body.layout-hybrid .boku-shelf-card .chunks{font-size:12px}body.layout-hybrid .boku-shelf-card .definition{font-size:10px;line-height:1.4}body.layout-hybrid .boku-shelf-card .answer-row{margin-top:8px}
-@media(max-width:1250px) and (min-width:951px){body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}body.layout-hybrid .header-inner{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav settings" "search search search";padding:8px 0}body.layout-hybrid .header-search-row{grid-column:1/-1}}
+@media(max-width:1400px) and (min-width:951px){body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}body.layout-hybrid .header-inner{grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav settings" "search search search";padding:8px 0}body.layout-hybrid .header-search-row{grid-column:1/-1}}
 @media(max-width:950px){body.layout-hybrid>header{padding:0 12px}body.layout-hybrid .header-inner{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}body.layout-hybrid .header-nav{order:4;width:100%;overflow:hidden}body.layout-hybrid .header-search-row{order:3;width:100%}body.layout-hybrid .settings-toggle{margin-left:auto}body.layout-hybrid .boku-hero-carousel{height:250px;margin:12px 12px 0}body.layout-hybrid .boku-hero-slide{padding:20px 12%}body.layout-hybrid .hero-art{width:34%}body.layout-hybrid .hero-letter{font-size:70px}body.layout-hybrid .hero-copy h2{font-size:25px}body.layout-hybrid .hero-copy p{font-size:11px}body.layout-hybrid .boku-category-row{justify-content:flex-start;overflow-x:auto;padding:0 14px;gap:20px}body.layout-hybrid #wordSection{padding:0 13px;margin-top:16px}body.layout-hybrid .boku-word-shelf{padding:0 13px 24px}body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media(max-width:520px){body.layout-hybrid .boku-announcement{justify-content:flex-start;font-size:9px}body.layout-hybrid .boku-announcement a{display:none}body.layout-hybrid .boku-hero-carousel{height:230px}body.layout-hybrid .boku-hero-slide{padding:18px 34px}body.layout-hybrid .hero-art{position:absolute;right:0;width:42%;opacity:.55}body.layout-hybrid .hero-copy{max-width:75%}body.layout-hybrid .hero-copy h2{font-size:23px}body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:1fr}}
 
@@ -122,3 +122,9 @@ body.layout-hybrid .boku-shelf-card .word-card:hover{border-color:#6b5725;transf
  .hero-copy h2{font-size:23px}
  .boku-word-shelf-grid{grid-template-columns:1fr}
 }
+
+
+/* Keep long vocabulary titles inside the compact library tiles. */
+body.layout-hybrid .boku-shelf-card .word-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px;align-items:center}
+body.layout-hybrid .boku-shelf-card .word-open{grid-column:1/-1;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.layout-hybrid .boku-shelf-card .word{display:block;max-width:100%;font-size:17px;line-height:1.2;overflow-wrap:anywhere}

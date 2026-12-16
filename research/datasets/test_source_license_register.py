@@ -17,7 +17,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         expected = {
             "CatVar", "English-Morpheme-Segmentation", "Etymology-DB",
             "Linguabase", "MorphoSeg-English", "MorphyNet",
-            "Open-English-WordNet", "UniMorph", "BAWF",
+            "Open-English-WordNet", "UniMorph", "BAWF", "Lira-Phonics",
         }
         self.assertEqual(set(self.data["datasets"]), expected)
 

@@ -93,12 +93,12 @@ The aggregate graph is an evidence-audit artifact, not a rights clearance decisi
 
 A cross-validator audit found that some decision ledgers rejected a later duplicate but still counted the first row as valid. The affected MorphoSeg, rights, general private-review and family-review validators now fail closed: every occurrence of a duplicated identity is withheld, including the first. Family decision counts are now incremented only for rows with no validation errors. The MorphoSeg pair identifier now includes pinned source revision and both source-row locators, and the audit refuses to publish a packet with duplicate pair IDs.
 
-The MorphoSeg decision JSON Schema's UTC timestamp pattern was also corrected and is tested against a valid UTC-Z timestamp and an offset timestamp. No review decisions were created by these changes.
+The assertion-to-review-to-rights mapping validator was hardened as well: every duplicate assertion ID, rights decision ID, mapping ID, or multiple-mapping assertion ID is now withheld, including the first occurrence. No review decisions were created by these changes.
 
 Validation:
 - [MorphoSeg/Fixie audit with source-row-specific pair IDs](https://github.com/Bukoooooo/Boku/actions/runs/49805216025) — success.
-- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49805958267) — 682 tests passed.
-- [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49805958255) — success.
+- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49806277916) — 685 tests passed.
+- [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49806277964) — success.
 - [MorphyNet family queue tests](https://github.com/Bukoooooo/Boku/actions/runs/49805593901) — success.
 
 ## Current release decision

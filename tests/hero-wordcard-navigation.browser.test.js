@@ -42,6 +42,7 @@ test('three WordCards rotate through the dictionary without hiding the rest of B
     }));
     const center = dimensions.find(item => item.position === 'center');
     assert.ok(dimensions.filter(item => item.position !== 'center').every(item => center.width > item.width && center.height > item.height));
+    assert.equal(await page.locator('.boku-stack-card.is-left .word-open').evaluate(node => getComputedStyle(node).textAlign), 'right', 'left preview text is aligned into its visible tail');
     assert.equal(await page.locator('.market-shortcuts').count(), 1, 'homepage shortcuts remain in the document');
     for (const selector of ['#wordHistoryPanel', '#bokuWordShelf']) assert.ok(await page.locator(selector).isVisible(), selector + ' remains visible');
     assert.equal(await page.locator('#wordBrowsePanel').count(), 1);

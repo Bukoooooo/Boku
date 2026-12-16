@@ -953,7 +953,7 @@ A separate comparison against `word-metadata.json` was completed in run 49746715
 - Of the 52 Boku entries marked `syllablesEstimated` that overlap Lira, all 52 counts match; none mismatch or has variant disagreement.
 - Among non-estimated Boku counts, 5,316 match, 16 mismatch and 8 have Lira variant disagreement.
 
-This is a useful consistency check, but not independent proof: Boku's non-estimated counts are derived from CMUdict vowel-phoneme counts, and Lira also uses CMUdict 0.7b as its pronunciation source. The 16 mismatches and 10 variant-disagreement words should be reviewed rather than automatically overwritten. The 52 matching manually estimated entries are encouraging but too small to establish broad validation. No lexical forms were exported in the report and no metadata values were changed.
+This is a useful consistency check, but not independent proof: Boku's non-estimated counts are derived from CMUdict vowel-phoneme counts, and Lira also uses CMUdict 0.7b as its pronunciation source. The 16 mismatches and 8 variant-disagreement words should be reviewed rather than automatically overwritten. The 52 matching manually estimated entries are encouraging but too small to establish broad validation. No lexical forms were exported in the report and no metadata values were changed.
 
 
 Lira also supplies a candidate syllable count for 503 of the 1,153 Boku vocabulary words that currently lack one (43.63% of that gap). All 503 have a single Lira syllable-count value across their pronunciation variants. Of those 503, 29 have at least one unknown syllable type, 100 include silent graphemes in their alignment path, and 438 have a syllable-division pattern. These conditions overlap and do not establish correctness. They are candidate metadata only; do not automatically fill the 503 missing Boku counts.
@@ -975,7 +975,7 @@ Thus Lira could provide a *candidate* count and structurally reconstructed spell
 The separated external-candidate register passed its JSON Schema and content checks in run 49748105023, and the complete dataset integration control suite passed in run 49748105059. The private source register is again exactly the eight mirrored collections. The fresh private dataset audit passed in run 49747843259: 8 collections, 190 files, 5.628 GiB, and zero inspection errors; inventory and coverage stages both completed.
 
 
-Both registers now have separate JSON Schemas and regression tests: the private register is constrained to the eight mirrored collections, while the external-candidate register is constrained to BAWF and Lira Phonics. External-candidate schema/content tests passed in runs 49748281020 and 49748105023; the private register's schema/content tests passed again in run 49748300045. The complete control suite has also passed after the external-candidate split (run 49748273095); the latest full-suite rerun is in progress.
+Both registers now have separate JSON Schemas and regression tests: the private register is constrained to the eight mirrored collections, while the external-candidate register is constrained to BAWF and Lira Phonics. External-candidate schema/content tests passed again in run 49748643727; the private register's schema/content tests also passed in run 49748643727. The complete control suite passed after the DOI-discrepancy update in run 49748643757.
 
 
 A fresh check of Linguabase's official download page and its latest Hugging Face README commit (`5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e`) confirms both distribution sources cite DOI `10.5281/zenodo.20788427`; the IDEA.org reports page remains the only located source citing `20788428`. This makes a reports-page typographical error plausible, but the Zenodo record/API for `20788428` was not accessible for direct metadata verification. Keep the DOI discrepancy technically unresolved and cite `20788427` as the publisher's current dataset-download citation, not as proof that `20788428` is invalid.
@@ -990,3 +990,6 @@ The final private audit's coverage report records:
 - Linguabase vocabulary full: 10,927 (100%), with family relations and table-level lineage still subject to separate quality/licensing gates.
 
 The pairwise and split analyses are in the uploaded metadata-only report. They do not grant approval to import relation rows or bypass the source-specific release gates.
+
+
+A final rerun of the private inventory audit is underway as run 49748896661 after adding the JSON Schema validator to that workflow's dependencies. The preceding full private audit already passed in run 49747843259; this rerun is a validation of the workflow dependency change, not a change to dataset contents.

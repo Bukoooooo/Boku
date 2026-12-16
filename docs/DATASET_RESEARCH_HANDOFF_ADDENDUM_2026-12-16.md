@@ -893,7 +893,7 @@ This is a composite source-rights issue, not just a generic CC BY notice:
 - MorphyNet is CC BY-SA 3.0.
 - Wiktionary is CC BY-SA 4.0.
 
-The source register now contains a dedicated BAWF entry with the pinned audit, per-file row counts, source-specific conditions and a blocked/research-only integration status. Do not treat the BAWF publisher's CC BY 4.0 declaration as clearing all third-party inputs, and do not republish the composite alternative-baseword file as CC BY-only without qualified review. No BAWF rows have been approved or imported.
+The separate `research/datasets/external_candidate_source_register.json` now contains a dedicated BAWF entry with the pinned audit, per-file row counts, source-specific conditions and a research-only integration status. Do not treat the BAWF publisher's CC BY 4.0 declaration as clearing all third-party inputs, and do not republish the composite alternative-baseword file as CC BY-only without qualified review. No BAWF rows have been approved or imported.
 
 
 **Additional BAWF training-data dependency:** the BAWF V1 paper states that the database was generated using a fine-tuned GPT-4 model trained on MorphoLex and augmented with Wiktionary-derived data. MorphoLex-en's own repository declares CC BY-NC-SA 4.0. The BAWF release does not provide row-level provenance or a way to isolate the contribution of MorphoLex training from generated analyses. This does not prove every output is a derivative, but it is a material unresolved rights dependency; the publisher's CC BY 4.0 notice alone does not settle it. Keep BAWF research-only until this is reviewed. Evidence: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full and https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md.
@@ -920,7 +920,7 @@ This yields 4,872 unique Boku words with an exact conservative reconstruction (4
 
 ### BAWF component-provenance schema and regression checks
 
-The source-license register now stores each BAWF dependency separately, including unresolved licence status for Nation (2017), the Brysbaert article's CC BY statement (version and supplement scope to confirm), MorphyNet CC BY-SA 3.0, Wiktionary CC BY-SA 4.0, and MorphoLex CC BY-NC-SA 4.0 training lineage. The register schema was extended to distinguish confirmed licence records from unresolved upstream-source records without inventing a licence for Nation's list. Regression checks now verify the component sources and zero-approval state.
+The external-candidate register stores each BAWF dependency separately, including unresolved licence status for Nation (2017), the Brysbaert article's CC BY statement (version and supplement scope to confirm), MorphyNet CC BY-SA 3.0, Wiktionary CC BY-SA 4.0, and MorphoLex CC BY-NC-SA 4.0 training lineage. The shared register schema was extended to distinguish confirmed licence records from unresolved upstream-source records without inventing a licence for Nation's list. Dedicated regression checks verify the component sources and zero-approval state.
 
 The complete dataset integration control suite passed in run 49745900144, source-partition notice validation passed in run 49745900146, and source-license register validation passed in run 49745790313 and again in run 49745827473. Earlier failures were schema incompatibilities caused by adding nested dependency records; the schema now accepts both the established pinned dependency form and the new unresolved-source form. No production package or export allowlist was expanded.
 
@@ -931,7 +931,7 @@ The follow-up Lira audit (run 49745967323) also checked duplicate pronunciation 
 The BAWF paper also quantifies the limits of its model output: GPT-4.1 was fine-tuned on approximately 6,000 MorphoLex-coded words; on 65,900 overlapping words, exact agreement with MorphoLex was 73% overall, 81% for basewords and 79% for roots. The paper reports 72% overall agreement after excluding training words and explicitly says the output contains errors/noise and was not exhaustively human-corrected. These are agreement figures against another database, not accuracy guarantees. This supports keeping BAWF's AI-generated analyses in a candidate/review queue rather than importing them as confirmed family edges. Source: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full.
 
 
-Lira Phonics has now been added to the external-candidate section of the source-license register with its pinned revision, CC BY 4.0 annotation notice, CMUdict BSD 2-clause dependency, coverage figures, and explicit manual-validation gate. It remains `review_required`; this does not add it to the eight-source private dataset manifest or any production export.
+Lira Phonics has now been added to the separate external-candidate register with its pinned revision, CC BY 4.0 annotation notice, CMUdict BSD 2-clause dependency, coverage figures, and explicit manual-validation gate. It remains `review_required`; this does not add it to the eight-source private dataset manifest or any production export.
 
 
 ### BAWF duplicate-key payload classification
@@ -957,3 +957,8 @@ This is a useful consistency check, but not independent proof: Boku's non-estima
 
 
 Lira also supplies a candidate syllable count for 503 of the 1,153 Boku vocabulary words that currently lack one (43.63% of that gap). All 503 have a single Lira syllable-count value across their pronunciation variants. Of those 503, 29 have at least one unknown syllable type, 100 include silent graphemes in their alignment path, and 438 have a syllable-division pattern. These conditions overlap and do not establish correctness. They are candidate metadata only; do not automatically fill the 503 missing Boku counts.
+
+
+### Separation of external candidates from the private eight-source inventory
+
+BAWF and Lira Phonics are external candidate sources, not collections in the private Hugging Face mirror. They therefore live in `research/datasets/external_candidate_source_register.json`, with dedicated tests in `test_external_candidate_source_register.py`. The original `source_license_register.json` has been restored to exactly the eight mirrored collections so that the private inventory audit remains scoped correctly. The external-candidate register does not feed the source manifest, package builder, or production export allowlist.

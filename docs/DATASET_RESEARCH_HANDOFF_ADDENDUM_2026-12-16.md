@@ -942,3 +942,15 @@ The follow-up duplicate audit passed in run 49746612277. It computes row-payload
 - No source word values or row-payload hashes are exported.
 
 The compound duplicates remain review items; do not silently deduplicate conflicting rows. The 63 exact alternative-baseword repeats can be recognized as technical duplicates, but they remain subject to the source-rights and linguistic gates already recorded.
+
+
+### Lira versus Boku's existing syllable-count metadata
+
+A separate comparison against `word-metadata.json` was completed in run 49746715388. Of 10,320 Boku metadata entries with a syllable count, 5,648 also have Lira pronunciation data:
+- 5,622 have an unambiguous Lira count matching Boku.
+- 16 have an unambiguous count mismatch (7 Lira counts lower by one; 9 higher by one).
+- 10 have Lira pronunciation variants that disagree with each other on syllable count.
+- Of the 52 Boku entries marked `syllablesEstimated` that overlap Lira, all 52 counts match; none mismatch or has variant disagreement.
+- Among non-estimated Boku counts, 5,570 match, 16 mismatch and 10 have Lira variant disagreement.
+
+This is a useful consistency check, but not independent proof: Boku's non-estimated counts are derived from CMUdict vowel-phoneme counts, and Lira also uses CMUdict 0.7b as its pronunciation source. The 16 mismatches and 10 variant-disagreement words should be reviewed rather than automatically overwritten. The 52 matching manually estimated entries are encouraging but too small to establish broad validation. No lexical forms were exported in the report and no metadata values were changed.

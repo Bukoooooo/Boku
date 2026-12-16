@@ -205,6 +205,11 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   const practiceCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
   assert.match(practiceCss, /#practiceWordList\.practice-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(practiceCss, /\.boku-word-shelf-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  const browseSharedCss = fs.readFileSync(path.join(root, 'styles', 'browse-shared.css'), 'utf8');
+  assert.match(browseSharedCss, /#wordList\.browse-word-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  const marketHome = fs.readFileSync(path.join(root, 'boku-market-home.js'), 'utf8');
+  assert.match(marketHome, /boku-shelf-card secondary-card-view/);
   assert.match(html, /visibleEntries\.map\(renderSecondaryCardView\)/);
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);

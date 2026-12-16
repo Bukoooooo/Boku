@@ -29,6 +29,19 @@ class RemainingBawfAssetTests(unittest.TestCase):
         self.assertEqual(result["_word_keys"], {"cat", "dog"})
         self.assertFalse(result["raw_source_rows_exported"])
 
+
+    def test_duplicate_word_keys_are_split_by_payload_identity(self):
+        raw = b"Word,source\ncat,A\ncat,A\ndog,B\ndog,C\n"
+        result = inspect_csv_payload(raw, "fixture.csv", False)
+        self.assertEqual(result["unique_word_key_values"], 2)
+        self.assertEqual(result["duplicate_word_key_rows"], 2)
+        self.assertEqual(result["duplicate_word_keys"], 2)
+        self.assertEqual(result["duplicate_keys_with_identical_payload"], 1)
+        self.assertEqual(result["duplicate_keys_with_conflicting_payload"], 1)
+        self.assertEqual(result["identical_duplicate_rows"], 1)
+        self.assertEqual(result["conflicting_duplicate_rows"], 1)
+        self.assertFalse(result["raw_source_rows_exported"])
+
     def test_word_key_comparison_exports_counts_not_values(self):
         result = compare_word_key_sets(
             {"cat", "dog", "bird"},

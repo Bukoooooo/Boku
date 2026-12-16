@@ -664,9 +664,10 @@
       "status": "available",
       "cautions": [
         "eng.derivations.tsv is a near-copy/reformat of MorphyNet derivations in this snapshot; shared evidence lineage.",
-        "eng.args and eng.segmentations are headerless; eng.derivations.tsv has a header.",
+        "eng.args, eng.segmentations, and eng.derivations.tsv are headerless; do not discard the first derivation row as a header.",
         "Preserve inflection and derivation namespaces separately.",
-        "Lineage is feature-specific: English derivation rows share the MorphyNet/Fixie derivation lineage; inflection and segmentation rows use separate lineage groups. Do not assign one dataset-wide lineage to every UniMorph assertion."
+        "Lineage is feature-specific: English derivation rows share the MorphyNet/Fixie derivation lineage; inflection and segmentation rows use separate lineage groups. Do not assign one dataset-wide lineage to every UniMorph assertion.",
+        "Direct normalized row comparison against the pinned MorphyNet English derivation file (commit 378144f64df58c78db5245af19d16a511ccecf3a, blob fb0955d1a7b02f03e3e289555137d692ad972127) matches all 225,131 rows exactly; UniMorph derivations are a reformat of MorphyNet, not independent evidence."
       ],
       "lineage_groups": [
         {
@@ -700,7 +701,7 @@
         "eng.derivations.tsv": "16f721ea85638b32cde27b20ead61365df38d078",
         "eng.segmentations": "b1db231a4427de06992cbf590abc6326188dfc5b"
       },
-      "upstream_pin_scope": "English repository snapshot and exact data-file blobs; derivation export is demonstrably overlapping MorphyNet lineage."
+      "upstream_pin_scope": "English repository snapshot and exact data-file blobs; eng.derivations.tsv is headerless and is demonstrably a row-for-row reformat of the pinned MorphyNet English derivation file."
     }
   ],
   "integration_policy": {

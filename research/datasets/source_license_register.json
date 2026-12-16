@@ -216,7 +216,8 @@
         "The English derivation file has no documented per-row enrichment/source marker. Do not include it in Boku until the licensing scope and the app's non-commercial status are clarified; commercial use is not cleared.",
         "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment.",
         "MorphyNet's derivation enrichment uses CogNet cognate evidence; CogNet is separately licensed CC BY-NC-SA 4.0. The exact historical CogNet release is not proven, but v2.0 is a strong historical candidate. Do not assume MorphyNet's top-level CC BY-SA 3.0 notice clears the CogNet-enriched component.",
-        "The paper's 3% English enrichment effect is a paper-era aggregate increase, not the share of current English derivation rows known to depend on CogNet. The pinned snapshot has no row-level enrichment marker; do not estimate or label affected rows by multiplying current row counts by 3%."
+        "The paper's 3% English enrichment effect is a paper-era aggregate increase, not the share of current English derivation rows known to depend on CogNet. The pinned snapshot has no row-level enrichment marker; do not estimate or label affected rows by multiplying current row counts by 3%.",
+        "CogNet v2.0's README states it was built from wordnets and dictionaries within the UKC resource, but does not map those inputs to named resources or records; verify their provenance and rights as transitive upstream lineage."
       ],
       "integration_status": "review_required",
       "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",

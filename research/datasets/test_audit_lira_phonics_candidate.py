@@ -1,6 +1,7 @@
 import unittest
 
 from research.datasets.audit_lira_phonics_candidate import (
+    check_written_syllable_alignment,
     summarize_letter_sound_pairs,
     summarize_words,
 )
@@ -22,6 +23,79 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
         self.assertEqual(result["unique_words_with_unknown_syllable_type"], 1)
         self.assertEqual(result["unique_words_with_missing_syllable_types"], 1)
         self.assertEqual(result["raw_source_rows_exported"], False)
+
+
+    def test_reconstructs_graphemes_without_silent_letters_or_duplicate_multiphoneme_graphemes(self):
+        word = {
+            "word": "box",
+            "syllable_count": 1,
+            "path": [
+                {"grapheme": "b", "phoneme": "B", "rule": "b"},
+                {"grapheme": "o", "phoneme": "AA", "rule": "o"},
+                {"grapheme": "x", "phoneme": "K S", "rule": "x"},
+            ],
+        }
+        pairs = [
+            {"pair_index": 0, "grapheme": "b", "phoneme": "B", "syllable_index": 0},
+            {"pair_index": 1, "grapheme": "o", "phoneme": "AA", "syllable_index": 0},
+            {"pair_index": 2, "grapheme": "x", "phoneme": "K", "syllable_index": 0},
+            {"pair_index": 3, "grapheme": "x", "phoneme": "S", "syllable_index": 0},
+        ]
+        result = check_written_syllable_alignment(word, pairs)
+        self.assertEqual(result["status"], "exact_no_silent_graphemes")
+        self.assertEqual(result["reconstructed_syllable_count"], 1)
+
+    def test_reconstructs_two_written_syllables_from_syllable_indices(self):
+        word = {
+            "word": "sunset",
+            "syllable_count": 2,
+            "path": [
+                {"grapheme": "s", "phoneme": "S", "rule": "s"},
+                {"grapheme": "u", "phoneme": "AH", "rule": "u"},
+                {"grapheme": "n", "phoneme": "N", "rule": "n"},
+                {"grapheme": "s", "phoneme": "S", "rule": "s"},
+                {"grapheme": "e", "phoneme": "EH", "rule": "e"},
+                {"grapheme": "t", "phoneme": "T", "rule": "t"},
+            ],
+        }
+        pairs = [
+            {"pair_index": i, "grapheme": item["grapheme"], "phoneme": item["phoneme"],
+             "syllable_index": 0 if i < 3 else 1}
+            for i, item in enumerate(word["path"])
+        ]
+        result = check_written_syllable_alignment(word, pairs)
+        self.assertEqual(result["status"], "exact_no_silent_graphemes")
+        self.assertEqual(result["reconstructed_syllable_count"], 2)
+
+    def test_silent_graphemes_are_not_guessed_into_a_syllable(self):
+        word = {
+            "word": "cake",
+            "syllable_count": 1,
+            "path": [
+                {"grapheme": "c", "phoneme": "K", "rule": "c"},
+                {"grapheme": "a", "phoneme": "EY", "rule": "a_e"},
+                {"grapheme": "k", "phoneme": "K", "rule": "k"},
+                {"grapheme": "e", "phoneme": "", "rule": "silent_e"},
+            ],
+        }
+        pairs = [
+            {"pair_index": 0, "grapheme": "c", "phoneme": "K", "syllable_index": 0},
+            {"pair_index": 1, "grapheme": "a", "phoneme": "EY", "syllable_index": 0},
+            {"pair_index": 2, "grapheme": "k", "phoneme": "K", "syllable_index": 0},
+        ]
+        result = check_written_syllable_alignment(word, pairs)
+        self.assertEqual(result["status"], "silent_grapheme_requires_review")
+        self.assertEqual(result["silent_graphemes"], 1)
+
+    def test_path_pair_mismatch_is_rejected(self):
+        word = {
+            "word": "cat",
+            "syllable_count": 1,
+            "path": [{"grapheme": "c", "phoneme": "K", "rule": "c"}],
+        }
+        pairs = [{"pair_index": 0, "grapheme": "k", "phoneme": "K", "syllable_index": 0}]
+        result = check_written_syllable_alignment(word, pairs)
+        self.assertEqual(result["status"], "path_pair_mismatch")
 
     def test_letter_sound_pairs_count_words_and_pronunciation_groups(self):
         rows = [

@@ -11,6 +11,19 @@ REQUIRED_ROLES = {
     "project_owner", "qualified_rights_reviewer",
     "independent_privacy_reviewer", "technical_release_reviewer",
 }
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 TARGET_CHANNELS = {
     "production_web_application": "web_application",
     "production_mobile_application": "mobile_application",
@@ -73,8 +86,8 @@ def main():
     parser.add_argument("--schema", type=Path, default=Path("schemas/production-release-authorization.schema.json"))
     args = parser.parse_args()
     try:
-        record = json.loads(args.authorization.read_text(encoding="utf-8"))
-        schema = json.loads(args.schema.read_text(encoding="utf-8"))
+        record = strict_json_loads(args.authorization.read_text(encoding="utf-8"))
+        schema = strict_json_loads(args.schema.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         summary = validate(record, schema)
         print(json.dumps(summary, indent=2))

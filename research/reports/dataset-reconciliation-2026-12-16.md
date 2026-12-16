@@ -91,6 +91,18 @@ The generated lineage register contains 13 upstream requirements and 45 review c
 
 **OEWN source freshness:** the official [2026 core release](https://en-word.net/downloads) was published on 2026-12-11. The official [release README at commit 91ff891](https://github.com/globalwordnet/english-wordnet/blob/91ff8911f72acbc0f48d0b3a24ccaf83d1505031/README.md) reports 2025 core at 135,969 words, 107,519 synsets and 355,064 relations, versus 2026 core at 136,018 words, 107,535 synsets and 348,517 relations. These release totals are metadata, not a record-level delta. The source register also records a separate 2026 file comparison that found a changed file layout and record payloads; that comparison is not yet reconciled into the current candidate graph. The Boku snapshot remains the exact 2025 edition, and the 2026 release has not been adopted into the pinned normalization. A full schema, graph-impact and notice migration review is required before any refresh.
 
+**OEWN 2026 refresh impact (separate comparison, not imported):**
+
+- Verified official archive: 2026-edition, commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`, 9,392,609 bytes, SHA-256 `126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597`.
+- The official archive has 81 JSON files versus 73 in the pinned 2025 mirror; 72 basenames match, but zero files are byte-identical. The 2025 `adv.all.json` is replaced by nine official 2026 adverb-category files.
+- Across the full release, 3,129 shared entry payloads and 4,672 shared synset payloads differ. Official-only/private-only key counts are 56/2 for entries and 55/39 for synsets.
+- In Boku's 10,927-term vocabulary, 10,204 terms have entries in both versions, with no entry-key set changes. Still, 250 terms have changed entry payloads, 1,158 have linked synset payload changes, and 32 have changed synset-link sets.
+- The relation graph changes from 355,064 to 348,517 directed edges: 13,485 removed, 6,938 added, net -6,547. In the Boku-scoped graph, 100 synset edges and 1,307 sense edges are removed; 146 synset edges and 648 sense edges are added.
+- A material schema migration is required: the sense-level `exemplifies` target changes from sense IDs in 2025 to synset IDs in 2026; the prior sense-level inverse `is_exemplified_by` is absent in the 2026 representation. The adverb file split also requires adapter changes.
+- Private hash-only review queues contain 251 entry rows, 1,081 synset rows and 32 link-set rows for Boku vocabulary impact, plus 2,201 directed relation-edge review rows (246 synset, 1,955 sense). All remain `needs_review`; no decisions were made.
+
+The comparison and schema artifacts are [release comparison run 49810283556](https://github.com/Bukoooooo/Boku/actions/runs/49810283556), [relation graph run 49810293420](https://github.com/Bukoooooo/Boku/actions/runs/49810293420) and [schema inspection run 49810301917](https://github.com/Bukoooooo/Boku/actions/runs/49810301917). Private review queue publication succeeded in [run 49810293367](https://github.com/Bukoooooo/Boku/actions/runs/49810293367). The 2026 release is not a safe in-place refresh: retain the exact 2025 snapshot and complete schema, relation, notice and human review before considering migration.
+
 The aggregate graph is an evidence-audit artifact, not a rights clearance decision. Licence identifiers in source assertions do not independently settle upstream provenance, compatibility or redistribution rights.
 
 ## Review-intake validator hardening

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare private OEWN snapshot against the official 2026 core JSON release."""
+"""Refresh aggregate-only Boku impact comparison: pinned OEWN 2025 snapshot vs official 2026 core release."""
 from __future__ import annotations
 import hashlib, json, os, tempfile, zipfile, io
 from collections import Counter

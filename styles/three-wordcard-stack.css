@@ -1,0 +1,80 @@
+/* Three oversized WordCards in the existing homepage feature slot.
+   The surrounding Boku dashboard, navigation, history and word shelf remain untouched. */
+body.layout-hybrid:not(.boku-home-view) .boku-promo-shell,
+body.mobile-layout-101-active:not(.boku-home-view) .boku-promo-shell{display:none!important}
+body.layout-hybrid .boku-hero-carousel,
+body.mobile-layout-101-active .boku-hero-carousel{
+ position:relative!important;width:100%!important;max-width:1480px!important;
+ height:clamp(560px,calc(100svh - 230px),760px)!important;min-height:560px!important;
+ margin:18px auto 0!important;overflow:hidden!important;border:1px solid #30333b;
+ border-radius:20px;background:linear-gradient(145deg,#1c1e24 0%,#15171c 60%,#1b1d23 100%);
+ box-shadow:0 24px 65px rgba(0,0,0,.28)
+}
+body.layout-hybrid .boku-hero-slide,body.mobile-layout-101-active .boku-hero-slide{
+ position:absolute!important;inset:0!important;display:block!important;padding:0!important;
+ opacity:1!important;transform:none!important;pointer-events:auto!important;background:transparent!important
+}
+body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-wordcard-stage{
+ position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+ display:block!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;perspective:1600px;touch-action:pan-y
+}
+.boku-wordcard-stack-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;perspective:1600px;touch-action:pan-y}
+.boku-stack-card{
+ position:absolute;top:50%;left:50%;width:min(1500px,88%);height:94%;max-height:790px;overflow:hidden;
+ border-radius:20px;transform-origin:center center;
+ transition:transform .62s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease;
+ will-change:transform;cursor:pointer
+}
+.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-center{z-index:3;transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;cursor:default}
+.boku-stack-card-content{
+ width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--boku-gold,#f5bd19) 34%,#45464d);
+ border-radius:20px;background:linear-gradient(145deg,#202126 0%,#18191e 55%,#141519 100%);
+ box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)
+}
+.boku-stack-card.is-center .boku-stack-card-content{border-color:color-mix(in srgb,var(--boku-gold,#f5bd19) 44%,#5a5b63);box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06)}
+.boku-stack-card:not(.is-center) .boku-stack-card-content{pointer-events:none}
+.boku-stack-card .word-card{
+ display:flex;flex-direction:column;width:100%;min-width:0;min-height:100%;height:100%;max-width:none;
+ margin:0;padding:clamp(26px,3.2vw,54px);overflow-y:auto;border:0;border-radius:20px;background:transparent;box-shadow:none
+}
+.boku-stack-card .word-head{gap:16px}
+.boku-stack-card .word{font-size:clamp(38px,4.1vw,66px);line-height:1.06;letter-spacing:-1.8px}
+.boku-stack-card .word-meta{gap:12px;margin-top:12px;font-size:14px}
+.boku-stack-card .chunks{font-size:clamp(23px,2.1vw,32px);line-height:1.4}
+.boku-stack-card .chunks-row{margin-top:18px}
+.boku-stack-card .definition{max-width:1050px;margin:22px 0;font-size:clamp(16px,1.25vw,19px);line-height:1.75}
+.boku-stack-card .answer-row{max-width:720px;margin-top:20px}
+.boku-stack-card .answer-input-wrap input{min-height:52px;font-size:16px}
+.boku-stack-card .answer-check{min-width:52px}
+.boku-stack-card .feedback{font-size:14px}
+.boku-stack-card .family-tree-toggle{margin-top:auto;padding-top:18px}
+.boku-stack-card.is-left:focus-visible,.boku-stack-card.is-right:focus-visible{outline:3px solid var(--boku-gold,#f5bd19);outline-offset:5px}
+.boku-stack-state-sink{display:none!important}
+@media(max-width:950px){
+ body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{height:min(650px,calc(100svh - 180px))!important;min-height:520px!important;margin-top:12px!important}
+ .boku-stack-card{width:92%;height:94%;border-radius:17px}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-78%) scale(.82)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(78%) scale(.82)}
+ .boku-stack-card-content,.boku-stack-card .word-card{border-radius:17px}
+ .boku-stack-card .word-card{padding:clamp(17px,4vw,30px)}
+ .boku-stack-card .word{font-size:clamp(31px,7vw,48px);letter-spacing:-1px}
+ .boku-stack-card .chunks{font-size:clamp(20px,4.8vw,27px)}
+ .boku-stack-card .definition{font-size:15px;line-height:1.6}
+ .boku-stack-card .word-meta{font-size:12px;gap:8px}
+ .boku-stack-card .answer-row{margin-top:14px}
+}
+@media(max-width:600px){
+ body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{width:100%!important;height:min(570px,calc(100svh - 150px))!important;min-height:500px!important;margin:8px auto 0!important;border-radius:14px}
+ .boku-stack-card{width:94%;height:96%;border-radius:14px}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-82%) scale(.8)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(82%) scale(.8)}
+ .boku-stack-card .word-card{padding:15px 14px}
+ .boku-stack-card .word{font-size:clamp(28px,8vw,39px)}
+ .boku-stack-card .chunks{font-size:20px}
+ .boku-stack-card .definition{font-size:14px;margin:14px 0}
+ .boku-stack-card .answer-input-wrap input{min-width:0;min-height:46px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.boku-stack-card{transition:none!important}}

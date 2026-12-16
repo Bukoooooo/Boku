@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
-from research.datasets.build_public_export_draft import build_public_draft, public_record
+from research.datasets.build_public_export_draft import build_public_draft, public_record, strict_json_loads
 from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.scan_public_package_privacy import scan_tree
 from research.datasets.build_private_candidate_package import load_schema
@@ -22,6 +22,12 @@ PUBLIC_VALIDATOR = Draft202012Validator(PUBLIC_SCHEMA)
 
 
 class PublicExportDraftTests(unittest.TestCase):
+    def test_duplicate_json_keys_in_public_export_inputs_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"production_authorized":false,"production_authorized":true}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"source_notices":[{"rights_cleared":false,"rights_cleared":true}]}')
+
     def test_valid_private_candidate_creates_sanitized_draft(self):
         private_tmp, package = candidate()
         self.addCleanup(private_tmp.cleanup)

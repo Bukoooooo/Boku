@@ -25,7 +25,7 @@ function startServer() {
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-test('hero WordCard is visible only on Home and practice words use five desktop columns', async () => {
+test('hero WordCard is visible only on Home and practice words use four desktop columns', async () => {
   const server = await startServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {

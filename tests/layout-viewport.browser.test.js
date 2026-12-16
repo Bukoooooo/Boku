@@ -568,3 +568,40 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('clean desktop workspace keeps WordCard featured and navigation horizontal', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const width of [1280, 1600]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
+      const state = await page.evaluate(() => {
+        const nav = document.querySelector('body.layout-hybrid .header-nav');
+        const card = document.querySelector('#featuredWordCard .word-card');
+        const history = document.getElementById('wordHistoryPanel');
+        return {
+          navPosition: getComputedStyle(nav).position,
+          navDirection: getComputedStyle(nav.querySelector('.navtabs-main')).flexDirection,
+          cardVisible: Boolean(card && card.getBoundingClientRect().width > 0),
+          cardWidth: card?.getBoundingClientRect().width || 0,
+          historyVisible: Boolean(history && getComputedStyle(history).display !== 'none'),
+          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('clean-wordcard-home.css'))
+        };
+      });
+      assert.equal(state.navPosition, 'relative', width + 'px desktop navigation is in the top header, not a fixed left rail');
+      assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
+      assert.ok(state.cardVisible && state.cardWidth > 400, width + 'px active WordCard remains the featured centrepiece');
+      assert.ok(state.historyVisible, width + 'px viewing history remains visible beneath the active WordCard');
+      assert.equal(state.stylesheet, true, width + 'px clean workspace stylesheet is loaded');
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

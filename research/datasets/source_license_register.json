@@ -443,7 +443,8 @@
         "records_approved": 0,
         "production_import": false,
         "raw_rows_exported": false
-      }
+      },
+      "evidence": "Hugging Face dataset card declares CC BY 4.0 for annotations and identifies CMUdict 0.7b as the pronunciation source. Exact pinned revision and all three Parquet files were SHA-256 recorded by research workflow run 49745967323; aggregate coverage and conservative grapheme/syllable alignment were inspected."
     }
   }
 }

@@ -58,7 +58,7 @@ class MorphoSegRoleDecisionValidationTests(unittest.TestCase):
 
     def test_valid_decision_counts_exclude_invalid_json_lines(self):
         row = self.valid_row()
-        self.decisions.write_text(json.dumps(row) + "\\n{invalid json}\\n", encoding="utf-8")
+        self.decisions.write_text(json.dumps(row) + "\n{invalid json}\n", encoding="utf-8")
         result = validate(self.decisions, self.packet)
         self.assertEqual(result["decision_rows"], 2)
         self.assertEqual(result["valid_rows"], 1)

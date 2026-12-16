@@ -25,21 +25,22 @@
   const history=typeof viewHistory!=='undefined'&&Array.isArray(viewHistory)?viewHistory:[];
   return history.map(spelling=>typeof getOrCreateHistoryWord==='function'?getOrCreateHistoryWord(spelling):null).filter(Boolean);
  }
- function addUnique(list,word){
+ function addUnique(list,word,seen){
   if(!word||!word.word)return;
   const key=wordKey(word.word);
-  if(!key||list.some(item=>wordKey(item.word)===key))return;
+  if(!key||seen.has(key))return;
+  seen.add(key);
   list.push(word);
  }
  function buildDeck(){
   const active=getActiveWord();
-  const next=[];
-  addUnique(next,active);
-  getHistoryWords().forEach(word=>addUnique(next,word));
+  const next=[],seen=new Set();
+  addUnique(next,active,seen);
+  getHistoryWords().forEach(word=>addUnique(next,word,seen));
   const source=typeof words!=='undefined'&&Array.isArray(words)?words:[];
-  source.forEach(word=>{if(next.length<3)addUnique(next,word);});
+  source.forEach(word=>addUnique(next,word,seen));
   if(next.length<3)return;
-  deck=next.slice(0,3);
+  deck=next;
   activeIndex=0;
  }
  function renderCard(slot,word){
@@ -110,7 +111,7 @@
   updateSlotState(slots.right,'right');
  }
  function navigate(direction){
-  if(navigating||deck.length!==3||!homeActive)return;
+  if(navigating||deck.length<3||!homeActive)return;
   navigating=true;
   activeIndex=(activeIndex+direction+deck.length)%deck.length;
   const previous=slots;
@@ -126,7 +127,12 @@
    openWordCard(selected.word,false);
    rebuilding=false;
   }
-  window.setTimeout(()=>{navigating=false;},motionMs+30);
+  const farSlot=direction<0?slots.left:slots.right;
+  const farIndex=(activeIndex+(direction<0?-1:1)+deck.length)%deck.length;
+  window.setTimeout(()=>{
+   renderCard(farSlot,deck[farIndex]);
+   navigating=false;
+  },motionMs+30);
  }
  function syncHomeVisibility(){
   homeActive=!!(wordSection&&homeView&&browsePanel&&!wordSection.classList.contains('hidden')&&!homeView.classList.contains('hidden')&&browsePanel.classList.contains('hidden'));

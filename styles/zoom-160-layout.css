@@ -1,0 +1,22 @@
+/* 160% browser-zoom layout profile.
+   Desktop content is laid out at 160% scale so the workspace reflows like browser zoom.
+   Native mobile layout is intentionally left at its existing device scale. */
+@media (min-width: 601px) {
+  html {
+    zoom: 1.6;
+  }
+  body.layout-hybrid {
+    min-width: 0;
+  }
+  body.layout-hybrid > main,
+  body.layout-hybrid > header,
+  body.layout-hybrid > .layout-progress-panel,
+  body.layout-hybrid > .layout-side-panel {
+    min-width: 0;
+  }
+}
+@media (max-width: 600px) {
+  html {
+    zoom: 1;
+  }
+}

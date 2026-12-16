@@ -82,7 +82,7 @@ The pinned lineage register declares upstream dependencies for all eight source 
 - Open English WordNet: Princeton WordNet lineage and OEWN-specific notice/redistribution review remain required.
 - UniMorph: derivation export provenance must be reviewed separately from standard inflection data.
 
-All listed lineage requirements remain review requirements, not clearance. The generated requirements file explicitly states that requirements are not clearance and production is not authorized. The release validator additionally requires complete gates and four distinct approvals: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. Its validation does not execute deployment.
+The generated lineage register contains 12 upstream requirements and 43 review conditions across all eight datasets. All 12 requirements remain `requires_lineage_review`, and all 43 conditions remain `requires_rights_or_editorial_review`. The conditions are distributed as follows: CatVar 9, Etymology-DB 2, Fixie 5, Linguabase 7, MorphoSeg 6, MorphyNet 8, Open English WordNet 4 and UniMorph 2. The register explicitly states that requirements are not clearance and production is not authorized. The release validator additionally requires complete gates and four distinct approvals: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. Its validation does not execute deployment.
 
 The aggregate graph is an evidence-audit artifact, not a rights clearance decision. Licence identifiers in source assertions do not independently settle upstream provenance, compatibility or redistribution rights.
 

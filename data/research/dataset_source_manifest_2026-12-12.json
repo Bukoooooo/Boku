@@ -577,7 +577,8 @@
       ],
       "upstream_data_dependencies": [
         "Wiktionary",
-        "CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)"
+        "CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)",
+        "CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC; exact component resources and record-level lineage are not enumerated"
       ],
       "upstream_repository": "https://github.com/kbatsuren/MorphyNet",
       "upstream_default_branch": "main",

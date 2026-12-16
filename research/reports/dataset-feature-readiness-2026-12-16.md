@@ -60,7 +60,7 @@ These are source relation-row counts, not unique approved roots or affixes. The 
 
 ## Fixie and MorphoSeg segmentation reconciliation
 
-The latest dedicated role audit completed successfully ([run 49804815199](https://github.com/Bukoooooo/Boku/actions/runs/49804815199)); the associated full control suite passed 676 tests ([run 49804780331](https://github.com/Bukoooooo/Boku/actions/runs/49804780331)). The decision validator now invalidates all decisions for any duplicated pair ID, and its JSON Schema now validates UTC-Z timestamps correctly. Regression tests cover identical, conflicting and malformed duplicate decisions, plus timestamp schema validation.
+The latest dedicated role audit completed successfully ([run 49805216025](https://github.com/Bukoooooo/Boku/actions/runs/49805216025)); the associated full control suite passed 685 tests ([run 49806277916](https://github.com/Bukoooooo/Boku/actions/runs/49806277916)). The decision validator invalidates every decision for a duplicated pair ID, and its JSON Schema validates UTC-Z timestamps correctly. The assertion-to-review-to-rights mapper also withholds every record sharing a duplicated assertion, rights-decision or mapping identity.
 
 - Fixie covers 2,871 target words, with one row per word and no malformed or token-alignment mismatch rows.
 - MorphoSeg contributes 9,550 target rows across 8,795 unique words. There are 685 words with multiple source rows, 81 rows with missing segment-role labels (94 missing labels), and one segment/role length mismatch.

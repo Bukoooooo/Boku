@@ -9,6 +9,7 @@ on:
       - "research/datasets/external_candidate_source_register.json"
       - "research/datasets/test_external_candidate_source_register.py"
       - "schemas/source-license-register.schema.json"
+      - "schemas/external-candidate-source-register.schema.json"
       - "research/datasets/test_source_license_register.py"
       - "research/datasets/source_export_policy.py"
       - "research/datasets/test_normalizer_jsonl_export_policy.py"

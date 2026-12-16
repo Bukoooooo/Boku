@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generator_version": "lineage-requirements-v3",
+  "generator_version": "lineage-requirements-v4",
   "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
   "source_license_register_file": "research/datasets/source_license_register.json",
   "requirements": [
@@ -14,7 +14,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:catvar:002",
@@ -26,7 +27,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:catvar:003",
@@ -38,7 +40,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:catvar:004",
@@ -50,7 +53,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:catvar:005",
@@ -62,7 +66,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:catvar:006",
@@ -74,7 +79,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:etymology_db:001",
@@ -86,7 +92,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:fixie:001",
@@ -98,7 +105,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:fixie:002",
@@ -110,7 +118,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:linguabase:001",
@@ -122,7 +131,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:linguabase:002",
@@ -134,7 +144,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:linguabase:003",
@@ -146,7 +157,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:linguabase:004",
@@ -158,7 +170,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:linguabase:005",
@@ -170,7 +183,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "component_enumeration_required"
     },
     {
       "requirement_id": "req:morphoseg:001",
@@ -182,7 +196,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:morphoseg:002",
@@ -194,7 +209,8 @@
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "source_provenance_required"
     },
     {
       "requirement_id": "req:morphynet:001",
@@ -206,7 +222,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:morphynet:002",
@@ -218,7 +235,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "source_provenance_required"
     },
     {
       "requirement_id": "req:morphynet:003",
@@ -230,7 +248,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "component_enumeration_required"
     },
     {
       "requirement_id": "req:open_english_wordnet:001",
@@ -242,7 +261,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:unimorph:001",
@@ -254,7 +274,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:unimorph:002",
@@ -266,7 +287,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     },
     {
       "requirement_id": "req:unimorph:003",
@@ -278,7 +300,8 @@
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review"
+      "review_status": "requires_lineage_review",
+      "resolution_gate": "none"
     }
   ],
   "review_conditions": [

@@ -121,6 +121,8 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         record = self.data["datasets"]["Linguabase"]
         self.assertEqual(record["upstream_commit"], "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e")
         self.assertIn("10.5281/zenodo.20788427", record["doi"])
+        self.assertEqual(record["doi_discrepancy"]["status"], "unresolved_possible_reports_page_typo_not_proven")
+        self.assertEqual(record["doi_discrepancy"]["conflicting_reports_page_citation"], "10.5281/zenodo.20788428")
         self.assertEqual(record["private_mirror_version_status"], "modified_or_mixed_not_byte_identical_to_v1_0_or_v1_1")
         self.assertEqual(record["private_mirror_verification"]["files_compared"], 60)
         self.assertEqual(record["private_mirror_verification"]["neither_release_or_modified"], 40)

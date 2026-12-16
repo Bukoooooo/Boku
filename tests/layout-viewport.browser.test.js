@@ -43,7 +43,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
   const results = [];
 
   try {
-    for (const width of [390, 600, 601, 768, 950, 951, 1280, 1600]) {
+    for (const width of [390, 600, 601, 768, 950, 951, 1280, 1600, 2000, 2001, 2400]) {
       const context = await browser.newContext({
         viewport: { width, height: 900 },
         serviceWorkers: 'block'
@@ -150,7 +150,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
     await new Promise(resolve => server.close(resolve));
   }
 
-  assert.deepEqual(results.map(item => item.width), [390, 600, 601, 768, 950, 951, 1280, 1600]);
+  assert.deepEqual(results.map(item => item.width), [390, 600, 601, 768, 950, 951, 1280, 1600, 2000, 2001, 2400]);
 });
 
 
@@ -409,14 +409,15 @@ test('the installable app service worker successfully precaches every release as
         responsiveFoundation: await has('./styles/responsive-foundation.css'),
         wordcardMeta: await has('./styles/wordcard-meta.css'),
         navigationRefinements: await has('./styles/navigation-refinements.css'),
-        base: await has('./styles/base.css')
+        base: await has('./styles/base.css'),
+        zoomProfile: await has('./styles/zoom-160-layout.css')
       };
     });
     assert.deepEqual(cached, {
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, base: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, base: true, zoomProfile: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {

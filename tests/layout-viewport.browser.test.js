@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v160');
+      const cache = await caches.open('boku-dictionary-v161');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -400,6 +400,7 @@ test('the installable app service worker successfully precaches every release as
         responsiveFoundation: await has('./styles/responsive-foundation.css'),
         wordcardMeta: await has('./styles/wordcard-meta.css'),
         navigationRefinements: await has('./styles/navigation-refinements.css'),
+        cleanWordcardHome: await has('./styles/clean-wordcard-home.css'),
         base: await has('./styles/base.css')
       };
     });
@@ -407,7 +408,7 @@ test('the installable app service worker successfully precaches every release as
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, base: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, base: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
@@ -563,6 +564,43 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
     assert.equal(settings.savedHeight, '460');
 
     await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('clean desktop workspace keeps WordCard featured and navigation horizontal', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const width of [1280, 1600]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+      const page = await context.newPage();
+      await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
+      const state = await page.evaluate(() => {
+        const nav = document.querySelector('body.layout-hybrid .header-nav');
+        const card = document.querySelector('#featuredWordCard .word-card');
+        const history = document.getElementById('wordHistoryPanel');
+        return {
+          navPosition: getComputedStyle(nav).position,
+          navDirection: getComputedStyle(nav.querySelector('.navtabs-main')).flexDirection,
+          cardVisible: Boolean(card && card.getBoundingClientRect().width > 0),
+          cardWidth: card?.getBoundingClientRect().width || 0,
+          historyVisible: Boolean(history && getComputedStyle(history).display !== 'none'),
+          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('clean-wordcard-home.css'))
+        };
+      });
+      assert.equal(state.navPosition, 'relative', width + 'px desktop navigation is in the top header, not a fixed left rail');
+      assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
+      assert.ok(state.cardVisible && state.cardWidth > 400, width + 'px active WordCard remains the featured centrepiece');
+      assert.ok(state.historyVisible, width + 'px viewing history remains visible beneath the active WordCard');
+      assert.equal(state.stylesheet, true, width + 'px clean workspace stylesheet is loaded');
+      await context.close();
+    }
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

@@ -54,6 +54,10 @@ def parse_csv_members(value):
         return None,"empty_member_token"
     return members,"csv"
 
+def duplicate_member_forms(forms):
+    counts=Counter(norm(x) for x in forms if norm(x))
+    return sorted(value for value,count in counts.items() if count>1)
+
 def member(form,role="member",source_order=0,rating=None):
     item={"form":str(form).strip(),"normalized_form":norm(form),
           "language":"en","member_role":role,"source_order":source_order}
@@ -102,12 +106,17 @@ def category_resources(path,row_no,raw,targets):
             continue
         if not target_filter(parsed,targets):
             continue
+        duplicates=duplicate_member_forms(parsed)
+        issue=({"reason":"duplicate_normalized_member_forms","field":field,
+                "duplicate_member_count":len(duplicates)} if duplicates else None)
         group={"group_id":f"category:{row_no}:{tier}","label":category,
           "members":[member(x,"member",i) for i,x in enumerate(parsed)],
           "source_order":row_no,"membership_tier":tier,
           "source_member_field":field,"source_n_members":raw.get("n_members")}
+        review_reason=("Duplicate normalized member forms in source membership list; inspect the source row."
+                       if duplicates else None)
         yield resource("category_group",path,row_no,raw,group,
-          {**metadata,"membership_tier":tier}),None
+          {**metadata,"membership_tier":tier},review_reason),issue
 
 def category_antonym_resource(path,row_no,raw,targets):
     names=raw.get("opposite_names") or []
@@ -132,11 +141,17 @@ def category_antonym_resource(path,row_no,raw,targets):
         return None,issues
     if not target_filter([x["form"] for x in members],targets):
         return None,issues
+    duplicates=duplicate_member_forms([x["form"] for x in members])
+    if duplicates:
+        issues.append({"reason":"duplicate_normalized_antonym_members",
+                       "duplicate_member_count":len(duplicates)})
+    review_reason=("Duplicate normalized antonym members in source row; inspect the source row."
+                   if duplicates else None)
     group={"group_id":f"category-antonym:{row_no}:{sha([raw.get('category'),raw.get('axis')])[:16]}",
       "label":raw.get("category"),"members":members,"source_order":row_no,
       "axis":raw.get("axis"),"opposite_names":names}
     return resource("category_antonym_group",path,row_no,raw,group,
-      {"axis":raw.get("axis")}),issues
+      {"axis":raw.get("axis")},review_reason),issues
 
 def opposite_pair_resource(path,row_no,raw,targets):
     left=raw.get("topic_a_members") or []
@@ -147,6 +162,17 @@ def opposite_pair_resource(path,row_no,raw,targets):
         return None,[{"reason":"opposite_topic_member_invalid_value"}]
     if not target_filter(left+right,targets):
         return None,[]
+    left_duplicates=duplicate_member_forms(left)
+    right_duplicates=duplicate_member_forms(right)
+    overlap=sorted(set(norm(x) for x in left if norm(x)) & set(norm(x) for x in right if norm(x)))
+    issues=[]
+    if left_duplicates or right_duplicates or overlap:
+        issues.append({"reason":"duplicate_or_overlapping_opposite_topic_members",
+          "topic_a_duplicate_count":len(left_duplicates),
+          "topic_b_duplicate_count":len(right_duplicates),
+          "cross_topic_overlap_count":len(overlap)})
+    review_reason=("Duplicate or overlapping normalized members in opposite-topic lists; inspect the source row."
+                   if issues else None)
     left_members=[member(x,"topic_a_member",i) for i,x in enumerate(left)]
     right_members=[member(x,"topic_b_member",i) for i,x in enumerate(right)]
     group={"group_id":f"opposite-topic-pair:{row_no}","label":None,
@@ -154,7 +180,7 @@ def opposite_pair_resource(path,row_no,raw,targets):
       "topic_a_members":left_members,"topic_b_members":right_members,
       "members":left_members+right_members,"source_order":row_no}
     metadata={k:raw.get(k) for k in ("score","axis","differentiation","member_strength")}
-    return resource("opposite_topic_pair",path,row_no,raw,group,metadata),[]
+    return resource("opposite_topic_pair",path,row_no,raw,group,metadata,review_reason),issues
 
 def topic_resource(path,row_no,raw,targets):
     headword=raw.get("headword")
@@ -166,6 +192,11 @@ def topic_resource(path,row_no,raw,targets):
     if any(not isinstance(x,str) or not x.strip() for x in raw_members):
         return None,[{"reason":"topic_member_invalid_value"}]
     members=[member(x,"member",i) for i,x in enumerate(raw_members)]
+    duplicates=duplicate_member_forms(raw_members)
+    issues=([{"reason":"duplicate_normalized_topic_members",
+              "duplicate_member_count":len(duplicates)}] if duplicates else [])
+    review_reason=("Duplicate normalized topic members in source row; inspect the source row."
+                   if duplicates else None)
     group={"group_id":f"topic:{row_no}","label":raw.get("description"),
       "headword":{"form":str(headword).strip(),"normalized_form":norm(headword),"language":"en"},
       "headword_sense":raw.get("sense"),"members":members,"source_order":row_no,
@@ -175,7 +206,7 @@ def topic_resource(path,row_no,raw,targets):
       "trivia_knowledge","age_threshold","pop_culture","known_us_adult",
       "valence","register","member_count"
     )}
-    return resource("topic_group",path,row_no,raw,group,metadata),[]
+    return resource("topic_group",path,row_no,raw,group,metadata,review_reason),issues
 
 def self_test():
     parsed,status=parse_csv_members('alpha,"beta, gamma",delta')

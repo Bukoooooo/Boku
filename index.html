@@ -3413,6 +3413,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudy
 </script>
 
 <script>
+document.querySelectorAll('[data-market-target]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const target=document.getElementById(button.dataset.marketTarget);
+  if(target)target.click();
+ });
+});
+</script>
+
+<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
 }

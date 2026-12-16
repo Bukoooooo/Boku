@@ -93,3 +93,10 @@ The external-candidate human gates are now explicitly registered: LIC-16/17 and 
 
 
 The consolidated integration control suite was expanded to include the pinned BAWF decoder and remaining-assets regression tests, Lira Phonics candidate-audit tests, and external-candidate register tests. All 381 tests passed in run 49760870269. This is an additional regression-strengthening checkpoint; it does not change the human-review completion boundary or authorize any dataset import.
+
+
+## Expanded repository regression coverage (2026-12-16)
+
+The consolidated dataset CI workflow was audited against all `research/datasets/test_*.py` modules. It previously invoked 31 of 83 modules. The workflow now invokes all 83 modules, with the required research-module import path and `requests` dependency declared explicitly. The expanded run passed **670 tests** and the generated lineage-requirements check in run [49773533588](https://github.com/Bukoooooo/Boku/actions/runs/49773533588), commit `b35c2a1e552b107cfa9bbf718920e591765e8f9e`.
+
+This is a broader regression checkpoint for the checked-in dataset test modules. It does not replace source-specific private-data audits, qualified rights review, linguistic/editorial review or explicit owner authorization. No production import or merge is authorized by this test result.

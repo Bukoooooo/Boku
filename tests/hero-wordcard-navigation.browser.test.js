@@ -36,6 +36,14 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.body.classList.contains('layout-hybrid'));
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
+    const autoplay = page.locator('.boku-hero-autoplay-toggle');
+    assert.equal(await autoplay.getAttribute('aria-pressed'), 'false');
+    await autoplay.click();
+    assert.equal(await autoplay.getAttribute('aria-pressed'), 'true', 'pause control exposes its pressed state');
+    assert.equal(await autoplay.getAttribute('aria-label'), 'Play automatic highlights');
+    await autoplay.click();
+    assert.equal(await autoplay.getAttribute('aria-pressed'), 'false', 'play control resumes automatic highlights');
+    assert.equal(await autoplay.getAttribute('aria-label'), 'Pause automatic highlights');
     const stage = page.locator('.hero-wordcard-stage');
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
     const activeCard = page.locator('#featuredWordCard .word-card');

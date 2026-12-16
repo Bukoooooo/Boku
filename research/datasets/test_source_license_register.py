@@ -62,15 +62,11 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(dependencies["MorphyNet_Batsuren_2021"]["license"], "CC BY-SA 3.0")
         self.assertEqual(dependencies["Wiktionary"]["license"], "CC BY-SA 4.0")
         self.assertIn("unresolved", dependencies["Nation_2017_BNC_COCA"]["license_status"])
-        self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertTrue(record["snapshot"]["compound_and_family_stats_word_key_sets_match"])
         self.assertEqual(record["snapshot"]["compound_and_family_stats_conflicting_duplicate_word_keys_per_file"], 2)
         self.assertEqual(record["snapshot"]["alternative_basewords_identical_duplicate_rows"], 63)
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
-        self.assertEqual(record["snapshot"]["boku_unambiguous_count_mismatches"], 16)
-        self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 10)
-        self.assertEqual(record["snapshot"]["boku_manual_estimate_matches"], 52)
 
 
     def test_lira_phonics_candidate_is_pinned_and_not_approved(self):
@@ -82,6 +78,9 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["records_approved"], 0)
         self.assertFalse(record["snapshot"]["production_import"])
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
+        self.assertEqual(record["snapshot"]["boku_unambiguous_count_mismatches"], 16)
+        self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 10)
+        self.assertEqual(record["snapshot"]["boku_manual_estimate_matches"], 52)
 
     def test_oewn_private_mirror_is_pinned_to_exact_2025_release(self):
         record = self.data["datasets"]["Open-English-WordNet"]

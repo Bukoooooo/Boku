@@ -37,18 +37,22 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
     }
     rows = read_rows(decision_path)
     errors = []
-    seen = set()
+    pair_counts = Counter(
+        (row.get("family_base", "").strip().casefold(), row.get("candidate_word", "").strip().casefold())
+        for row in rows
+    )
+    duplicate_pairs = {pair for pair, count in pair_counts.items() if count > 1}
     decision_counts = Counter()
 
     for line_number, row in enumerate(rows, 2):
+        line_error_start = len(errors)
         base = row.get("family_base", "").strip()
         word = row.get("candidate_word", "").strip()
         decision = row.get("review_decision", "").strip()
         pair = (base.casefold(), word.casefold())
 
-        if pair in seen:
+        if pair in duplicate_pairs:
             errors.append({"line": line_number, "field": "candidate_word", "error": "duplicate family/candidate row"})
-        seen.add(pair)
 
         if base not in valid_bases:
             errors.append({"line": line_number, "field": "family_base", "error": "family base is not in the current curated family index"})
@@ -60,7 +64,6 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
             errors.append({"line": line_number, "field": "review_decision", "error": "missing or unsupported decision"})
             continue
 
-        decision_counts[decision] += 1
         if not row.get("reviewed_by", "").strip():
             errors.append({"line": line_number, "field": "reviewed_by", "error": "reviewer identifier is required"})
         reviewed_at = row.get("reviewed_at", "").strip()
@@ -102,6 +105,8 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
                 errors.append({"line": line_number, "field": "override_inflection_flag", "error": "override flag is only valid on accepted rows"})
         if row.get("oewn_pos_status") == "mismatch" and decision != "accept_derivational" and not notes:
             errors.append({"line": line_number, "field": "reviewer_notes", "error": "OEWN POS mismatch should be explained in reviewer notes"})
+        if len(errors) == line_error_start:
+            decision_counts[decision] += 1
 
     return {
         "rows_checked": len(rows),

@@ -1,4 +1,4 @@
-name: Boku OEWN relation graph comparison
+name: Boku OEWN uelation guaph comparison
 
 on:
   workflow_dispatch:

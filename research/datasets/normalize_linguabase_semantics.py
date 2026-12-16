@@ -206,7 +206,7 @@ def main():
             duplicate_word=(word_key,) in dup_senses
             row_reason=None
             if duplicate_word:
-                row_reason="duplicate_word_key_with_conflicting_sense_payload"
+                row_reason="duplicate_word_key_requires_review"
                 review.append(review_item(path,row_no,raw,row_reason,rh))
             else:
                 unique_sense_words.add(word_key)
@@ -256,7 +256,7 @@ def main():
                 duplicate_key=(norm(word),) in dup_assoc
                 review_reason=None
                 if duplicate_key:
-                    review_reason="duplicate_word_key_with_conflicting_ranked_association_lists"
+                    review_reason="duplicate_word_key_requires_review"
                     review.append(review_item(path,row_no,raw,review_reason,rh))
                     counts["duplicate_rows_preserved_review_only"]+=1
                 local_seen=set()
@@ -302,7 +302,7 @@ def main():
                 duplicate_key=key in dup_antonyms
                 review_reason=None
                 if duplicate_key:
-                    review_reason="duplicate_word_axis_key_with_conflicting_antonym_lists"
+                    review_reason="duplicate_word_axis_key_requires_review"
                     review.append(review_item(path,row_no,raw,review_reason,rh))
                     counts["duplicate_rows_preserved_review_only"]+=1
                 if not norm(axis):
@@ -362,7 +362,7 @@ def main():
                 duplicate_sense_key=key in dup_sense_assoc
                 duplicate_inventory=word_key in duplicate_sense_words
                 if duplicate_sense_key:
-                    reason="duplicate_word_sense_key_with_conflicting_association_lists"
+                    reason="duplicate_word_sense_key_requires_review"
                     review.append(review_item(path,row_no,raw,reason,rh))
                     row_review_reasons.append(reason)
                     counts["duplicate_rows_preserved_review_only"]+=1

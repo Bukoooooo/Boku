@@ -1,22 +1,69 @@
 /* 160% browser-zoom layout profile.
-   Desktop content is laid out at 160% scale so the workspace reflows like browser zoom.
-   Native mobile layout is intentionally left at its existing device scale. */
+   Scale desktop UI and translate the workspace breakpoints to their 160%-zoom
+   viewport equivalents. The dedicated mobile app remains unchanged. */
 @media (min-width: 601px) {
-  html {
-    zoom: 1.6;
-  }
+  html { zoom: 1.6; }
+}
+
+/* At 160% zoom, 950 CSS px corresponds to 1520 physical viewport px. */
+@media (max-width: 1520px) and (min-width: 601px) {
   body.layout-hybrid {
-    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100vh;
   }
-  body.layout-hybrid > main,
-  body.layout-hybrid > header,
-  body.layout-hybrid > .layout-progress-panel,
-  body.layout-hybrid > .layout-side-panel {
-    min-width: 0;
+  body.layout-hybrid > header { order: 1; }
+  body.layout-hybrid > .layout-progress-panel { order: 2; }
+  body.layout-hybrid > main { order: 3; }
+  body.layout-hybrid > .layout-side-panel { order: 4; }
+  body.layout-hybrid .header-nav {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    margin: 12px 0 0;
+    padding: 10px 0;
+    border: 0;
+    box-shadow: none;
+  }
+  body.layout-hybrid main {
+    width: 100%;
+    max-width: none;
+    margin: 12px auto;
+    padding: 0 16px 42px;
+  }
+  body.layout-hybrid .layout-side-panel {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    padding: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
-@media (max-width: 600px) {
-  html {
-    zoom: 1;
+
+/* The 1120px desktop refinement breakpoint scales to 1792px. */
+@media (max-width: 1792px) and (min-width: 1521px) {
+  body.layout-hybrid .layout-side-panel { padding: 18px 12px; }
+  body.layout-hybrid main { padding-left: 20px; padding-right: 20px; }
+  body.layout-hybrid .header-nav button { padding: 7px 9px; font-size: 11px; }
+}
+
+/* At 160% zoom, 1250px corresponds to 2000px of physical viewport width. */
+@media (max-width: 2000px) and (min-width: 1793px) {
+  body.layout-hybrid {
+    grid-template-columns: 240px minmax(0, 1fr) 260px;
   }
+}
+
+@media (max-width: 600px) {
+  html { zoom: 1; }
 }

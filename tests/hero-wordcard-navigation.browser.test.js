@@ -50,9 +50,29 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     const columns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert.equal(columns, 5, 'desktop practice list has five columns');
 
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches);
+    const tabletColumns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    assert.equal(tabletColumns, 2, 'tablet practice list has two columns');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForFunction(() => matchMedia('(max-width: 520px)').matches);
+    const mobileColumns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    assert.equal(mobileColumns, 1, 'mobile practice list has one column');
+
     await page.locator('#tabWords').evaluate(node => node.click());
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
-    assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
+    assert.notEqual(await stage.evaluate(node => getComputedStyle(node).display), 'none', 'hero WordCard remains visible after returning Home');
+    for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.waitForFunction(width => matchMedia(width <= 520 ? '(max-width: 520px)' : '(max-width: 950px)').matches, viewport.width);
+      const bounds = await stage.boundingBox();
+      const carousel = await page.locator('.boku-hero-carousel').boundingBox();
+      assert.ok(bounds.x >= carousel.x && bounds.x + bounds.width <= carousel.x + carousel.width + 1,
+        'hero WordCard stays inside the banner at ' + viewport.width + 'px');
+      assert.ok(bounds.y >= carousel.y && bounds.y + bounds.height <= carousel.y + carousel.height + 1,
+        'hero WordCard stays inside the banner vertically at ' + viewport.width + 'px: stage=' + JSON.stringify(bounds) + ', carousel=' + JSON.stringify(carousel));
+    }
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

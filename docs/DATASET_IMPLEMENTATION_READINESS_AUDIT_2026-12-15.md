@@ -266,3 +266,8 @@ The static safety tests and consolidated suite passed **351 tests in 3.180 secon
 ## Candidate preview approval flags and long-run reliability (2026-12-15)
 
 The normalization preview now explicitly sets `candidate_forms_approved=false`, `rights_clearance_confirmed=false`, `human_linguistic_review_complete=false`, `audience_review_complete=false`, `owner_release_approval_complete=false` and `production_authorized=false`. Its Markdown summary repeats that no candidate is approved or authorized for import. The long-running private reconciliation workflow now queues new runs rather than cancelling an in-flight normalization run when documentation or test-only commits arrive. Consolidated CI passed **351 tests in 3.457 seconds** at https://github.com/Bukoooooo/Boku/actions/runs/49539917388 (commit `7623b47826a52184308a2818b797a5e2832fa0d5`).
+
+
+## Latest regression and external-candidate checkpoint (2026-12-16)
+
+The consolidated suite has expanded from the previously recorded 351-test state to 381 tests, including BAWF decoder/remaining-asset tests, Lira candidate-audit tests and external-candidate register tests. All 381 passed in run 49760870269. The private inventory audit passed in run 49748896661; BAWF all-five-asset aggregate audit passed in run 49746612277; Lira candidate audit passed in run 49747664469. BAWF and Lira remain outside the private eight-source manifest and production allowlist. These are automated integrity/structure results only, not source-rights clearance, linguistic approval or production authorization.

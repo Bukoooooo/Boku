@@ -33,11 +33,38 @@ SOURCE_REGISTER_KEYS = {
     "open_english_wordnet": "Open-English-WordNet",
     "unimorph": "UniMorph",
 }
-KNOWN_UPSTREAM_NAMES = (
-    "Wiktionary", "CogNet", "WordNet", "Princeton", "Roget", "NASA Thesaurus",
-    "Library of Congress", "Brown Corpus", "ENGLEX", "NOMLEX", "LCS",
-    "LDOCE", "MorphoLex", "MorphyNet", "morph_candidates",
+DEPENDENCY_COMPONENT_PATTERNS = (
+    ("WordNet 1.6", r"\\bWordNet\\s+1\\.6\\b"),
+    ("Brown Corpus", r"\\bBrown Corpus\\b"),
+    ("ENGLEX", r"\\bENGLEX\\b"),
+    ("NOMLEX", r"\\bNOMLEX\\b"),
+    ("LCS Verb Lexicon", r"\\bLCS(?: Verb Lexicon)?\\b"),
+    ("LDOCE", r"\\bLDOCE\\b"),
+    ("Roget's Thesaurus", r"\\bRoget['’]s Thesaurus\\b"),
+    ("NASA Thesaurus", r"\\bNASA Thesaurus\\b"),
+    ("Library of Congress classifications", r"\\bLibrary of Congress classifications\\b"),
+    ("MorphyNet English derivation export", r"\\bMorphyNet English derivation export\\b"),
+    ("MorphyNet English", r"\\bMorphyNet English\\b"),
+    ("UniMorph English inflection source", r"\\bUniMorph English inflection(?: sources?)?\\b"),
+    ("UniMorph English segmentation source", r"\\bUniMorph English segmentation(?: sources?)?\\b"),
+    ("Princeton WordNet", r"\\bPrinceton WordNet\\b"),
+    ("MorphoLex", r"\\bMorphoLex\\b"),
+    ("morph_candidates.json", r"\\bmorph_candidates\\.json\\b"),
 )
+
+
+def split_dependency_components(label):
+    """Split explicitly named upstream materials without guessing unnamed sources.
+
+    A single match preserves the complete original context. Multiple matches
+    become separate review requirements while retaining the original text as
+    dependency_contexts on each generated requirement.
+    """
+    matches = [
+        name for name, pattern in DEPENDENCY_COMPONENT_PATTERNS
+        if re.search(pattern, label, flags=re.IGNORECASE)
+    ]
+    return matches if len(matches) > 1 else [label]
 
 
 def condition_type(label):
@@ -96,27 +123,33 @@ def build_requirements(manifest, license_register):
                 "review_status": "requires_rights_or_editorial_review",
             })
             if DEPENDENCY_CONDITION_TERMS.search(condition):
-                if not any(name.casefold() in condition.casefold() for name in KNOWN_UPSTREAM_NAMES):
+                components = split_dependency_components(condition)
+                if components == [condition]:
                     continue
-                if any(name.casefold() in condition.casefold() for name in KNOWN_UPSTREAM_NAMES
-                       if any(name.casefold() in label.casefold() for label, _ in labels)):
-                    continue
-                labels.append((condition, "source_license_register"))
+                for component in components:
+                    if not any(component.casefold() in label.casefold() for label, _ in labels):
+                        labels.append((component, "source_license_register"))
 
         for label, declared_by in labels:
             clean = label.strip()
-            key = (dataset_id, clean)
-            if key not in entries:
-                ordinal = sum(1 for existing_dataset, _ in entries if existing_dataset == dataset_id) + 1
-                entries[key] = {
-                    "requirement_id": f"req:{dataset_id}:{ordinal:03d}",
-                    "dependent_dataset_id": dataset_id,
-                    "dependency_label": clean,
-                    "declared_by": [],
-                    "review_status": "requires_lineage_review",
-                }
-            if declared_by not in entries[key]["declared_by"]:
-                entries[key]["declared_by"].append(declared_by)
+            components = split_dependency_components(clean)
+            for component in components:
+                component = component.strip()
+                key = (dataset_id, component)
+                if key not in entries:
+                    ordinal = sum(1 for existing_dataset, _ in entries if existing_dataset == dataset_id) + 1
+                    entries[key] = {
+                        "requirement_id": f"req:{dataset_id}:{ordinal:03d}",
+                        "dependent_dataset_id": dataset_id,
+                        "dependency_label": component,
+                        "dependency_contexts": [],
+                        "declared_by": [],
+                        "review_status": "requires_lineage_review",
+                    }
+                if clean not in entries[key]["dependency_contexts"]:
+                    entries[key]["dependency_contexts"].append(clean)
+                if declared_by not in entries[key]["declared_by"]:
+                    entries[key]["declared_by"].append(declared_by)
 
     requirements = sorted(entries.values(), key=lambda item: (item["dependent_dataset_id"], item["requirement_id"]))
     review_conditions.sort(key=lambda item: (item["dataset_id"], item["condition_id"]))
@@ -140,7 +173,7 @@ def build_requirements(manifest, license_register):
         })
     return {
         "schema_version": "1.0.0",
-        "generator_version": "lineage-requirements-v2",
+        "generator_version": "lineage-requirements-v3",
         "source_manifest_file": "data/research/dataset_source_manifest_2026-12-12.json",
         "source_license_register_file": "research/datasets/source_license_register.json",
         "requirements": requirements,

@@ -346,3 +346,26 @@ Evidence:
 - Compound family-size statistics asset: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz
 
 Disposition: BAWF remains research-only. Retrieval is now demonstrated, but no file has passed content inspection, provenance/rights review, or Boku overlap analysis. No records are approved or imported.
+
+
+
+### Brysbaert supplementary material: primary full-text confirmation (2026-12-16)
+
+A direct review of the PubMed Central full text for Brysbaert et al. (2016), PMC4965448, independently confirms the key facts previously identified through the article and secondary supplementary-file listing:
+
+- The authors state that their supplementary material contains the 61,800-entry American-English lemma stimulus list.
+- They explicitly describe the family assignment as **maximal**: words reasonably derivable from a base were grouped into its family, and compounds were split into constituent families unless the compound meaning was not derivable from those constituents.
+- This produces 18,269 families; the paper says less strict choices could yield 20,000–25,000 families, while further pruning might reduce the count to around 18,000.
+- The authors explicitly identify several thousand borderline base/derivative cases and discuss examples where historical or orthographic/semantic relatedness does not necessarily equal present-day morphological relatedness.
+- The paper distinguishes receptive word knowledge from productive knowledge and notes that its yes/no recognition measure is a relatively shallow, width-oriented estimate, not evidence that a learner can define or use a word.
+
+The PubMed Central record identifies the supplementary object as `Data_Sheet_1.XLSX`. This is now confirmed by a primary full-text repository record rather than only the secondary ResearchGate listing. However, the actual XLSX bytes have **not** yet been retrieved or inspected: workbook checksum, worksheets, headers, row structure, embedded notices, and exact row-level representation of the family groupings remain unknown. The article's open-access status is useful evidence, but do not assume the separate supplementary file's exact redistribution terms without checking the publisher/author-hosted object and its licence metadata.
+
+Boku relevance: this remains a valuable broad learner-family benchmark, but it must be represented as a separate maximal-family membership layer. It must not be converted wholesale into strict derivation edges, nor used to infer POS/sense identity. Preserve ambiguous and compound memberships as source assertions with source/version provenance and review status.
+
+Disposition unchanged: research-only; no data imported, no relation accepted, and no production change.
+
+Evidence:
+- Primary full text and explicit 61,800-lemma / 18,269-family method: https://pmc.ncbi.nlm.nih.gov/articles/PMC4965448/
+- Primary publisher article and open-access publication record: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
+- PubMed Central supplementary-material record identifies `Data_Sheet_1.XLSX`: https://pmc.ncbi.nlm.nih.gov/articles/PMC4965448/

@@ -22,7 +22,7 @@ OUTPUT_URL = (
 )
 EXPECTED_BYTES = 1_024_457
 EXPECTED_GIT_BLOB = "2f851e84a7f58f928f0ca852ee3c156381a8ca54"
-WORD_PATTERN = re.compile(r"^[a-z]+(?:['-][a-z]+)*$")
+WORD_PATTERN = re.compile(r"^[^\W\d_]+(?:['-][^\W\d_]+)*$", re.UNICODE)
 ROOT = Path(".")
 OUT = ROOT / "dataset-audit" / "esdb"
 

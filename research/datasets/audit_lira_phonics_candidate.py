@@ -264,9 +264,84 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
         "raw_source_rows_exported": False,
     }
 
+
+def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dict) -> dict:
+    lira_counts_by_word = defaultdict(set)
+    lira_rows_by_word = Counter()
+    for row in rows:
+        word = norm(row.get("word"))
+        count = row.get("syllable_count")
+        if word and isinstance(count, int):
+            lira_counts_by_word[word].add(count)
+            lira_rows_by_word[word] += 1
+
+    matches = 0
+    mismatches = 0
+    variant_disagreements = 0
+    estimated_matches = 0
+    estimated_mismatches = 0
+    estimated_variant_disagreements = 0
+    cmudict_matches = 0
+    cmudict_mismatches = 0
+    cmudict_variant_disagreements = 0
+    differences = Counter()
+    compared_words = 0
+    for raw_word, record in boku_metadata.items():
+        word = norm(raw_word)
+        boku_count = record.get("syllables")
+        if not word or not isinstance(boku_count, int) or word not in lira_counts_by_word:
+            continue
+        compared_words += 1
+        variants = lira_counts_by_word[word]
+        estimated = record.get("syllablesEstimated") is True
+        if len(variants) > 1:
+            variant_disagreements += 1
+            if estimated:
+                estimated_variant_disagreements += 1
+            else:
+                cmudict_variant_disagreements += 1
+            continue
+        lira_count = next(iter(variants))
+        if lira_count == boku_count:
+            matches += 1
+            if estimated:
+                estimated_matches += 1
+            else:
+                cmudict_matches += 1
+        else:
+            mismatches += 1
+            differences[str(lira_count - boku_count)] += 1
+            if estimated:
+                estimated_mismatches += 1
+            else:
+                cmudict_mismatches += 1
+
+    return {
+        "boku_metadata_words_with_syllable_count": sum(
+            1 for record in boku_metadata.values() if isinstance(record.get("syllables"), int)
+        ),
+        "boku_words_compared_with_lira": compared_words,
+        "boku_words_with_unambiguous_matching_count": matches,
+        "boku_words_with_unambiguous_count_mismatch": mismatches,
+        "boku_words_with_lira_variant_count_disagreement": variant_disagreements,
+        "count_mismatch_difference_distribution_lira_minus_boku": dict(sorted(differences.items(), key=lambda item: int(item[0]))),
+        "boku_manual_estimate_matches": estimated_matches,
+        "boku_manual_estimate_mismatches": estimated_mismatches,
+        "boku_manual_estimate_variant_disagreements": estimated_variant_disagreements,
+        "boku_cmudict_based_matches": cmudict_matches,
+        "boku_cmudict_based_mismatches": cmudict_mismatches,
+        "boku_cmudict_based_variant_disagreements": cmudict_variant_disagreements,
+        "raw_source_rows_exported": False,
+    }
+
 def load_boku_vocab() -> set[str]:
     data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
     return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
+
+
+def load_boku_syllable_metadata() -> dict:
+    data = json.loads((ROOT / "word-metadata.json").read_text(encoding="utf-8"))
+    return {key: value for key, value in data.items() if not key.startswith("_") and isinstance(value, dict)}
 
 
 def download_table(filename: str) -> tuple[list[dict], dict]:
@@ -289,6 +364,7 @@ def download_table(filename: str) -> tuple[list[dict], dict]:
 
 def main() -> None:
     boku_vocab = load_boku_vocab()
+    boku_metadata = load_boku_syllable_metadata()
     words, words_meta = download_table("data/words.parquet")
     pairs, pairs_meta = download_table("data/letter_sound_pairs.parquet")
     rules, rules_meta = download_table("data/rules.parquet")
@@ -306,6 +382,7 @@ def main() -> None:
             "rules": rules_meta,
         },
         "words_summary": summarize_words(words, boku_vocab),
+        "boku_syllable_count_agreement": summarize_boku_syllable_count_agreement(words, boku_metadata),
         "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
         "written_syllable_alignment_summary": summarize_written_syllable_alignment(words, pairs, boku_vocab),
         "rule_rows": len(rules),

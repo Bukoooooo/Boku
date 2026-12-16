@@ -3,6 +3,7 @@ import unittest
 from research.datasets.audit_lira_phonics_candidate import (
     check_written_syllable_alignment,
     summarize_boku_syllable_count_agreement,
+    summarize_missing_count_word_alignment,
     summarize_letter_sound_pairs,
     summarize_words,
     summarize_written_syllable_alignment,
@@ -158,6 +159,42 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
         self.assertEqual(result["boku_missing_syllable_count_words_with_lira_data"], 1)
         self.assertEqual(result["boku_missing_syllable_count_words_with_unambiguous_lira_count"], 1)
         self.assertFalse(result["raw_source_rows_exported"])
+
+
+    def test_missing_boku_counts_report_only_exact_written_syllable_alignments(self):
+        words = [
+            {"word": "cake", "pronunciation": "K EY K", "syllable_count": 1,
+             "path": [
+                 {"grapheme": "c", "phoneme": "K", "rule": "c"},
+                 {"grapheme": "a", "phoneme": "EY", "rule": "a_e"},
+                 {"grapheme": "k", "phoneme": "K", "rule": "k"},
+                 {"grapheme": "e", "phoneme": "", "rule": "silent_e"},
+             ]},
+            {"word": "box", "pronunciation": "B AA K S", "syllable_count": 1,
+             "path": [
+                 {"grapheme": "b", "phoneme": "B", "rule": "b"},
+                 {"grapheme": "o", "phoneme": "AA", "rule": "o"},
+                 {"grapheme": "x", "phoneme": "K S", "rule": "x"},
+             ]},
+        ]
+        pairs = [
+            {"word": "cake", "pronunciation": "K EY K", "pair_index": 0, "grapheme": "c", "phoneme": "K", "syllable_index": 0},
+            {"word": "cake", "pronunciation": "K EY K", "pair_index": 1, "grapheme": "a", "phoneme": "EY", "syllable_index": 0},
+            {"word": "cake", "pronunciation": "K EY K", "pair_index": 2, "grapheme": "k", "phoneme": "K", "syllable_index": 0},
+            {"word": "box", "pronunciation": "B AA K S", "pair_index": 0, "grapheme": "b", "phoneme": "B", "syllable_index": 0},
+            {"word": "box", "pronunciation": "B AA K S", "pair_index": 1, "grapheme": "o", "phoneme": "AA", "syllable_index": 0},
+            {"word": "box", "pronunciation": "B AA K S", "pair_index": 2, "grapheme": "x", "phoneme": "K", "syllable_index": 0},
+            {"word": "box", "pronunciation": "B AA K S", "pair_index": 3, "grapheme": "x", "phoneme": "S", "syllable_index": 0},
+        ]
+        result = summarize_missing_count_word_alignment(words, pairs, {"cat": {"syllables": 1}}, {"cat", "cake", "box"})
+        self.assertEqual(result["boku_vocabulary_words_missing_syllable_count"], 2)
+        self.assertEqual(result["missing_count_words_with_lira_pronunciation_data"], 2)
+        self.assertEqual(result["missing_count_words_with_any_exact_written_syllable_reconstruction"], 1)
+        self.assertEqual(result["missing_count_words_with_all_pronunciation_groups_exact"], 1)
+        self.assertEqual(result["missing_count_word_pronunciation_group_status_counts"], {
+            "exact_no_silent_graphemes": 1,
+            "silent_grapheme_requires_review": 1,
+        })
 
     def test_letter_sound_pairs_count_words_and_pronunciation_groups(self):
         rows = [

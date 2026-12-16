@@ -420,7 +420,7 @@
     {
       "condition_id": "cond:open_english_wordnet:005",
       "dataset_id": "open_english_wordnet",
-      "condition": "Verify provenance of the official Open English Wordnet 2026 core release and decide whether to refresh the 2025 pinned snapshot before production; do not mix versions without a separately pinned and reconciled audit.",
+      "condition": "Although the official OEWN 2026 archive provenance and checksum are verified, its relation schema does not map directly to the pinned 2025 target model; the file layout and relation payload changes require a separate adapter, graph-impact and notice migration review. Decide whether to refresh only after human review; keep the 2025 snapshot pinned until then.",
       "condition_type": "provenance_or_scope_caution",
       "review_status": "requires_rights_or_editorial_review"
     },

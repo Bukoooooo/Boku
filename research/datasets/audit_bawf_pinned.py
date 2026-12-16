@@ -31,13 +31,17 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 
 def decode_csv_payload(raw: bytes) -> tuple[str, str]:
-    """Decode source CSV text without silently corrupting non-UTF-8 characters."""
+    """Decode UTF-8 or legacy BAWF bytes while preserving undefined CP1252 bytes."""
     try:
         return raw.decode("utf-8-sig"), "utf-8-sig"
     except UnicodeDecodeError:
-        # The pinned upstream BAWF CSV exports contain Windows-1252 punctuation.
-        # Keep this fallback explicit and report it in the aggregate audit.
-        return raw.decode("cp1252"), "cp1252"
+        # Pinned BAWF exports use Windows-1252. A few bytes are undefined in
+        # CP1252; surrogateescape preserves those bytes losslessly instead of
+        # replacing or discarding them. Aggregate output never exports row text.
+        try:
+            return raw.decode("cp1252"), "cp1252"
+        except UnicodeDecodeError:
+            return raw.decode("cp1252", errors="surrogateescape"), "cp1252-surrogateescape"
 
 
 def norm(value: object) -> str:
@@ -64,7 +68,7 @@ def fetch_pinned(meta: dict) -> bytes:
         payload = response.read()
     if len(payload) != meta["compressed_bytes"]:
         raise ValueError(f"Unexpected byte length for {meta['name']}: {len(payload)}")
-    git_sha = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest()
+    git_sha = hashlib.sha1(b"blob " + str(len(payload)).encode() + b"\\0" + payload).hexdigest()
     if git_sha != meta["git_blob"]:
         raise ValueError(f"Git blob SHA mismatch for {meta['name']}: {git_sha}")
     return payload
@@ -85,7 +89,6 @@ def inspect_file(key: str, meta: dict, boku_vocab: set[str], boku_families: set[
     rows = 0
     words = set()
     bases = set()
-    multiword = 0
     blank = 0
     for row in reader:
         rows += 1
@@ -94,8 +97,6 @@ def inspect_file(key: str, meta: dict, boku_vocab: set[str], boku_families: set[
             blank += 1
             continue
         words.add(word)
-        if " " in word or "_" in word:
-            multiword += 1
         if base_col:
             base = norm(row.get(base_col))
             if base:
@@ -142,7 +143,7 @@ def main() -> None:
     for key, meta in FILES.items():
         report["files"][key] = inspect_file(key, meta, boku_vocab, boku_families)
     target = OUT / "bawf_pinned_aggregate_report.json"
-    target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
 

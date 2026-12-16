@@ -3,13 +3,13 @@
   "purpose": "Research-only register of external candidate sources that are not part of the eight private mirrored collections. Entries are not approved for import or redistribution.",
   "datasets": {
     "BAWF": {
-      "license": "CC BY 4.0 declared by the publisher; component-level rights are not fully cleared",
+      "license": "Creative Commons Attribution (CC BY) declared by publisher; version not stated on the project page/paper reviewed; component-level rights are not fully cleared",
       "source": "BAWF Morphological Database V1",
       "upstream": "https://github.com/CGG-PROJECTS/BAWF_V1",
       "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
-      "evidence": "The publisher's paper/site declares CC BY 4.0. Pinned audit verified five BAWF CSV assets: two principal word-family exports (50,326 and 319,999 rows), two compound/family-stat exports (57,945 rows each), and one alternative-baseword/Wiktionary-etymology export (320,011 rows). The latter names Nation 2017, Brysbaert et al. 2016, Batsuren et al. 2021/MorphyNet, and Wiktionary in separate columns.",
+      "evidence": "The BAWF project page says the data/code are available under Creative Commons, and the 2026 Frontiers paper explicitly states that the article and BAWF V1 are released under a Creative Commons Attribution (CC BY) licence; the statement does not specify a version. Pinned audit verified all five BAWF CSV assets and their source-specific provenance.",
       "conditions": [
-        "Preserve BAWF publisher attribution and the declared CC BY 4.0 notice.",
+        "Preserve BAWF publisher attribution and the declared Creative Commons Attribution (CC BY) notice; the source statement reviewed does not specify the licence version.",
         "The BAWF V1 paper says its fine-tuned GPT-4 model was trained on MorphoLex. MorphoLex is licensed CC BY-NC-SA 4.0. No row-level provenance or isolation of this training contribution is documented, so treat it as an additional unresolved dependency; do not assume model-generated outputs automatically clear the source's noncommercial/share-alike conditions.",
         "Do not assume the top-level BAWF CC BY 4.0 declaration clears third-party material incorporated into alternative-baseword and etymology columns.",
         "The official Nation BNC/COCA list description and citation were located, but the official PDF/description reviewed did not state a reuse licence. A secondary package reports CC BY-SA 4.0, which is not sufficient by itself to clear the source. Keep the Nation-derived column rights unresolved pending authoritative confirmation.",
@@ -60,7 +60,7 @@
         "alternative_basewords_identical_duplicate_rows": 63,
         "alternative_basewords_conflicting_duplicate_rows": 0
       },
-      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full",
       "review_gate": "composite_source_rights_and_linguistic_review_required",
       "upstream_dependencies": {
         "Nation_2017_BNC_COCA": {

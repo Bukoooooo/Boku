@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import gzip
 import hashlib
+from collections import defaultdict, Counter
 import io
 import json
 import urllib.request
@@ -58,6 +59,7 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
     word_key_field = next((header for header in headers if header.strip().casefold() == "word"), None)
     word_key_index = headers.index(word_key_field) if word_key_field is not None else None
     word_keys = set()
+    payloads_by_word_key = defaultdict(Counter)
     rows_with_word_key = 0
     blank_word_key_rows = 0
     for row in reader:
@@ -71,9 +73,17 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
             value = row[word_key_index].strip() if word_key_index < len(row) else ""
             if value:
                 rows_with_word_key += 1
-                word_keys.add(norm_word(value))
+                normalized_key = norm_word(value)
+                word_keys.add(normalized_key)
+                payload_hash = hashlib.sha256(json.dumps(row, ensure_ascii=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+                payloads_by_word_key[normalized_key][payload_hash] += 1
             else:
                 blank_word_key_rows += 1
+    duplicate_keys = {key: payloads for key, payloads in payloads_by_word_key.items() if sum(payloads.values()) > 1}
+    identical_duplicate_keys = {key: payloads for key, payloads in duplicate_keys.items() if len(payloads) == 1}
+    conflicting_duplicate_keys = {key: payloads for key, payloads in duplicate_keys.items() if len(payloads) > 1}
+    identical_duplicate_rows = sum(sum(payloads.values()) - 1 for payloads in identical_duplicate_keys.values())
+    conflicting_duplicate_rows = sum(sum(payloads.values()) - 1 for payloads in conflicting_duplicate_keys.values())
     return {
         "source_file": filename,
         "gzip": is_gzip,
@@ -89,6 +99,11 @@ def inspect_csv_payload(payload: bytes, filename: str, is_gzip: bool) -> dict:
         "rows_with_word_key": rows_with_word_key,
         "unique_word_key_values": len(word_keys),
         "duplicate_word_key_rows": rows_with_word_key - len(word_keys),
+        "duplicate_word_keys": len(duplicate_keys),
+        "duplicate_keys_with_identical_payload": len(identical_duplicate_keys),
+        "duplicate_keys_with_conflicting_payload": len(conflicting_duplicate_keys),
+        "identical_duplicate_rows": identical_duplicate_rows,
+        "conflicting_duplicate_rows": conflicting_duplicate_rows,
         "blank_word_key_rows": blank_word_key_rows,
         "_word_keys": word_keys,
         "raw_source_rows_exported": False,

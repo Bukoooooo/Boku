@@ -52,6 +52,22 @@ def validate(decisions, attestations, rights_schema, attestation_schema):
     errors = Counter()
     decision_by_scope = {}
     decision_by_id = {}
+    decision_id_counts = Counter(
+        item.get("decision_id") for item in decisions
+        if isinstance(item, dict) and isinstance(item.get("decision_id"), str)
+    )
+    duplicate_decision_ids = {key for key, count in decision_id_counts.items() if count > 1}
+    decision_scope_counts = Counter(
+        scope_key(item["scope"]) for item in decisions
+        if isinstance(item, dict) and isinstance(item.get("scope"), dict)
+        and all(field in item["scope"] for field in SCOPE_FIELDS)
+    )
+    duplicate_decision_scopes = {key for key, count in decision_scope_counts.items() if count > 1}
+    attestation_id_counts = Counter(
+        item.get("attestation_id") for item in attestations
+        if isinstance(item, dict) and isinstance(item.get("attestation_id"), str)
+    )
+    duplicate_attestation_ids = {key for key, count in attestation_id_counts.items() if count > 1}
 
     for decision in decisions:
         if not isinstance(decision, dict) or list(rights_validator.iter_errors(decision)):
@@ -59,25 +75,24 @@ def validate(decisions, attestations, rights_schema, attestation_schema):
             continue
         did = decision["decision_id"]
         key = scope_key(decision["scope"])
-        if did in decision_by_id:
+        if did in duplicate_decision_ids:
             errors["duplicate_rights_decision_id"] += 1
             continue
-        decision_by_id[did] = decision
-        if key in decision_by_scope:
+        if key in duplicate_decision_scopes:
             errors["ambiguous_rights_decision_scope"] += 1
-        else:
-            decision_by_scope[key] = decision
+            continue
+        decision_by_id[did] = decision
+        decision_by_scope[key] = decision
 
-    by_dependent, seen_attestation_ids = defaultdict(list), set()
+    by_dependent = defaultdict(list)
     for attestation in attestations:
         if not isinstance(attestation, dict) or list(attestation_validator.iter_errors(attestation)):
             errors["attestation_invalid"] += 1
             continue
         aid = attestation["attestation_id"]
-        if aid in seen_attestation_ids:
+        if aid in duplicate_attestation_ids:
             errors["duplicate_attestation_id"] += 1
             continue
-        seen_attestation_ids.add(aid)
         by_dependent[scope_key(attestation["dependent_scope"])].append(attestation)
 
     graph = defaultdict(set)

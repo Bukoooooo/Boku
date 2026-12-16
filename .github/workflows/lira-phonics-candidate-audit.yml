@@ -1,0 +1,48 @@
+name: Lira Phonics syllabification candidate audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_lira_phonics_candidate.py"
+      - "research/datasets/test_audit_lira_phonics_candidate.py"
+      - ".github/workflows/lira-phonics-candidate-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-lira-phonics-candidate-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install audit dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+
+      - name: Test candidate audit summaries
+        run: python -m unittest research.datasets.test_audit_lira_phonics_candidate -v
+
+      - name: Audit pinned public dataset
+        run: python research/datasets/audit_lira_phonics_candidate.py
+
+      - name: Upload aggregate-only candidate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lira-phonics-candidate-audit
+          path: dataset-audit/lira-phonics/lira_phonics_candidate_aggregate.json
+          if-no-files-found: error
+          retention-days: 30

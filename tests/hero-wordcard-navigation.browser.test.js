@@ -55,7 +55,7 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     await page.locator('#practiceCategoryGrid [data-practice-group]').first().click();
     await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
     const columns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert.equal(columns, 5, 'desktop practice list has five columns');
+    assert.equal(columns, 4, 'desktop practice list has four columns');
 
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches);

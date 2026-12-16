@@ -65,6 +65,9 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
+        self.assertEqual(record["snapshot"]["boku_unambiguous_count_mismatches"], 16)
+        self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 10)
+        self.assertEqual(record["snapshot"]["boku_manual_estimate_matches"], 52)
 
 
     def test_lira_phonics_candidate_is_pinned_and_not_approved(self):

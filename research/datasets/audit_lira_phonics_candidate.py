@@ -265,15 +265,42 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
     }
 
 
-def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dict) -> dict:
+def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dict, boku_vocab: set[str]) -> dict:
     lira_counts_by_word = defaultdict(set)
-    lira_rows_by_word = Counter()
+    lira_rows_by_word = defaultdict(list)
     for row in rows:
         word = norm(row.get("word"))
         count = row.get("syllable_count")
         if word and isinstance(count, int):
             lira_counts_by_word[word].add(count)
-            lira_rows_by_word[word] += 1
+            lira_rows_by_word[word].append(row)
+
+    metadata_by_word = {norm(word): record for word, record in boku_metadata.items()}
+    metadata_count_words = {
+        word for word, record in metadata_by_word.items()
+        if isinstance(record.get("syllables"), int)
+    }
+    missing_boku_count_words = {
+        word for word in boku_vocab if word not in metadata_count_words
+    }
+    lira_covers_missing = missing_boku_count_words & set(lira_counts_by_word)
+    missing_with_multiple_counts = 0
+    missing_with_unknown_types = 0
+    missing_with_silent_graphemes = 0
+    missing_with_pattern = 0
+    for word in lira_covers_missing:
+        if len(lira_counts_by_word[word]) > 1:
+            missing_with_multiple_counts += 1
+        rows_for_word = lira_rows_by_word[word]
+        if any("unknown" in (row.get("syllable_types") or []) for row in rows_for_word):
+            missing_with_unknown_types += 1
+        if any(
+            not str(item.get("phoneme") or "").strip()
+            for row in rows_for_word for item in (row.get("path") or [])
+        ):
+            missing_with_silent_graphemes += 1
+        if any(row.get("syllable_division") for row in rows_for_word):
+            missing_with_pattern += 1
 
     matches = 0
     mismatches = 0
@@ -286,10 +313,9 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
     cmudict_variant_disagreements = 0
     differences = Counter()
     compared_words = 0
-    for raw_word, record in boku_metadata.items():
-        word = norm(raw_word)
+    for word, record in metadata_by_word.items():
         boku_count = record.get("syllables")
-        if not word or not isinstance(boku_count, int) or word not in lira_counts_by_word:
+        if not isinstance(boku_count, int) or word not in lira_counts_by_word:
             continue
         compared_words += 1
         variants = lira_counts_by_word[word]
@@ -317,9 +343,9 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
                 cmudict_mismatches += 1
 
     return {
-        "boku_metadata_words_with_syllable_count": sum(
-            1 for record in boku_metadata.values() if isinstance(record.get("syllables"), int)
-        ),
+        "boku_metadata_total_word_entries": len(metadata_by_word),
+        "boku_metadata_words_with_syllable_count": len(metadata_count_words),
+        "boku_vocabulary_words_missing_syllable_count": len(missing_boku_count_words),
         "boku_words_compared_with_lira": compared_words,
         "boku_words_with_unambiguous_matching_count": matches,
         "boku_words_with_unambiguous_count_mismatch": mismatches,
@@ -331,79 +357,12 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
         "boku_cmudict_based_matches": cmudict_matches,
         "boku_cmudict_based_mismatches": cmudict_mismatches,
         "boku_cmudict_based_variant_disagreements": cmudict_variant_disagreements,
+        "boku_missing_syllable_count_words_with_lira_data": len(lira_covers_missing),
+        "boku_missing_syllable_count_words_with_unambiguous_lira_count": len(lira_covers_missing) - missing_with_multiple_counts,
+        "boku_missing_syllable_count_words_with_lira_variant_disagreement": missing_with_multiple_counts,
+        "boku_missing_syllable_count_words_with_unknown_syllable_type": missing_with_unknown_types,
+        "boku_missing_syllable_count_words_with_silent_graphemes": missing_with_silent_graphemes,
+        "boku_missing_syllable_count_words_with_division_pattern": missing_with_pattern,
         "raw_source_rows_exported": False,
     }
 
-def load_boku_vocab() -> set[str]:
-    data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
-    return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
-
-
-def load_boku_syllable_metadata() -> dict:
-    data = json.loads((ROOT / "word-metadata.json").read_text(encoding="utf-8"))
-    return {key: value for key, value in data.items() if not key.startswith("_") and isinstance(value, dict)}
-
-
-def download_table(filename: str) -> tuple[list[dict], dict]:
-    path = Path(hf_hub_download(
-        repo_id=REPO_ID,
-        filename=filename,
-        repo_type="dataset",
-        revision=REVISION,
-    ))
-    table = pq.read_table(path)
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    meta = {
-        "path": filename,
-        "bytes": path.stat().st_size,
-        "sha256": digest,
-        "schema": [{"name": field.name, "type": str(field.type)} for field in table.schema],
-    }
-    return table.to_pylist(), meta
-
-
-def main() -> None:
-    boku_vocab = load_boku_vocab()
-    boku_metadata = load_boku_syllable_metadata()
-    words, words_meta = download_table("data/words.parquet")
-    pairs, pairs_meta = download_table("data/letter_sound_pairs.parquet")
-    rules, rules_meta = download_table("data/rules.parquet")
-
-    report = {
-        "audit": "Lira Phonics candidate coverage and structure audit",
-        "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "source_repository": REPO_ID,
-        "source_revision": REVISION,
-        "source_card_license": "CC BY 4.0 for annotations; CMUdict source data is BSD 2-clause",
-        "boku_vocabulary_words": len(boku_vocab),
-        "files": {
-            "words": words_meta,
-            "letter_sound_pairs": pairs_meta,
-            "rules": rules_meta,
-        },
-        "words_summary": summarize_words(words, boku_vocab),
-        "boku_syllable_count_agreement": summarize_boku_syllable_count_agreement(words, boku_metadata),
-        "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
-        "written_syllable_alignment_summary": summarize_written_syllable_alignment(words, pairs, boku_vocab),
-        "rule_rows": len(rules),
-        "enabled_rule_rows": sum(1 for row in rules if row.get("enabled") is True),
-        "disabled_rule_rows": sum(1 for row in rules if row.get("enabled") is False),
-        "records_approved": 0,
-        "production_import": False,
-        "raw_source_rows_exported": False,
-        "interpretation": [
-            "Syllable divisions are publisher-described as heuristic and General American.",
-            "The word_family field is a phonological rime family, not a morphological family.",
-            "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
-            "Compare matched pronunciation groups, not raw variant row counts, when reconciling words and letter-sound pairs.",
-            "The null syllable_division field is expected for monosyllables; multisyllabic nulls need separate review.",
-            "Letter-sound syllable indices require reconstruction tests before written syllable chunks can be trusted.",
-        ],
-    }
-    target = OUT / "lira_phonics_candidate_aggregate.json"
-    target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
-    print(json.dumps(report, indent=2, ensure_ascii=True))
-
-
-if __name__ == "__main__":
-    main()

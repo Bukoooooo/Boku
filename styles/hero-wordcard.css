@@ -34,11 +34,11 @@ body.layout-hybrid .boku-hero-arrow{z-index:5}
 }
 @media(max-width:520px){
  body.layout-hybrid .boku-hero-carousel{height:490px}
- body.layout-hybrid .boku-hero-slide{padding:17px 34px}
+ body.layout-hybrid .boku-hero-slide{height:100%;min-height:100%;box-sizing:border-box;padding:17px 34px}
  body.layout-hybrid .hero-copy{max-width:100%;margin:0}
  body.layout-hybrid .hero-copy h2{font-size:21px}
  body.layout-hybrid .hero-copy p{max-width:270px;font-size:10px}
- body.layout-hybrid .hero-wordcard-stage{left:7%;right:7%;bottom:24px;width:86%}
+ body.layout-hybrid .hero-wordcard-stage{top:14px!important;left:7%;right:7%;bottom:12px!important;width:86%;height:auto!important;max-height:none!important;min-height:0!important;box-sizing:border-box;display:block!important;overflow:hidden}
  body.layout-hybrid #featuredWordCard .word-card{padding:10px 12px}
  body.layout-hybrid #featuredWordCard .word-meta{font-size:9px}
  body.layout-hybrid #featuredWordCard .answer-input-wrap input{min-width:0}

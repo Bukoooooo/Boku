@@ -536,3 +536,26 @@ Evidence:
 - OSF repository identified by the authors: https://osf.io/4nwgx/
 
 Disposition: strong new candidate for learning-priority enrichment; dataset totals, method, sample and stated research/education-use scope verified from the paper. OSF file inventory and item-level licence still require inspection. No values imported, no relations approved, and no production changes.
+
+
+### Expected-utility norms: rights boundary and OSF access follow-up (2026-12-16)
+
+A second review of the publisher article confirms that the **article itself** is licensed CC BY 4.0. The rights statement is explicitly attached to the article and its included material; it does not state that the separate OSF data files are covered by that same licence. The article describes the expected-utility scores as freely available for research and education, and identifies an overall file for all 82,880 entries plus raw data and R analysis code. These statements support research/education access, but they do not establish an unrestricted licence for copying and redistributing the data inside a public Boku release, especially if Boku is or may become commercial.
+
+The OSF project and API endpoints could not be inspected through the available public retrieval path during this pass. Consequently, the file inventory, exact filenames/formats, OSF project licence, individual file metadata/licences, checksums, and any file-specific conditions remain unverified. There is also a small source-link inconsistency in the accessible article text: the main data-availability statement links to `https://osf.io/4nwgx/`, while one extracted PDF search result renders a different final character (`4nwqx`). The main publisher HTML link is recorded as 4nwgx; verify the destination with the authors or an accessible OSF record before relying on it.
+
+The dataset remains scientifically promising but should be kept in a **research-only / rights-review** state:
+- If the authors' file-level terms permit Boku's intended use, the overall score file may support an optional human-judged usefulness/learning-priority feature for single-word entries.
+- Keep the 47,987 multiword expressions separate from the 34,893 individual words. Phrase support requires a separate product/data model.
+- Preserve the exact score, scale/version, source citation, population, and limitations. Do not convert usefulness into objective difficulty, frequency, POS, spelling authority, or morphology.
+- Do not copy the paper's CC BY 4.0 article licence onto the OSF data by inference.
+- If terms remain ambiguous, request written permission from the corresponding author for public redistribution in Boku, including possible commercial use, and retain that permission with the source record.
+
+Related PsychLing-101 repository screening was also completed. Its README describes a community database of trial-level psycholinguistic observations and states that the repository is CC BY-NC-SA 4.0 with an additional restriction against publishing analyses/presentations until the official project paper is released. The repository reports 65 studies, 458,453 participants and 68,230,260 data points. Its contribution rules also require contributors to ensure legal permission for all source materials and stimuli. These restrictions make PsychLing-101 unsuitable as a general-purpose Boku vocabulary-data source at present; it is not a substitute for the expected-utility score file and should not be mined for redistribution pending its own terms and release conditions.
+
+Evidence:
+- Publisher article, including the main OSF data link, score description and dataset scope: https://link.springer.com/article/10.3758/s13428-026-03051-8
+- Article-specific CC BY 4.0 rights statement: https://link.springer.com/article/10.3758/s13428-026-03051-8
+- PsychLing-101 repository README, data scope, contribution conditions and repository licence: https://github.com/Data-X01/PsychLing-101
+
+Disposition: expected-utility data file rights and schema remain unverified; no score values downloaded, imported or approved. PsychLing-101 screened out of the current Boku source path due to non-commercial/share-alike and pre-publication restrictions. No production or live-site changes.

@@ -49,6 +49,7 @@
   Object.keys(slots).forEach(function(name){
    const slot=slots[name];
    slot.dataset.position=name;
+   slot.id=name==='center'?'featuredWordCard':(name==='left'?'featuredWordLeft':'featuredWordRight');
    slot.classList.toggle('is-current',name==='center');
    slot.tabIndex=name==='center'?-1:0;
    slot.setAttribute('aria-label',name==='center'?'Current WordCard':'Activate to bring this WordCard to the centre.');
@@ -100,15 +101,15 @@
   renderAll();
   start();
  }
- [left,right].forEach(function(slot){
+ [left,center,right].forEach(function(slot){
   slot.addEventListener('click',function(event){
-   if(event.target.closest('button,input,textarea,select,a,[role="button"],[data-word-action]'))return;
+   if(slot.dataset.position==='center'||event.target.closest('button,input,textarea,select,a,[role="button"],[data-word-action]'))return;
    move(slot.dataset.position==='left'?-1:1);
    stop();
    window.setTimeout(start,760);
   });
   slot.addEventListener('keydown',function(event){
-   if(event.key==='Enter'||event.key===' '){event.preventDefault();move(slot.dataset.position==='left'?-1:1);stop();window.setTimeout(start,760);}
+   if((event.key==='Enter'||event.key===' ')&&slot.dataset.position!=='center'){event.preventDefault();move(slot.dataset.position==='left'?-1:1);stop();window.setTimeout(start,760);}
   });
  });
  stage.addEventListener('mouseenter',stop);

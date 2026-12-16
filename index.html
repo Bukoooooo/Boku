@@ -2788,6 +2788,7 @@ function wordCardPartsEnabled(word){
   ? Boolean(partOverrides[word.id])
   : highlightPartsDefault;
 }
+function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'</div>';}
 function renderWordCard(w){
  const key=normalizeWordKey(w.word);
  const metadata={...getWordMetadata(w.word),...(w.metadata||{})};
@@ -2841,7 +2842,7 @@ function renderWordHistory(){
  viewHistory=viewHistory.filter((value,index,array)=>value&&value!==activeKey&&array.indexOf(value)===index);
  const entries=viewHistory.map(getOrCreateHistoryWord).filter(Boolean);
  const visibleEntries=showAllWordHistory?entries:entries.slice(0,3);
- list.innerHTML=entries.length?visibleEntries.map(renderWordCard).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
+ list.innerHTML=entries.length?visibleEntries.map(renderSecondaryCardView).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
  $('wordHistoryHint').textContent=entries.length?entries.length+' previous WordCard'+(entries.length===1?'':'s'):'Previous WordCards appear here';
  const toggle=$('toggleWordHistory');toggle.classList.toggle('hidden',entries.length<=3);toggle.textContent=showAllWordHistory?'Show less':'Show all history';
  bindWordCardActions(list);
@@ -3353,7 +3354,7 @@ window.openCollectionStudyPage=function(id){
   const records=collectionWordRecords(c);
   $('collectionStudyCards').innerHTML=records.length?records.map(w=>{
    try{
-    return '<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>';
+    return '<div class="collection-study-card secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>';
    }catch(wordError){
     console.error('Boku collection WordCard failed for '+w.word+':',wordError);
     return '<div class="collection-study-card collection-study-error"><strong>'+esc(w.word)+'</strong><p>This WordCard could not be rendered.</p><small>'+esc(wordError&&wordError.message?wordError.message:String(wordError))+'</small></div>';
@@ -3441,6 +3442,8 @@ $('collectionStudyCards').addEventListener('click',e=>{const remove=e.target.clo
 $('collectionStudyRename').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;const name=prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim();persist();openCollectionStudyPage(c.id);renderCollections()}});
 $('collectionStudyDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);closeCollectionStudyPage();persist();renderCollections()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudyPage').classList.contains('hidden'))closeCollectionStudyPage()});
+// Keep the active WordCard and library shelf exclusive to Home, including secondary navigation routes.
+document.addEventListener('click',event=>{const nav=event.target.closest('#tabWords,#homeLogo,#tabBrowse,#tabCollections,#tabCollectionsHeader,#tabTopics,#tabBuild,#tabPartPractice,#tabTransform,#tabCheat,#tabReading,[data-mobile-target]');if(!nav)return;const target=nav.matches('[data-mobile-target]')?nav.dataset.mobileTarget:nav.id;if(target!=='tabWords'&&nav.id!=='homeLogo')setHomeOnlySectionsVisible(false);},true);
 </script>
 
 <script>

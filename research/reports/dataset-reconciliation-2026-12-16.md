@@ -72,6 +72,18 @@ The general normalization preview continues to flag these blockers:
 - 12,699 CatVar family assertions withheld pending OSL-1.1 review.
 - Additional source/assertion-kind allowlist exclusions and duplicate-definition issues remain in the private normalization review.
 
+The pinned lineage register declares upstream dependencies for all eight source datasets. The key dependency cautions are:
+
+- CatVar: embedded WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon and LDOCE material; OSL-1.1 external-deployment and embedded-source review remain blocking.
+- Etymology-DB: Wiktionary-derived data; preserve data share-alike obligations separately from the Apache-licensed code.
+- Fixie and MorphoSeg: Wiktionary/MorphyNet lineage; neither should be counted as independent derivation corroboration. The separate MorphoSeg `morph_candidates.json` asset remains excluded pending source-level rights and provenance.
+- Linguabase: WordNet, Roget's Thesaurus, NASA Thesaurus and Library of Congress classifications are named as historical inputs, but the publisher does not map them to tables or rows. Its CC0 declaration does not clear third-party rights.
+- MorphyNet: Wiktionary lineage plus CogNet derivation enrichment. The exact CogNet build release and row-level enriched records are not proven; do not infer the affected row share from paper-era aggregate percentages.
+- Open English WordNet: Princeton WordNet lineage and OEWN-specific notice/redistribution review remain required.
+- UniMorph: derivation export provenance must be reviewed separately from standard inflection data.
+
+All listed lineage requirements remain review requirements, not clearance. The generated requirements file explicitly states that requirements are not clearance and production is not authorized. The release validator additionally requires complete gates and four distinct approvals: project owner, qualified rights reviewer, independent privacy reviewer and technical release reviewer. Its validation does not execute deployment.
+
 The aggregate graph is an evidence-audit artifact, not a rights clearance decision. Licence identifiers in source assertions do not independently settle upstream provenance, compatibility or redistribution rights.
 
 ## Current release decision

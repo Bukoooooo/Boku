@@ -32,7 +32,7 @@ The pinned source-license register makes an important distinction between techni
 | CatVar | Blocked | OSL-1.1 external-deployment and embedded-source rights review |
 | Fixie English Morpheme Segmentation | Review required | CC BY-SA 3.0; MorphyNet/Wiktionary lineage and attribution/share-alike |
 | Etymology-DB | Official snapshot acquired for research only | CC BY-SA 3.0 data; preserve attribution and share-alike |
-| Linguabase | Candidate, subject to data validation | CC0 declared, but third-party historical inputs and row-level provenance unresolved |
+| Linguabase | Candidate, subject to data validation | CC0 declared, but private mirror is mixed/modified (40 of 60 files match neither release or are modified), with third-party historical inputs and row-level provenance unresolved |
 | MorphoSeg-English | Review required | CC BY-SA 3.0; Wiktionary lineage and separate asset provenance |
 | MorphyNet | Review required | CC BY-SA 3.0 notice does not resolve the CogNet CC BY-NC-SA 4.0 derivation-enrichment dependency |
 | Open English WordNet | Review required | CC BY 4.0 plus underlying Princeton WordNet terms; redistribution review |

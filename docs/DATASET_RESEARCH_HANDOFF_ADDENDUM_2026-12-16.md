@@ -825,3 +825,34 @@ The verified headers of both principal BAWF files include `Word`, `FLemma`, `Bas
 - Keep compound-word assets separate from morphological derivation.
 - Treat roots and affix columns as hypotheses requiring independent morphological verification, not as authoritative labels.
 - The high wordform overlap and large out-of-vocabulary totals indicate useful coverage, not correctness or permission to import.
+
+
+### Additional syllabification-source discovery (research-only; 2026-12-16)
+
+A targeted search for explicit English syllable data found one promising supplemental candidate and two weaker comparison sources. None has been imported.
+
+**Lira Phonics (promising supplemental candidate).** The publisher's Hugging Face card declares CC BY 4.0 for annotations and identifies CMU Pronouncing Dictionary 0.7b (BSD 2-clause) as the pronunciation source. It reports 36,002 pronunciation rows for 34,809 words, with multiple pronunciation variants for 1,166 words. Its schema includes pronunciation, syllable count, stress, syllable types, syllable division patterns, grapheme-to-phoneme alignment, and letter-sound rows with syllable indices. The source card states that only 36,002 of 68,669 post-pruning candidates aligned completely (52.4%); syllable division is heuristic, pronunciation is General American, and 570 words have at least one `unknown` syllable type. Its `word_family` field means a phonological rime family (e.g. `-ack`), not a morphological family. Prefix/suffix fields are also heuristic and must not become Boku derivation edges. This may help with phonics and syllable-type reference, but it is too limited and explicitly heuristic to be treated as a universal authoritative syllabification dictionary.
+
+Evidence:
+- Dataset card, schema, build method, limitations and licence: https://huggingface.co/datasets/tysonchernen/lira-phonics
+- CMUdict's own BSD-style licence: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
+- CMUdict README's accuracy caveat: https://github.com/cmusphinx/cmudict/blob/master/README
+
+**Moby Hyphenation List (public-domain comparison source, not a syllable authority).** Project Gutenberg's Moby Hyphenation List states that the database was placed in the public domain by Grady Ward in January 2001. The downloadable `mhyph.txt` file is 2.5 MB and uses ASCII 165 as its hyphenation marker; the documentation explicitly says some words that ought not be hyphenated are included for completeness. These are typesetting/hyphenation breakpoints, not guaranteed linguistic syllable boundaries. It could be used as a broad comparison signal after normalization and exception handling, but not imported as unquestioned syllabification truth.
+
+Evidence:
+- Project Gutenberg record and public-domain statement: https://www.gutenberg.org/ebooks/3204
+- Original Moby Hyphenation List text and format notes: https://www.gutenberg.org/cache/epub/3204/pg3204.html
+- Original downloadable data file: https://www.gutenberg.org/files/3204/files/mhyph.txt
+
+**25,000 syllabified-word mirror (do not rely on its Unlicense alone).** Its repository says it combines the Moby hyphenation list with a common-word list derived from Peter Norvig's Google Web Trillion Word Corpus data. The repository declares Unlicense, but that repository-level notice does not itself clear all upstream inputs; Norvig explicitly says the frequency data is derived from the Google Web Trillion Word Corpus distributed by the Linguistic Data Consortium. Its 25,000-word size is also smaller than the underlying Moby source. Keep it out of the import path until upstream data rights and the exact syllable-versus-hyphenation treatment are established.
+
+Evidence:
+- Repository README and Unlicense: https://github.com/gautesolheim/25000-syllabified-words-list
+- Norvig's source description: https://www.norvig.com/ngrams/
+
+**RhymeNet (manual comparison only).** Its README reports 134,303 phonetic divisions from CMUdict and 91,057 written divisions from Webster's Unabridged Dictionary, but the author explicitly says phonetic divisions reflect their own listening/rhythmic preference and may differ from conventional written syllabification. The repository page exposes no clear dataset licence. Do not import without a direct licence clarification and a sample accuracy review.
+
+Evidence: https://github.com/stevenwinnick/RhymeNet
+
+**Current decision:** keep the existing authentic-syllable requirement separate from morphology and visual word-chunking. If the Lira Phonics dataset is considered for integration, first pin its exact dataset revision, compare its words against Boku's 10,927-word vocabulary, inspect the 570 unknown-type cases and variant handling, and manually review a stratified sample of syllable boundaries. No source approval or import is implied by this discovery.

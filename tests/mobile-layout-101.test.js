@@ -121,7 +121,7 @@ test('mobile Browse and the full page keep the active theme background while scr
 // Mobile remains compact; desktop Browse stays a word-only index.
 test('Mobile Browse keeps its two-column compact list while desktop Browse stays word-only', () => {
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
-  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);
   assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
   assert.match(desktopBrowse, /browse-word-tile/);
   assert.match(desktopBrowse, /data-desktop-word/);

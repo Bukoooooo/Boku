@@ -37,10 +37,12 @@ def fixtures(requirement_ids=(REQ1, REQ2)):
     parent, upstream = scope("downstream", suffix="1"), scope("upstream", suffix="2")
     rights = [decision(parent), decision(upstream, did="b" * 32)]
     attestations = [
-        attestation(parent, status="resolved_dependency", dependency=upstream,
-                    requirement_ids=list(requirement_ids)),
-        attestation(upstream),
+        attestation(parent, status="resolved_dependency",
+                    dependency=scope(f"upstream-{index}", suffix=str(index + 2)),
+                    requirement_ids=[rid], aid=f"{index + 1:032x}")
+        for index, rid in enumerate(requirement_ids)
     ]
+    attestations.append(attestation(upstream))
     return rights, attestations
 
 
@@ -63,15 +65,22 @@ class LineageRequirementCoverageTests(unittest.TestCase):
 
     def test_unknown_requirement_reference_fails(self):
         rights, attestations = fixtures()
-        attestations[0]["dependency_requirement_ids"] = [REQ1, "req:downstream:999"]
+        attestations[0]["dependency_requirement_ids"] = ["req:downstream:999"]
         result = run(rights, attestations)
         self.assertEqual(result["error_categories"]["attestation_references_unknown_requirement"], 1)
+
+    def test_one_attestation_cannot_cover_multiple_upstream_requirements(self):
+        rights, attestations = fixtures()
+        attestations[0]["dependency_requirement_ids"] = [REQ1, REQ2]
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["lineage_attestation_invalid"], 1)
+        self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
 
     def test_unresolved_manifest_dependency_blocks_coverage(self):
         rights, attestations = fixtures()
         attestations[0] = attestation(
             rights[0]["scope"], status="unresolved_dependency",
-            reviewer="source_maintainer", requirement_ids=[REQ1, REQ2],
+            reviewer="source_maintainer", requirement_ids=[REQ1], aid="e" * 32,
         )
         result = run(rights, attestations)
         self.assertEqual(result["error_categories"]["manifest_dependency_unresolved"], 1)
@@ -99,7 +108,7 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         attestations.append(duplicate)
         result = run(rights, attestations)
         self.assertEqual(result["error_categories"]["duplicate_lineage_attestation_id"], 2)
-        self.assertEqual(result["error_categories"]["cleared_scope_missing_dependency_dispositions"], 1)
+        self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
         self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
 
     def test_no_dependency_source_requires_qualified_confirmation(self):

@@ -66,7 +66,7 @@ The latest dedicated role audit completed successfully ([run 49804815199](https:
 - MorphoSeg contributes 9,550 target rows across 8,795 unique words. There are 685 words with multiple source rows, 81 rows with missing segment-role labels (94 missing labels), and one segment/role length mismatch.
 - The sources share 2,443 target words. Of those, 1,429 have an exact surface segmentation match and 1,014 have different surface segmentations.
 - Across 1,437 exact segmentation pairs, roles agree in 1,402, conflict in 20 and remain unresolved in 15.
-- The private review queue contains 1,786 items. No role is resolved automatically, and no raw words or segmentation strings appear in the public aggregate report.
+- The aggregate word-level review queue contains 1,786 locator/hash-only items. Separately, the private pair-level decision packet contains 35 exact-surface pairs requiring role adjudication: 20 role conflicts and 15 unresolved alignments. It does not contain the 1,014 different-surface-segmentation cases, which need a separate segmentation review path. No role is resolved automatically, and no raw words or segmentation strings appear in the public aggregate report.
 
 The observed role conflicts are concentrated in prefix/root and root/suffix boundaries. These need human linguistic decisions; the two sources share MorphyNet/Wiktionary lineage and therefore their agreement is not fully independent corroboration.
 

@@ -39,6 +39,8 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
     def test_bawf_component_licensing_and_duplicate_audit_are_preserved(self):
         record = self.external["datasets"]["BAWF"]
         self.assertEqual(record["upstream_commit"], "be24901b2083e7662bef5a1e53588f5d5a12e24f")
+        self.assertIn("CC BY 4.0", record["license"])
+        self.assertIn("Creative Commons Attribution 4.0", record["evidence"])
         self.assertEqual(record["review_gate"], "composite_source_rights_and_linguistic_review_required")
         dependencies = record["upstream_dependencies"]
         self.assertEqual(dependencies["MorphoLex"]["license"], "CC BY-NC-SA 4.0")

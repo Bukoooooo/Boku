@@ -77,6 +77,23 @@ class RightsDecisionTests(unittest.TestCase):
         _, errors = validate([decision(), decision()], SCHEMA, SCOPE)
         self.assertEqual(errors[0]["category"], "duplicate_decision_id")
 
+    def test_duplicate_decision_ids_invalidate_every_occurrence(self):
+        first = decision()
+        second = decision(status="conditional", conditions=["additional review required"])
+        summary, errors = validate([first, second], SCHEMA, SCOPE)
+        self.assertEqual(summary["valid_decisions"], 0)
+        self.assertEqual(summary["status_counts"], {})
+        self.assertEqual(sum(e["category"] == "duplicate_decision_id" for e in errors), 2)
+
+    def test_invalid_duplicate_still_invalidates_first_valid_clearance(self):
+        first = decision()
+        second = decision(reviewer_role="unqualified_reviewer")
+        summary, errors = validate([first, second], SCHEMA, SCOPE)
+        self.assertEqual(summary["valid_decisions"], 0)
+        self.assertEqual(summary["status_counts"], {})
+        self.assertTrue(any(e["category"] == "duplicate_decision_id" for e in errors))
+        self.assertTrue(any(e["category"] == "schema_validation" for e in errors))
+
     def test_scope_must_be_exactly_nine_fields(self):
         self.assertEqual(len(SCOPE_FIELDS), 9)
         extra_scope = dict(SCOPE, extra="not-allowed")

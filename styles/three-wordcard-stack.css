@@ -36,6 +36,12 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 }
 .boku-stack-card.is-center .boku-stack-card-content{border-color:color-mix(in srgb,var(--boku-gold,#f5bd19) 44%,#5a5b63);box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06)}
 .boku-stack-card:not(.is-center) .boku-stack-card-content{pointer-events:none}
+/* Put the left preview's text toward its exposed inner edge so both side words can be seen. */
+.boku-stack-card.is-left .word-card{text-align:right}
+.boku-stack-card.is-left .word-head,.boku-stack-card.is-left .word-meta,
+.boku-stack-card.is-left .chunks-row,.boku-stack-card.is-left .answer-row{justify-content:flex-end}
+.boku-stack-card.is-left .definition{align-self:flex-end;text-align:right}
+.boku-stack-card.is-left .family-tree-toggle{align-self:flex-end}
 .boku-stack-card .word-card{
  display:flex;flex-direction:column;width:100%;min-width:0;min-height:100%;height:100%;max-width:none;
  margin:0;padding:clamp(26px,3.2vw,54px);overflow-y:auto;border:0;border-radius:20px;background:transparent;box-shadow:none

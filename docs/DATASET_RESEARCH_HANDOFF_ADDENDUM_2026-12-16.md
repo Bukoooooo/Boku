@@ -708,3 +708,25 @@ A direct read-only inventory of the active research branch's existing production
 - No repeated member within a group and no member shared across groups was found in this snapshot.
 
 These are structural counts only. They do not validate the linguistic correctness, POS, derivational status, or licensing of any family edge. The current family file is small relative to the vocabulary inventory, so a dataset comparison should measure both (a) new lexical coverage and (b) independently supportable relation coverage, without treating every external relative as a WordCard-eligible word or a derivational relation. This is a Boku baseline, not a claim that Linguabase has been row-level reconciled: its pinned core tables have not yet been downloaded and compared.
+
+## BAWF V2 release and schema follow-up (2026-12-16)
+
+A further inspection found a V2 BAWF site alongside the V1 site. V2 exposes a fuller column guide and retains downloadable curated-family, full-family, and compound datasets. The V1 page reports 50,326 rows in its curated table; the peer-reviewed paper reports approximately 50,237 curated wordforms/family entries in its study description, so the live export and paper counts should be treated as version/snapshot-specific rather than assumed identical.
+
+The paper describes the full resource as approximately 319,999 non-compound wordforms plus 57,945 compounds, 163,781 basewords, 157,739 roots, 1,437 Greek-Latin roots, 1,016 prefixes, and 1,125 suffixes. Its main database has 64+ variables, including surface wordform, Zipf frequency, FLemma, GPT-coded parts, baseword, root, Greek-Latin root, prefix/suffix fields, morpheme counts, reading AoA, grade-level and GPT-familiarity measures. These fields make BAWF especially valuable as a candidate coverage and prioritization source, not just a family list.
+
+Important limitations for Boku remain:
+
+- The authors state that the morphology was generated using a fine-tuned GPT model trained on MorphoLex, with no exhaustive post-hoc human correction; they explicitly expect incorrect, incomplete, and suboptimal parses. The paper reports agreement with MorphoLex but that comparison is not independent corroboration because MorphoLex is part of the model-training basis.
+- The project pages and paper say “Creative Commons” but do not identify a specific licence version or provide an unambiguous per-file rights statement in the inspected material. Do not infer CC BY 4.0, CC0, or unrestricted commercial reuse from the generic wording.
+- The resource incorporates Wiktionary-derived entries filtered against BNC 2014 and COCA. The project needs exact file-level terms and provenance details for the released derived tables, including how source corpus/database terms apply to the processed exports.
+- BAWF's “Baseword” and “Root” fields should not be collapsed into one relation type. Greek/Latin etymological roots are also distinct from synchronically productive affixes and learner-facing derivational families. Compound records should remain a separate class; inflectional wordforms must not be mistaken for derivational family expansion.
+- Its frequency, familiarity, reading-AoA and grade-level fields have distinct meanings and source histories; retain source-specific metadata and do not relabel GPT estimates as human ratings.
+
+Disposition: elevate BAWF to a high-priority external evaluation candidate, particularly the curated familiar-family list and the full wordform/compound tables. Keep it research-only until the exact OSF files/version, explicit licence, source lineage, and file hashes are captured. If rights are cleared, evaluate a small stratified sample against Boku vocabulary, MorphyNet, and independently sourced dictionary/etymology evidence before considering any relation. No BAWF records were downloaded, imported, approved, or published in this step.
+
+Evidence checked 2026-12-16:
+- BAWF V1 live database and curated table: https://cgg-projects.github.io/BAWF_V1/
+- BAWF V2 live database and column definitions: https://cgg-projects.github.io/BAWF_V2/
+- Green, Hiebert & Coxhead (2026), methods, scope, limitations and data availability: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/
+- OSF project link cited by the paper: https://osf.io/53ya4sks/

@@ -315,7 +315,7 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
     compared_words = 0
     for word, record in metadata_by_word.items():
         boku_count = record.get("syllables")
-        if not isinstance(boku_count, int) or word not in lira_counts_by_word:
+        if word not in boku_vocab or not isinstance(boku_count, int) or word not in lira_counts_by_word:
             continue
         compared_words += 1
         variants = lira_counts_by_word[word]
@@ -345,6 +345,7 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
     return {
         "boku_metadata_total_word_entries": len(metadata_by_word),
         "boku_metadata_words_with_syllable_count": len(metadata_count_words),
+        "boku_vocabulary_metadata_words_with_syllable_count": len(metadata_count_words & boku_vocab),
         "boku_vocabulary_words_missing_syllable_count": len(missing_boku_count_words),
         "boku_words_compared_with_lira": compared_words,
         "boku_words_with_unambiguous_matching_count": matches,

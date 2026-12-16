@@ -64,7 +64,7 @@ These figures measure overlap with existing Boku words, not new headword additio
 - All 222,638 directed pairs in UniMorph's English derivation export occur in MorphyNet; MorphyNet has one additional pair. Treat these as non-independent exports and never add their counts together.
 - UniMorph inflection and segmentation word sets overlap 99.49% (575,414 shared words). They remain distinct feature types, but not independent lexical coverage.
 - Fixie's 3 mirrored data files pass exact upstream byte-identity checks.
-- MorphoSeg's historical `val` split shares 21,828 words with current train; 20,115 of those shared words have different annotation sets. It must not be used as a clean validation holdout.
+- MorphoSeg's canonical splits also overlap: test/train share 588 words, train/validation share 546, and test/validation share 76, with identical annotation sets in each overlap. Historical `val` shares 21,828 words with current train; 20,115 of those have different annotation sets. Preserve split provenance, deduplicate exact repeats, and do not treat the overlapping splits as independent holdouts without re-partitioning.
 
 ## Etymology-DB root and affix relation inventory
 

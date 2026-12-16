@@ -1007,3 +1007,36 @@ At the latest check, `research/dataset-integration-2026-12-12` is at `cb7639753b
 
 
 The final private audit with the JSON Schema dependency installed completed successfully in run 49748896661. It confirms the eight-collection inventory, 190-file inspection, zero inspection errors, and coverage comparison; this supersedes the earlier in-progress checkpoint.
+
+
+## Superseding external-candidate audit dispositions (2026-12-16)
+
+### BAWF V1
+
+This section supersedes the earlier checkpoint statements that the BAWF CSV payloads had not yet been inspected and that exact file/version identification remained a future task. The V1 repository is pinned at `be24901b2083e7662bef5a1e53588f5d5a12e24f`; all five downloadable CSV assets were fetched, byte/hash checked, decoded, schema-inspected and counted in standalone audit run 49746612277. The two principal word-family exports and all three remaining assets are now covered.
+
+| BAWF V1 asset | Rows | Key audit result |
+|---|---:|---|
+| `BAWF_FINAL.csv.gz` | 319,999 | Principal family export; AI-generated analyses remain candidate-only |
+| `BAWF__freq_and_familair_families.csv.gz` | 50,326 | 50,280 unique wordforms; 9,542 overlap Boku |
+| `BAWF_Compound_Words_FINAL__Main_Compound.csv.gz` | 57,945 | 57,943 unique word keys; two conflicting duplicate keys |
+| `BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz` | 57,945 | Exact unique word-key set match to the compound export; two conflicting duplicate keys |
+| `BAWF_alt_basewords_Wiktionary_etymology.csv` | 320,011 | 319,948 unique word keys; 63 exact repeated rows, no conflicting duplicate payloads |
+
+The alternative-baseword file contains separate source columns attributed to Nation (2017), Brysbaert et al. (2016), Batsuren et al./MorphyNet and Wiktionary. Its source-specific nonempty counts and all duplicate classifications are in the aggregate report. No raw source rows or word-key hashes were exported.
+
+**Current BAWF disposition:** the V1 repository README explicitly declares CC BY 4.0 for the project work, and the exact V1 files are now pinned and audited. This clears the earlier uncertainty about the project-level licence declaration and file identity. It does **not** clear the third-party dependencies: Nation's official list has no reuse licence located in the official materials reviewed; the Brysbaert article is CC BY but the supplementary file's exact licence scope/version remains to confirm; MorphyNet is CC BY-SA 3.0; Wiktionary is CC BY-SA 4.0; and BAWF's GPT-4.1 model was trained on MorphoLex, which is CC BY-NC-SA 4.0. The paper reports 73% exact agreement with MorphoLex overall and explicitly warns that outputs contain errors/noise and were not exhaustively human-corrected.
+
+Therefore BAWF is a **pinned research/evaluation candidate**, not an approved source of Boku family edges and not cleared for production or commercial redistribution. Its compounds, predicted basewords, roots, affixes and etymological kin must remain separate feature classes. Conflicting duplicate compound rows and all AI-generated analyses require review. The BAWF V2 URL inspected redirects to V1; no distinct V2 data release was found.
+
+### Lira Phonics
+
+This section supersedes the earlier proposed next step to compare Lira against Boku and test whether its pair table could reconstruct written syllables. Those audits have now been completed against pinned revision `0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3`; final combined audit run 49747664469 passed.
+
+- Lira has 5,895 words in common with Boku's 10,927-word vocabulary (53.95% lexical coverage).
+- 4,872 Boku words (44.59%) have an exact conservative written-syllable reconstruction without guessing silent-letter placement. This is structural alignment, not manual linguistic validation.
+- Boku has 1,153 vocabulary words with no existing syllable count. Lira has count data for 503 of them; 370 have at least one exact reconstruction and 369 have exact reconstructions across all pronunciation groups. The other cases include silent graphemes, path/pair mismatches or internal syllable-count mismatches.
+- Among Boku words that already have a syllable count and Lira data, 5,368 match unambiguously, 16 disagree by one syllable, and 8 have Lira pronunciation variants that disagree with each other. The 52 overlapping Boku manual estimates all match, but this is a small sample.
+- Count agreement is not independent validation because both Boku's non-estimated counts and Lira use CMUdict-derived pronunciation data. Lira's divisions are heuristic and General American; its `word_family` field is a phonological rime family, not a morphological family.
+
+**Current Lira disposition:** a useful research-only candidate for prioritising manual syllable review and potentially supplying candidate counts/segments for up to 369 currently missing-count words. Do not automatically overwrite Boku metadata or treat its boundaries as authoritative. Preserve the dataset's CC BY 4.0 attribution and CMUdict BSD 2-clause notice. No records were approved or imported.

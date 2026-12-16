@@ -43,3 +43,6 @@ body.layout-hybrid .boku-shelf-card.secondary-card-view>.word-card .word{font-si
 body.layout-hybrid .boku-shelf-card.secondary-card-view>.word-card .word-meta{font-size:10px;min-height:0;margin:2px 0 4px}
 body.layout-hybrid .boku-shelf-card.secondary-card-view>.word-card .chunks{font-size:14px;line-height:1.15;margin:3px 0 4px}
 body.layout-hybrid .boku-shelf-card.secondary-card-view>.word-card .definition{font-size:11px;line-height:1.25;margin:0 0 2px}
+
+/* Strong desktop selector overrides legacy six-column Browse rules. */
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}

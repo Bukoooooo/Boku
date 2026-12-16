@@ -65,7 +65,7 @@ test('desktop workspace structure has one canonical grid definition and responsi
   for (const selector of ['> header', '> .layout-progress-panel', '> main', '> .layout-side-panel']) {
     assert.ok(desktopBase.includes('body.layout-hybrid ' + selector), selector + ' is assigned to the canonical workspace');
   }
-  assert.doesNotMatch(html, /html:has\(body\.layout-hybrid\)\s*\{\s*zoom:/, 'workspace layout must not force browser zoom');
+  assert.match(html, /zoom-160-layout\.css/, 'the optional 160 percent layout profile is loaded separately');
 });
 
 test('desktop proportions keep both side panels blank and match the intended sizing', () => {

@@ -1,0 +1,53 @@
+name: BAWF pinned public dataset audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_bawf_pinned.py"
+      - "research/datasets/test_audit_bawf_pinned.py"
+      - "research/datasets/audit_bawf_remaining_assets.py"
+      - "research/datasets/test_audit_bawf_remaining_assets.py"
+      - ".github/workflows/bawf-pinned-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-bawf-pinned-public-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test pinned BAWF decoder
+        run: python -m unittest research.datasets.test_audit_bawf_pinned -v
+
+      - name: Test remaining BAWF asset audit
+        run: python -m unittest research.datasets.test_audit_bawf_remaining_assets -v
+
+      - name: Audit principal pinned BAWF word-family files
+        run: python research/datasets/audit_bawf_pinned.py
+
+      - name: Audit remaining pinned BAWF assets
+        run: python research/datasets/audit_bawf_remaining_assets.py
+
+      - name: Upload aggregate-only BAWF reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: bawf-pinned-public-audit
+          path: dataset-audit/bawf/
+          if-no-files-found: error
+          retention-days: 30

@@ -47,13 +47,34 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
     source_requirements = {}
     requirement_index = {}
     invalid_source_datasets = set()
+    if not isinstance(requirements_manifest, dict):
+        return {
+            "rights_decisions_seen": len(decisions),
+            "lineage_attestations_seen": len(attestations),
+            "manifest_sources_seen": 0,
+            "manifest_requirements_seen": 0,
+            "cleared_scopes_seen": 0,
+            "cleared_scopes_with_complete_dependency_coverage": 0,
+            "error_count": 1,
+            "error_categories": {"requirements_manifest_invalid": 1},
+            "dependency_labels_exported": False,
+            "reviewer_refs_exported": False,
+            "source_locators_exported": False,
+            "production_authorized": False,
+        }
     source_rows = requirements_manifest.get("sources", [])
+    requirement_rows = requirements_manifest.get("requirements", [])
+    if not isinstance(source_rows, list):
+        errors["requirements_sources_invalid"] += 1
+        source_rows = []
+    if not isinstance(requirement_rows, list):
+        errors["requirements_list_invalid"] += 1
+        requirement_rows = []
     source_id_counts = Counter(
         row.get("dataset_id") for row in source_rows
         if isinstance(row, dict) and isinstance(row.get("dataset_id"), str)
     )
     duplicate_source_ids = {key for key, count in source_id_counts.items() if count > 1}
-    requirement_rows = requirements_manifest.get("requirements", [])
     requirement_id_counts = Counter(
         row.get("requirement_id") for row in requirement_rows
         if isinstance(row, dict) and isinstance(row.get("requirement_id"), str)
@@ -72,8 +93,9 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             invalid_source_datasets.add(dataset_id)
             continue
         ids = source.get("requirement_ids")
-        if not isinstance(ids, list) or len(ids) != len(set(ids)):
+        if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids) or len(ids) != len(set(ids)):
             errors["requirements_source_ids_invalid"] += 1
+            invalid_source_datasets.add(dataset_id)
             continue
         source_requirements[dataset_id] = set(ids)
 
@@ -84,6 +106,8 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
         rid, dataset_id = requirement.get("requirement_id"), requirement.get("dependent_dataset_id")
         if not isinstance(rid, str) or not isinstance(dataset_id, str):
             errors["requirement_invalid"] += 1
+            if isinstance(dataset_id, str):
+                invalid_source_datasets.add(dataset_id)
             continue
         if rid in duplicate_requirement_ids:
             errors["duplicate_requirement_id"] += 1

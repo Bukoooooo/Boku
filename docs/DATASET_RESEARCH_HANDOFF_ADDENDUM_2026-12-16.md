@@ -4,6 +4,9 @@ Date: 2026-12-16
 Branch: `research/dataset-integration-2026-12-12`  
 Scope: clarification to the 2026-12-15 dataset research handoff. This addendum does not approve a source, assertion, package or production release.
 
+
+> **Current status (supersedes earlier interim checkpoints below):** BAWF V1's five pinned CSV assets have all been byte/hash verified, decoded, schema-inspected and counted in successful audit run [49746612277](https://github.com/Bukoooooo/Boku/actions/runs/49746612277). The private eight-source audit passed in run [49748896661](https://github.com/Bukoooooo/Boku/actions/runs/49748896661). The consolidated integration control suite now includes BAWF decoder/remaining-asset tests, Lira candidate tests, and the external-candidate register tests; all **381 tests passed** in run [49760870269](https://github.com/Bukoooooo/Boku/actions/runs/49760870269). Earlier statements in this chronological log that these assets were uninspected, audits were queued, or these candidate tests were outside the consolidated suite are historical interim checkpoints and are superseded by the final sections below. Human rights and linguistic approvals remain open; no source rows have been approved or imported.
+
 ## Simple English Dictionary / Princeton WordNet
 
 The earlier handoff described Simple English Dictionary records as rights-review-required because the downstream MIT repository notices do not settle the WordNet-derived data chain. That remains the correct disposition, but the reason now needs a more precise statement.

@@ -6,12 +6,12 @@ Scope: private-source normalization and aggregate-only research audit. This repo
 
 ## Validation runs
 
-- Linguabase semantic normalization preview: [run 49794095029](https://github.com/Bukoooooo/Boku/actions/runs/49794095029) — success.
-- Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030) — success.
-- Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007) — success.
-- MorphoSeg/Fixie role audit: [run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011) — success.
-- Latest dataset integration control suite: [run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964) — 673 tests passed.
-- Duplicate-decision safeguards and schema validation: [control suite run 49804780331](https://github.com/Bukoooooo/Boku/actions/runs/49804780331) — 676 tests passed; [MorphoSeg audit run 49804815199](https://github.com/Bukoooooo/Boku/actions/runs/49804815199) — success.
+- Linguabase semantic normalization preview: [run 49794095029](https://github.com/Bukoooooo/Boku/actions/runs/49794095029): success.
+- Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030): success.
+- Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007): success.
+- MorphoSeg/Fixie role audit: [run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011): success.
+- Latest dataset integration control suite: [run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964): 673 tests passed.
+- Duplicate-decision safeguards and schema validation: [control suite run 49804780331](https://github.com/Bukoooooo/Boku/actions/runs/49804780331): 676 tests passed; [MorphoSeg audit run 49804815199](https://github.com/Bukoooooo/Boku/actions/runs/49804815199): success.
 
 All normalization and reconciliation steps completed. The latest control suite ran 676 tests successfully. The private role-review validator now invalidates every decision for a duplicated pair ID, and the JSON Schema timestamp pattern accepts UTC-Z timestamps while rejecting offsets. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
 
@@ -112,10 +112,10 @@ A cross-validator audit found that some decision ledgers rejected a later duplic
 The assertion-to-review-to-rights mapping validator was hardened as well: every duplicate assertion ID, rights decision ID, mapping ID, or multiple-mapping assertion ID is now withheld, including the first occurrence. The final rights-closure and lineage-coverage validators now also withhold every duplicate rights-decision ID, duplicate rights scope and duplicate attestation ID, so an ambiguous first record cannot still count as a cleared scope. The lineage inventory validator also invalidates every duplicated source or requirement ID and refuses malformed inventory containers or non-string IDs. JSON loaders across the release path now reject duplicate object keys, including production authorization, private review packets, source notices, private candidate package build/inspection, public export drafting, privacy scanning, lineage inventory generation and all three OEWN 2025/2026 comparison tools; conflicting status or privacy fields can no longer be silently resolved by last-key-wins parsing. The OEWN comparison workflows were rerun successfully with the strict parser. No review decisions were created by these changes.
 
 Validation:
-- [MorphoSeg/Fixie audit with source-row-specific pair IDs](https://github.com/Bukoooooo/Boku/actions/runs/49806740818) — success.
-- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49812581454) — 713 tests passed.
-- [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49806277964) — success.
-- [MorphyNet family queue tests](https://github.com/Bukoooooo/Boku/actions/runs/49805593901) — success.
+- [MorphoSeg/Fixie audit with source-row-specific pair IDs](https://github.com/Bukoooooo/Boku/actions/runs/49806740818): success.
+- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49812581454): 713 tests passed.
+- [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49806277964): success.
+- [MorphyNet family queue tests](https://github.com/Bukoooooo/Boku/actions/runs/49805593901): success.
 
 ## Current release decision
 

@@ -1,0 +1,37 @@
+name: ESDB pinned plain-word-list audit
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_esdb_pinned.py"
+      - "research/datasets/test_audit_esdb_pinned.py"
+      - "vocabulary.json"
+      - "word-families.json"
+      - ".github/workflows/esdb-pinned-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aggregate-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run pinned ESDB aggregate audit
+        run: python research/datasets/audit_esdb_pinned.py
+      - name: Upload aggregate-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: esdb-pinned-aggregate-audit
+          path: dataset-audit/esdb/esdb_aggregate_report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove generated audit output
+        if: always()
+        run: rm -rf dataset-audit/esdb

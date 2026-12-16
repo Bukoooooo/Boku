@@ -479,3 +479,35 @@ Reproducibility pointers:
 - NoRaRe repository describes its dataset-specific mapping/download workflow: https://github.com/concepticon/norare-data
 
 Disposition: row-level subset size, uniqueness, columns, value range and upstream download endpoint verified. The original 61,858-row workbook was not retrieved or audited; source-specific redistribution permission remains unresolved. No values imported into Boku and no production changes.
+
+
+### Related Brysbaert 2025 GPT familiarity representation inspected (2026-12-16)
+
+The NoRaRe upstream curation repository contains a second, distinct Brysbaert resource: `datasets/Brysbaert-2025-Familiarity/`. Its metadata identifies the source as an OSF workbook titled “Full list GPT4 estimates familiarity and Multilex frequencies.xlsx” and describes the familiarity estimates as **GPT-4o-generated**, not ratings collected from human participants.
+
+The checked-in Concepticon-mapped table contains **3,158 rows and 3,158 unique English strings**. Its fields are:
+- `ENGLISH_FAMILIARITY_GPT_SCORE`: dominant GPT familiarity score, integer scale 1–7;
+- `ENGLISH_FAMILIARITY_GPT_MEAN`: mean/probability-derived GPT familiarity estimate;
+- `ENGLISH_FREQUENCY_MULTILEX`: a separate MultiLex frequency measure;
+- Concepticon ID/gloss and source-row locator.
+
+The mapped subset's dominant familiarity scores span 1–7. The mean estimate spans approximately 1.011–7.000, and the MultiLex field spans 0–7.505 in this table. These ranges are simple structural checks on the 3,158 mapped rows, not a validation of the underlying model estimates.
+
+The mapping script points to the OSF file page `https://osf.io/c2yef/files/qazjk` and download endpoint `https://osf.io/download/qazjk/`. The NoRaRe metadata and script establish the file's identity and extraction path, but the original OSF item-level licence and full workbook were not independently inspected in this pass. The general NoRaRe CC BY 4.0 package declaration must not be treated as conclusive source-owner clearance for the underlying OSF workbook without checking that item's terms.
+
+Research context confirms that this is an LLM-derived psycholinguistic feature, not a human survey or objective lexical frequency measure. Related work reports that GPT-generated familiarity estimates can correlate with human familiarity norms and predict lexical decision/naming outcomes, but estimates remain model outputs with possible systematic biases. They should be labelled as AI-estimated familiarity, not presented to learners as an objective measure of word difficulty or as a human consensus score.
+
+Boku disposition:
+- Potential future optional ranking/metadata signal only, after OSF rights review and an explicit validation decision.
+- Keep GPT familiarity and MultiLex frequency as separate features; do not merge them into a single score.
+- Never use either feature to create word-family links, affix boundaries, syllables, definitions or spelling variants.
+- Because the NoRaRe table is concept-mapped, its 3,158 rows are not the complete OSF workbook and do not imply full vocabulary coverage.
+
+Evidence:
+- NoRaRe dataset metadata: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2025-Familiarity/Brysbaert-2025-Familiarity.tsv-metadata.json
+- NoRaRe mapping script and OSF source endpoint: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2025-Familiarity/norare.py
+- NoRaRe mapped table: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2025-Familiarity/Brysbaert-2025-Familiarity.tsv
+- Related validation paper on AI familiarity estimates: https://pubmed.ncbi.nlm.nih.gov/39733132/
+- Later research using GPT familiarity estimates and comparing them with human norms: https://link.springer.com/article/10.3758/s13428-026-03051-8
+
+Disposition: NoRaRe mapped subset inspected (3,158 unique strings); source is GPT-4o familiarity plus separate MultiLex frequency, not human prevalence. OSF item-level licence and full workbook remain unverified. No values imported and no production change.

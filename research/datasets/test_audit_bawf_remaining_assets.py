@@ -17,6 +17,18 @@ class RemainingBawfAssetTests(unittest.TestCase):
         self.assertFalse(result["raw_source_rows_exported"])
 
 
+
+    def test_word_key_counts_are_casefolded_and_never_exported(self):
+        raw = b"Word,component\nCat,animal\ncat,feline\nDOG,animal\n,blank\n"
+        result = inspect_csv_payload(raw, "fixture.csv", False)
+        self.assertEqual(result["word_key_field"], "Word")
+        self.assertEqual(result["rows_with_word_key"], 3)
+        self.assertEqual(result["unique_word_key_values"], 2)
+        self.assertEqual(result["duplicate_word_key_rows"], 1)
+        self.assertEqual(result["blank_word_key_rows"], 1)
+        self.assertEqual(result["_word_keys"], {"cat", "dog"})
+        self.assertFalse(result["raw_source_rows_exported"])
+
     def test_word_key_comparison_exports_counts_not_values(self):
         result = compare_word_key_sets(
             {"cat", "dog", "bird"},

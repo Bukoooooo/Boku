@@ -52,6 +52,9 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
     def test_wordnet_derived_dictionary_is_not_cleared_by_mit_code_license(self):
         record = self.external["datasets"]["Simple-English-Dictionary"]
         self.assertIn("code only", record["license"])
+        self.assertEqual(record["code_license"], "MIT (generator code only)")
+        self.assertIn("historical corpus version", record["data_license"])
+        self.assertIn("tusharlock10/Dictionary/blob/master/LICENSE", record["code_license_url"])
         self.assertEqual(record["integration_status"], "review_required")
         self.assertIn("exact_corpus_version", record["review_gate"])
         self.assertIn("independent definition", " ".join(record["conditions"]))

@@ -61,7 +61,7 @@
  // collection state, but owns its own DOM, filtering, paging, and compact rows.
  let browsePage=0;
  let activeLetter='';
- const pageSize=50;
+ const pageSize=48;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  const panel=document.getElementById('wordBrowsePanel');
  const search=document.getElementById('search');
@@ -119,19 +119,16 @@
    const key=normalizeWordKey(word.word);
    const checked=selected.has(key);
    return '<article class="browse-word-entry '+(checked?'is-selected':'')+'">'+
-    '<input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
-    '<button type="button" class="browse-word-tile" data-open-word="'+esc(word.word)+'">'+esc(displayWord(word.word))+'</button></article>';
+    '<input class="browse-card-select" type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
+    '<div class="secondary-card-view" data-secondary-card-view="true">'+window.BokuBrowseBridge.renderCard(word)+'</div></article>';
   }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
+  window.BokuBrowseBridge.bindCardActions(listRoot);
   document.getElementById('wireframeCategory').value=category.value;
   updateCollectionSelection();
   renderPageNavigation(pageCount);
  }
  window.BokuMobileBrowseRender=renderBrowse;
- listRoot.addEventListener('click',event=>{
-  const button=event.target.closest('[data-open-word]');
-  if(!button||!listRoot.contains(button))return;
-  window.BokuBrowseBridge.openWord(button.dataset.openWord);
- });
+
  const originalRender=render;
  render=function(){
   originalRender();

@@ -70,7 +70,7 @@ test('favourites toggle in the selected card, persist by word, and filter correc
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok(document.querySelector('#wordList .browse-word-tile'));
+  assert.ok(document.querySelector('#wordList .browse-word-entry'));
   document.querySelector('#featuredWordCard [data-fav]').click();
   saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.ok(!saved.favorites.includes(word));
@@ -88,7 +88,7 @@ test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok([...document.querySelectorAll('#wordList .browse-word-tile')].some(node => node.textContent.trim().toLowerCase().includes('just')), 'favourite filter did not show migrated word: ' + document.querySelector('#summary').textContent);
+  assert.ok([...document.querySelectorAll('#wordList .browse-word-entry')].some(node => node.textContent.trim().toLowerCase().includes('just')), 'favourite filter did not show migrated word: ' + document.querySelector('#summary').textContent);
   assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('just'));
   dom.window.close();
 });
@@ -122,15 +122,15 @@ test('custom Add Word persists the new record', async () => {
   dom.window.close();
 });
 
-test('restored desktop Browse uses the original controls with a word-only index and opens full WordCards', async () => {
+test('restored desktop Browse uses the original controls with SecondaryWordCardViewer cards', async () => {
   const { dom, document } = await createApp();
   document.querySelector('#tabBrowse').click();
   const panel = document.querySelector('#wordBrowsePanel');
   assert.ok(!panel.classList.contains('hidden'), 'Browse panel should be visible');
   assert.equal(document.querySelector('#desktopBrowseExperience'), null, 'the replacement Browse workspace should not be present');
-  let tiles = [...document.querySelectorAll('#wordList .browse-word-tile')];
-  assert.ok(tiles.length > 0 && tiles.length <= 25, 'the original paginated word index should render up to 25 word tiles');
-  assert.equal(document.querySelector('#wordList .word-card'), null, 'desktop Browse must remain a word-only index');
+  let tiles = [...document.querySelectorAll('#wordList .browse-word-entry')];
+  assert.ok(tiles.length > 0 && tiles.length <= 24, 'the original paginated word index should render up to 25 word tiles');
+  assert.ok(document.querySelector('#wordList .secondary-card-view .word-card'), 'desktop Browse renders compact SecondaryWordCardViewer cards');
   assert.ok(document.querySelector('#browseAlphabet'), 'the original alphabet control should remain');
   assert.equal(document.querySelectorAll('#browseAlphabet [data-browse-letter]').length, 27, 'Browse should show All and A–Z navigation');
   assert.match(document.querySelector('#pageInfo').textContent, /Page 1 of/);
@@ -139,15 +139,15 @@ test('restored desktop Browse uses the original controls with a word-only index 
   assert.ok(letter, 'at least one alphabet letter should be available');
   const selectedLetter = letter.dataset.browseLetter;
   letter.click();
-  tiles = [...document.querySelectorAll('#wordList .browse-word-tile')];
-  const letterWords = tiles.map(node => node.querySelector('[data-desktop-word]').textContent.trim().toLocaleUpperCase());
+  tiles = [...document.querySelectorAll('#wordList .browse-word-entry')];
+  const letterWords = tiles.map(node => node.querySelector('[data-open-word]').textContent.trim().toLocaleUpperCase());
   assert.ok(letterWords.length > 0 && letterWords.every(word => word.startsWith(selectedLetter)), 'alphabet filtering should show only matching words');
   document.querySelector('#browseAlphabet [data-browse-letter=""]').click();
 
   const search = document.querySelector('#search');
   search.value = 'beautiful';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  tiles = [...document.querySelectorAll('#wordList .browse-word-tile')];
+  tiles = [...document.querySelectorAll('#wordList .browse-word-entry')];
   assert.ok(tiles.some(node => node.textContent.toLowerCase().includes('beautiful')), 'search should filter words by spelling');
   search.value = '';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
@@ -155,7 +155,7 @@ test('restored desktop Browse uses the original controls with a word-only index 
   const category = document.querySelector('#filter');
   category.value = '1';
   category.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  assert.ok(document.querySelector('#wordList .browse-word-tile'), 'category filters should continue rendering words');
+  assert.ok(document.querySelector('#wordList .browse-word-entry'), 'category filters should continue rendering words');
   category.value = 'all';
   category.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
 
@@ -165,9 +165,9 @@ test('restored desktop Browse uses the original controls with a word-only index 
   checkbox.click();
   assert.ok(dom.window.BokuBrowseBridge.collectionSelection.has(key), 'selection should update the shared collection Set');
 
-  const browseWord = document.querySelector('#wordList [data-desktop-word]');
+  const browseWord = document.querySelector('#wordList [data-open-word]');
   assert.ok(browseWord, 'each word should be an interactive control');
-  const target = browseWord.dataset.desktopWord.toLowerCase();
+  const target = browseWord.dataset.openWord.toLowerCase();
   browseWord.click();
   assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), target, 'clicking a word should open its full WordCard separately');
   dom.window.close();
@@ -183,7 +183,7 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
-  assert.ok(document.querySelectorAll('#wordList .browse-word-tile').length > 0, 'Browse should render actual dictionary words');
+  assert.ok(document.querySelectorAll('#wordList .browse-word-entry').length > 0, 'Browse should render actual dictionary words');
   dom.window.close();
 });
 
@@ -244,10 +244,10 @@ test('homepage shows only the active WordCard and history until search or catego
   assert.ok(!browse.classList.contains('hidden'), 'choosing a category should reveal the browse results');
   assert.ok(document.querySelector('#wordHomeView').classList.contains('hidden'), 'category browsing must replace the homepage rather than appear below it');
   assert.equal(document.querySelector('#browseTitle').textContent, 'Category: Foundations', 'the browse view must identify the selected category');
-  const listedWord = document.querySelector('#wordList [data-desktop-word]');
+  const listedWord = document.querySelector('#wordList [data-open-word]');
   assert.ok(listedWord, 'category results must render clickable words');
   const selectedBefore = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
-  const targetWord = listedWord.dataset.desktopWord.toLowerCase();
+  const targetWord = listedWord.dataset.openWord.toLowerCase();
   listedWord.click();
   const selectedAfter = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
   assert.equal(selectedAfter, targetWord, 'clicking a category word must replace the active WordCard');

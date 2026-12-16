@@ -249,6 +249,3 @@
   body.layout-hybrid .market-shortcuts { grid-template-columns: repeat(3, minmax(0,1fr)); }
   body.layout-hybrid #wordBrowsePanel .browse-word-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
 }
-@media (max-width: 950px) {
-  body.layout-hybrid .market-shortcuts { display: none; }
-}

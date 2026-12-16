@@ -59,7 +59,7 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse restores the earlier search, alphabet, pagination, and word-only index', () => {
+test('Desktop Browse restores search, alphabet, pagination, and SecondaryWordCardViewer cards', () => {
   assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
   assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
   assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
@@ -67,11 +67,11 @@ test('Desktop Browse restores the earlier search, alphabet, pagination, and word
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);
   assert.match(desktopBrowse, /\$\('wordList'\)/);
-  assert.match(desktopBrowse, /class="browse-word-tile"/);
-  assert.match(desktopBrowse, /data-desktop-word=/);
+  assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
+  assert.match(desktopBrowse, /bridge\.bindCardActions\(list\)/);
   assert.match(desktopBrowse, /data-collection-select=/);
-  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
-  assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
+  assert.match(browse, /window\.BokuBrowseBridge\.renderCard\(word\)/);
+  assert.match(browse, /window\.BokuBrowseBridge\.bindCardActions\(listRoot\)/);
 });
 
 test('Mobile Browse retains its independent compact renderer and interactions', () => {
@@ -79,7 +79,8 @@ test('Mobile Browse retains its independent compact renderer and interactions', 
   assert.match(browse, /category\.addEventListener\('change'/);
   assert.match(browse, /letterNav\.addEventListener\('click'/);
   assert.match(browse, /pageNav\.addEventListener\('click'/);
-  assert.match(browse, /data-open-word=/);
+  assert.match(browse, /window\.BokuBrowseBridge\.renderCard\(word\)/);
+  assert.match(browse, /window\.BokuBrowseBridge\.bindCardActions\(listRoot\)/);
   assert.match(browse, /const originalRender=render;[\s\S]*?render=function\(\)/);
 });
 
@@ -119,11 +120,9 @@ test('mobile Browse and the full page keep the active theme background while scr
 
 
 // Mobile remains compact; desktop Browse stays a word-only index.
-test('Mobile Browse keeps its two-column compact list while desktop Browse stays word-only', () => {
+test('Mobile Browse keeps its two-column SecondaryWordCardViewer grid', () => {
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
-  assert.match(desktopBrowse, /browse-word-tile/);
-  assert.match(desktopBrowse, /data-desktop-word/);
-  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
+  assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
+  assert.match(browse, /window\.BokuBrowseBridge\.renderCard\(word\)/);
 });

@@ -450,13 +450,21 @@
         "production_import": false,
         "raw_rows_exported": false,
         "boku_metadata_words_with_syllable_count": 10320,
-        "boku_words_compared_with_lira": 5648,
-        "boku_unambiguous_matching_counts": 5622,
+        "boku_words_compared_with_lira": 5392,
+        "boku_unambiguous_matching_counts": 5368,
         "boku_unambiguous_count_mismatches": 16,
-        "boku_variant_count_disagreements": 10,
+        "boku_variant_count_disagreements": 8,
         "boku_manual_estimate_matches": 52,
         "boku_manual_estimate_mismatches": 0,
-        "boku_cmudict_based_matches": 5570
+        "boku_cmudict_based_matches": 5570,
+        "boku_metadata_total_word_entries": 11473,
+        "boku_vocabulary_metadata_words_with_syllable_count": 9774,
+        "boku_vocabulary_words_missing_syllable_count": 1153,
+        "boku_missing_count_words_with_lira_data": 503,
+        "boku_missing_count_words_with_unambiguous_lira_count": 503,
+        "boku_missing_count_words_with_unknown_syllable_type": 29,
+        "boku_missing_count_words_with_silent_graphemes": 100,
+        "boku_missing_count_words_with_division_pattern": 438
       },
       "evidence": "Hugging Face dataset card declares CC BY 4.0 for annotations and identifies CMUdict 0.7b as the pronunciation source. Exact pinned revision and all three Parquet files were SHA-256 recorded by research workflow run 49745967323; aggregate coverage and conservative grapheme/syllable alignment were inspected."
     }

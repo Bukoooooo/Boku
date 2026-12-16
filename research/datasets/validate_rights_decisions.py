@@ -2,6 +2,7 @@
 """Validate private rights decisions against an exact requested distribution scope."""
 from __future__ import annotations
 import argparse, json, re, sys
+from collections import Counter
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -25,7 +26,11 @@ def load_json(path):
 def validate(records, schema, required_scope):
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors, counts = [], {}
-    seen = set()
+    decision_id_counts = Counter(
+        record.get("decision_id") for record in records
+        if isinstance(record, dict) and isinstance(record.get("decision_id"), str)
+    )
+    duplicate_ids = {decision_id for decision_id, count in decision_id_counts.items() if count > 1}
     for line, record in enumerate(records, 1):
         if not isinstance(record, dict):
             errors.append({"line":line,"category":"record_not_object"})
@@ -36,10 +41,9 @@ def validate(records, schema, required_scope):
                 errors.append({"line":line,"category":"schema_validation","path":".".join(map(str,issue.path))})
             continue
         decision_id = record["decision_id"]
-        if decision_id in seen:
+        if decision_id in duplicate_ids:
             errors.append({"line":line,"category":"duplicate_decision_id"})
             continue
-        seen.add(decision_id)
         scope = record["scope"]
         if required_scope is not None and any(scope.get(k) != required_scope.get(k) for k in SCOPE_FIELDS):
             errors.append({"line":line,"category":"exact_scope_mismatch"})

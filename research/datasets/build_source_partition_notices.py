@@ -18,6 +18,19 @@ try:
 except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, TRANSFORMATION_ID
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 LICENSE_REGISTER_KEYS = {
     "catvar": "CatVar",
     "fixie": "English-Morpheme-Segmentation",
@@ -33,7 +46,7 @@ LICENSE_REGISTER_KEYS = {
 
 def validate_license_register(license_register):
     schema_path = Path(__file__).resolve().parents[2] / "schemas/source-license-register.schema.json"
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema = strict_json_loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     errors = list(validator.iter_errors(license_register))
@@ -169,10 +182,10 @@ def main():
     parser.add_argument("--lineage-requirements", type=Path, default=Path("data/research/lineage_dependency_requirements_2026-12-15.json"))
     args = parser.parse_args()
     try:
-        assertions = [json.loads(line) for line in args.assertions.read_text(encoding="utf-8").splitlines() if line.strip()]
-        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
-        requirements_manifest = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        assertions = [strict_json_loads(line) for line in args.assertions.read_text(encoding="utf-8").splitlines() if line.strip()]
+        manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = strict_json_loads(args.license_register.read_text(encoding="utf-8"))
+        requirements_manifest = strict_json_loads(args.lineage_requirements.read_text(encoding="utf-8"))
         notices = build_notices(assertions, manifest, license_register, requirements_manifest)
         print(json.dumps({
             "notice_count": len(notices),

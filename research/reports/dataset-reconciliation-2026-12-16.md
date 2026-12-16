@@ -77,6 +77,8 @@ The fresh Linguabase semantic preview covers 10,993 target words and reports zer
 | Sense association | 1,490,897 | 387,623 |
 | Sense label | 68,033 | 13,640 |
 
+**Linguabase provenance limitation:** these counts come from the private mirror revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, not a clean v1.1 snapshot. The latest audit compared 60 files: 8 match v1.0, 20 match v1.1 and 40 match neither release or are modified. Of 22 canonical TSV files compared by decompressed content, only 6 match v1.1 and 16 mismatch. Zero schema failures validate the parsed structure only; they do not establish upstream file identity or rights. Treat these semantic counts as private-mirror observations, not official v1.1 counts, until the modified files are explained.
+
 There are 32,264 locator/hash-only review items. Duplicate source keys, duplicate labels and ambiguous or unmatched sense joins are retained as review-only evidence; duplicate lists are not merged or selected. The corrected reason code `sense_inventory_word_key_duplicated_label_present` appears in the fresh output. No raw lexical values are included in the public artifact and no semantic assertion is approved.
 
 ## Etymology and cross-source comparison

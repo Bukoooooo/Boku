@@ -44,6 +44,7 @@ def validate_decisions(
     seen = set()
     counts = Counter()
     for line, row in enumerate(rows, 2):
+        line_error_start = len(errors)
         source_kind = row.get("source_kind", "").strip()
         key = pair_key(row.get("left_word", ""), row.get("right_word", ""))
         identity = (source_kind, key)
@@ -58,7 +59,6 @@ def validate_decisions(
         if decision not in DECISIONS:
             errors.append({"line": line, "field": "review_decision", "error": "missing or unsupported decision"})
             continue
-        counts[decision] += 1
         if not row.get("reviewed_by", "").strip():
             errors.append({"line": line, "field": "reviewed_by", "error": "reviewer identifier is required"})
         reviewed_at = row.get("reviewed_at", "").strip()
@@ -100,9 +100,12 @@ def validate_decisions(
             if override:
                 errors.append({"line": line, "field": "override_inflection_flag", "error": "override is only valid on accepted rows"})
 
+        if len(errors) == line_error_start:
+            counts[decision] += 1
+
     return {
         "rows_checked": len(rows),
-        "valid_rows": len(rows) - len({error["line"] for error in errors}),
+        "valid_rows": sum(counts.values()),
         "decision_counts": dict(sorted(counts.items())),
         "error_count": len(errors),
         "errors": errors,

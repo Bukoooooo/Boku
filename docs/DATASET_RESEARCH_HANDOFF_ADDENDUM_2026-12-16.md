@@ -1043,3 +1043,8 @@ This section supersedes the earlier proposed next step to compare Lira against B
 
 
 Final regression checkpoint after pinning the BAWF README licence evidence: source-license/external-candidate register tests passed in run 49749710915, and the full dataset integration control suite passed in run 49749711013, both on commit `a86feaee6e962c79c9c33060d0a68cc77d4d3f84`. The private eight-source audit remains green in run 49748896661.
+
+
+The external-candidate human review actions are now registered: LIC-16/17 and LING-01/02 in the action register, and HD-09/10 in the owner decision register. The review-queue index records that locator/hash-only row queues should be generated only after an explicit decision to adopt BAWF or Lira; no raw rows or lexical payloads are published for unselected candidates.
+
+Final branch-isolation check: `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`; the research branch is at `54d1b3001d8892bd1f0f8d5b97ceaba62fa19733`. The branch heads are distinct; no merge, production import or live-site change occurred.

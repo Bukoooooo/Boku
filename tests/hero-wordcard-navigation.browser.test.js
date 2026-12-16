@@ -71,7 +71,7 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
       assert.ok(bounds.x >= carousel.x && bounds.x + bounds.width <= carousel.x + carousel.width + 1,
         'hero WordCard stays inside the banner at ' + viewport.width + 'px');
       assert.ok(bounds.y >= carousel.y && bounds.y + bounds.height <= carousel.y + carousel.height + 1,
-        'hero WordCard stays inside the banner vertically at ' + viewport.width + 'px');
+        'hero WordCard stays inside the banner vertically at ' + viewport.width + 'px: stage=' + JSON.stringify(bounds) + ', carousel=' + JSON.stringify(carousel));
     }
     assert.deepEqual(errors, []);
   } finally {

@@ -46,6 +46,7 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
     errors = Counter()
     source_requirements = {}
     requirement_index = {}
+    requirement_gate_index = {}
     invalid_source_datasets = set()
     if not isinstance(requirements_manifest, dict):
         return {
@@ -113,7 +114,13 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             errors["duplicate_requirement_id"] += 1
             invalid_source_datasets.add(dataset_id)
             continue
+        gate = requirement.get("resolution_gate")
+        if gate not in {"none", "source_provenance_required", "component_enumeration_required"}:
+            errors["requirement_resolution_gate_invalid"] += 1
+            invalid_source_datasets.add(dataset_id)
+            continue
         requirement_index[rid] = dataset_id
+        requirement_gate_index[rid] = gate
         if dataset_id not in source_requirements:
             errors["requirement_inventory_inconsistent"] += 1
         elif rid not in source_requirements[dataset_id]:
@@ -220,7 +227,15 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             unknown = ids - expected
             if unknown:
                 errors["attestation_references_unknown_requirement"] += len(unknown)
-            covered.update((ids & expected) - duplicate_ids)
+            eligible_ids = (ids & expected) - duplicate_ids
+            if row["dependency_status"] == "resolved_dependency":
+                gated_ids = {
+                    requirement_id for requirement_id in eligible_ids
+                    if requirement_gate_index.get(requirement_id) != "none"
+                }
+                if gated_ids:
+                    errors["dependency_resolution_gate_unmet"] += len(gated_ids)
+                covered.update(eligible_ids - gated_ids)
             if row["dependency_status"] == "unresolved_dependency":
                 errors["manifest_dependency_unresolved"] += 1
         missing = expected - covered

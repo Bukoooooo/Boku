@@ -418,6 +418,13 @@
       "review_status": "requires_rights_or_editorial_review"
     },
     {
+      "condition_id": "cond:open_english_wordnet:005",
+      "dataset_id": "open_english_wordnet",
+      "condition": "Verify provenance of the official Open English Wordnet 2026 core release and decide whether to refresh the 2025 pinned snapshot before production; do not mix versions without a separately pinned and reconciled audit.",
+      "condition_type": "provenance_or_scope_caution",
+      "review_status": "requires_rights_or_editorial_review"
+    },
+    {
       "condition_id": "cond:unimorph:001",
       "dataset_id": "unimorph",
       "condition": "Preserve attribution and share-alike obligations.",
@@ -545,7 +552,8 @@
         "cond:open_english_wordnet:001",
         "cond:open_english_wordnet:002",
         "cond:open_english_wordnet:003",
-        "cond:open_english_wordnet:004"
+        "cond:open_english_wordnet:004",
+        "cond:open_english_wordnet:005"
       ],
       "no_dependencies_declared_in_registers": false,
       "human_no_dependency_confirmation_still_required": false

@@ -128,3 +128,20 @@ body.layout-hybrid .boku-shelf-card .word-card:hover{border-color:#6b5725;transf
 body.layout-hybrid .boku-shelf-card .word-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px;align-items:center}
 body.layout-hybrid .boku-shelf-card .word-open{grid-column:1/-1;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 body.layout-hybrid .boku-shelf-card .word{display:block;max-width:100%;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+
+
+/* Tighten the mobile hero so its copy and call-to-action stay inside the banner. */
+@media(max-width:520px){
+ .boku-hero-slide{padding:16px 30px 30px}
+ .hero-copy{width:100%;max-width:100%;margin-left:10px}
+ .hero-copy h2{font-size:20px;line-height:1.06;margin:6px 0}
+ .hero-copy p{max-width:245px;font-size:10px;line-height:1.35;margin:0 0 9px}
+ .hero-copy button{min-height:30px;padding:6px 10px;font-size:10px}
+ .hero-eyebrow{font-size:8px;letter-spacing:1px}
+ .hero-art{right:0;width:44%;opacity:.22;pointer-events:none}
+ .boku-hero-dots button{height:3px!important;min-height:3px!important;max-height:3px!important;padding:0!important}
+}
+@media(max-width:1400px) and (min-width:951px){
+ body.layout-hybrid .header-nav .navtabs-main{gap:1px!important}
+ body.layout-hybrid .header-nav .navtabs-main button{padding:6px 7px!important;font-size:10px!important;min-height:36px!important}
+}

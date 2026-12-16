@@ -50,6 +50,23 @@ class EsdbPinnedAuditTests(unittest.TestCase):
         self.assertEqual(result["novel_lowercase_spelling_candidates"], 1)
         self.assertEqual(result["novel_candidates_with_hyphens"], 1)
 
+    def test_candidate_metadata_crosscheck_separates_pos_and_syllables(self):
+        rows = ["apple", "mother-in-law", "cant", "can't"]
+        metadata = {
+            "apple": {"pos": ["noun"], "syllables": 2},
+            "mother-in-law": {"pos": ["noun"], "syllables": 3},
+            "cant": {"syllables": 1},
+            "can't": {"pos": ["verb"], "syllables": 1},
+        }
+        result = summarize_word_list(
+            rows, {"apple"}, {"mother-in-law"}, metadata
+        )
+        self.assertEqual(result["novel_candidates_with_existing_metadata"], 2)
+        self.assertEqual(result["novel_candidates_with_pos_metadata"], 1)
+        self.assertEqual(result["novel_candidates_with_syllable_metadata"], 2)
+        self.assertEqual(result["novel_candidates_with_both_pos_and_syllable_metadata"], 1)
+        self.assertEqual(result["family_overlap_candidates_with_both_pos_and_syllable_metadata"], 1)
+
     def test_pinned_payload_size_and_blob_must_match(self):
         with self.assertRaises(ValueError):
             verify_pinned_payload(b"not the pinned output")

@@ -17,6 +17,7 @@ class EsdbPinnedAuditTests(unittest.TestCase):
         self.assertEqual(result["lowercase_forms_without_apostrophes_hyphens_retained"], 2)
         self.assertEqual(result["existing_boku_vocabulary_overlap"], 1)
         self.assertEqual(result["novel_lowercase_spelling_candidates"], 1)
+        self.assertEqual(result["novel_lowercase_forms_with_apostrophes"], 1)
         self.assertEqual(result["novel_candidates_already_in_curated_family_groups"], 1)
         self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 2)
         self.assertEqual(result["raw_source_rows_exported"], False)

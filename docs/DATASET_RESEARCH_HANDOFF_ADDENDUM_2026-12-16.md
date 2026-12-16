@@ -448,3 +448,34 @@ Evidence:
 - Original Brysbaert 2019 institutional record with no source licence: https://biblio.ugent.be/publication/8647817
 
 Disposition: schema-level availability confirmed, full values not yet inspected, source-specific redistribution rights unresolved. No prevalence values imported or approved.
+
+
+### NoRaRe source file inspected: mapped subset is only 2,835 words (2026-12-16)
+
+The upstream NoRaRe curation repository was inspected directly, including the dataset's tab-separated table, CSVW metadata and mapping script. This resolves the earlier uncertainty about the actual size and structure of the Brysbaert 2019 representation.
+
+The NoRaRe source folder is `datasets/Brysbaert-2019-Prevalence/`. Its checked-in mapped table contains **2,835 rows and 2,835 unique English strings**, not the full 61,858-word source list. The six columns are:
+
+- `CONCEPTICON_ID` and `CONCEPTICON_GLOSS`: Concepticon mapping;
+- `ENGLISH`: mapped English word;
+- `ENGLISH_KNOWN_PERCENTAGE`: proportion known, bounded 0–1;
+- `ENGLISH_PREVALENCE`: normalized prevalence score;
+- `LINE_IN_SOURCE`: row locator in the original workbook.
+
+The checked-in table has no blank English strings and no duplicate English strings under case-insensitive comparison. In this mapped subset, the normalized prevalence values range from approximately -1.9032 to 2.5758. These are descriptive checks on the NoRaRe table only, not a reconstruction or audit of the complete original workbook.
+
+The mapping script identifies the original download endpoint as `https://osf.io/nbu9e/download`, saves it as `English_Word_Prevalences.xlsx`, and then uses the Concepticon mapping process to extract mapped records. This explains why the NoRaRe TSV is a much smaller concept-mapped subset rather than the complete prevalence norm list. The line locator is useful for traceability but is not a substitute for the original workbook and its item-level rights metadata.
+
+Boku implications:
+- Do not describe NoRaRe's Brysbaert table as 61,858 rows. Its verified checked-in mapped subset is 2,835 unique English entries.
+- Do not assume the 2,835 rows represent all words useful for Boku; Concepticon mapping coverage is a selection filter.
+- The two numeric columns could support learner-priority enrichment only if the source rights are resolved. They do not establish derivation, morphology, syllables, definitions, or spelling correctness.
+- The NoRaRe table is technically inspectable and traceable at the row level, but its upstream source rights remain unresolved; no values are cleared for production reuse.
+
+Reproducibility pointers:
+- NoRaRe source table: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2019-Prevalence/Brysbaert-2019-Prevalence.tsv
+- CSVW schema and column definitions: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2019-Prevalence/Brysbaert-2019-Prevalence.tsv-metadata.json
+- Mapping script and original OSF download endpoint: https://github.com/concepticon/norare-data/blob/master/datasets/Brysbaert-2019-Prevalence/norare.py
+- NoRaRe repository describes its dataset-specific mapping/download workflow: https://github.com/concepticon/norare-data
+
+Disposition: row-level subset size, uniqueness, columns, value range and upstream download endpoint verified. The original 61,858-row workbook was not retrieved or audited; source-specific redistribution permission remains unresolved. No values imported into Boku and no production changes.

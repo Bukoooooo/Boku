@@ -801,7 +801,7 @@ A separate aggregate-only audit now covers the three assets previously outside t
 
 All three are pinned to upstream commit `be24901b2083e7662bef5a1e53588f5d5a12e24f`; their expected byte lengths and Git blob SHA-1 identities were read from that commit's Git tree. The new script verifies both before parsing. It reports headers, row counts, blank-row counts, nonempty-cell counts per column, encoding, byte sizes, and SHA-256. It does not export source rows, infer semantic relationships, or approve records.
 
-Added unit tests for compressed and uncompressed CSV handling and connected the audit and tests to `.github/workflows/dataset-inventory.yml`. The schema audit has been added to the research branch, but it is not considered complete until the queued dataset workflow passes and its aggregate artifact is inspected. The corrected principal BAWF audit is still running as run 49742820605; the schema-audit workflow is queued behind it as run 49743968801.
+Added unit tests for compressed and uncompressed CSV handling and connected the audit and tests to `.github/workflows/dataset-inventory.yml`. The schema audit has been added to the research branch, but it is not considered complete until the dataset workflow passes and its aggregate artifact is inspected. The principal BAWF audit passed in run 49742820605; the remaining-assets schema audit is running as run 49743968801.
 
 No data approvals or imports were made. No changes were made to `main` or the live website.
 

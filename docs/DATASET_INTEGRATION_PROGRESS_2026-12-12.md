@@ -2265,3 +2265,15 @@ A focused follow-up screen identified three external learner/dictionary resource
 - **WortUniversum** reports 11,539 UK-English lemmas with CEFR/curriculum tags, pronunciation, inflections and semantic enrichment under CC BY-SA 4.0. It is a composite of sources already represented in Boku's research and is better suited to coverage benchmarking than independent evidence or direct ingestion.
 
 No new dataset payloads were downloaded or committed in this screen. These sources do not increase Boku's approved vocabulary count, and no records were imported. All three remain research-only candidates; `main`, production data and the live site were not changed.
+
+
+## Learner vocabulary and attestation source screening (2026-12-16)
+
+A second external-source screen is documented in `docs/ADDITIONAL_LEXICAL_SOURCE_SCREENING_2026-12-16_PART2.md`:
+
+- **Openjam v0.7.0** reports 19,282 English lemmas, 32,609 senses, 14,857 inflected forms, 17,359 IPA entries and topical categories, with examples/audio/Persian translations. Its repository declares MIT, but its attribution register and integration guide conflict on release version and whether translations have been human-reviewed; CEFR/frequency provenance also needs reconciliation. Prioritize pinned-release/schema/source audit, not import.
+- **English OpenList** reports about 344,830 word forms with per-word attestation against Wiktionary, WordNet, SCOWL, LibreOffice, ENABLE and wordfreq. It provides no definitions/POS/pronunciation and explicitly does not relicense its source data. Use only as a source-attestation cross-check, not a new 345k-word import.
+- **Word Atlas** advertises 7,298 learner/IELTS words and CC BY 4.0 text/audio, but explicitly says content is AI-generated and not fully manually reviewed. Candidate for coverage benchmarking only.
+- **Carryword English Vocabulary** reports 2,138 sense-level synonym entries under MIT, generated with AI assistance and automated/per-entry semantic audit. Candidate for future synonym QA only, not morphological families.
+
+These are screening findings, not new approved vocabulary. Record units differ and sources overlap; do not sum their row counts or treat synonym, semantic, topic or inflection links as derivational families. No payloads or records were imported. No changes to `main` or the live website.

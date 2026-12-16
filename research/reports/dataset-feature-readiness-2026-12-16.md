@@ -40,6 +40,32 @@ The pinned source-license register makes an important distinction between techni
 
 A source marked technically available or a source file verified byte-for-byte is not thereby cleared for Boku redistribution or production use.
 
+## Coverage and private mirror integrity
+
+The latest private audit ([run 49812581381](https://github.com/Bukoooooo/Boku/actions/runs/49812581381)) inspected all 8 collections in the pinned 5.63 GiB private dataset repository: 190 files, 133 data-file inspections and zero errors. Raw source payloads were not committed or uploaded as public artifacts.
+
+| Dataset partition | Existing Boku vocabulary covered | Coverage |
+|---|---:|---:|
+| CatVar | 10,514 / 10,927 | 96.22% |
+| Fixie | 2,844 / 10,927 | 26.03% |
+| Linguabase family | 10,927 / 10,927 | 100.00% |
+| Linguabase vocabulary core | 10,829 / 10,927 | 99.10% |
+| Linguabase vocabulary full | 10,927 / 10,927 | 100.00% |
+| MorphoSeg current splits | 8,733 / 10,927 | 79.92% |
+| MorphyNet | 10,342 / 10,927 | 94.65% |
+| OEWN 2025 | 10,204 / 10,927 | 93.38% |
+| UniMorph derivation | 10,342 / 10,927 | 94.65% |
+| UniMorph inflection | 9,986 / 10,927 | 91.39% |
+| UniMorph segmentation | 9,984 / 10,927 | 91.37% |
+
+These figures measure overlap with existing Boku words, not new headword additions or relation quality.
+
+- The private Linguabase mirror is mixed/modified, not a clean v1.0 or v1.1 snapshot: 8 of 60 files match v1.0, 20 match v1.1 and 40 match neither or are modified. Only 6 of 22 canonical TSV files match v1.1 by decompressed content. Its modified vocabulary and core-family files need file-level provenance before use.
+- All 222,638 directed pairs in UniMorph's English derivation export occur in MorphyNet; MorphyNet has one additional pair. Treat these as non-independent exports and never add their counts together.
+- UniMorph inflection and segmentation word sets overlap 99.49% (575,414 shared words). They remain distinct feature types, but not independent lexical coverage.
+- Fixie's 3 mirrored data files pass exact upstream byte-identity checks.
+- MorphoSeg's historical `val` split shares 21,828 words with current train; 20,115 of those shared words have different annotation sets. It must not be used as a clean validation holdout.
+
 ## Etymology-DB root and affix relation inventory
 
 The pinned Etymology-DB snapshot contains these Boku-scoped relation rows:

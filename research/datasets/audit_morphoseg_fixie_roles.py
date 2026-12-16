@@ -262,6 +262,7 @@ for word, item in sorted(queue_by_word.items()):
 report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "source_revision": REVISION, "target_word_count": len(TARGETS),
+    "fixie_row_locator_scheme": "physical_csv_line_number_including_header",
     "morphoseg_row_locator_scheme": "one_based_global_parquet_row_number_per_split",
     "fixie": {
         "path": fixie_path, "target_rows": fixie_target_rows,
@@ -330,6 +331,8 @@ private_packet = {
     "# Private Fixie and MorphoSeg role-review packet\n\n"
     "This packet contains source lexical forms and segmentation analyses for human review only. "
     "Keep it in the private Boku dataset repository; never publish it as a public GitHub artifact.\n\n"
+    "Fixie row locators are physical CSV line numbers (header is line 1; first data row is line 2). "
+    "MorphoSeg row locators are one-based Parquet data-row numbers within each split.\n\n"
     "Attribution and licence notices are included in role-review.json. Fixie derives from MorphyNet; "
     "MorphoSeg and MorphyNet have Wiktionary lineage, so agreement is not independent corroboration. "
     "No role decisions are prefilled and no automatic role resolution is authorized.\n\n"

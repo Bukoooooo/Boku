@@ -367,7 +367,39 @@
         "approved_records": 0
       },
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "review_gate": "composite_source_rights_and_linguistic_review_required"
+      "review_gate": "composite_source_rights_and_linguistic_review_required",
+      "upstream_dependencies": {
+        "Nation_2017_BNC_COCA": {
+          "upstream": "https://www.wgtn.ac.nz/__data/assets/pdf_file/0005/1857641/about-bnc-coca-vocabulary-list.pdf",
+          "license_status": "unresolved_official_description_does_not_state_reuse_license",
+          "note": "A secondary package reports CC BY-SA 4.0, but the official list description reviewed does not state a licence. Do not rely on the secondary label as clearance."
+        },
+        "Brysbaert_2016": {
+          "upstream": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full",
+          "license_status": "article_cc_by_4_0_supplement_scope_to_confirm",
+          "note": "The article is CC BY 4.0 and identifies the word-family data as supplementary material; retain attribution and confirm exact supplement scope."
+        },
+        "MorphyNet_Batsuren_2021": {
+          "upstream": "https://github.com/EnglishNLP/MorphyNet",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "note": "Alternative-baseword column is attributed to Batsuren et al. 2021/MorphyNet; share-alike and attribution obligations require separate review."
+        },
+        "Wiktionary": {
+          "upstream": "https://en.wiktionary.org/",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "note": "Greek/Latin etymology and meaning columns are attributed to Wiktionary; preserve source attribution and share-alike obligations."
+        },
+        "MorphoLex": {
+          "upstream": "https://github.com/hugomailhot/MorphoLex-en",
+          "license": "CC BY-NC-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "dependency": "The BAWF V1 paper states that the fine-tuned GPT-4 model was trained on MorphoLex.",
+          "row_level_provenance": "not available",
+          "note": "No row-level provenance or isolation of the training contribution is documented; treat as an unresolved noncommercial/share-alike dependency."
+        }
+      }
     }
   }
 }

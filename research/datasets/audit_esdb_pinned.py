@@ -97,7 +97,7 @@ def summarize_word_list(
         "existing_boku_vocabulary_overlap": len(lowercase_no_apostrophe & boku_vocabulary),
         "novel_candidates_already_in_curated_family_groups": len(novel & boku_family_words),
         "novel_candidates_with_hyphens": sum("-" in form for form in novel),
-        "novel_candidates_with_apostrophes": sum("'" in form for form in novel),
+        "novel_lowercase_forms_with_apostrophes": len(novel_with_apostrophes),
         "rejected_shape_line_counts": dict(sorted(rejected_shapes.items())),
         "raw_source_rows_exported": False,
         "candidate_records_approved": 0,

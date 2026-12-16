@@ -40,7 +40,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         record = self.external["datasets"]["ESDB-SCOWL"]
         self.assertEqual(record["upstream_commit"], "92f7c7b7943e0f51d29a267cb5f402d5ed78f28b")
         self.assertEqual(record["snapshot"]["generated_output_commit"], "fb126c0b3666c73ee6e2e76a0302c3725cca0ac7")
-        self.assertEqual(record["snapshot"]["novel_lowercase_spelling_candidates"], 69440)
+        self.assertEqual(record["snapshot"]["lowercase_non_apostrophe_novel_candidates"], 69440)
         self.assertEqual(record["snapshot"]["audit_run_id"], 49820228517)
         self.assertEqual(record["snapshot"]["sha256"], "148a0f38631a989759b7852b35d274185c865084cd7c3b656e36200e3a6dd43a")
         self.assertEqual(record["snapshot"]["novel_candidates_with_both_pos_and_syllable_metadata"], 543)
@@ -87,7 +87,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["lowercase_non_apostrophe_novel_candidates"], 69440)
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["production_import"])
-        self.assertIn("not labelled SPDX MIT", record["license"])
+        self.assertIn("Not labelled SPDX MIT", record["license"])
         self.assertIn("plain word lists", " ".join(record["conditions"]))
 
     def test_lira_phonics_candidate_is_pinned_and_not_approved(self):

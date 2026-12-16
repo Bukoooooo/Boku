@@ -147,7 +147,7 @@ def category_antonym_resource(path,row_no,raw,targets):
                    if issues else None)
     if duplicates:
         review_reason=("Duplicate normalized antonym members in source row; inspect the source row."
-                       if not review_reason else review_reason+" Duplicate normalized members also require review.")
+                       if not review_reason else review_reason+" Duplicate normalized antonym members also require review.")
     group={"group_id":f"category-antonym:{row_no}:{sha([raw.get('category'),raw.get('axis')])[:16]}",
       "label":raw.get("category"),"members":members,"source_order":row_no,
       "axis":raw.get("axis"),"opposite_names":names}

@@ -82,6 +82,8 @@ def summarize_word_list(
             lowercase_no_apostrophe.add(form)
 
     novel = lowercase_no_apostrophe - boku_vocabulary
+    lowercase_with_apostrophes = lowercase_forms - lowercase_no_apostrophe
+    novel_with_apostrophes = lowercase_with_apostrophes - boku_vocabulary
     return {
         "source_lines": len(lines),
         "unique_exact_nonblank_forms": len(exact_counts),

@@ -916,3 +916,10 @@ Within the 6,164 Boku word/pronunciation groups:
 - 88 have a syllable-count mismatch.
 
 This yields 4,872 unique Boku words with an exact conservative reconstruction (44.59% of the 10,927-word vocabulary). The larger 53.95% lexical coverage figure should therefore not be presented as equivalent to reliable written-syllable coverage. Even the 44.59% subset is only structurally aligned, not manually validated as linguistically correct; the source itself describes its syllable division as heuristic. No raw source rows were exported and no records were approved.
+
+
+### BAWF component-provenance schema and regression checks
+
+The source-license register now stores each BAWF dependency separately, including unresolved licence status for Nation (2017), the CC BY 4.0 Brysbaert article/supplement, MorphyNet CC BY-SA 3.0, Wiktionary CC BY-SA 4.0, and MorphoLex CC BY-NC-SA 4.0 training lineage. The register schema was extended to distinguish confirmed licence records from unresolved upstream-source records without inventing a licence for Nation's list. Regression checks now verify the component sources and zero-approval state.
+
+The complete dataset integration control suite passed in run 49745900144, source-partition notice validation passed in run 49745900146, and source-license register validation passed in run 49745802002 / 49745283589. Earlier failures were schema incompatibilities caused by adding nested dependency records; the schema now accepts both the established pinned dependency form and the new unresolved-source form. No production package or export allowlist was expanded.

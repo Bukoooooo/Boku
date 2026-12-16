@@ -60,7 +60,7 @@
         "alternative_basewords_identical_duplicate_rows": 63,
         "alternative_basewords_conflicting_duplicate_rows": 0
       },
-      "license_url": "https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md",
+      "license_url": "https://github.com/CGG-PROJECTS/BAWF_V1/blob/be24901b2083e7662bef5a1e53588f5d5a12e24f/README.md",
       "review_gate": "composite_source_rights_and_linguistic_review_required",
       "upstream_dependencies": {
         "Nation_2017_BNC_COCA": {

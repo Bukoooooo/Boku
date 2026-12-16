@@ -53,6 +53,8 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["review_gate"], "composite_source_rights_and_linguistic_review_required")
         conditions = " ".join(record["conditions"])
         self.assertIn("Nation", conditions)
+        self.assertIn("MorphoLex", conditions)
+        self.assertIn("CC BY-NC-SA 4.0", conditions)
         self.assertIn("CC BY-SA 3.0", conditions)
         self.assertIn("CC BY-SA 4.0", conditions)
         self.assertEqual(record["snapshot"]["approved_records"], 0)

@@ -90,7 +90,7 @@ The OEWN 2026 comparison shows this is not merely a vocabulary-count refresh. No
 4. Re-run schema, entry, synset and relation normalization separately, then reconcile against the 2025 outputs.
 5. Resolve the private entry/synset/link-set and relation review queues, refresh attribution notices, and repeat rights and release gates before considering any public update.
 
-**Syllabification is not included in these eight datasets.** Fixie and MorphoSeg provide morpheme segmentation, not syllable boundaries. Morpheme boundaries must not be used as syllable breaks; true syllables need a separate pronunciation or syllabification source.
+**Syllabification is not included in these eight datasets.** Fixie and MorphoSeg provide morpheme segmentation, not syllable boundaries. Morpheme boundaries must not be used as syllable breaks; true syllables need a separate pronunciation or syllabification source. The bundle also contains no audio assets, so sound playback needs a separate licensed audio or speech source.
 
 ## Important distinctions for Boku's data model
 

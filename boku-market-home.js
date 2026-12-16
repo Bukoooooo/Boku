@@ -3,7 +3,8 @@ const carousel=document.querySelector('.boku-hero-carousel');
 const slides=[...document.querySelectorAll('[data-hero-slide]')];
 const dots=[...document.querySelectorAll('[data-hero-dot]')];
 if(!carousel||!slides.length)return;
-let active=0,timer=null;
+let active=0,timer=null,userPaused=false;
+const autoplayToggle=carousel.querySelector('.boku-hero-autoplay-toggle');
 const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(i){
  active=(i+slides.length)%slides.length;
@@ -19,12 +20,21 @@ function show(i){
  });
 }
 function pause(){if(timer){clearInterval(timer);timer=null;}}
-function restart(){
+function restart(explicitResume=false){
  pause();
- if(!reducedMotion&&!document.hidden&&!carousel.matches(':focus-within')&&!carousel.matches(':hover')){
+ const interactionPaused=carousel.matches(':focus-within')||carousel.matches(':hover');
+ if(!userPaused&&!reducedMotion&&!document.hidden&&(!interactionPaused||explicitResume)){
   timer=setInterval(()=>show(active+1),6500);
  }
 }
+if(autoplayToggle)autoplayToggle.addEventListener('click',()=>{
+ userPaused=!userPaused;
+ autoplayToggle.setAttribute('aria-pressed',String(userPaused));
+ autoplayToggle.setAttribute('aria-label',userPaused?'Play automatic highlights':'Pause automatic highlights');
+ autoplayToggle.title=userPaused?'Play automatic highlights':'Pause automatic highlights';
+ autoplayToggle.textContent=userPaused?'▶':'Ⅱ';
+ restart(!userPaused);
+});
 dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.heroDot));restart();}));
 carousel.querySelector('.hero-prev')?.addEventListener('click',()=>{show(active-1);restart();});
 carousel.querySelector('.hero-next')?.addEventListener('click',()=>{show(active+1);restart();});

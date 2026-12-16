@@ -920,7 +920,7 @@ This yields 4,872 unique Boku words with an exact conservative reconstruction (4
 
 ### BAWF component-provenance schema and regression checks
 
-The source-license register now stores each BAWF dependency separately, including unresolved licence status for Nation (2017), the CC BY 4.0 Brysbaert article/supplement, MorphyNet CC BY-SA 3.0, Wiktionary CC BY-SA 4.0, and MorphoLex CC BY-NC-SA 4.0 training lineage. The register schema was extended to distinguish confirmed licence records from unresolved upstream-source records without inventing a licence for Nation's list. Regression checks now verify the component sources and zero-approval state.
+The source-license register now stores each BAWF dependency separately, including unresolved licence status for Nation (2017), the Brysbaert article's CC BY statement (version and supplement scope to confirm), MorphyNet CC BY-SA 3.0, Wiktionary CC BY-SA 4.0, and MorphoLex CC BY-NC-SA 4.0 training lineage. The register schema was extended to distinguish confirmed licence records from unresolved upstream-source records without inventing a licence for Nation's list. Regression checks now verify the component sources and zero-approval state.
 
 The complete dataset integration control suite passed in run 49745900144, source-partition notice validation passed in run 49745900146, and source-license register validation passed in run 49745790313 and again in run 49745827473. Earlier failures were schema incompatibilities caused by adding nested dependency records; the schema now accepts both the established pinned dependency form and the new unresolved-source form. No production package or export allowlist was expanded.
 

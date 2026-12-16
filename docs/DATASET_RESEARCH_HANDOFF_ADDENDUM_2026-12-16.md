@@ -677,3 +677,22 @@ Evidence:
 - Official build methodology, reference sources, LLM validation and false-cognate removal: https://www.linguabase.org/how-it-was-built.html
 - IDEA.org description of public-domain release and methodology: https://www.idea.org/linguabase/
 - Versioned Zenodo record: https://doi.org/10.5281/zenodo.20788427
+
+
+### Linguabase version/DOI reconciliation warning (2026-12-16)
+
+A cross-check found inconsistent publication identifiers and live mirror statistics:
+- The official Linguabase download page and current Hugging Face dataset card cite Zenodo DOI **10.5281/zenodo.20788427**, and describe 29,212,759 rows / 5.9 GB.
+- IDEA.org's separate Reports & Publications page cites DOI **10.5281/zenodo.20788428** for the Linguabase public dataset.
+- A Hugging Face mirror/search snapshot associated with the latter DOI reports 29,772,826 rows / 6.22 GB, while another current dataset-card snapshot reports 29,212,759 rows / 5.9 GB.
+- The dataset card labels the current release v1.1 (November 2026), but the Zenodo DOI described as “always resolves to the latest version” may not freeze a reproducible artifact.
+
+This must be resolved before any actual integration. Treat the live Hugging Face main branch as mutable and do not download an unspecified “latest” snapshot for a reproducible Boku import. Ask IDEA.org which DOI is the canonical dataset record, which archive/version corresponds to each DOI, and whether the row-count difference reflects a later revision, changed subsets, or a mirror snapshot. For any evaluation, pin a Hugging Face commit hash or Zenodo version-specific record, capture every file's checksum, schema and row count, and record the download date. The discrepancy does not undermine the stated CC0 declaration, but it prevents an unambiguous version citation at this stage.
+
+Evidence:
+- Official downloads page, DOI 20788427 and 29,212,759 rows: https://www.linguabase.org/download.html
+- IDEA.org reports page, DOI 20788428: https://www.idea.org/reports/
+- Hugging Face dataset card, DOI 20788427 and 29,212,759 rows: https://huggingface.co/datasets/linguabase/linguabase
+- Hugging Face mirror snapshot reporting DOI 20788428 and 29,772,826 rows: https://rapidjerry.cc.cd/datasets/linguabase/linguabase?duplicate=true
+
+Disposition: do not cite an unqualified DOI/version or import a mutable latest snapshot. Canonical archive/version identity is an open blocker for reproducible integration. No dataset files downloaded or imported.

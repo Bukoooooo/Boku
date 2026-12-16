@@ -73,13 +73,33 @@ def validate(assertions, decisions, mappings, human_decisions,
     human_validator = Draft202012Validator(human_schema, format_checker=FormatChecker())
     errors = Counter()
     assertion_index, rights_index, human_index = {}, {}, {}
+    assertion_id_counts = Counter(
+        item.get("assertion_id") for item in assertions
+        if isinstance(item, dict) and isinstance(item.get("assertion_id"), str)
+    )
+    duplicate_assertion_ids = {key for key, count in assertion_id_counts.items() if count > 1}
+    rights_id_counts = Counter(
+        item.get("decision_id") for item in decisions
+        if isinstance(item, dict) and isinstance(item.get("decision_id"), str)
+    )
+    duplicate_rights_ids = {key for key, count in rights_id_counts.items() if count > 1}
+    mapping_id_counts = Counter(
+        item.get("mapping_id") for item in mappings
+        if isinstance(item, dict) and isinstance(item.get("mapping_id"), str)
+    )
+    duplicate_mapping_ids = {key for key, count in mapping_id_counts.items() if count > 1}
+    mapping_assertion_counts = Counter(
+        item.get("assertion_id") for item in mappings
+        if isinstance(item, dict) and isinstance(item.get("assertion_id"), str)
+    )
+    multiply_mapped_assertion_ids = {key for key, count in mapping_assertion_counts.items() if count > 1}
 
     for item in assertions:
         if not isinstance(item, dict) or list(assertion_validator.iter_errors(item)):
             errors["assertion_invalid"] += 1
             continue
         key = item["assertion_id"]
-        if key in assertion_index:
+        if key in duplicate_assertion_ids:
             errors["duplicate_assertion_id"] += 1
         else:
             assertion_index[key] = item
@@ -89,7 +109,7 @@ def validate(assertions, decisions, mappings, human_decisions,
             errors["rights_decision_invalid"] += 1
             continue
         key = item["decision_id"]
-        if key in rights_index:
+        if key in duplicate_rights_ids:
             errors["duplicate_rights_decision_id"] += 1
         else:
             rights_index[key] = item
@@ -108,22 +128,19 @@ def validate(assertions, decisions, mappings, human_decisions,
         else:
             human_index[key] = item
 
-    seen_mapping_ids, seen_assertion_ids = set(), set()
     valid_mappings = 0
     for mapping in mappings:
         if not isinstance(mapping, dict) or list(mapping_validator.iter_errors(mapping)):
             errors["mapping_schema_invalid"] += 1
             continue
         mapping_id = mapping["mapping_id"]
-        if mapping_id in seen_mapping_ids:
+        if mapping_id in duplicate_mapping_ids:
             errors["duplicate_mapping_id"] += 1
             continue
-        seen_mapping_ids.add(mapping_id)
         assertion_id = mapping["assertion_id"]
-        if assertion_id in seen_assertion_ids:
+        if assertion_id in multiply_mapped_assertion_ids:
             errors["assertion_has_multiple_rights_mappings"] += 1
             continue
-        seen_assertion_ids.add(assertion_id)
 
         assertion = assertion_index.get(assertion_id)
         if assertion is None:

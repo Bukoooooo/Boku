@@ -16,6 +16,19 @@ except ModuleNotFoundError:
     from inspect_private_candidate_package import inspect_package
     from scan_public_package_privacy import scan_tree
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 SUBJECT_FIELDS = ("form", "normalized_form", "language", "boku_pos", "sense_id", "synset_id")
 RELATION_FIELDS = ("relation_type", "direction", "affix_surface", "affix_canonical", "feature_bundle", "semantic_label")
 NOTICE_FIELDS = (
@@ -169,7 +182,7 @@ def build_public_draft(private_package, assertion_schema, public_root, output_na
     }
     if public_schema is None:
         schema_path = Path(__file__).resolve().parents[2] / "schemas/public-export-draft.schema.json"
-        public_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        public_schema = strict_json_loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(public_schema)
     public_validator = Draft202012Validator(public_schema, format_checker=FormatChecker())
     if list(public_validator.iter_errors(draft)):
@@ -222,12 +235,12 @@ def main():
     if not public_root:
         parser.error("BOKU_PUBLIC_DRAFT_ROOT must point outside the repository to draft storage")
     try:
-        private_package = json.loads(args.private_package.read_text(encoding="utf-8"))
-        schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
-        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
-        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
-        public_schema = json.loads(args.public_schema.read_text(encoding="utf-8"))
+        private_package = strict_json_loads(args.private_package.read_text(encoding="utf-8"))
+        schema = strict_json_loads(args.assertion_schema.read_text(encoding="utf-8"))
+        lineage_requirements = strict_json_loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        source_manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = strict_json_loads(args.license_register.read_text(encoding="utf-8"))
+        public_schema = strict_json_loads(args.public_schema.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         Draft202012Validator.check_schema(public_schema)
         result = build_public_draft(

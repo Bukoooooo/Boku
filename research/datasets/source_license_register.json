@@ -376,8 +376,8 @@
         },
         "Brysbaert_2016": {
           "upstream": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full",
-          "license_status": "article_cc_by_4_0_supplement_scope_to_confirm",
-          "note": "The article is CC BY 4.0 and identifies the word-family data as supplementary material; retain attribution and confirm exact supplement scope."
+          "license_status": "article_cc_by_version_and_supplement_scope_to_confirm",
+          "note": "The article's licence statement says Creative Commons Attribution (CC BY) but does not specify the version on the page reviewed; the word-family data are supplementary material. Retain attribution and confirm the supplement's exact licence scope."
         },
         "MorphyNet_Batsuren_2021": {
           "upstream": "https://github.com/kbatsuren/MorphyNet",

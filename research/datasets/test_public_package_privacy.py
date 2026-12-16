@@ -31,7 +31,7 @@ class PublicPackagePrivacyTests(unittest.TestCase):
         summary = self.scan('{"source_record_locator":"private-row","source_record_locator":"public"}')
         self.assertEqual(summary["finding_categories"]["invalid_json"], 1)
         self.assertFalse(summary["public_package_privacy_pass"])
-        summary = self.scan('{"reviewer_ref":"private-reviewer","reviewer_ref":"public"}\\n', "records.jsonl")
+        summary = self.scan('{"reviewer_ref":"private-reviewer","reviewer_ref":"public"}\n', "records.jsonl")
         self.assertEqual(summary["finding_categories"]["invalid_jsonl_line"], 1)
         self.assertFalse(summary["public_package_privacy_pass"])
 

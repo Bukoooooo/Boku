@@ -92,7 +92,36 @@ class FamilyDecisionValidationTests(unittest.TestCase):
             }])
             summary = validate_decisions(decisions, group)
             self.assertGreater(summary["error_count"], 0)
+            self.assertEqual(summary["decision_counts"], {})
 
+    def test_duplicate_family_candidate_decisions_invalidate_every_occurrence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            group = root / "groups.csv"
+            group_row = {
+                "family_base": "act", "candidate_word": "action",
+                "review_decision": "", "accepted_family_base": "",
+                "decision_evidence": "", "reviewer_notes": "",
+                "override_inflection_flag": "false", "morphology_review_flags": "",
+                "oewn_pos_status": "match", "reviewed_by": "tester",
+                "reviewed_at": "2026-12-14T02:00:00Z",
+            }
+            self.write_csv(group, [group_row])
+            decisions = root / "decisions.csv"
+            decision_row = dict(
+                group_row,
+                review_decision="accept_derivational",
+                accepted_family_base="act",
+                decision_evidence="Documented derivation from the family base.",
+            )
+            self.write_csv(decisions, [decision_row, dict(decision_row)])
+            summary = validate_decisions(decisions, group)
+            self.assertEqual(summary["valid_rows"], 0)
+            self.assertEqual(summary["decision_counts"], {})
+            self.assertEqual(
+                sum(e["error"] == "duplicate family/candidate row" for e in summary["errors"]),
+                2,
+            )
 
     def test_unknown_family_and_missing_decision_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

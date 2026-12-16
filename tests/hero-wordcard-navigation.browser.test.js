@@ -64,7 +64,7 @@ test('three oversized WordCards form a clickable, home-only stacked carousel', a
 
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));
-    assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'none', 'the stacked cards disappear outside Home');
+    assert.equal(await page.locator('.boku-three-card-home').evaluate(node => getComputedStyle(node).display), 'none', 'the stacked cards disappear outside Home');
     await page.locator('#practiceCategoryGrid [data-practice-group]').first().click();
     await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
     assert.equal(await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length), 5);

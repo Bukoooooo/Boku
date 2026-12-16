@@ -36,6 +36,36 @@ Unique edges by assertion kind: semantic relation 3,946,268; etymology 305,625; 
 
 **Critical evidence limitation:** every unique edge has support from exactly one source dataset and one lineage group. There are zero candidate edges with multiple distinct lineage groups and zero edges supported by multiple dataset IDs. The current candidate graph therefore provides no independently corroborated exact edges. Candidate status is not acceptance.
 
+## Private dataset integrity and vocabulary coverage
+
+The latest private-source audit completed successfully in [run 49812581381](https://github.com/Bukoooooo/Boku/actions/runs/49812581381). It inspected the pinned private repository revision `7251b0194967b607fb8126efce2d09b7c068e7ca): 8 collections, 190 files, approximately 5.63 GiB, 133 data-file inspections and zero inspection errors. Raw source payloads were neither committed nor uploaded as public artifacts.
+
+Coverage below is measured against Boku's existing 10,927-word vocabulary. It is lexical coverage, not proof that a source relation is correct or approved, and it does not mean the dataset adds that many new headwords.
+
+| Dataset partition | Boku words covered | Coverage |
+|---|---:|---:|
+| CatVar | 10,514 | 96.22% |
+| Fixie | 2,844 | 26.03% |
+| Linguabase family | 10,927 | 100.00% |
+| Linguabase vocabulary core | 10,829 | 99.10% |
+| Linguabase vocabulary full | 10,927 | 100.00% |
+| MorphoSeg current splits | 8,733 | 79.92% |
+| MorphoNet | 10,342 | 94.65% |
+| Open English WordNet 2025 | 10,204 | 93.38% |
+| UniMorph derivation | 10,342 | 94.65% |
+| UniMorph inflection | 9,986 | 91.39% |
+| UniMorph segmentation | 9,984 | 91.37% |
+
+Important integrity findings:
+
+- **MorphyNet and UniMorph derivations are effectively the same relation export:** all 222,638 unique directed UniMorph derivation pairs occur in MorphyNet; MorphyNet has one additional pair. Their counts must never be added together or treated as independent corroboration.
+- **UniMorph inflection and segmentation word sets overlap 99.49%** (575,414 shared words). They are distinct feature types, not independent lexical coverage.
+- **Linguabase private mirror is mixed/modified, not a clean upstream snapshot:** 60 files compared, 8 match v1.0, 20 match v1.1 and 40 match neither release or are modified. Of 22 canonical TSVs compared by decompressed content, only 6 match v1.1 and 16 mismatch. File-level provenance for the private vocabulary and core-family files remains unresolved.
+- **Fixie passed byte-identity checks:** all 3 mirrored data files compared match the pinned upstream commit exactly.
+- **MorphoSeg historical `val` is not a clean holdout:** it shares 21,828 words with current train, and only 1,713 of those shared words have identical annotation sets while 20,115 differ. Keep historical `val` separate from the canonical train/validation/test splits.
+
+The Etymology-DB relation export is not part of the private mirror coverage table because the mirror contains only `wiktionary_codes.csv`; its official relation export was acquired and audited separately. The coverage report is aggregate-only and emits no source word lists or raw records.
+
 ## Semantic normalization
 
 The fresh Linguabase semantic preview covers 10,993 target words and reports zero schema failures.

@@ -597,7 +597,7 @@ test('Browse grid reflows naturally across the 160 percent desktop zoom profile'
       await page.locator('#tabBrowse').click();
       await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
       columnCounts[width] = await page.locator('#wordList').evaluate(element =>
-        getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
+        getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
       );
       assert.ok(columnCounts[width] >= 1, width + 'px Browse retains at least one readable word column');
       await context.close();

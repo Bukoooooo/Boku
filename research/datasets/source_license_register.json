@@ -282,7 +282,8 @@
         "Attribute both Princeton WordNet and the Open English WordNet team.",
         "Preserve the applicable underlying WordNet license notice and the exact OEWN 2025-edition notice for the pinned snapshot.",
         "Do not describe the pinned private mirror as OEWN 2026; a 2026 upgrade requires a separate schema, graph-impact, and notice migration review.",
-        "Keep source-derived content research-only until qualified review confirms redistribution treatment."
+        "Keep source-derived content research-only until qualified review confirms redistribution treatment.",
+        "Verify provenance of the official Open English Wordnet 2026 core release and decide whether to refresh the 2025 pinned snapshot before production; do not mix versions without a separately pinned and reconciled audit."
       ],
       "integration_status": "review_required",
       "mirror_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",

@@ -11,7 +11,10 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from audit_bawf_pinned import decode_csv_payload
+try:
+    from research.datasets.audit_bawf_pinned import decode_csv_payload
+except ModuleNotFoundError:
+    from audit_bawf_pinned import decode_csv_payload
 
 PIN = "be24901b2083e7662bef5a1e53588f5d5a12e24f"
 BASE = f"https://raw.githubusercontent.com/CGG-PROJECTS/BAWF_V1/{PIN}/"
@@ -79,7 +82,7 @@ def fetch_and_inspect(key: str, meta: dict) -> dict:
     if len(payload) != meta["bytes"]:
         raise ValueError(f"Unexpected byte length for {meta['name']}: {len(payload)}")
     blob_sha = hashlib.sha1(
-        b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload
+        b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload
     ).hexdigest()
     if blob_sha != meta["git_blob"]:
         raise ValueError(f"Git blob SHA mismatch for {meta['name']}: {blob_sha}")
@@ -105,7 +108,7 @@ def main() -> None:
         "files": {key: fetch_and_inspect(key, meta) for key, meta in FILES.items()},
     }
     target = OUT / "bawf_remaining_assets_schema_report.json"
-    target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\\n", encoding="utf-8")
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=True))
 
 

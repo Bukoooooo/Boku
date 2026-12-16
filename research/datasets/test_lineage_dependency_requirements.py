@@ -44,7 +44,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
     def test_oewn_2026_refresh_is_tracked_without_changing_the_2025_pin(self):
         result = build_requirements(self.manifest, self.license_register)
         source = next(row for row in self.manifest["sources"] if row["id"] == "open_english_wordnet")
-        self.assertTrue(any("2026 core release" in item and "2025 core" in item
+        self.assertTrue(any("2026 core release" in item and "2025 snapshot" in item
                             for item in source["cautions"]))
         conditions = [row["condition"] for row in result["review_conditions"]
                       if row["dataset_id"] == "open_english_wordnet"]

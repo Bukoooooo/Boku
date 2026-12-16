@@ -628,7 +628,7 @@
       "cautions": [
         "Preserve synset and sense identifiers; do not flatten sense-specific relations into unqualified word-only facts.",
         "The private snapshot is an exact byte-for-byte and record-for-record match to the official Open English WordNet 2025-edition JSON archive (73/73 files; 128,009 entries; 107,519 synsets). It is not the 2026 edition.",
-        "The official Open English Wordnet 2026 core release was published on 2026-12-11; Boku's private snapshot remains the exact 2025 core edition. The 2026 release has not been imported or audited. Do not replace or mix versions until a separately pinned snapshot and full normalization/reconciliation are completed."
+        "The official Open English Wordnet 2026 core release was published on 2026-12-11. The source license register records a separate 2026 file comparison that found changed file layout and record payloads; the 2026 edition has not been adopted into the pinned Boku normalization. Keep the exact 2025 snapshot separate until the full schema, graph-impact and notice migration review is completed."
       ],
       "version": "2025-edition",
       "upstream_commit": "dc343f2683279ecbb13fab4e2fd778d7b162d287",

@@ -369,6 +369,64 @@ def summarize_boku_syllable_count_agreement(rows: list[dict], boku_metadata: dic
 
 
 
+
+def summarize_missing_count_word_alignment(words: list[dict], pairs: list[dict], boku_metadata: dict, boku_vocab: set[str]) -> dict:
+    metadata_by_word = {norm(word): record for word, record in boku_metadata.items()}
+    words_with_count = {
+        word for word, record in metadata_by_word.items()
+        if isinstance(record.get("syllables"), int)
+    }
+    missing_words = boku_vocab - words_with_count
+    words_by_group = defaultdict(list)
+    for row in words:
+        key = (norm(row.get("word")), str(row.get("pronunciation") or ""))
+        if key[0] in missing_words:
+            words_by_group[key].append(row)
+    pairs_by_group = defaultdict(list)
+    for row in pairs:
+        key = (norm(row.get("word")), str(row.get("pronunciation") or ""))
+        if key[0] in missing_words:
+            pairs_by_group[key].append(row)
+
+    statuses_by_word = defaultdict(list)
+    group_status_counts = Counter()
+    for key, word_rows in words_by_group.items():
+        paths = {
+            tuple(
+                (str(item.get("grapheme") or ""), str(item.get("phoneme") or ""), str(item.get("rule") or ""))
+                for item in (row.get("path") or [])
+            )
+            for row in word_rows
+        }
+        counts = {row.get("syllable_count") for row in word_rows}
+        if len(paths) > 1:
+            status = "conflicting_paths"
+        elif len(counts) > 1:
+            status = "conflicting_syllable_counts"
+        else:
+            status = check_written_syllable_alignment(
+                word_rows[0], pairs_by_group.get(key, [])
+            )["status"]
+        statuses_by_word[key[0]].append(status)
+        group_status_counts[status] += 1
+
+    words_with_any_exact = {
+        word for word, statuses in statuses_by_word.items()
+        if "exact_no_silent_graphemes" in statuses
+    }
+    words_with_all_exact = {
+        word for word, statuses in statuses_by_word.items()
+        if statuses and all(status == "exact_no_silent_graphemes" for status in statuses)
+    }
+    return {
+        "boku_vocabulary_words_missing_syllable_count": len(missing_words),
+        "missing_count_words_with_lira_pronunciation_data": len(statuses_by_word),
+        "missing_count_words_with_any_exact_written_syllable_reconstruction": len(words_with_any_exact),
+        "missing_count_words_with_all_pronunciation_groups_exact": len(words_with_all_exact),
+        "missing_count_word_pronunciation_group_status_counts": dict(sorted(group_status_counts.items())),
+        "raw_source_rows_exported": False,
+    }
+
 def load_boku_vocab() -> set[str]:
     data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
     return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
@@ -422,6 +480,9 @@ def main() -> None:
         "words_summary": summarize_words(words, boku_vocab),
         "boku_syllable_count_agreement": summarize_boku_syllable_count_agreement(
             words, boku_metadata, boku_vocab
+        ),
+        "missing_count_word_alignment_summary": summarize_missing_count_word_alignment(
+            words, pairs, boku_metadata, boku_vocab
         ),
         "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
         "written_syllable_alignment_summary": summarize_written_syllable_alignment(

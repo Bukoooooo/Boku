@@ -53,6 +53,13 @@ DEPENDENCY_COMPONENT_PATTERNS = (
 )
 
 
+def matched_dependency_components(label):
+    return [
+        name for name, pattern in DEPENDENCY_COMPONENT_PATTERNS
+        if re.search(pattern, label, flags=re.IGNORECASE)
+    ]
+
+
 def split_dependency_components(label):
     """Split explicitly named upstream materials without guessing unnamed sources.
 
@@ -60,10 +67,7 @@ def split_dependency_components(label):
     become separate review requirements while retaining the original text as
     dependency_contexts on each generated requirement.
     """
-    matches = [
-        name for name, pattern in DEPENDENCY_COMPONENT_PATTERNS
-        if re.search(pattern, label, flags=re.IGNORECASE)
-    ]
+    matches = matched_dependency_components(label)
     return matches if len(matches) > 1 else [label]
 
 
@@ -123,9 +127,10 @@ def build_requirements(manifest, license_register):
                 "review_status": "requires_rights_or_editorial_review",
             })
             if DEPENDENCY_CONDITION_TERMS.search(condition):
-                components = split_dependency_components(condition)
-                if components == [condition]:
+                matches = matched_dependency_components(condition)
+                if not matches:
                     continue
+                components = matches if len(matches) > 1 else [condition]
                 for component in components:
                     if not any(component.casefold() in label.casefold() for label, _ in labels):
                         labels.append((component, "source_license_register"))

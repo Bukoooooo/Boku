@@ -815,3 +815,13 @@ The successful aggregate report from run 49742820605 is stored as the GitHub Act
 - Both exports include AI-assisted word-part/root/affix fields and baseword assignments. These aggregate counts do not validate those analyses. No candidate was approved, and the raw source rows were not exported.
 
 The Boku-wide coverage report also reconfirms that Linguabase's family vocabulary and full vocabulary sets contain all 10,927 Boku vocabulary words, while the cleaned core vocabulary set covers 10,829 (99.10%). This is lexical coverage only, not evidence that every word-family edge is morphologically valid. MorphyNet and UniMorph English derivation sets are effectively the same relation inventory: 222,638 shared directed pairs, one additional MorphyNet pair, and no UniMorph-only pairs. They must be treated as non-independent sources and their counts must not be added together.
+
+
+### BAWF schema interpretation gate
+
+The verified headers of both principal BAWF files include `Word`, `FLemma`, `Baseword`, `GPT_Coded_Word_Parts`, `GPT_Root`, Greek/Latin root fields, and GPT-estimated prefix/suffix fields. They do not expose explicit part-of-speech, word-sense, or typed relation fields in the audited schema. The upstream README describes `Baseword` as LLM-suggested and root/affix analyses as GPT-assisted. Therefore:
+- Treat BAWF family/baseword membership as a candidate grouping, not a typed derivational relation.
+- Do not use it as the sole evidence for same-POS or same-sense family links.
+- Keep compound-word assets separate from morphological derivation.
+- Treat roots and affix columns as hypotheses requiring independent morphological verification, not as authoritative labels.
+- The high wordform overlap and large out-of-vocabulary totals indicate useful coverage, not correctness or permission to import.

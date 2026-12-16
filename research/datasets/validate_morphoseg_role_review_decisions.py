@@ -48,11 +48,15 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
     errors = []
     seen = set()
     counts = Counter()
-    rows = []
+    decision_rows = 0
+    valid_rows = 0
+    valid_decided = set()
     with decisions_path.open(encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, 1):
             if not line.strip():
                 continue
+            decision_rows += 1
+            line_error_start = len(errors)
             try:
                 row = json.loads(line, object_pairs_hook=no_duplicate_keys)
             except Exception:
@@ -81,7 +85,6 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
             if not isinstance(decision, str) or decision not in ALLOWED:
                 errors.append({"line": line_number, "error": "unsupported_decision"})
                 continue
-            counts[decision] += 1
             if not isinstance(row.get("reviewed_by"), str) or not row["reviewed_by"].strip():
                 errors.append({"line": line_number, "error": "reviewer_reference_required"})
             timestamp = row.get("reviewed_at_utc", "")
@@ -115,17 +118,19 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
             refs = row.get("evidence_refs", [])
             if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in refs):
                 errors.append({"line": line_number, "error": "evidence_refs_must_be_nonempty_strings"})
-            rows.append(row)
-    error_lines = {item["line"] for item in errors}
+            if len(errors) == line_error_start:
+                valid_rows += 1
+                valid_decided.add(pair_id)
+                counts[decision] += 1
     return {
-        "decision_rows": len(rows),
-        "valid_rows": len(rows) - len(error_lines),
+        "decision_rows": decision_rows,
+        "valid_rows": valid_rows,
         "decision_counts": dict(sorted(counts.items())),
         "error_count": len(errors),
         "errors": errors,
         "packet_pairs": len(packet),
-        "decided_pairs": len(seen),
-        "undecided_pairs": len(set(packet) - seen),
+        "decided_pairs": len(valid_decided),
+        "undecided_pairs": len(set(packet) - valid_decided),
         "automatic_role_resolution": False,
         "production_files_modified": False,
         "raw_words_or_segmentation_exported": False,

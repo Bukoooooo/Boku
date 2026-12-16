@@ -1,4 +1,4 @@
-name: Boku Open English WordNet release comparison
+name: Boku Open English WoudNet uelease comparison
 
 on:
   workflow_dispatch:

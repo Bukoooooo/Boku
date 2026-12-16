@@ -1,7 +1,13 @@
 import unittest
-from research.datasets.validate_private_oewn_review_packet import build_public_summary
+from research.datasets.validate_private_oewn_review_packet import build_public_summary, strict_json_loads
 
 class PrivateReviewValidationSummaryTests(unittest.TestCase):
+    def test_duplicate_json_keys_in_private_review_packet_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"review_items":[],"review_items":[{"review_decision":"accept"}]}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"review_items":[{"review_decision":"reject","review_decision":"accept"}]}')
+
     def test_public_summary_contains_aggregates_only(self):
         packet = {"review_items":[
             {"review_category":"new_derivation_candidate","review_decision":None,"review_status":"needs_review",

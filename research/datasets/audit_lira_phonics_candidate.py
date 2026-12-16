@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Research-only, aggregate audit of the pinned Lira Phonics dataset."""
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pyarrow.parquet as pq
+from huggingface_hub import hf_hub_download
+
+REPO_ID = "tysonchernen/lira-phonics"
+REVISION = "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3"
+FILES = ("data/words.parquet", "data/letter_sound_pairs.parquet", "data/rules.parquet")
+ROOT = Path(".")
+OUT = ROOT / "dataset-audit" / "lira-phonics"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def norm(value: object) -> str:
+    return str(value or "").strip().casefold()
+
+
+def summarize_words(rows: list[dict], boku_vocab: set[str]) -> dict:
+    variants_by_word: dict[str, set[object]] = defaultdict(set)
+    matched_rows = []
+    syllable_distribution = Counter()
+    unknown_words = set()
+    no_syllable_type_words = set()
+    no_division_words = set()
+    words = set()
+
+    for row in rows:
+        word = norm(row.get("word"))
+        if not word:
+            continue
+        words.add(word)
+        variants_by_word[word].add(row.get("variant"))
+        if word in boku_vocab:
+            matched_rows.append(row)
+        syllable_count = row.get("syllable_count")
+        if isinstance(syllable_count, int):
+            syllable_distribution[str(syllable_count)] += 1
+        types = row.get("syllable_types")
+        if not types:
+            no_syllable_type_words.add(word)
+        elif "unknown" in types:
+            unknown_words.add(word)
+        if not row.get("syllable_division"):
+            no_division_words.add(word)
+
+    multi_variant = {word for word, variants in variants_by_word.items() if len(variants) > 1}
+    boku_multi_variant = multi_variant & boku_vocab
+    boku_matched_words = words & boku_vocab
+    return {
+        "pronunciation_rows": len(rows),
+        "unique_nonblank_words": len(words),
+        "boku_vocabulary_overlap": len(boku_matched_words),
+        "boku_vocabulary_coverage_pct": round(100 * len(boku_matched_words) / max(1, len(boku_vocab)), 2),
+        "boku_vocabulary_not_covered": len(boku_vocab - words),
+        "matched_boku_pronunciation_rows": len(matched_rows),
+        "words_with_multiple_pronunciation_variants": len(multi_variant),
+        "matched_boku_words_with_multiple_variants": len(boku_multi_variant),
+        "maximum_pronunciation_variants_for_one_word": max((len(v) for v in variants_by_word.values()), default=0),
+        "syllable_count_distribution_by_pronunciation_row": dict(sorted(syllable_distribution.items(), key=lambda x: int(x[0]))),
+        "unique_words_with_unknown_syllable_type": len(unknown_words),
+        "unique_words_with_missing_syllable_types": len(no_syllable_type_words),
+        "unique_words_without_syllable_division_pattern": len(no_division_words),
+        "raw_source_rows_exported": False,
+    }
+
+
+def summarize_letter_sound_pairs(rows: list[dict], boku_vocab: set[str]) -> dict:
+    words = {norm(row.get("word")) for row in rows if norm(row.get("word"))}
+    matched = words & boku_vocab
+    pronunciation_groups = {
+        (norm(row.get("word")), str(row.get("pronunciation") or ""))
+        for row in rows if norm(row.get("word"))
+    }
+    matched_groups = {pair for pair in pronunciation_groups if pair[0] in boku_vocab}
+    return {
+        "letter_sound_pair_rows": len(rows),
+        "unique_nonblank_words": len(words),
+        "boku_vocabulary_overlap": len(matched),
+        "matched_boku_vocabulary_coverage_pct": round(100 * len(matched) / max(1, len(boku_vocab)), 2),
+        "distinct_word_pronunciation_groups": len(pronunciation_groups),
+        "matched_boku_word_pronunciation_groups": len(matched_groups),
+        "schema_columns": list(rows[0].keys()) if rows else [],
+        "raw_source_rows_exported": False,
+    }
+
+
+def load_boku_vocab() -> set[str]:
+    data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
+    return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
+
+
+def download_table(filename: str) -> tuple[list[dict], dict]:
+    path = Path(hf_hub_download(
+        repo_id=REPO_ID,
+        filename=filename,
+        repo_type="dataset",
+        revision=REVISION,
+    ))
+    table = pq.read_table(path)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    meta = {
+        "path": filename,
+        "bytes": path.stat().st_size,
+        "sha256": digest,
+        "schema": [{"name": field.name, "type": str(field.type)} for field in table.schema],
+    }
+    return table.to_pylist(), meta
+
+
+def main() -> None:
+    boku_vocab = load_boku_vocab()
+    words, words_meta = download_table("data/words.parquet")
+    pairs, pairs_meta = download_table("data/letter_sound_pairs.parquet")
+    rules, rules_meta = download_table("data/rules.parquet")
+
+    report = {
+        "audit": "Lira Phonics candidate coverage and structure audit",
+        "generated_utc": datetime.now(timezone.utc).isoformat(),
+        "source_repository": REPO_ID,
+        "source_revision": REVISION,
+        "source_card_license": "CC BY 4.0 for annotations; CMUdict source data is BSD 2-clause",
+        "boku_vocabulary_words": len(boku_vocab),
+        "files": {
+            "words": words_meta,
+            "letter_sound_pairs": pairs_meta,
+            "rules": rules_meta,
+        },
+        "words_summary": summarize_words(words, boku_vocab),
+        "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
+        "rule_rows": len(rules),
+        "records_approved": 0,
+        "production_import": False,
+        "raw_source_rows_exported": False,
+        "interpretation": [
+            "Syllable divisions are publisher-described as heuristic and General American.",
+            "The word_family field is a phonological rime family, not a morphological family.",
+            "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
+            "Letter-sound syllable indices require reconstruction tests before written syllable chunks can be trusted.",
+        ],
+    }
+    target = OUT / "lira_phonics_candidate_aggregate.json"
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    main()

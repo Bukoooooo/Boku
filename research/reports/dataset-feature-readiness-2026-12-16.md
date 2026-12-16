@@ -82,6 +82,8 @@ Open English WordNet has a newer core release (2026-12-11). Its published metada
 
 The OEWN 2026 comparison shows this is not merely a vocabulary-count refresh. No Boku entry keys are added or removed, so this update does not expand the current headword list. However, 250 existing terms have changed entry payloads, 1,158 have linked synset payload changes and 32 have changed synset-link sets. The directed relation graph changes by 13,485 removals and 6,938 additions; within Boku's sense graph, 42 derivation edges are removed and 16 are added. The sense-level `exemplifies` target type changes from sense to synset; all 512 shared Boku `exemplifies` source senses have changed target sets, with 10 new source senses. The 2025 `adv.all.json` layout is replaced by nine 2026 adverb-category files. The private review queues remain unadjudicated; the 2025 snapshot should not be replaced in place.
 
+The 2025 and 2026 OEWN editions are versions of the same source lineage. Agreement between them is a version-consistency check, not independent cross-source corroboration.
+
 **Safe OEWN 2026 migration sequence if later approved:**
 
 1. Add a separate immutable `open_english_wordnet_2026` source pin; never overwrite the 2025 snapshot.

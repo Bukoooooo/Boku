@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare OEWN 2025/2026 relation graphs; export aggregate counts only."""
+"""Re-run the pinned OEWN 2025 vs official 2026 directed relation graph audit; export aggregates and hash-only review leads."""
 from __future__ import annotations
 import hashlib, json, os, tempfile, zipfile
 from collections import Counter, defaultdict

@@ -996,3 +996,6 @@ A final rerun of the private inventory audit is underway as run 49748896661 afte
 
 
 **Licence clarification:** the BAWF repository README is the controlling version-specific evidence for the project-level declaration: it explicitly states CC BY 4.0. The Frontiers article uses the generic CC BY wording without a version number. The external-candidate register now points to the README as the CC BY 4.0 evidence. This corrects the temporary generic-version wording in an intermediate register edit; it does not change the unresolved third-party dependencies or the research-only status.
+
+
+The latest source-register tests and full control suite both passed after pinning the final Lira audit run in the external register: runs 49749366397 and 49749366546. The private audit workflow's JSON Schema dependency is now installed explicitly; its verification run 49748896661 has passed all control steps and is currently inspecting the private mirror before the coverage comparison.

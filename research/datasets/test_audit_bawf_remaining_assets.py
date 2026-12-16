@@ -6,7 +6,7 @@ from research.datasets.audit_bawf_remaining_assets import inspect_csv_payload
 
 class RemainingBawfAssetTests(unittest.TestCase):
     def test_gzip_asset_reports_schema_and_counts_without_row_values(self):
-        raw = b"compound,component\\nbluebird,blue bird\\n"
+        raw = b"compound,component\nbluebird,blue bird\n"
         result = inspect_csv_payload(gzip.compress(raw), "fixture.csv.gz", True)
         self.assertEqual(result["header_columns"], ["compound", "component"])
         self.assertEqual(result["row_count_excluding_header"], 1)
@@ -15,7 +15,7 @@ class RemainingBawfAssetTests(unittest.TestCase):
         self.assertFalse(result["raw_source_rows_exported"])
 
     def test_plain_csv_asset_reports_empty_rows(self):
-        raw = b"base,alternative\\nlight,\\n,\\n"
+        raw = b"base,alternative\nlight,\n,\n"
         result = inspect_csv_payload(raw, "fixture.csv", False)
         self.assertEqual(result["row_count_excluding_header"], 2)
         self.assertEqual(result["blank_rows"], 1)

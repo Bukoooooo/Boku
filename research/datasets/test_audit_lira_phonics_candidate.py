@@ -4,6 +4,7 @@ from research.datasets.audit_lira_phonics_candidate import (
     check_written_syllable_alignment,
     summarize_letter_sound_pairs,
     summarize_words,
+    summarize_written_syllable_alignment,
 )
 
 
@@ -96,6 +97,30 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
         pairs = [{"pair_index": 0, "grapheme": "k", "phoneme": "K", "syllable_index": 0}]
         result = check_written_syllable_alignment(word, pairs)
         self.assertEqual(result["status"], "path_pair_mismatch")
+
+
+    def test_conflicting_duplicate_variant_paths_are_held_for_review(self):
+        words = [
+            {"word": "read", "pronunciation": "R EH D", "variant": 0, "syllable_count": 1,
+             "path": [{"grapheme": "r", "phoneme": "R", "rule": "r"}]},
+            {"word": "read", "pronunciation": "R EH D", "variant": 1, "syllable_count": 1,
+             "path": [{"grapheme": "re", "phoneme": "R", "rule": "re"}]},
+        ]
+        result = summarize_written_syllable_alignment(words, [], {"read"})
+        self.assertEqual(result["groups_with_duplicate_word_rows"], 1)
+        self.assertEqual(result["groups_with_conflicting_paths"], 1)
+        self.assertEqual(result["boku_alignment_status_counts"], {"conflicting_paths": 1})
+        self.assertEqual(result["boku_exact_reconstruction_coverage_pct"], 0)
+
+    def test_conflicting_syllable_counts_are_held_for_review(self):
+        path = [{"grapheme": "c", "phoneme": "K", "rule": "c"}]
+        words = [
+            {"word": "cat", "pronunciation": "K AE T", "variant": 0, "syllable_count": 1, "path": path},
+            {"word": "cat", "pronunciation": "K AE T", "variant": 1, "syllable_count": 2, "path": path},
+        ]
+        result = summarize_written_syllable_alignment(words, [], {"cat"})
+        self.assertEqual(result["groups_with_conflicting_syllable_counts"], 1)
+        self.assertEqual(result["boku_alignment_status_counts"], {"conflicting_syllable_counts": 1})
 
     def test_letter_sound_pairs_count_words_and_pronunciation_groups(self):
         rows = [

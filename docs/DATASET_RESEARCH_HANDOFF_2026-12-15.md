@@ -354,3 +354,12 @@ The technical full-data reconciliation milestone is complete. The project is not
 ## MorphyNet inference provenance clarification (2026-12-16)
 
 The MorphyNet primary paper explicitly documents CogNet-assisted inference of some derivational relations across languages. This is additional to the README's Wiktionary source list and CC BY-SA 3.0 distribution declaration. The inference rule uses cognate evidence for source words, target words and affixes plus a derivation observed in another language. The paper does not identify which individual English TSV rows were inferred or quantify the inferred subset. Do not describe all 225,131 English derivational records as direct Wiktionary extraction, and do not describe all as CogNet-derived. Preserve unresolved lineage for rows lacking evidence-type provenance. CogNet's upstream source/rights chain remains open; MorphyNet remains research-only pending row-level provenance or author clarification and qualified rights review. No records are approved or imported. See `docs/COGNET_UPSTREAM_COMPONENT_RIGHTS_REVIEW_2026-12-14.md`.
+
+
+## 2026-12-16 supplementary external-candidate checkpoint
+
+Two external candidates have since been audited separately from the eight-source private mirror:
+- **BAWF V1:** all five pinned CSV assets were byte/hash verified and aggregate/schema audited in run 49746612277. It remains research-only because upstream component rights and AI-generated morphology quality need qualified review.
+- **Lira Phonics:** pinned coverage, count comparison and conservative written-syllable reconstruction completed in run 49747664469. It remains research-only because its heuristic General American syllabification needs linguistic review.
+
+The consolidated integration control suite now includes the BAWF, Lira and external-register regression tests; all 381 tests passed in run 49760870269. See the 2026-12-16 addendum for detailed findings and the human-review registers for open decisions. No data was imported and no production authorization was granted.

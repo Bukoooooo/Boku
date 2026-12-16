@@ -15,7 +15,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
     def setUpClass(cls):
         cls.external = json.loads(EXTERNAL.read_text(encoding="utf-8"))
         cls.private = json.loads(PRIVATE.read_text(encoding="utf-8"))
-        schema_path = ROOT / "schemas/source-license-register.schema.json"
+        schema_path = ROOT / "schemas/external-candidate-source-register.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         jsonschema.validate(instance=cls.external, schema=schema)
 

@@ -36,7 +36,7 @@ body.layout-hybrid .boku-shelf-card .answer-input-wrap input{min-height:31px;pad
 body.layout-hybrid .boku-shelf-card .answer-input-wrap .answer-check{width:26px;min-width:26px;height:26px;min-height:26px}
 
 /* Five practice words per row on desktop, with sensible tablet/mobile fallbacks. */
-body.layout-hybrid #practiceWordList.practice-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:stretch}
+body.layout-hybrid #practiceWordList.practice-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:9px;align-items:stretch}
 body.layout-hybrid #practiceWordList .practice-row{display:flex;flex-direction:column;min-width:0;height:100%;padding:10px;border:1px solid #30313a;border-radius:7px;background:#191a20}
 body.layout-hybrid #practiceWordList .practice-word-label{min-width:0}
 body.layout-hybrid #practiceWordList .practice-base{overflow-wrap:anywhere;font-size:14px}
@@ -44,7 +44,7 @@ body.layout-hybrid #practiceWordList .practice-entry{display:flex;flex-wrap:wrap
 body.layout-hybrid #practiceWordList .practice-entry input{width:100%;min-width:0}
 body.layout-hybrid #practiceWordList .practice-entry button{min-height:30px}
 @media(max-width:1100px){
- body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
  body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:950px){
@@ -57,7 +57,7 @@ body.layout-hybrid #practiceWordList .practice-entry button{min-height:30px}
  body.layout-hybrid .boku-shelf-heading h2{font-size:14px}
  body.layout-hybrid .boku-shelf-heading p{font-size:8px}
  body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 }
 @media(max-width:520px){
  body.layout-hybrid .boku-hero-carousel{height:485px}
@@ -69,5 +69,5 @@ body.layout-hybrid #practiceWordList .practice-entry button{min-height:30px}
  body.layout-hybrid .boku-shelf-heading{align-items:flex-start;gap:8px}
  body.layout-hybrid .boku-shelf-heading>button{white-space:nowrap;font-size:8px}
  body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:1fr}
+ body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:1fr !important}
 }

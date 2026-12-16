@@ -582,6 +582,7 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       const page = await context.newPage();
       await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
+      await page.waitForFunction(() => document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length > 0);
       const state = await page.evaluate(() => {
         const nav = document.querySelector('body.layout-hybrid .header-nav');
         const card = document.querySelector('#featuredWordCard .word-card');
@@ -594,7 +595,9 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
           shortcutsVisible: Boolean(shortcuts && getComputedStyle(shortcuts).display !== 'none'),
           leftRail: getComputedStyle(document.getElementById('layoutProgressPanel')).display,
           rightRail: getComputedStyle(document.getElementById('layoutSidePanel')).display,
-          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css'))
+          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css')),
+          shelfCards: document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length,
+          heroSlides: document.querySelectorAll('.boku-hero-slide').length
         };
       });
       assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
@@ -604,6 +607,10 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
       assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
       assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
+      assert.ok(state.shelfCards > 0, width + 'px interactive WordCard shelf is populated');
+      assert.equal(state.heroSlides, 3, width + 'px rotating hero has three slides');
+      await page.locator('[data-hero-dot="2"]').click();
+      assert.equal(await page.locator('[data-hero-slide="2"]').evaluate(el => el.classList.contains('is-active')), true, width + 'px hero navigation changes the active slide');
       await context.close();
     }
   } finally {

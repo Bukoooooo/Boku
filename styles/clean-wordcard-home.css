@@ -1,0 +1,276 @@
+/* Boku clean marketplace-inspired workspace.
+   Keeps Boku's dim palette and WordCard behaviour while borrowing the clear
+   header, category navigation, featured content and compact card rhythm. */
+@media (min-width: 951px) {
+  body.layout-hybrid {
+    grid-template-columns: clamp(225px, 17vw, 285px) minmax(0, 1fr) clamp(245px, 18vw, 305px);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 58%),
+      var(--bg);
+  }
+
+  body.layout-hybrid > header {
+    position: relative !important;
+    z-index: 40;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    padding: 14px clamp(20px, 3vw, 48px) 12px;
+    background: color-mix(in srgb, var(--panel) 96%, var(--accent) 4%);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 26px rgba(0,0,0,.12);
+  }
+
+  body.layout-hybrid .header-inner {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  body.layout-hybrid .brand { gap: 10px; }
+  body.layout-hybrid .brand img { width: 48px; height: 48px; }
+  body.layout-hybrid .brand h1 {
+    font-size: clamp(21px, 1.8vw, 26px);
+    letter-spacing: -.55px;
+  }
+  body.layout-hybrid header > .header-inner > p,
+  body.layout-hybrid .header-inner > p {
+    margin: 2px 0 0 58px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  /* Replace the fixed vertical rail with a clean horizontal category bar. */
+  body.layout-hybrid .header-nav {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 12px 0 0 !important;
+    padding: 9px 0 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  body.layout-hybrid .header-nav .navtabs-main {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  body.layout-hybrid .header-nav .navtabs-main button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 35px !important;
+    padding: 7px 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    background: transparent;
+    font-size: 12px !important;
+    font-weight: 650;
+    text-align: center !important;
+    white-space: nowrap;
+  }
+
+  body.layout-hybrid .header-nav .navtabs-main button.active {
+    background: color-mix(in srgb, var(--accent) 13%, var(--panel)) !important;
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line)) !important;
+    color: var(--text);
+  }
+
+  /* Keep the top navigation focused; the specialist tools remain in the
+     dedicated Study Tools rail and Add Word stays beside dictionary search. */
+  body.layout-hybrid .header-nav .hybrid-hidden-nav-control { display: none !important; }
+  body.layout-hybrid .header-search-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 10px auto 0 !important;
+  }
+  body.layout-hybrid .header-word-search {
+    width: min(520px, 100%) !important;
+    max-width: 520px !important;
+    margin: 0 !important;
+  }
+  body.layout-hybrid .header-word-search input {
+    min-height: 39px;
+    border-radius: 10px;
+  }
+  body.layout-hybrid #addWordAction {
+    min-height: 39px;
+    padding: 8px 15px;
+    white-space: nowrap;
+    border-radius: 10px;
+  }
+
+  body.layout-hybrid > .layout-progress-panel {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    min-width: 0;
+    height: var(--workspace-side-height, 100vh);
+    max-height: none;
+    overflow-y: auto;
+    padding: 20px 14px;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    border-right: 1px solid var(--line);
+  }
+
+  body.layout-hybrid > main {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 24px clamp(16px, 2.1vw, 34px) 46px;
+  }
+
+  body.layout-hybrid > .layout-side-panel {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: stretch;
+    min-width: 0;
+    width: 100%;
+    height: var(--workspace-side-height, 100vh);
+    max-height: none;
+    overflow-y: auto;
+    padding: 20px 14px;
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    border-left: 1px solid var(--line);
+  }
+
+  body.layout-hybrid .side-panel-heading {
+    margin: 0 0 12px;
+    padding: 0 2px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  body.layout-hybrid .side-panel-card {
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--panel2) 92%, var(--accent) 8%);
+    box-shadow: 0 5px 16px rgba(0,0,0,.08);
+  }
+  body.layout-hybrid .side-panel-card h2 { margin: 5px 0 7px; font-size: 17px; }
+  body.layout-hybrid .side-panel-card p { font-size: 12px; line-height: 1.55; }
+  body.layout-hybrid .side-panel-card button {
+    min-height: 37px;
+    margin-top: 7px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+
+  body.layout-hybrid #wordHomeView .home-primary {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  /* WordCard becomes the featured learning panel, not a card lost in a feed. */
+  body.layout-hybrid .featured-word-panel {
+    padding: clamp(17px, 2vw, 25px);
+    border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--line));
+    border-radius: 19px;
+    background:
+      linear-gradient(130deg, color-mix(in srgb, var(--panel2) 92%, var(--accent) 8%), var(--panel)),
+      var(--panel);
+    box-shadow: 0 12px 32px rgba(0,0,0,.13);
+  }
+  body.layout-hybrid .featured-word-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 2px 13px;
+  }
+  body.layout-hybrid .featured-word-panel .word-card {
+    min-height: 0;
+    padding: clamp(20px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--panel) 94%, var(--bg));
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  body.layout-hybrid .featured-word-panel .word { font-size: clamp(28px, 2.5vw, 36px); }
+  body.layout-hybrid .featured-word-panel .chunks { font-size: clamp(19px, 1.6vw, 23px); }
+
+  /* A short, tidy history row instead of a long vertical stack. */
+  body.layout-hybrid .word-history-panel {
+    width: 100%;
+    max-width: 1040px;
+    margin: 16px auto 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+  }
+  body.layout-hybrid .word-history-heading { margin: 0 2px 12px; }
+  body.layout-hybrid .word-history-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 9px;
+  }
+  body.layout-hybrid .word-history-list .word-card {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel2);
+  }
+  body.layout-hybrid .word-history-list .word { font-size: 21px; }
+  body.layout-hybrid .word-history-list .chunks { font-size: 15px; margin-bottom: 7px; }
+  body.layout-hybrid .word-history-list .definition { font-size: 12px; margin-bottom: 7px; }
+  body.layout-hybrid .word-history-list .actions { gap: 5px; margin: 7px 0 0; }
+  body.layout-hybrid .word-history-list .actions button {
+    min-height: 33px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 951px) and (max-width: 1180px) {
+  body.layout-hybrid {
+    grid-template-columns: 205px minmax(0, 1fr) 220px;
+  }
+  body.layout-hybrid > main { padding-inline: 14px; }
+  body.layout-hybrid > .layout-progress-panel,
+  body.layout-hybrid > .layout-side-panel { padding-inline: 10px; }
+  body.layout-hybrid .header-nav .navtabs-main { gap: 3px !important; }
+  body.layout-hybrid .header-nav .navtabs-main button { padding-inline: 8px !important; font-size: 11px !important; }
+}
+
+@media (max-width: 950px) {
+  /* The dedicated tablet/mobile layouts are deliberately left untouched. */
+  body.layout-hybrid .header-nav {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    margin: 12px 0 0;
+    padding: 10px 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}

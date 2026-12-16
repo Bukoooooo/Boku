@@ -134,7 +134,7 @@
       "private_mirror_version_status": "modified_or_mixed_not_byte_identical_to_v1_0_or_v1_1",
       "private_mirror_verification": {
         "private_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
-        "workflow_run_id": 49257969714,
+        "workflow_run_id": 49812581381,
         "files_compared": 60,
         "v1_0_exact_matches": 8,
         "v1_1_exact_matches": 20,
@@ -154,7 +154,7 @@
         "word_families/word_families.full.tsv.gz": "v1.1_only",
         "word_families/README.md": "v1.1_only"
       },
-      "private_mirror_verification_note": "The private mirror is mixed/modified, not a byte-identical v1.0 or v1.1 snapshot. Specifically, both vocabulary.core and vocabulary.full Parquet/TSV files and word_families.core Parquet/TSV are classified neither_release_or_modified. word_families.full Parquet/TSV and its README match v1.1 only. The CC0 declaration remains the upstream publisher's stated licence, but file-level lineage for the private mirror's modified vocabulary/core-family files is unresolved; do not treat the private mirror as a clean release snapshot or infer that its changes are cleared.",
+      "private_mirror_verification_note": "The private mirror is mixed/modified, not a byte-identical v1.0 or v1.1 snapshot. Specifically, both vocabulary.core and vocabulary.full Parquet/TSV files and word_families.core Parquet/TSV are classified neither_release_or_modified. word_families.full Parquet/TSV and its README match v1.1 only. The CC0 declaration remains the upstream publisher's stated licence, but file-level lineage for the private mirror's modified vocabulary/core-family files is unresolved; do not treat the private mirror as a clean release snapshot or infer that its changes are cleared. The latest 2026-12-16 structural audit (run 49812581381) also compared 22 canonical TSV files by decompressed content: 6 match v1.1 and 16 mismatch; 3 match v1.0 and 19 mismatch. Do not use mismatched files until their transformations and provenance are explained.",
       "upstream_data_dependencies": [
         "The v1.1 README identifies historical inputs including WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications.",
         "The release does not map those inputs to individual tables or rows; row-level source attribution for word_families and other relation-bearing tables remains unresolved."
@@ -220,7 +220,7 @@
         "CogNet v2.0's README states it was built from wordnets and dictionaries within the UKC resource, but does not map those inputs to named resources or records; verify their provenance and rights as transitive upstream lineage."
       ],
       "integration_status": "review_required",
-      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
+      "redundancy_warning": "In the 2026-12-16 private snapshot audit (run 49812581381), all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
       "upstream_dependencies": {
         "CogNet": {
           "version": "v2.0",
@@ -319,7 +319,7 @@
         "Verify provenance of the derivations export separately from the standard inflection file."
       ],
       "integration_status": "review_required",
-      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
+      "redundancy_warning": "In the 2026-12-16 private snapshot audit (run 49812581381), all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
       "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review.",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     }

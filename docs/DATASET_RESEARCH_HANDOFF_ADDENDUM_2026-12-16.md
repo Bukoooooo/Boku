@@ -391,3 +391,22 @@ Evidence:
 - PMC policy on supplementary materials and source file packaging: https://pmc.ncbi.nlm.nih.gov/pub/filespec
 
 Disposition: retrieval route identified and documented; no supplementary file retrieved, inspected, hashed, licensed or imported. No linguistic relation approved and no production change.
+
+### Brysbaert supplement: publisher storage policy and institutional repository rights metadata (2026-12-16)
+
+A further source-chain check located two relevant publisher/institutional records:
+
+1. Frontiers' author guidelines state that supplementary files are deposited in Figshare for permanent storage and receive a DOI. The same policy states that Frontiers articles published from July 2012 onward are CC BY 4.0. This gives a more targeted publisher-native route: resolve the Figshare deposit associated with DOI 10.3389/fpsyg.2016.01116, then inspect the item-level file metadata, licence and original download URL. The article page itself does not expose the Figshare item identifier in the accessible page text, and no exact Figshare record for this supplement has yet been resolved. The publisher's general CC BY 4.0 policy is strong context, but the supplementary item's own metadata and any third-party component notices still need to be captured before Boku treats the workbook as cleared.
+
+2. Ghent University's institutional bibliography record for the article displays a CC0 1.0 copyright statement, but its download area lists only the full-text PDF (874.86 KB), not the Excel supplement. The CC0 notice is therefore recorded as an institutional rights lead for the article record/full-text deposit; it is **not** being extended to the missing XLSX by assumption. The page confirms that the institutional repository currently exposes no separate supplementary workbook in its own download list.
+
+This narrows the next best action: search the Frontiers/figshare deposit by the article DOI or title and retrieve the item-level metadata, rather than relying on the generic PMC BioC endpoint for the original Excel file. The PMC BioC supplementary API is documented for BioC text representations and is limited to the PMC Open Access Subset; it remains a possible text-extraction route, not evidence of original XLSX availability. The current PMC AWS service remains the appropriate fallback for individual article files if the workbook is included in the article's available dataset package.
+
+Evidence:
+- Frontiers supplementary-material policy: supplementary files are deposited in Figshare and receive a DOI; post-July-2012 Frontiers articles are CC BY 4.0: https://www.frontiersin.org/journals/psychology/sections/quantitative-psychology-and-measurement/for-authors/author-guidelines
+- Frontiers article page and supplementary-material statement: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
+- Ghent University institutional record: CC0 1.0 statement, but only the article PDF is listed as a download: https://biblio.ugent.be/publication/8502468
+- Figshare public API documentation for resolving public item metadata and file URLs: https://docs.figshare.com/v2/
+- PMC BioC supplementary API scope and format: https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/FAIR-SMART/
+
+Disposition: a publisher-native storage route and an institutional rights lead are now documented, but the supplementary XLSX has still not been retrieved or inspected. Do not assign CC0 to the workbook based on the institutional article record. No dataset rows or family memberships have been imported or approved.

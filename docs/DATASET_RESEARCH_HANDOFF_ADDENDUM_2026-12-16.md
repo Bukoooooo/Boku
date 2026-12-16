@@ -696,3 +696,15 @@ Evidence:
 - Hugging Face mirror snapshot reporting DOI 20788428 and 29,772,826 rows: https://rapidjerry.cc.cd/datasets/linguabase/linguabase?duplicate=true
 
 Disposition: do not cite an unqualified DOI/version or import a mutable latest snapshot. Canonical archive/version identity is an open blocker for reproducible integration. No dataset files downloaded or imported.
+
+## Boku baseline lexical/family inventory snapshot (2026-12-16)
+
+A direct read-only inventory of the active research branch's existing production-shaped lexical files establishes the baseline for any future dataset comparison. The files were read from `research/dataset-integration-2026-12-12`; no content was changed.
+
+- `vocabulary.json`: 10,927 rows and 10,927 unique case-folded word keys.
+- `word-families.json`: 40 family groups, 254 member occurrences, 254 unique case-folded family-member strings, and 40 unique case-folded group bases.
+- 188 of the 254 family members also occur in the vocabulary; 66 do not.
+- 3 family bases are absent from the vocabulary list.
+- No repeated member within a group and no member shared across groups was found in this snapshot.
+
+These are structural counts only. They do not validate the linguistic correctness, POS, derivational status, or licensing of any family edge. The current family file is small relative to the vocabulary inventory, so a dataset comparison should measure both (a) new lexical coverage and (b) independently supportable relation coverage, without treating every external relative as a WordCard-eligible word or a derivational relation. This is a Boku baseline, not a claim that Linguabase has been row-level reconciled: its pinned core tables have not yet been downloaded and compared.

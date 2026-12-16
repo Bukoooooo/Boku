@@ -18,6 +18,7 @@ on:
       - "research/datasets/test_dataset_comparison.py"
       - "research/datasets/test_source_license_register.py"
       - "research/datasets/audit_bawf_pinned.py"
+      - "research/datasets/test_audit_bawf_pinned.py"
       - "research/datasets/source_license_register.json"
       - "research/datasets/test_dataset_audit_summary.py"
       - ".github/workflows/dataset-inventory.yml"
@@ -69,6 +70,9 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/compare_dataset_coverage.py
+
+      - name: Test pinned BAWF CSV decoding
+        run: python -m unittest research.datasets.test_audit_bawf_pinned -v
 
       - name: Run pinned BAWF metadata-only comparison
         run: python research/datasets/audit_bawf_pinned.py

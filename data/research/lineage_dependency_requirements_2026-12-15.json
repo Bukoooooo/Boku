@@ -267,6 +267,18 @@
         "source_manifest"
       ],
       "review_status": "requires_lineage_review"
+    },
+    {
+      "requirement_id": "req:unimorph:003",
+      "dependent_dataset_id": "unimorph",
+      "dependency_label": "UniMorph English segmentation source",
+      "dependency_contexts": [
+        "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features"
+      ],
+      "declared_by": [
+        "source_manifest"
+      ],
+      "review_status": "requires_lineage_review"
     }
   ],
   "review_conditions": [
@@ -717,7 +729,8 @@
       "dataset_id": "unimorph",
       "requirement_ids": [
         "req:unimorph:001",
-        "req:unimorph:002"
+        "req:unimorph:002",
+        "req:unimorph:003"
       ],
       "review_condition_ids": [
         "cond:unimorph:001",

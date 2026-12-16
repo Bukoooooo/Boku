@@ -231,13 +231,19 @@
       "upstream_dependencies": {
         "Princeton_WordNet": {
           "upstream": "https://wordnet.princeton.edu/",
-          "note": "The generator uses NLTK WordNet. The exact historical corpus version used for the Dropbox output is unknown; Princeton WordNet copyright and notice requirements need verification against the actual output."
+          "note": "The generator uses NLTK WordNet. The exact historical corpus version used for the Dropbox output is unknown; Princeton WordNet copyright and notice requirements need verification against the actual output.",
+          "license": "Princeton WordNet licence; exact historical release unverified",
+          "license_url": "https://wordnet.princeton.edu/license-and-commercial-use"
         },
         "NLTK_WordNet": {
           "upstream": "https://github.com/nltk/nltk_data/blob/gh-pages/index.xml",
           "note": "The NLTK data index lists WordNet 3.0 and WordNet 3.1 separately; the generator does not pin which corpus package was used."
         }
-      }
+      },
+      "code_license": "MIT (generator code only)",
+      "code_license_url": "https://github.com/tusharlock10/Dictionary/blob/master/LICENSE",
+      "data_license": "Princeton WordNet terms may apply to generated corpus content; exact historical corpus version and notice chain unresolved",
+      "data_license_url": "https://wordnet.princeton.edu/license-and-commercial-use"
     }
   }
 }

@@ -932,3 +932,13 @@ The BAWF paper also quantifies the limits of its model output: GPT-4.1 was fine-
 
 
 Lira Phonics has now been added to the external-candidate section of the source-license register with its pinned revision, CC BY 4.0 annotation notice, CMUdict BSD 2-clause dependency, coverage figures, and explicit manual-validation gate. It remains `review_required`; this does not add it to the eight-source private dataset manifest or any production export.
+
+
+### BAWF duplicate-key payload classification
+
+The follow-up duplicate audit passed in run 49746612277. It computes row-payload fingerprints internally and exports only counts:
+- The compound export and family-size statistics file each have 57,945 rows, 57,943 unique word keys and two duplicate word keys. In each file, both duplicate keys have conflicting row payloads (not byte-identical repeated rows). The two files' unique word-key sets still match exactly.
+- The alternative-baseword/etymology file has 320,011 rows and 319,948 unique word keys. Its 63 duplicate word keys are all exact repeated payloads; there are no conflicting duplicate payloads.
+- No source word values or row-payload hashes are exported.
+
+The compound duplicates remain review items; do not silently deduplicate conflicting rows. The 63 exact alternative-baseword repeats can be recognized as technical duplicates, but they remain subject to the source-rights and linguistic gates already recorded.

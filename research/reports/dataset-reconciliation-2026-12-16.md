@@ -89,6 +89,18 @@ The generated lineage register contains 12 upstream requirements and 43 review c
 
 The aggregate graph is an evidence-audit artifact, not a rights clearance decision. Licence identifiers in source assertions do not independently settle upstream provenance, compatibility or redistribution rights.
 
+## Review-intake validator hardening
+
+A cross-validator audit found that some decision ledgers rejected a later duplicate but still counted the first row as valid. The affected MorphoSeg, rights, general private-review and family-review validators now fail closed: every occurrence of a duplicated identity is withheld, including the first. Family decision counts are now incremented only for rows with no validation errors. The MorphoSeg pair identifier now includes pinned source revision and both source-row locators, and the audit refuses to publish a packet with duplicate pair IDs.
+
+The MorphoSeg decision JSON Schema's UTC timestamp pattern was also corrected and is tested against a valid UTC-Z timestamp and an offset timestamp. No review decisions were created by these changes.
+
+Validation:
+- [MorphoSeg/Fixie audit with source-row-specific pair IDs](https://github.com/Bukoooooo/Boku/actions/runs/49805216025) — success.
+- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49805958267) — 682 tests passed.
+- [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49805958255) — success.
+- [MorphyNet family queue tests](https://github.com/Bukoooooo/Boku/actions/runs/49805593901) — success.
+
 ## Current release decision
 
 - Rights clearance: incomplete.

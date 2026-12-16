@@ -174,15 +174,15 @@ The lineage generator was tightened so identifiable components inside bundled de
 | Open English WordNet | 1 |
 | UniMorph | 3 |
 
-CatVar's six named embedded materials, Linguabase's four historical inputs, and UniMorph's derivation, inflection and segmentation sources now have separate requirement IDs. Original source context is retained on each requirement. Unenumerated CogNet/UKC transitive inputs remain an unresolved umbrella item; the generator does not invent missing component identities.
+CatVar's six named embedded materials, Linguabase's four historical inputs, and UniMorph's derivation, inflection and segmentation sources now have separate requirement IDs. Original source context is retained on each requirement. The inventory has 19 requirements with no special provenance gate, 2 requiring source-provenance evidence (CogNet's exact MorphyNet build input and MorphoSeg's separate candidate asset), and 2 requiring component enumeration (Linguabase's unmapped historical inputs and CogNet/UKC's unenumerated transitive inputs). The coverage validator refuses to treat an attestation as resolved while either gate remains open.
 
-The generator's exact inventory check and dedicated dependency-coverage tests passed in [run 49813602954](https://github.com/Bukoooooo/Boku/actions/runs/49813602954). The full control suite passed **717 tests** in [run 49813602869](https://github.com/Bukoooooo/Boku/actions/runs/49813602869). These are software validation results, not rights clearance or human approval.
+The generator's exact inventory check and dedicated dependency-coverage tests passed in [run 49814778190](https://github.com/Bukoooooo/Boku/actions/runs/49814778190): 23 inventory tests and 18 coverage tests. The full control suite passed **721 tests** in [run 49814777956](https://github.com/Bukoooooo/Boku/actions/runs/49814777956). These are software validation results, not rights clearance or human approval.
 
 ## One-to-one upstream attestation safeguard
 
 The lineage attestation schema now requires exactly one upstream requirement ID per attestation. The coverage validator also invalidates every attestation when the same requirement is attested more than once for a dependent scope; duplicate attestations cannot be combined to imply coverage. Regression tests verify that one attestation cannot cover multiple requirements and that duplicate attestations leave the requirement uncovered.
 
-The dedicated inventory and coverage workflow passed **22 inventory tests** and **16 coverage tests** in [run 49814220756](https://github.com/Bukoooooo/Boku/actions/runs/49814220756). The full dataset control suite passed **718 tests** in [run 49814220738](https://github.com/Bukoooooo/Boku/actions/runs/49814220738). These checks validate the fail-closed software behavior only; no human rights or lineage decisions have been made.
+The dedicated inventory and coverage workflow passed **22 inventory tests** and **16 coverage tests** in [run 49814220756](https://github.com/Bukoooooo/Boku/actions/runs/49814220756). The full dataset control suite passed **721 tests** in [run 49814777956](https://github.com/Bukoooooo/Boku/actions/runs/49814777956). These checks validate the fail-closed software behavior only; no human rights or lineage decisions have been made.
 
 ## Readiness decision
 

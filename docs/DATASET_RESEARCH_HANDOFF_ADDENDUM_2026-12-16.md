@@ -1058,3 +1058,13 @@ Final branch-isolation check: `main` remains at `6a87479b3b471d295da85e58c1de2d1
 A coverage review found that the consolidated CI workflow listed 31 of the repository's 83 dataset test modules. The workflow was expanded to execute all 83 modules. The first expanded run exposed missing flat-module import paths and the undeclared `requests` test dependency; the workflow now sets `PYTHONPATH=research/datasets` and installs `requests` alongside the existing CI dependencies. The generated lineage-requirements check passed, and the expanded suite passed **670 tests** in run [49773533588](https://github.com/Bukoooooo/Boku/actions/runs/49773533588) on commit `b35c2a1e552b107cfa9bbf718920e591765e8f9e`.
 
 This closes the test-module coverage gap for the checked-in dataset research test files. It does not establish that every possible script invocation or private-data workflow has been exercised, and it does not change any rights, linguistic, owner-approval or production gate. No data was imported, no raw private rows were committed, and the research branch remains separate from `main`.
+
+## Supplemental lexical candidates and external-register validation (2026-12-16)
+
+The separate external-candidate register now contains four sources: BAWF, Lira Phonics, ESDB/SCOWL and the Simple English Dictionary mirror. These remain outside the private eight-source dataset manifest and production allowlist.
+
+- **ESDB/SCOWL:** pinned source commit `92f7c7b7943e0f51d29a267cb5f402d5ed78f28b`, generated-output commit `fb126c0b3666c73ee6e2e76a0302c3725cca0ac7`, output `en_US.txt` (1,024,457 bytes). Against the 10,927-word Boku baseline, 69,440 novel lowercase surface forms were identified after the stated normalization/exclusion rules. These are spelling candidates, not approved headwords. The maintainer's permission notice applies to qualifying plain word lists with required notice preservation, not automatically to the full database, affix files or other derived outputs.
+- **Simple English Dictionary mirror:** remains review-only/excluded pending exact NLTK WordNet corpus version, generated Dropbox output snapshot/checksum and Princeton notice verification. The MIT licence covers generator/repository code, not necessarily the WordNet-derived generated records. It is not independent evidence relative to OEWN.
+
+The external register schema and candidate-specific regression tests passed in the complete dataset control suite, **724 tests successful**, run [49818532002](https://github.com/Bukoooooo/Boku/actions/runs/49818532002). The source-license register tests also passed in [run 49818532005](https://github.com/Bukoooooo/Boku/actions/runs/49818532005). This is software validation only; no candidate records were approved or imported.
+

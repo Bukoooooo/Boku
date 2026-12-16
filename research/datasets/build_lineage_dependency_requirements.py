@@ -35,6 +35,8 @@ SOURCE_REGISTER_KEYS = {
 }
 DEPENDENCY_COMPONENT_PATTERNS = (
     ("WordNet 1.6", r"\bWordNet\s+1\.6\b"),
+    ("Princeton WordNet", r"\bPrinceton WordNet\b"),
+    ("WordNet", r"\bWordNet\b"),
     ("Brown Corpus", r"\bBrown Corpus\b"),
     ("ENGLEX", r"\bENGLEX\b"),
     ("NOMLEX", r"\bNOMLEX\b"),
@@ -47,17 +49,21 @@ DEPENDENCY_COMPONENT_PATTERNS = (
     ("MorphyNet English", r"\bMorphyNet English\b"),
     ("UniMorph English inflection source", r"\bUniMorph English inflection(?: sources?)?\b"),
     ("UniMorph English segmentation source", r"\bUniMorph English segmentation(?: sources?)?\b"),
-    ("Princeton WordNet", r"\bPrinceton WordNet\b"),
     ("MorphoLex", r"\bMorphoLex\b"),
     ("morph_candidates.json", r"\bmorph_candidates\.json\b"),
 )
 
 
 def matched_dependency_components(label):
-    return [
+    matches = [
         name for name, pattern in DEPENDENCY_COMPONENT_PATTERNS
         if re.search(pattern, label, flags=re.IGNORECASE)
     ]
+    if "WordNet 1.6" in matches or "Princeton WordNet" in matches:
+        matches = [name for name in matches if name != "WordNet"]
+    if "MorphyNet English derivation export" in matches:
+        matches = [name for name in matches if name != "MorphyNet English"]
+    return matches
 
 
 def split_dependency_components(label):

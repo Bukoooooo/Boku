@@ -993,3 +993,6 @@ The pairwise and split analyses are in the uploaded metadata-only report. They d
 
 
 A final rerun of the private inventory audit is underway as run 49748896661 after adding the JSON Schema validator to that workflow's dependencies. The preceding full private audit already passed in run 49747843259; this rerun is a validation of the workflow dependency change, not a change to dataset contents.
+
+
+**Licence clarification:** the BAWF repository README is the controlling version-specific evidence for the project-level declaration: it explicitly states CC BY 4.0. The Frontiers article uses the generic CC BY wording without a version number. The external-candidate register now points to the README as the CC BY 4.0 evidence. This corrects the temporary generic-version wording in an intermediate register edit; it does not change the unresolved third-party dependencies or the research-only status.

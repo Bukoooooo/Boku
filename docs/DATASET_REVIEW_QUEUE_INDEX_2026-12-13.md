@@ -120,3 +120,15 @@ The artifact from workflow run 49040927886 was downloaded and processed locally 
 The 4,606 pair-level review items were flattened into 11,378 unique source-row review records: 4,512 MorphyNet, 4,507 UniMorph derivation and 2,359 Fixie. There are 2,242 multi-source pair items, three source files, seven reason buckets and eight dataset/file/reason groups. The local batch set contains 233 homogeneous batches with a 50-record maximum; 225 batches contain 50 records. The independent integrity pass checked the manifest schema and privacy flags, exact file inventory, unique source-row identities, canonical batch ordering and IDs, per-batch homogeneity and exact source-queue reconciliation. It returned verified=true, source_queue_exact_match=true, 11,378 records, zero missing/extra/altered rows.
 
 The private manifest contains no row locators or source hashes. No lexical forms, definitions or raw source payloads were read or exported. The private JSONL queue and batch files were kept outside the repository and were not committed. This completes queue preparation only: every item remains needs_review, no linguistic decision was made, and a qualified reviewer must inspect the original private source rows. This supersedes the earlier preflight-only statement above; the earlier estimate of 233 batches is now confirmed by an actual artifact run.
+
+
+## Supplementary external-candidate review status (2026-12-16)
+
+BAWF V1 and Lira Phonics have completed aggregate-only structural/coverage audits and are recorded separately from the eight-source private inventory. They do **not** yet have row-level review queues because the project owner has not selected either source for integration.
+
+| Candidate | Aggregate review items | Current safe disposition | Next step if adopted |
+|---|---|---|---|
+| BAWF V1 | Two conflicting duplicate word keys in each compound/statistics file; 63 exact repeated rows in the alternative-baseword file; source-specific licensing and AI-quality concerns across family/baseword/root/affix/compound/etymology classes. | Research-only; no raw rows or word hashes exported; no automatic family edges. | Generate locator/hash-only queues for the conflicting compound duplicates and a stratified linguistic sample, preserving separate feature classes and source lineage. |
+| Lira Phonics | 16 Boku syllable-count mismatches, 8 variant-count disagreements; 503 Boku words missing a count have Lira data, 369 with all pronunciation groups structurally reconstructable; silent-letter and alignment issues remain. | Research-only; no Boku metadata changes; no raw rows exported. | Generate locator/hash-only review batches for the 503 missing-count candidates and mismatch/variant cases, then conduct a stratified linguistic review before any import proposal. |
+
+These aggregate counts are not queue item counts and are not additive to the original eight-source review queues. No human decisions or approvals have been recorded for either candidate.

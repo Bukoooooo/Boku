@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from research.datasets.validate_production_release_authorization import validate, REQUIRED_ROLES
+from research.datasets.validate_production_release_authorization import validate, REQUIRED_ROLES, strict_json_loads
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = json.loads((ROOT / "schemas/production-release-authorization.schema.json").read_text())
@@ -47,6 +47,12 @@ def authorization():
 
 
 class ProductionReleaseAuthorizationTests(unittest.TestCase):
+    def test_duplicate_json_keys_in_authorization_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"status":"not_authorized","status":"authorized_for_production"}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"approvals":[{"reviewer_role":"project_owner","reviewer_role":"qualified_rights_reviewer"}]}')
+
     def test_complete_authorization_record_validates(self):
         result = validate(authorization(), SCHEMA)
         self.assertEqual(result["valid_authorizations"], 1)

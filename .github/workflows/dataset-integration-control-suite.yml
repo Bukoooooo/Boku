@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install validator dependency
-        run: python -m pip install --disable-pip-version-check jsonschema pyyaml
+        run: python -m pip install --disable-pip-version-check jsonschema pyyaml pyarrow
       - name: Verify generated lineage requirements
         run: python research/datasets/build_lineage_dependency_requirements.py --check
       - name: Run complete dataset integration control tests

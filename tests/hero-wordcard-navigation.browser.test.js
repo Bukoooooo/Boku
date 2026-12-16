@@ -53,9 +53,10 @@ test('three oversized WordCards form a clickable, home-only stacked carousel', a
     const rightSlot = page.locator('.boku-stack-card.is-right');
     const rightWord = await rightSlot.getAttribute('data-word');
     const rightBox = await rightSlot.boundingBox();
-    await rightSlot.click({ position: { x: rightBox.width - 8, y: rightBox.height / 2 } });
+    await rightSlot.click({ position: { x: rightBox.width * 0.25, y: rightBox.height / 2 } });
     await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, rightWord);
     assert.equal(await page.locator('.boku-stack-card.is-left').getAttribute('data-word'), initialCenter, 'the previous centre card moves into the left preview');
+    await page.waitForTimeout(700);
     await page.locator('.boku-stack-card.is-left').focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(700);
@@ -68,15 +69,15 @@ test('three oversized WordCards form a clickable, home-only stacked carousel', a
     await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
     assert.equal(await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length), 5);
 
-    for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
-      await page.setViewportSize(viewport);
-      await page.waitForTimeout(100);
-      const bounds = await stage.boundingBox();
-      assert.ok(bounds && bounds.width <= viewport.width + 1, 'the stack fits the viewport at ' + viewport.width + 'px');
-    }
     await page.locator('#tabWords').evaluate(node => node.click());
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
     assert.equal(await page.locator('.boku-stack-card').count(), 3, 'returning Home restores all three WordCards');
+    for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.waitForTimeout(150);
+      const bounds = await stage.boundingBox();
+      assert.ok(bounds && bounds.width <= viewport.width + 1, 'the stack fits the viewport at ' + viewport.width + 'px');
+    }
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

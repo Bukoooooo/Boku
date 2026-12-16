@@ -1,141 +1,24 @@
 /* Three-card depth carousel: one dominant WordCard with two clickable cards receding behind it. */
-body.layout-hybrid .boku-promo-shell.boku-wordcard-only{
- width:100%;
- margin:0;
- padding:0!important;
- overflow:hidden;
- background:
-  radial-gradient(ellipse at 50% 46%,rgba(245,189,25,.075),transparent 48%),
-  linear-gradient(180deg,#111114 0%,#151518 100%);
- border:0;
-}
-body.layout-hybrid .boku-wordcard-carousel{
- position:relative;
- width:100%;
- max-width:none!important;
- height:auto!important;
- min-height:0!important;
- margin:0!important;
- padding:0!important;
- overflow:hidden;
- border:0!important;
- border-radius:0!important;
- background:transparent!important;
- box-shadow:none!important;
-}
-body.layout-hybrid .boku-wordcard-depth-stage{
- position:relative;
- isolation:isolate;
- width:min(100%,1640px);
- height:clamp(540px,46vw,690px);
- margin:0 auto;
- overflow:hidden;
-}
-body.layout-hybrid .boku-wordcard-carousel-card{
- position:absolute;
- top:50%;
- left:50%;
- display:block;
- width:min(80%,1120px);
- max-height:none;
- margin:0;
- padding:0;
- border:0;
- border-radius:22px;
- background:transparent;
- outline:none;
- transform-origin:center center;
- transition:
-  transform .72s cubic-bezier(.2,.78,.2,1),
-  opacity .62s ease,
-  filter .62s ease,
-  box-shadow .62s ease;
- cursor:pointer;
- -webkit-tap-highlight-color:transparent;
-}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="center"]{
- z-index:4;
- opacity:1;
- filter:none;
- transform:translate(-50%,-50%) scale(1);
- cursor:default;
-}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"]{
- z-index:2;
- opacity:.76;
- filter:brightness(.72) saturate(.78);
- transform:translate(-50%,-50%) translateX(-85%) scale(.78);
-}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"]{
- z-index:2;
- opacity:.76;
- filter:brightness(.72) saturate(.78);
- transform:translate(-50%,-50%) translateX(85%) scale(.78);
-}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"]:hover,
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"]:hover{
- opacity:.94;
- filter:brightness(.9) saturate(.95);
-}
-body.layout-hybrid .boku-wordcard-carousel-card:focus-visible{
- outline:2px solid var(--boku-gold,#f5bd19);
- outline-offset:5px;
-}
-body.layout-hybrid #featuredWordCard .word-card{
- width:100%;
- min-height:470px;
- max-height:none!important;
- height:auto;
- overflow:visible!important;
- box-sizing:border-box;
- padding:clamp(28px,3.2vw,48px);
- border:1px solid rgba(245,189,25,.23);
- border-radius:22px;
- background:
-  radial-gradient(ellipse at 92% 0%,rgba(245,189,25,.09),transparent 42%),
-  linear-gradient(145deg,#222228 0%,#19191f 55%,#151519 100%);
- box-shadow:0 30px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045);
-}
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only{width:100%;margin:0;padding:0!important;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(245,189,25,.075),transparent 48%),linear-gradient(180deg,#111114 0%,#151518 100%);border:0}
+body.layout-hybrid .boku-wordcard-carousel{position:relative;width:100%;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.layout-hybrid .boku-wordcard-depth-stage{position:relative;isolation:isolate;width:min(100%,1640px);height:clamp(540px,46vw,690px);margin:0 auto;overflow:hidden}
+body.layout-hybrid .boku-wordcard-carousel-card{position:absolute;top:50%;left:50%;display:block;width:min(80%,1120px);max-height:none;margin:0;padding:0;border:0;border-radius:22px;background:transparent;outline:none;transform-origin:center center;transition:transform .72s cubic-bezier(.2,.78,.2,1),opacity .62s ease,filter .62s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=center]{z-index:4;width:min(var(--boku-wordcard-width-percent,80%),1120px);opacity:1;filter:none;transform:translate(-50%,-50%) scale(1);cursor:default}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=left]{z-index:2;opacity:.76;filter:brightness(.72) saturate(.78);transform:translate(-50%,-50%) translateX(-85%) scale(.78)}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=right]{z-index:2;opacity:.76;filter:brightness(.72) saturate(.78);transform:translate(-50%,-50%) translateX(85%) scale(.78)}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=left]:hover,body.layout-hybrid .boku-wordcard-carousel-card[data-position=right]:hover{opacity:.94;filter:brightness(.9) saturate(.95)}
+body.layout-hybrid .boku-wordcard-carousel-card:focus-visible{outline:2px solid var(--boku-gold,#f5bd19);outline-offset:5px}
+body.layout-hybrid #featuredWordCard .word-card{width:100%;min-height:var(--boku-wordcard-min-height,470px);max-height:none!important;height:auto;overflow:visible!important;box-sizing:border-box;padding:clamp(28px,3.2vw,48px);border:1px solid rgba(245,189,25,.23);border-radius:22px;background:radial-gradient(ellipse at 92% 0%,rgba(245,189,25,.09),transparent 42%),linear-gradient(145deg,#222228 0%,#19191f 55%,#151519 100%);box-shadow:0 30px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045)}
 body.layout-hybrid #featuredWordCard .word{font-size:clamp(38px,4.5vw,64px);line-height:1.08;letter-spacing:-.035em}
 body.layout-hybrid #featuredWordCard .chunks{font-size:clamp(23px,2.1vw,30px);line-height:1.35}
 body.layout-hybrid #featuredWordCard .definition{font-size:clamp(15px,1.25vw,18px);line-height:1.65}
 body.layout-hybrid #featuredWordCard .word-meta{font-size:13px}
 body.layout-hybrid #featuredWordCard .actions{gap:10px;margin-top:22px}
 body.layout-hybrid #featuredWordCard .actions button{min-height:42px;padding:9px 15px;font-size:13px}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"] .word-card,
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"] .word-card{
- min-height:470px;
- max-height:none!important;
- overflow:hidden!important;
- pointer-events:none;
-}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"] .word-card button,
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"] .word-card button{pointer-events:none}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"],
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"]{pointer-events:auto}
-body.layout-hybrid .boku-wordcard-carousel-card[data-position="center"]{pointer-events:auto}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=left] .word-card,body.layout-hybrid .boku-wordcard-carousel-card[data-position=right] .word-card{min-height:470px;max-height:none!important;overflow:hidden!important;pointer-events:none}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=left] .word-card button,body.layout-hybrid .boku-wordcard-carousel-card[data-position=right] .word-card button{pointer-events:none}
+body.layout-hybrid .boku-wordcard-carousel-card[data-position=left],body.layout-hybrid .boku-wordcard-carousel-card[data-position=right],body.layout-hybrid .boku-wordcard-carousel-card[data-position=center]{pointer-events:auto}
 #featuredWordPosition{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
-@media(max-width:950px){
- body.layout-hybrid .boku-wordcard-depth-stage{height:570px}
- body.layout-hybrid .boku-wordcard-carousel-card{width:86%}
- body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"]{transform:translate(-50%,-50%) translateX(-85%) scale(.76)}
- body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"]{transform:translate(-50%,-50%) translateX(85%) scale(.76)}
- body.layout-hybrid #featuredWordCard .word-card{min-height:440px;padding:26px}
- body.layout-hybrid #featuredWordCard .word{font-size:clamp(34px,5vw,48px)}
-}
-@media(max-width:600px){
- body.layout-hybrid .boku-promo-shell.boku-wordcard-only{background:linear-gradient(180deg,#111114,#151518)}
- body.layout-hybrid .boku-wordcard-depth-stage{height:540px}
- body.layout-hybrid .boku-wordcard-carousel-card{width:88%;border-radius:17px}
- body.layout-hybrid .boku-wordcard-carousel-card[data-position="left"]{transform:translate(-50%,-50%) translateX(-85%) scale(.74)}
- body.layout-hybrid .boku-wordcard-carousel-card[data-position="right"]{transform:translate(-50%,-50%) translateX(85%) scale(.74)}
- body.layout-hybrid #featuredWordCard .word-card{min-height:430px;padding:21px 19px;border-radius:17px}
- body.layout-hybrid #featuredWordCard .word{font-size:34px}
- body.layout-hybrid #featuredWordCard .chunks{font-size:21px}
- body.layout-hybrid #featuredWordCard .definition{font-size:14px}
- body.layout-hybrid #featuredWordCard .actions{gap:6px;margin-top:16px}
- body.layout-hybrid #featuredWordCard .actions button{min-height:38px;padding:7px 9px;font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){
- body.layout-hybrid .boku-wordcard-carousel-card{transition:none!important}
-}
+@media(max-width:950px){body.layout-hybrid .boku-wordcard-depth-stage{height:570px}body.layout-hybrid .boku-wordcard-carousel-card{width:86%}body.layout-hybrid .boku-wordcard-carousel-card[data-position=center]{width:min(var(--boku-wordcard-width-percent,86%),1120px)}body.layout-hybrid .boku-wordcard-carousel-card[data-position=left]{transform:translate(-50%,-50%) translateX(-85%) scale(.76)}body.layout-hybrid .boku-wordcard-carousel-card[data-position=right]{transform:translate(-50%,-50%) translateX(85%) scale(.76)}body.layout-hybrid #featuredWordCard .word-card{min-height:440px;padding:26px}body.layout-hybrid #featuredWordCard .word{font-size:clamp(34px,5vw,48px)}}
+@media(max-width:600px){body.layout-hybrid .boku-promo-shell.boku-wordcard-only{background:linear-gradient(180deg,#111114,#151518)}body.layout-hybrid .boku-wordcard-depth-stage{height:540px}body.layout-hybrid .boku-wordcard-carousel-card{width:88%;border-radius:17px}body.layout-hybrid .boku-wordcard-carousel-card[data-position=center]{width:min(var(--boku-wordcard-width-percent,88%),1120px)}body.layout-hybrid .boku-wordcard-carousel-card[data-position=left]{transform:translate(-50%,-50%) translateX(-85%) scale(.74)}body.layout-hybrid .boku-wordcard-carousel-card[data-position=right]{transform:translate(-50%,-50%) translateX(85%) scale(.74)}body.layout-hybrid #featuredWordCard .word-card{min-height:430px;padding:21px 19px;border-radius:17px}body.layout-hybrid #featuredWordCard .word{font-size:34px}body.layout-hybrid #featuredWordCard .chunks{font-size:21px}body.layout-hybrid #featuredWordCard .definition{font-size:14px}body.layout-hybrid #featuredWordCard .actions{gap:6px;margin-top:16px}body.layout-hybrid #featuredWordCard .actions button{min-height:38px;padding:7px 9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){body.layout-hybrid .boku-wordcard-carousel-card{transition:none!important}}

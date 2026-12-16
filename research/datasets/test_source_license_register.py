@@ -57,6 +57,12 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("CC BY-NC-SA 4.0", conditions)
         self.assertIn("CC BY-SA 3.0", conditions)
         self.assertIn("CC BY-SA 4.0", conditions)
+        dependencies = record["upstream_dependencies"]
+        self.assertEqual(dependencies["MorphoLex"]["license"], "CC BY-NC-SA 4.0")
+        self.assertEqual(dependencies["MorphyNet_Batsuren_2021"]["license"], "CC BY-SA 3.0")
+        self.assertEqual(dependencies["Wiktionary"]["license"], "CC BY-SA 4.0")
+        self.assertIn("unresolved", dependencies["Nation_2017_BNC_COCA"]["license_status"])
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["raw_rows_exported"])
 

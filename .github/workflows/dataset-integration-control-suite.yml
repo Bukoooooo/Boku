@@ -30,6 +30,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check jsonschema pyyaml pyarrow huggingface_hub requests
       - name: Verify generated lineage requirements
         run: python research/datasets/build_lineage_dependency_requirements.py --check
+      # Fail-closed coverage includes duplicate pair decisions: any duplicate invalidates the entire pair decision.
       - name: Run complete dataset integration control tests
         run: |
           python -m unittest -v \

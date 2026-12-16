@@ -77,3 +77,14 @@ Disposition: useful supplemental evidence, not a headword approval list. Verify 
 - Model-reviewed definitions are candidates for evaluation, not ground truth.
 - No raw third-party payloads were committed; no candidates were approved or imported.
 - No changes to `main`, production vocabulary, family files, deployment or the live website.
+
+
+## 4. Wiktionary Morphology Dataset — strong direct-template family cross-check, same-source limitation
+
+Dataset: https://huggingface.co/datasets/yuanxin112/wiktionary-morph
+
+The English configuration reports **97,303 word records** from the June 2026 English Wiktionary extract. Each record can carry POS, frequency signals, morphological type, syllable/hyphenation data, etymology text, explicit decomposition, inflection paradigms, derived forms, related forms, senses, examples, synonyms, antonyms and translations. Its English-only `decomposition` field is extracted from explicit Wiktionary prefix/suffix/affix/compound templates, rather than inferred from spelling. The publisher says it is present for roughly 55% of English derivations/compounds; absent values are not evidence that a word has no morphology. The `derived` field records word-formation family members, while `related` records same-root but non-directly-derived words; these must remain separate relation types.
+
+The resource filters out multiword phrases, inflected-form entries, alternative spellings, proper names, rare/dialectal/obsolete items under its stated criteria, and ultra-rare terms not attested by wordfreq. It is derived from Wiktionary and distributed under CC BY-SA 4.0 with Wiktionary attribution. It is not an independent source from MorphyNet's English Wiktionary lineage, but it may provide a useful direct-template extraction to compare against MorphyNet's derivational candidates and to separate explicit template evidence from broader related-word links.
+
+Disposition: high-priority research comparison for typed family edges, explicit affix decompositions, POS/sense alignment and inflection coverage. Pin the dataset revision, inspect the English Parquet rows and compare with Boku/MorphyNet before drawing conclusions. Do not import or treat as independent corroboration; retain CC BY-SA 4.0 provenance and obtain qualified review before any redistribution.

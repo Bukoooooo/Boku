@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
+from oewn_strict_json import strict_json_loads
 from oewn_relation_diff import build_boku_edge_review_queue, compare_graphs, extract_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
 
 HF_REPO="Gwizdo/Boku-Datasets"
@@ -35,7 +36,7 @@ def load_archive(path):
         for name in zf.namelist():
             base=Path(name).name
             if not base.endswith(".json") or base in {"frames.json","metadata.json"}: continue
-            obj=json.loads(zf.read(name).decode("utf-8"))
+            obj=strict_json_loads(zf.read(name).decode("utf-8"))
             if not isinstance(obj,dict): continue
             target=entries if base.startswith("entries-") else synsets
             overlap=set(target)&set(obj)
@@ -52,7 +53,7 @@ def load_private():
         base=Path(path).name
         if base in {"frames.json","metadata.json"}: continue
         local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=path,revision=HF_REVISION,token=TOKEN)
-        obj=json.loads(Path(local).read_text(encoding="utf-8"))
+        obj=strict_json_loads(Path(local).read_text(encoding="utf-8"))
         target=entries if base.startswith("entries-") else synsets
         overlap=set(target)&set(obj)
         if overlap: raise RuntimeError("Duplicate record identifiers across private shards")
@@ -71,7 +72,7 @@ def main():
           "Expanded relation totals do not reconcile with OEWN release metadata: "
           f"{diff['combined_before_edge_count']} / {diff['combined_after_edge_count']}"
         )
-    vocab=json.loads(Path("vocabulary.json").read_text(encoding="utf-8"))
+    vocab=strict_json_loads(Path("vocabulary.json").read_text(encoding="utf-8"))
     words={" ".join(row[0].casefold().replace("_"," ").split()) for row in vocab}
     scope=summarize_boku_scope(words,private_entries,official_entries,private,official)
     edge_queue=build_boku_edge_review_queue(words,private_entries,official_entries,private,official)

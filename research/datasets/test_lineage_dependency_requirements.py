@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from research.datasets.build_lineage_dependency_requirements import build_requirements, condition_type
+from research.datasets.build_lineage_dependency_requirements import build_requirements, condition_type, strict_json_loads
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "data/research/dataset_source_manifest_2026-12-12.json"
@@ -17,6 +17,12 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         cls.license_bytes = LICENSE_PATH.read_bytes()
         cls.manifest = json.loads(cls.manifest_bytes)
         cls.license_register = json.loads(cls.license_bytes)
+
+    def test_duplicate_json_keys_in_source_registers_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"sources":[],"sources":[{"id":"morphynet"}]}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"datasets":{"MorphyNet":{},"MorphyNet":{"conditions":[]}}}')
 
     def test_inventory_covers_all_pinned_sources(self):
         result = build_requirements(self.manifest, self.license_register)

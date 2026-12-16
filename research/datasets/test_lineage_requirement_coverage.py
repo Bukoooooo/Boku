@@ -76,6 +76,16 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         self.assertEqual(result["error_categories"]["lineage_attestation_invalid"], 1)
         self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
 
+    def test_duplicate_attestations_for_one_requirement_invalidate_every_occurrence(self):
+        rights, attestations = fixtures()
+        duplicate = dict(attestations[0])
+        duplicate["attestation_id"] = "f" * 32
+        attestations.append(duplicate)
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["duplicate_requirement_attestation"], 2)
+        self.assertEqual(result["error_categories"]["manifest_dependencies_missing_attestation"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
+
     def test_unresolved_manifest_dependency_blocks_coverage(self):
         rights, attestations = fixtures()
         attestations[0] = attestation(

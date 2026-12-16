@@ -205,7 +205,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(html, /visibleEntries\.map\(renderSecondaryCardView\)/);
   assert.match(html, /data-secondary-card-view="true"/);
-  assert.match(html, /data-market-target,\[data-boku-target\]/);
+  assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
   assert.match(serviceWorker, /boku-dictionary-v168/);
 });

@@ -69,6 +69,26 @@ class LineageDependencyRequirementTests(unittest.TestCase):
             "CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC"
         ), [])
 
+    def test_unproven_and_unenumerated_lineage_require_explicit_resolution_gates(self):
+        result = build_requirements(self.manifest, self.license_register)
+        by_label = {row["dependency_label"]: row for row in result["requirements"]}
+        self.assertEqual(
+            by_label["CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)"]["resolution_gate"],
+            "source_provenance_required",
+        )
+        self.assertEqual(
+            by_label["CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC; exact component resources and record-level lineage are not enumerated"]["resolution_gate"],
+            "component_enumeration_required",
+        )
+        linguabase = next(row for row in result["requirements"]
+                          if row["dependent_dataset_id"] == "linguabase"
+                          and "does not map" in row["dependency_label"].lower())
+        self.assertEqual(linguabase["resolution_gate"], "component_enumeration_required")
+        morphoseg = next(row for row in result["requirements"]
+                         if row["dependent_dataset_id"] == "morphoseg"
+                         and "morph_candidates" in row["dependency_label"])
+        self.assertEqual(morphoseg["resolution_gate"], "source_provenance_required")
+
     def test_morphynet_cognet_and_wiktionary_dependencies_are_present(self):
         result = build_requirements(self.manifest, self.license_register)
         labels = [row["dependency_label"] for row in result["requirements"]

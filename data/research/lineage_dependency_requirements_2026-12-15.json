@@ -11,11 +11,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:catvar:002",
@@ -24,11 +24,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:catvar:003",
@@ -37,11 +37,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:catvar:004",
@@ -50,11 +50,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:catvar:005",
@@ -63,11 +63,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:catvar:006",
@@ -76,11 +76,11 @@
       "dependency_contexts": [
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:etymology_db:001",
@@ -89,11 +89,11 @@
       "dependency_contexts": [
         "Wiktionary"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:fixie:001",
@@ -102,11 +102,11 @@
       "dependency_contexts": [
         "MorphyNet English"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:fixie:002",
@@ -115,11 +115,11 @@
       "dependency_contexts": [
         "Wiktionary"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:linguabase:001",
@@ -128,11 +128,11 @@
       "dependency_contexts": [
         "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:linguabase:002",
@@ -141,11 +141,11 @@
       "dependency_contexts": [
         "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:linguabase:003",
@@ -154,11 +154,11 @@
       "dependency_contexts": [
         "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:linguabase:004",
@@ -167,11 +167,11 @@
       "dependency_contexts": [
         "WordNet, Roget's Thesaurus, NASA Thesaurus, and Library of Congress classifications are identified in the v1.1 README as historical inputs."
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:linguabase:005",
@@ -180,11 +180,11 @@
       "dependency_contexts": [
         "The publisher does not map those inputs to individual tables or rows; third-party rights and row-level provenance for word_families and other relation-bearing tables remain unresolved."
       ],
+      "resolution_gate": "component_enumeration_required",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "component_enumeration_required"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:morphoseg:001",
@@ -193,11 +193,11 @@
       "dependency_contexts": [
         "Wiktionary"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:morphoseg:002",
@@ -206,11 +206,11 @@
       "dependency_contexts": [
         "Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented."
       ],
+      "resolution_gate": "source_provenance_required",
       "declared_by": [
         "source_license_register"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "source_provenance_required"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:morphynet:001",
@@ -219,11 +219,11 @@
       "dependency_contexts": [
         "Wiktionary"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:morphynet:002",
@@ -232,11 +232,11 @@
       "dependency_contexts": [
         "CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)"
       ],
+      "resolution_gate": "source_provenance_required",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "source_provenance_required"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:morphynet:003",
@@ -245,11 +245,11 @@
       "dependency_contexts": [
         "CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC; exact component resources and record-level lineage are not enumerated"
       ],
+      "resolution_gate": "component_enumeration_required",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "component_enumeration_required"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:open_english_wordnet:001",
@@ -258,11 +258,11 @@
       "dependency_contexts": [
         "Princeton WordNet"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:unimorph:001",
@@ -271,11 +271,11 @@
       "dependency_contexts": [
         "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:unimorph:002",
@@ -284,11 +284,11 @@
       "dependency_contexts": [
         "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     },
     {
       "requirement_id": "req:unimorph:003",
@@ -297,11 +297,11 @@
       "dependency_contexts": [
         "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features"
       ],
+      "resolution_gate": "none",
       "declared_by": [
         "source_manifest"
       ],
-      "review_status": "requires_lineage_review",
-      "resolution_gate": "none"
+      "review_status": "requires_lineage_review"
     }
   ],
   "review_conditions": [

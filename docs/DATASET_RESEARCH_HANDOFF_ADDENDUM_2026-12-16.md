@@ -764,3 +764,28 @@ Evidence:
 - Research paper and upstream methodology caveats: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/
 
 No BAWF data bytes have been added to Boku. No family edges have been approved, no production files changed, and no changes were made to `main` or the live site.
+
+
+## Dataset audit continuation: BAWF decoder and Linguabase release identity (2026-12-16)
+
+### BAWF pinned metadata-only audit implementation
+
+The pinned BAWF audit now verifies the downloaded compressed-file byte length and Git blob object ID before decompression. Its CSV decoder tries strict UTF-8 with BOM handling, then strict Windows-1252, then Windows-1252 with Python's lossless `surrogateescape` fallback for undefined code points. The final fallback preserves undecodable source bytes rather than replacing or dropping them. The audit emits only aggregate counts, headers, encoding labels, and checksums; it does not export raw source rows.
+
+Three decoder tests now cover UTF-8 BOM handling, Windows-1252 punctuation, and undefined Windows-1252 byte preservation. The dataset integration control suite passed on commit `bb043fb3783a4d2883b6a6380a4dedcb9dd532ce` (run 49742820590). The pinned BAWF metadata-only audit is queued as run 49742820605. An earlier audit run failed at BAWF decoding after the private-dataset inspection and Boku coverage comparison had both succeeded (run 49741599826). Do not mark BAWF comparison complete until the latest audit run passes and its aggregate report is inspected.
+
+### Linguabase DOI and release-size discrepancy: independent public-source confirmation
+
+The official Linguabase download page and the current official Hugging Face dataset card both identify DOI `10.5281/zenodo.20788427`, v1.1 (November 2026), 29,212,759 rows, and 5.9 GB. The official IDEA.org reports page separately lists DOI `10.5281/zenodo.20788428` for the Linguabase release. The Hugging Face history pins the v1.1 upload to commit `5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e` (2026-11-29). A third-party mirror indexed by search exposes the alternate DOI and a different total (29,772,826 rows / 6.22 GB), but it is not authoritative evidence of the official release.
+
+Current disposition remains unchanged: use the publisher's current Hugging Face commit and official download page as the v1.1 identity references, but do not resolve the alternate DOI by guesswork. Before calling the private mirror reproducible, compare its full file inventory, sizes and checksums against the pinned v1.1 revision and the corresponding Zenodo record; the existing audit says 40 of 60 compared files are neither byte-identical to v1.0 nor v1.1. Keep those files classified as modified/mixed until source-specific lineage is established. CC0 is the publisher's declaration, not a blanket clearance of third-party inputs named in the provenance history.
+
+Evidence:
+- Official Hugging Face dataset card and v1.1 commit history: https://huggingface.co/datasets/linguabase/linguabase
+- Pinned v1.1 commit: https://huggingface.co/datasets/linguabase/linguabase/commit/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e
+- Official download page: https://www.linguabase.org/download.html
+- IDEA.org reports page: https://www.idea.org/reports/
+- DOI 20788427: https://doi.org/10.5281/zenodo.20788427
+- DOI 20788428: https://doi.org/10.5281/zenodo.20788428
+
+No licence status was upgraded, no data was approved or imported, and no production or `main` changes were made.

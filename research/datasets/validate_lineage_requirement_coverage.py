@@ -114,7 +114,9 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
             invalid_source_datasets.add(dataset_id)
             continue
         requirement_index[rid] = dataset_id
-        if dataset_id not in source_requirements or rid not in source_requirements[dataset_id]:
+        if dataset_id not in source_requirements:
+            errors["requirement_inventory_inconsistent"] += 1
+        elif rid not in source_requirements[dataset_id]:
             errors["requirement_inventory_inconsistent"] += 1
             invalid_source_datasets.add(dataset_id)
 

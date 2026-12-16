@@ -11,14 +11,14 @@
 A direct content inspection found:
 
 ### `eng.derivations.tsv`
-- 225,130 data rows plus a header.
-- 222,941 unique source-target word pairs.
-- 2,189 duplicate pair rows.
+- 225,131 headerless data rows.
+- 222,942 unique source-target word pairs.
+- 2,189 repeated source-target pair rows.
 - Four columns: source form, target form, POS transition, and affix string.
 - POS transition values include a substantial set with unknown `U` tags (including U:N, U:U, U:ADJ, U:V and other variants).
 - Some pairs require semantic/etymological review rather than automatic morphological acceptance; for example, the first row is `moon` → `month` tagged N:N with `-th`.
 
-The 225,130-row size is effectively the same scale as the already-audited MorphyNet English derivation export (225,131 relationships). This is a strong shared-lineage/possible reformat warning, not evidence of an independent additional 225k edges. The official README's short source label and the public files do not by themselves resolve exact upstream row-level provenance. Do not add these rows to MorphyNet totals or treat UniMorph as independent confirmation until the exact source/derivation history is established. A direct normalized pair-by-pair comparison against the pinned MorphyNet export remains the decisive next test.
+The 225,131-row file exactly matches the 225,131-row MorphyNet English derivation export after a transparent column normalization: UniMorph POS tags `ADJ`/`ADV` map to MorphyNet `J`/`R`; leading/trailing hyphens encode suffix/prefix and are removed from the affix string; and the resulting six fields (source, target, source POS, target POS, affix, affix type) match **all 225,131 rows**, with zero unmatched rows on either side. The 222,942 unique source-target pairs also match exactly. This establishes that the UniMorph derivation file is a reformat of the pinned MorphyNet derivation export, not an independent dataset and not an additional 225k relations. Never add the two row counts or treat them as independent corroboration.
 
 ### `eng.segmentations`
 - 649,594 data rows in the inspected file.

@@ -40,6 +40,37 @@ The pinned source-license register makes an important distinction between techni
 
 A source marked technically available or a source file verified byte-for-byte is not thereby cleared for Boku redistribution or production use.
 
+## Supplemental lexical-source candidates outside the eight-source mirror
+
+Two additional sources were audited separately and are deliberately not counted as part of the pinned private eight-dataset collection.
+
+### English Speller Database (ESDB / SCOWL)
+
+The pinned ESDB generated US-English plain word list provides a substantial spelling-candidate pool:
+
+| Measure | Count |
+|---|---:|
+| Existing Boku vocabulary baseline | 10,927 |
+| Generated `en_US.txt` lines | 109,142 |
+| Lowercase alphabetic/apostrophe/hyphen forms | 88,175 |
+| Lowercase forms without apostrophes, hyphens retained | 79,455 |
+| Existing Boku overlap | 10,015 |
+| Novel lowercase spelling candidates | 69,440 |
+
+These 69,440 forms are not approved headwords. The plain list has no POS, definition, sense, etymology or family metadata, and includes inflections, spelling variants, abbreviations and rare/technical forms. The source notice permits qualifying plain word lists subject to preservation of copyright and permission notices; use only the reviewed non-Australian plain-list output within the notice's stated boundaries. Do not assume that permission extends to the full ESDB database, affix files or other derived outputs. A future controlled test should rebuild from the pinned source commit with explicit size/dialect/category settings and preserve the exact notice.
+
+**Disposition:** high-priority spelling-candidate source, not a direct WordCard, definition, root/affix or family source. No ESDB forms were imported.
+
+### Simple English Dictionary mirror
+
+The separately audited Simple English Dictionary JSON is a WordNet-derived downstream output generated through NLTK. Its repository-level MIT licence does not establish rights to relicense the embedded WordNet-derived definitions, examples, synonyms, antonyms or hypernym context. The generator does not pin the historical NLTK corpus version, and the exact Dropbox output bytes and accompanying Princeton notice have not been verified.
+
+**Disposition:** exclude from ingestion pending exact corpus-version, output-snapshot and notice-chain verification. Do not count it as an independent definition source or independent corroboration for Open English WordNet. Princeton WordNet 3.0 is not categorically non-commercial, but its notice and citation conditions still need to be verified for the actual generated output.
+
+### External-candidate boundary
+
+ESDB and the Simple English Dictionary audit remain outside the private eight-source manifest and production allowlist. They must not be added to the existing coverage totals or candidate graph without a separate source registration, pinned snapshot, scoped licence review and dedicated normalization tests.
+
 ## Coverage and private mirror integrity
 
 The latest private audit ([run 49812581381](https://github.com/Bukoooooo/Boku/actions/runs/49812581381)) inspected all 8 collections in the pinned 5.63 GiB private dataset repository: 190 files, 133 data-file inspections and zero errors. Raw source payloads were not committed or uploaded as public artifacts.

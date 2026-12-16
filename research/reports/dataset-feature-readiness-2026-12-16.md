@@ -80,6 +80,8 @@ A source-pin check on 2026-12-16 found that the current GitHub heads for CatVar,
 
 Open English WordNet has a newer core release (2026-12-11). Its published metadata reports 136,018 words, 107,535 synsets and 348,517 relations, compared with 135,969 words, 107,519 synsets and 355,064 relations for 2025. Boku's exact 2025 snapshot remains pinned. The source register records a separate 2026 file comparison that found changed file layout and record payloads, but that comparison has not been reconciled into the current candidate graph. A full schema, graph-impact and notice migration review is required before any refresh; do not update in place.
 
+The OEWN 2026 comparison shows this is not merely a vocabulary-count refresh. No Boku entry keys are added or removed, but 250 existing terms have changed entry payloads, 1,158 have linked synset payload changes and 32 have changed synset-link sets. The directed relation graph changes by 13,485 removals and 6,938 additions. The sense-level `exemplifies` target type changes from sense to synset, and the 2025 `adv.all.json` layout is replaced by nine 2026 adverb-category files. The private review queues remain unadjudicated; the 2025 snapshot should not be replaced in place.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

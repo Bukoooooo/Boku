@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 function startServer() {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) {
       res.writeHead(403).end('Forbidden');
@@ -45,6 +45,8 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'none');
+    await page.locator('#practiceCategoryGrid [data-practice-group]').first().click();
+    await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
     const columns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert.equal(columns, 5, 'desktop practice list has five columns');
 

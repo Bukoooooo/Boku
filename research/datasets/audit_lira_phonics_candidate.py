@@ -168,7 +168,7 @@ def check_written_syllable_alignment(word_row: dict, pair_rows: list[dict]) -> d
 
     syllable_count = word_row.get("syllable_count")
     if isinstance(syllable_count, int) and len(segments) != syllable_count:
-        return {"status": "syllable_count_mismatch", "silent_graphemes": 0}
+        return {"status": "syllable_count_mismatch", "silent_graphemes": 0, "expected_syllable_count": syllable_count, "observed_syllable_count": len(segments), "difference": len(segments) - syllable_count}
     return {
         "status": "exact_no_silent_graphemes",
         "silent_graphemes": 0,
@@ -199,6 +199,8 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
     boku_groups_with_duplicate_rows = 0
     boku_groups_with_conflicting_paths = 0
     boku_groups_with_conflicting_counts = 0
+    count_mismatch_differences = Counter()
+    boku_count_mismatch_differences = Counter()
 
     for key, word_rows in words_by_group.items():
         path_signatures = {
@@ -227,6 +229,10 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
             pair_rows = pairs_by_group.get(key, [])
             result = check_written_syllable_alignment(word_rows[0], pair_rows)
             status = result["status"]
+            if status == "syllable_count_mismatch":
+                count_mismatch_differences[str(result["difference"])] += 1
+                if key[0] in boku_vocab:
+                    boku_count_mismatch_differences[str(result["difference"])] += 1
 
         status_counts[status] += 1
         if key[0] in boku_vocab:
@@ -249,6 +255,8 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
         "boku_groups_with_conflicting_paths": boku_groups_with_conflicting_paths,
         "boku_groups_with_conflicting_syllable_counts": boku_groups_with_conflicting_counts,
         "boku_alignment_status_counts": dict(sorted(boku_status_counts.items())),
+        "syllable_count_mismatch_difference_distribution": dict(sorted(count_mismatch_differences.items(), key=lambda item: int(item[0]))),
+        "boku_syllable_count_mismatch_difference_distribution": dict(sorted(boku_count_mismatch_differences.items(), key=lambda item: int(item[0]))),
         "unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(exact_words),
         "boku_unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(boku_exact_words),
         "boku_exact_reconstruction_coverage_pct": round(100 * len(boku_exact_words) / max(1, len(boku_vocab)), 2),

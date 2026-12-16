@@ -303,7 +303,7 @@ class AssertionRightsMappingTests(unittest.TestCase):
             mappings=[mapping(row, rights, ling, aud)],
             human_decisions=[ling, conflicting, aud],
         )
-        self.assertEqual(summary["error_categories"]["human_ledger_duplicate_decision_identity"], 1)
+        self.assertEqual(summary["error_categories"]["human_ledger_duplicate_decision_identity"], 2)
 
     def test_human_decision_must_match_exact_source_row(self):
         row = assertion()

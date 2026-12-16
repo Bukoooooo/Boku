@@ -271,3 +271,9 @@ The normalization preview now explicitly sets `candidate_forms_approved=false`, 
 ## Latest regression and external-candidate checkpoint (2026-12-16)
 
 The consolidated suite has expanded from the previously recorded 351-test state to 381 tests, including BAWF decoder/remaining-asset tests, Lira candidate-audit tests and external-candidate register tests. All 381 passed in run 49760870269. The private inventory audit passed in run 49748896661; BAWF all-five-asset aggregate audit passed in run 49746612277; Lira candidate audit passed in run 49747664469. BAWF and Lira remain outside the private eight-source manifest and production allowlist. These are automated integrity/structure results only, not source-rights clearance, linguistic approval or production authorization.
+
+## All dataset test modules included in consolidated CI (2026-12-16)
+
+A workflow-to-repository coverage audit found 83 dataset test modules, of which the consolidated workflow previously invoked 31. All 83 are now included. The expanded run initially revealed a missing `PYTHONPATH=research/datasets` setting and an undeclared `requests` dependency; both were corrected. The generated lineage-requirements check and all **670 tests** passed in run [49773533588](https://github.com/Bukoooooo/Boku/actions/runs/49773533588) on commit `b35c2a1e552b107cfa9bbf718920e591765e8f9e`.
+
+The broader suite improves regression coverage only. It does not imply legal clearance, human review completion, owner approval or production readiness.

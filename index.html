@@ -3421,8 +3421,9 @@ document.querySelectorAll('[data-market-target]').forEach(button=>{
 });
 </script>
 
-<script>
-<script src='./boku-market-home.js'></script><script>if ('serviceWorker' in navigator) {
+</script>
+<script src='./boku-market-home.js'></script>
+<script>if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>

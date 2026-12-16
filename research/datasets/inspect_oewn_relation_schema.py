@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
+from oewn_strict_json import strict_json_loads
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -76,7 +77,7 @@ def main():
         base=Path(path).name
         if base.startswith(("frames","metadata")): continue
         local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=path,revision=HF_REVISION,token=TOKEN)
-        data=json.loads(Path(local).read_text(encoding="utf-8"))
+        data=strict_json_loads(Path(local).read_text(encoding="utf-8"))
         if not isinstance(data,dict): continue
         if base.startswith("entries-"):
             for rec in data.values(): add_senses(private_sense,rec)
@@ -87,7 +88,7 @@ def main():
     with zipfile.ZipFile(archive) as zf:
         for name in zf.namelist():
             if not name.lower().endswith(".json") or name.endswith("/") or Path(name).name.startswith(("frames","metadata")): continue
-            data=json.loads(zf.read(name).decode("utf-8"))
+            data=strict_json_loads(zf.read(name).decode("utf-8"))
             if not isinstance(data,dict): continue
             if Path(name).name.startswith("entries-"):
                 for rec in data.values(): add_senses(official_sense,rec)

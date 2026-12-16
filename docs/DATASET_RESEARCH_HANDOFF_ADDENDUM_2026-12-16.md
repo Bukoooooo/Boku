@@ -1051,3 +1051,10 @@ Final regression checkpoint after pinning the BAWF README licence evidence: sour
 The external-candidate human review actions are now registered: LIC-16/17 and LING-01/02 in the action register, and HD-09/10 in the owner decision register. The review-queue index records that locator/hash-only row queues should be generated only after an explicit decision to adopt BAWF or Lira; no raw rows or lexical payloads are published for unselected candidates.
 
 Final branch-isolation check: `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`; all work in this handoff was committed only to `research/dataset-integration-2026-12-12`. No merge, production import or live-site change occurred.
+
+
+## Full research-test coverage checkpoint (2026-12-16)
+
+A coverage review found that the consolidated CI workflow listed 31 of the repository's 83 dataset test modules. The workflow was expanded to execute all 83 modules. The first expanded run exposed missing flat-module import paths and the undeclared `requests` test dependency; the workflow now sets `PYTHONPATH=research/datasets` and installs `requests` alongside the existing CI dependencies. The generated lineage-requirements check passed, and the expanded suite passed **670 tests** in run [49773533588](https://github.com/Bukoooooo/Boku/actions/runs/49773533588) on commit `b35c2a1e552b107cfa9bbf718920e591765e8f9e`.
+
+This closes the test-module coverage gap for the checked-in dataset research test files. It does not establish that every possible script invocation or private-data workflow has been exercised, and it does not change any rights, linguistic, owner-approval or production gate. No data was imported, no raw private rows were committed, and the research branch remains separate from `main`.

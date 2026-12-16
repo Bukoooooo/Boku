@@ -50,3 +50,116 @@ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-col
 @media(min-width:601px){
  .secondary-card-view>.word-card .family-tree-toggle{display:none!important}
 }
+
+
+/* Shared centered workspace and SecondaryWordCardViewer layout. */
+body.layout-hybrid #wordSection,
+body.layout-hybrid #topicsSection,
+body.layout-hybrid #readingSection,
+body.layout-hybrid #collectionsSection,
+body.layout-hybrid #buildSection,
+body.layout-hybrid #partPracticeSection,
+body.layout-hybrid #transformSection,
+body.layout-hybrid #cheatSection {
+  width:min(100%,1180px);
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.layout-hybrid #wordBrowsePanel,
+body.layout-hybrid #topicsSection>.lesson-panel,
+body.layout-hybrid #collectionsSection>.collection-page,
+body.layout-hybrid #readingSection,
+body.layout-hybrid #buildSection,
+body.layout-hybrid #partPracticeSection,
+body.layout-hybrid #transformSection,
+body.layout-hybrid #cheatSection {
+  box-sizing:border-box;
+  width:100%;
+}
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch;
+  gap:14px;
+}
+body.layout-hybrid .browse-word-entry {
+  position:relative;
+  min-width:0;
+  display:block;
+}
+body.layout-hybrid .browse-word-entry>[data-collection-select] {
+  position:absolute;
+  z-index:3;
+  top:8px;
+  left:8px;
+}
+body.layout-hybrid .browse-word-entry>.secondary-card-view {
+  width:100%;
+  height:100%;
+}
+body.layout-hybrid .browse-word-entry>.secondary-card-view>.word-card {
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:1/1;
+  padding:12px;
+}
+body.layout-hybrid .market-shortcuts {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  justify-content:center;
+  align-items:stretch;
+  gap:12px;
+  width:min(100%,1040px);
+  margin:18px auto 24px!important;
+  padding:0;
+}
+body.layout-hybrid .market-shortcut {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  min-height:62px;
+  padding:10px 12px;
+  border:1px solid #34343d;
+  border-radius:12px;
+  background:linear-gradient(145deg,#20232d,#171a22);
+  color:#f3f4f6;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+body.layout-hybrid .market-shortcut:hover {
+  transform:translateY(-2px);
+  border-color:#77718c;
+  background:linear-gradient(145deg,#292b39,#1b1e28);
+}
+body.layout-hybrid .market-shortcut-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#f4b64c,#e87979);
+  color:#17171b;
+  font-size:19px;
+  font-weight:900;
+}
+body.layout-hybrid .market-shortcut:nth-child(2) .market-shortcut-icon{background:linear-gradient(135deg,#62c7dc,#648ce8)}
+body.layout-hybrid .market-shortcut:nth-child(3) .market-shortcut-icon{background:linear-gradient(135deg,#ed83b2,#a67be9)}
+body.layout-hybrid .market-shortcut:nth-child(4) .market-shortcut-icon{background:linear-gradient(135deg,#9a85ef,#5b9ee8)}
+body.layout-hybrid .market-shortcut:nth-child(5) .market-shortcut-icon{background:linear-gradient(135deg,#65c7a2,#d0bd67)}
+body.layout-hybrid .market-shortcut-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+body.layout-hybrid .market-shortcut-copy strong{font-size:11px;line-height:1.2}
+body.layout-hybrid .market-shortcut-copy small{font-size:9px;color:#aeb3c1}
+@media(min-width:601px) and (max-width:950px){
+ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.layout-hybrid .market-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ body.layout-hybrid .browse-word-entry>.secondary-card-view>.word-card{padding:9px}
+ body.layout-hybrid .market-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px auto 18px!important}
+ body.layout-hybrid .market-shortcut{min-height:56px;padding:8px}
+}

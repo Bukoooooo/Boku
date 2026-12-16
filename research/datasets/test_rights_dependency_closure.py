@@ -116,6 +116,33 @@ class RightsDependencyClosureTests(unittest.TestCase):
         )
         self.assertEqual(result["error_categories"]["attestation_invalid"], 1)
 
+    def test_duplicate_rights_decision_ids_invalidate_every_record(self):
+        parent, dep = scope("downstream", suffix="1"), scope("upstream", suffix="2")
+        first = decision(parent)
+        second = decision(dep, did=first["decision_id"])
+        result = run([first, second], [attestation(parent), attestation(dep)])
+        self.assertEqual(result["valid_rights_decisions_indexed"], 0)
+        self.assertEqual(result["error_categories"]["duplicate_rights_decision_id"], 2)
+        self.assertEqual(result["cleared_scopes_seen"], 0)
+
+    def test_duplicate_rights_scopes_invalidate_every_decision(self):
+        sc = scope()
+        first = decision(sc)
+        second = decision(sc, did="b" * 32)
+        result = run([first, second], [attestation(sc)])
+        self.assertEqual(result["valid_rights_decisions_indexed"], 0)
+        self.assertEqual(result["error_categories"]["ambiguous_rights_decision_scope"], 2)
+        self.assertEqual(result["cleared_scopes_seen"], 0)
+
+    def test_duplicate_attestation_ids_invalidate_every_attestation(self):
+        sc = scope()
+        first = attestation(sc)
+        second = copy.deepcopy(first)
+        result = run([decision(sc)], [first, second])
+        self.assertEqual(result["error_categories"]["duplicate_attestation_id"], 2)
+        self.assertEqual(result["error_categories"]["cleared_scope_missing_lineage_attestation"], 1)
+        self.assertEqual(result["cleared_scopes_with_resolved_closure"], 0)
+
     def test_dependency_cycle_fails(self):
         a, b = scope("downstream", suffix="1"), scope("upstream", suffix="2")
         result = run(

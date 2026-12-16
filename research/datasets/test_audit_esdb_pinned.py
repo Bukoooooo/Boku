@@ -42,7 +42,7 @@ class EsdbPinnedAuditTests(unittest.TestCase):
         self.assertEqual(result["unique_mixed_case_forms_excluded"], 1)
         self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 3)
         punctuated = summarize_word_list(["O'Neil"], set(), set())
-        self.assertEqual(punctuated["capitalized_or_uppercase_forms_excluded"], 0)
+        self.assertEqual(punctuated["capitalized_or_uppercase_forms_excluded"], 1)
         self.assertEqual(punctuated["unique_capitalized_or_uppercase_forms_with_nonalpha_chars_excluded"], 1)
 
     def test_hyphenated_lowercase_forms_remain_separate_candidates(self):

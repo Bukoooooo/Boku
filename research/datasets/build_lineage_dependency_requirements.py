@@ -6,6 +6,19 @@ import json
 import re
 from pathlib import Path
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 DEPENDENCY_CONDITION_TERMS = re.compile(
     r"(?i)(embedded material|source asset|morph_candidates|source-specific rights|"
     r"underlying .* source|directly derived from|built from)"
@@ -146,8 +159,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Fail if the committed requirements inventory is stale")
     args = parser.parse_args()
     try:
-        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = strict_json_loads(args.license_register.read_text(encoding="utf-8"))
         generated = build_requirements(manifest, license_register)
         payload = json.dumps(generated, ensure_ascii=False, indent=2) + "\n"
         if args.check:

@@ -102,8 +102,8 @@ def build_requirements(manifest, license_register):
         dataset_id = source["id"]
         labels = []
         for label in source.get("upstream_data_dependencies", []):
-            labels.append((label, "source_manifest"))
-        existing_text = [label for label, _ in labels]
+            labels.append((label, "source_manifest", label))
+        existing_text = [label for label, _, _ in labels]
         for dependency in source.get("upstream_dependencies", []):
             dep_id, version = dependency.get("id"), dependency.get("version")
             label = " ".join(filter(None, [dep_id, version]))
@@ -111,7 +111,7 @@ def build_requirements(manifest, license_register):
                 dep_id and version and dep_id.casefold() in item.casefold() and version.casefold() in item.casefold()
                 for item in existing_text
             ):
-                labels.append((label, "source_manifest_structured"))
+                labels.append((label, "source_manifest_structured", label))
         register_key = SOURCE_REGISTER_KEYS.get(dataset_id)
         if not register_key:
             raise ValueError("source dataset has no source-license-register mapping")
@@ -138,10 +138,10 @@ def build_requirements(manifest, license_register):
                     continue
                 components = matches if len(matches) > 1 else [condition]
                 for component in components:
-                    if not any(component.casefold() in label.casefold() for label, _ in labels):
-                        labels.append((component, "source_license_register"))
+                    if not any(component.casefold() in label.casefold() for label, _, _ in labels):
+                        labels.append((component, "source_license_register", condition))
 
-        for label, declared_by in labels:
+        for label, declared_by, context in labels:
             clean = label.strip()
             components = split_dependency_components(clean)
             for component in components:
@@ -157,8 +157,8 @@ def build_requirements(manifest, license_register):
                         "declared_by": [],
                         "review_status": "requires_lineage_review",
                     }
-                if clean not in entries[key]["dependency_contexts"]:
-                    entries[key]["dependency_contexts"].append(clean)
+                if context not in entries[key]["dependency_contexts"]:
+                    entries[key]["dependency_contexts"].append(context)
                 if declared_by not in entries[key]["declared_by"]:
                     entries[key]["declared_by"].append(declared_by)
 

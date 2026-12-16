@@ -11,6 +11,19 @@ try:
 except ModuleNotFoundError:
     from oewn_private_review_triage import validate_review_decisions
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "research-oewn-relation-review-2026-12-14"
 PRIVATE_PATH = "review-queues/oewn-priority-review-2026-12-14-v2.json"
@@ -51,7 +64,7 @@ def main():
         repo_id=REPO, repo_type="dataset", filename=PRIVATE_PATH,
         revision=REVISION, token=token, force_download=True,
     )
-    packet = json.loads(Path(path).read_text(encoding="utf-8"))
+    packet = strict_json_loads(Path(path).read_text(encoding="utf-8"))
     report = build_public_summary(packet)
     out = Path("oewn-private-review-validation")
     out.mkdir(exist_ok=True)

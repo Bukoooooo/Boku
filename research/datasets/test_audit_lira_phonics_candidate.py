@@ -2,6 +2,7 @@ import unittest
 
 from research.datasets.audit_lira_phonics_candidate import (
     check_written_syllable_alignment,
+    summarize_boku_syllable_count_agreement,
     summarize_letter_sound_pairs,
     summarize_words,
     summarize_written_syllable_alignment,
@@ -121,6 +122,34 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
         result = summarize_written_syllable_alignment(words, [], {"cat"})
         self.assertEqual(result["groups_with_conflicting_syllable_counts"], 1)
         self.assertEqual(result["boku_alignment_status_counts"], {"conflicting_syllable_counts": 1})
+
+
+    def test_boku_syllable_counts_are_compared_by_word_and_variant(self):
+        rows = [
+            {"word": "cat", "syllable_count": 1, "variant": 0},
+            {"word": "read", "syllable_count": 1, "variant": 0},
+            {"word": "read", "syllable_count": 2, "variant": 1},
+            {"word": "record", "syllable_count": 2, "variant": 0},
+            {"word": "shore", "syllable_count": 1, "variant": 0},
+            {"word": "tomato", "syllable_count": 2, "variant": 0},
+        ]
+        metadata = {
+            "cat": {"syllables": 1},
+            "read": {"syllables": 1},
+            "record": {"syllables": 3},
+            "shore": {"syllables": 1, "syllablesEstimated": True},
+            "tomato": {"syllables": 3, "syllablesEstimated": True},
+        }
+        result = summarize_boku_syllable_count_agreement(rows, metadata)
+        self.assertEqual(result["boku_words_compared_with_lira"], 5)
+        self.assertEqual(result["boku_words_with_unambiguous_matching_count"], 2)
+        self.assertEqual(result["boku_words_with_unambiguous_count_mismatch"], 2)
+        self.assertEqual(result["boku_words_with_lira_variant_count_disagreement"], 1)
+        self.assertEqual(result["boku_manual_estimate_matches"], 1)
+        self.assertEqual(result["boku_manual_estimate_mismatches"], 1)
+        self.assertEqual(result["boku_cmudict_based_matches"], 1)
+        self.assertEqual(result["boku_cmudict_based_mismatches"], 1)
+        self.assertFalse(result["raw_source_rows_exported"])
 
     def test_letter_sound_pairs_count_words_and_pronunciation_groups(self):
         rows = [

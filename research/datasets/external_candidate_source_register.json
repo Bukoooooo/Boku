@@ -206,7 +206,11 @@
         "novel_forms_with_pos_and_syllable_metadata": 543,
         "approved_records": 0,
         "raw_rows_exported": false,
-        "production_import": false
+        "production_import": false,
+        "sha256": "148a0f38631a989759b7852b35d274185c865084cd7c3b656e36200e3a6dd43a",
+        "novel_lowercase_spelling_candidates": 69440,
+        "novel_candidates_with_both_pos_and_syllable_metadata": 543,
+        "family_overlap_candidates_with_both_pos_and_syllable_metadata": 5
       }
     },
     "Simple-English-Dictionary": {

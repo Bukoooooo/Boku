@@ -437,7 +437,8 @@ test('mobile three-card WordCard carousel fits while the homepage remains intact
     assert.ok(await feature.isVisible());
     assert.equal(await stage.locator('.boku-stack-card').count(), 3);
     assert.ok(await page.locator('.boku-stack-card.is-center .word-card').isVisible());
-    for (const selector of ['.market-shortcuts', '#wordHistoryPanel', '#bokuWordShelf', '#wordBrowsePanel']) assert.equal(await page.locator(selector).count(), 1, selector + ' remains in the app');
+    for (const selector of ['.market-shortcuts', '#wordHistoryPanel', '#wordBrowsePanel']) assert.equal(await page.locator(selector).count(), 1, selector + ' remains in the app');
+    assert.equal(await page.locator('#bokuWordShelf').count(), 0, 'the retired word shelf stays removed');
     const stageBox = await stage.boundingBox();
     const featureBox = await feature.boundingBox();
     assert.ok(stageBox.width <= featureBox.width + 1 && stageBox.height <= featureBox.height + 1);
@@ -655,7 +656,7 @@ test('desktop home shows three large WordCards without removing the rest of Boku
           cardCount: document.querySelectorAll('.boku-stack-card .word-card').length,
           centerLargest: sides.every(box => center.width > box.width && center.height > box.height),
           historyVisible: getComputedStyle(document.getElementById('wordHistoryPanel')).display !== 'none',
-          shelfCards: document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length,
+          shelfExists: Boolean(document.querySelector('#bokuWordShelf')),
           shortcutsExist: Boolean(document.querySelector('.market-shortcuts')),
           leftRail: getComputedStyle(document.getElementById('layoutProgressPanel')).display,
           rightRail: getComputedStyle(document.getElementById('layoutSidePanel')).display,
@@ -667,7 +668,7 @@ test('desktop home shows three large WordCards without removing the rest of Boku
       assert.equal(state.cardCount, 3);
       assert.equal(state.centerLargest, true);
       assert.equal(state.historyVisible, true);
-      assert.ok(state.shelfCards > 0);
+      assert.equal(state.shelfExists, false);
       assert.equal(state.shortcutsExist, true);
       assert.equal(state.leftRail, 'none');
       assert.equal(state.rightRail, 'none');

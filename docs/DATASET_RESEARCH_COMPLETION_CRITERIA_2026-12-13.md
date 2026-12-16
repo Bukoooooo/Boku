@@ -100,3 +100,15 @@ The consolidated integration control suite was expanded to include the pinned BA
 The consolidated dataset CI workflow was audited against all `research/datasets/test_*.py` modules. It previously invoked 31 of 83 modules. The workflow now invokes all 83 modules, with the required research-module import path and `requests` dependency declared explicitly. The expanded run passed **670 tests** and the generated lineage-requirements check in run [49773533588](https://github.com/Bukoooooo/Boku/actions/runs/49773533588), commit `b35c2a1e552b107cfa9bbf718920e591765e8f9e`.
 
 This is a broader regression checkpoint for the checked-in dataset test modules. It does not replace source-specific private-data audits, qualified rights review, linguistic/editorial review or explicit owner authorization. No production import or merge is authorized by this test result.
+
+## Supplemental lexical-source and regression checkpoint (2026-12-16)
+
+The external-candidate register now contains four sources, all outside the private eight-source manifest: BAWF V1, Lira Phonics, ESDB/SCOWL and the Simple English Dictionary mirror.
+
+- ESDB/SCOWL now has a reproducible pinned audit workflow. It verifies the generated output's Git blob and SHA-256 and reports 69,440 novel lowercase surface forms, 8,720 additional apostrophe-bearing forms held separately, 543 novel forms with existing POS and syllable metadata, and 65 curated-family overlaps. No source rows are exported and no headwords are approved. The maintainer permission notice applies only to qualifying plain word lists with required notice preservation.
+- The Simple English Dictionary mirror remains excluded pending exact NLTK WordNet corpus-version, generated-output snapshot/checksum and Princeton notice verification. Its MIT generator-code licence does not clear the generated WordNet-derived content or make it independent evidence relative to OEWN.
+- Human decisions for these sources are registered as LIC-18/19, LING-03 and HD-13/14. No row-level candidate queues are generated until the owner selects a source for review.
+
+The complete dataset integration control suite passed **732 tests** in [run 49820892053](https://github.com/Bukoooooo/Boku/actions/runs/49820892053), and the source-license register tests passed in [run 49820891521](https://github.com/Bukoooooo/Boku/actions/runs/49820891521). The ESDB pinned aggregate audit passed in [run 49820228517](https://github.com/Bukoooooo/Boku/actions/runs/49820228517).
+
+These additions improve research reproducibility and source triage but do not change the completion boundary: automated research gates can be complete while qualified rights review, human linguistic/editorial review, audience review and owner release decisions remain outstanding. No data was imported and production authorization remains false.

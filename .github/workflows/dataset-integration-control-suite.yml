@@ -110,6 +110,7 @@ jobs:
             research.datasets.test_relation_pair_hashes \
             research.datasets.test_semantic_review_policy \
             research.datasets.test_source_only_family_review \
+            research.datasets.test_validate_source_only_family_review \
             research.datasets.test_unimorph_segmentation_field_logic \
             research.datasets.test_upstream_file_integrity \
             research.datasets.test_upstream_pin_gap_audit \

@@ -55,12 +55,15 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         self.assertEqual(item["metadata"]["content_rating"],"PG-13")
         self.assertEqual(item["validation"]["audience_review_status"],"pending")
 
-    def test_category_antonym_with_invalid_token_is_not_partially_emitted(self):
+    def test_category_antonym_keeps_valid_members_but_flags_invalid_tokens(self):
         raw={"category":"demo","axis":"temperature","opposite_names":["cold"],
              "opposite_members":["alpha:5","broken-token"]}
         item,issues=category_antonym_resource("x",5,raw,{"alpha"})
-        self.assertIsNone(item)
+        self.assertIsNotNone(item)
+        self.assertEqual(item["group"]["members"][0]["form"],"alpha")
+        self.assertEqual(item["group"]["members"][0]["rating"],5)
         self.assertTrue(issues)
+        self.assertIn("Invalid antonym tokens",item["validation"]["review_reason"])
 
     def test_opposite_topic_invalid_member_is_not_silently_dropped(self):
         raw={"topic_a":"warm","topic_b":"cold","topic_a_members":["alpha",None],

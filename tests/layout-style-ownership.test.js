@@ -241,7 +241,7 @@ test('hero WordCard is home-only and compact home/practice refinements are loade
   const refinementCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
   assert.match(heroScript, /boku-home-view/);
   assert.match(heroScript, /boku:word-home/);
-  assert.match(refinementCss, /#practiceWordList\.practice-list\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(refinementCss, /#practiceWordList\.practice-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(refinementCss, /\.boku-shelf-card \.word\{font-size:14px/);
   assert.ok(serviceWorker.includes("'./boku-hero-wordcard.js'"));
   assert.ok(serviceWorker.includes("'./styles/home-practice-refinements.css'"));

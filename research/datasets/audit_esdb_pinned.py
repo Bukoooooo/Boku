@@ -62,6 +62,8 @@ def summarize_word_list(
     title_case_forms = set()
     uppercase_forms = set()
     mixed_case_forms = set()
+    alpha_only_capitalized_forms = set()
+    nonalpha_capitalized_forms = set()
     rejected_shapes = Counter()
     for line in lines:
         raw = line.strip()
@@ -77,6 +79,10 @@ def summarize_word_list(
         if raw != raw.lower():
             capitalized_forms.add(raw)
             normalized_capitalized_forms.add(form)
+            if raw.isalpha():
+                alpha_only_capitalized_forms.add(raw)
+            else:
+                nonalpha_capitalized_forms.add(raw)
             if raw.istitle():
                 title_case_forms.add(raw)
             elif raw.isupper():
@@ -103,7 +109,9 @@ def summarize_word_list(
         "duplicate_normalized_forms_excess": sum(count - 1 for count in normalized_counts.values()),
         "lowercase_alphabetic_apostrophe_hyphen_forms": len(lowercase_forms),
         "lowercase_forms_without_apostrophes_hyphens_retained": len(lowercase_no_apostrophe),
-        "capitalized_or_uppercase_forms_excluded": len(normalized_capitalized_forms),
+        "capitalized_or_uppercase_forms_excluded": len(alpha_only_capitalized_forms),
+        "unique_normalized_capitalized_or_uppercase_forms_excluded": len(normalized_capitalized_forms),
+        "unique_capitalized_or_uppercase_forms_with_nonalpha_chars_excluded": len(nonalpha_capitalized_forms),
         "unique_raw_capitalized_forms_excluded": len(capitalized_forms),
         "unique_title_case_forms_excluded": len(title_case_forms),
         "unique_all_uppercase_forms_excluded": len(uppercase_forms),

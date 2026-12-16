@@ -999,3 +999,8 @@ A final rerun of the private inventory audit is underway as run 49748896661 afte
 
 
 The latest source-register tests and full control suite both passed after pinning the final Lira audit run in the external register: runs 49749366397 and 49749366546. The private audit workflow's JSON Schema dependency is now installed explicitly; its verification run 49748896661 has passed all control steps and is currently inspecting the private mirror before the coverage comparison.
+
+
+### Branch isolation checkpoint
+
+At the latest check, `research/dataset-integration-2026-12-12` is at `cb7639753ba0448690aa6305cb6f42d5577eea59`; `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`. The branch heads are distinct. No changes were made to `main`, no merge was performed, and no dataset records were imported into the live app.

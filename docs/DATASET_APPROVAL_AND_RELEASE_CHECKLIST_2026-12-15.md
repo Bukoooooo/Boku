@@ -250,3 +250,8 @@ The rights decision's `source_snapshot_sha256` must equal the assertion's manife
 ## Snapshot-bound notices and review queues
 
 Private source notices are now bound to the same manifest snapshot descriptor digest as the assertion and rights decision. The inspector verifies notice-to-assertion agreement; the public export builder strips the digest from public notices. Private review queues and decisions must match the pinned manifest digest. Full CI: 265 tests passed at https://github.com/Bukoooooo/Boku/actions/runs/49528381787.
+
+
+## External-candidate guardrail update (2026-12-16)
+
+BAWF V1 and Lira Phonics are tracked in a separate, schema-validated external-candidate register, not the private eight-source manifest. Their pinned aggregate audits passed (BAWF run 49746612277; Lira run 49747664469), and the consolidated 381-test control suite passed in run 49760870269. Neither candidate is approved for package construction, public export or production import. BAWF still requires qualified review of MorphoLex and other component rights plus linguistic validation of AI-generated feature classes; Lira still requires rights-notice and syllable-quality review. Any later adoption requires explicit owner selection, row-level review batches, rights decisions and the existing release authorization process.

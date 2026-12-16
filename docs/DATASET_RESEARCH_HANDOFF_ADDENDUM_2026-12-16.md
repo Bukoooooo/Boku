@@ -369,3 +369,25 @@ Evidence:
 - Primary full text and explicit 61,800-lemma / 18,269-family method: https://pmc.ncbi.nlm.nih.gov/articles/PMC4965448/
 - Primary publisher article and open-access publication record: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01116/full
 - PubMed Central supplementary-material record identifies `Data_Sheet_1.XLSX`: https://pmc.ncbi.nlm.nih.gov/articles/PMC4965448/
+
+### Brysbaert supplementary retrieval route and PMC distribution change (2026-12-16)
+
+A follow-up retrieval-path audit found that the old PMC OA package workflow is no longer the correct forward path as of this research date. NCBI's 2026 distribution migration completed in August 2026: legacy FTP packages, the OA Web Service API and legacy Cloud prefixes were retired. PMC now exposes individual article dataset files through its AWS-backed Cloud Service. The PMC documentation also describes a separate BioC supplementary-material endpoint that can list or return supplementary-material text representations by PMCID.
+
+For the Brysbaert article, the documented BioC list endpoint is:
+
+`https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/bioc_xml/PMC4965448/list`
+
+The documented API pattern supports a filename list, all available textual supplementary materials, or a numbered supplementary item. This is a concrete next retrieval route for confirming the supplementary filename and checking whether the XLSX contents have a text-extractable representation. It is **not** proof that the endpoint currently returns this article's workbook or the original XLSX bytes. The exact endpoint response was not retrievable in this environment, and no workbook bytes, metadata or content were obtained.
+
+The current PMC AWS documentation states that article files are now individually accessible from the public `pmc-oa-opendata` bucket without login, with current inventory and path structure documented in the bucket README. This provides a second, current official retrieval route if the article is included in the applicable PMC dataset. Its exact article object path and supplementary object name still need to be resolved from the current inventory; do not reuse legacy FTP directory paths or assume the retired OA package API works.
+
+Research consequence: update the next retrieval attempt to use the current BioC supplementary endpoint first for filename/content discovery, then the current PMC AWS inventory for original file retrieval if available. Keep the existing evidence boundary unchanged: the supplementary filename is primary-source confirmed, but the XLSX itself remains uninspected and its exact file-specific redistribution terms remain unverified. The secondary ResearchGate CC BY 4.0 label remains a lead, not a substitute for publisher/author-hosted licence evidence.
+
+Evidence:
+- PMC BioC supplementary-material API documentation and URL patterns: https://www.ncbi.nlm.nih.gov/research/bionlp/APIs/FAIR-SMART/
+- PMC AWS article-dataset access documentation, including the August 2026 migration completion and current bucket: https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/
+- NCBI's 2026 distribution transition announcement: https://ncbiinsights.ncbi.nlm.nih.gov/2026/02/12/pmc-article-dataset-distribution-services/
+- PMC policy on supplementary materials and source file packaging: https://pmc.ncbi.nlm.nih.gov/pub/filespec
+
+Disposition: retrieval route identified and documented; no supplementary file retrieved, inspected, hashed, licensed or imported. No linguistic relation approved and no production change.

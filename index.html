@@ -52,6 +52,7 @@
 <link rel="stylesheet" href="./styles/desktop-shell-proportions.css">
 <link rel="stylesheet" href="./styles/control-panel.css">
 <link rel="stylesheet" href="./styles/clean-wordcard-home.css">
+<link rel="stylesheet" href="./styles/lootbar-inspired-home.css">
 
 
 
@@ -112,6 +113,13 @@
  <div class="featured-word-heading" aria-label="Word category"><strong id="featuredWordGroup"></strong><span id="featuredWordCategory"></span></div>
  <div id="featuredWordCard" aria-live="polite"></div>
 </section>
+<nav class="market-shortcuts" aria-label="Explore Boku">
+ <button class="market-shortcut" type="button" data-market-target="tabTopics"><span class="market-shortcut-icon" aria-hidden="true">▦</span><span class="market-shortcut-copy"><strong>Vocabulary Topics</strong><small>Explore by subject</small></span></button>
+ <button class="market-shortcut" type="button" data-market-target="tabBrowse"><span class="market-shortcut-icon" aria-hidden="true">⌕</span><span class="market-shortcut-copy"><strong>Browse Words</strong><small>Find your next word</small></span></button>
+ <button class="market-shortcut" type="button" data-market-target="tabBuild"><span class="market-shortcut-icon" aria-hidden="true">＋</span><span class="market-shortcut-copy"><strong>Word Building</strong><small>Prefixes and suffixes</small></span></button>
+ <button class="market-shortcut" type="button" data-market-target="tabPartPractice"><span class="market-shortcut-icon" aria-hidden="true">✎</span><span class="market-shortcut-copy"><strong>Practice</strong><small>Test your spelling</small></span></button>
+ <button class="market-shortcut" type="button" data-market-target="tabCollectionsHeader"><span class="market-shortcut-icon" aria-hidden="true">▤</span><span class="market-shortcut-copy"><strong>My Collections</strong><small>Your saved word lists</small></span></button>
+</nav>
 <section id="wordHistoryPanel" class="word-history-panel" aria-label="Recently viewed words">
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
@@ -2925,24 +2933,23 @@ $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;rende
 $('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';showWordBrowse()});
 function setSettingsOpen(opening){
  const panel=$('headerControls'),backdrop=$('settingsBackdrop'),isDesktop=window.matchMedia?window.matchMedia('(min-width: 951px)').matches:window.innerWidth>950;
- if(isDesktop){
-  panel.classList.remove('hidden');backdrop.classList.add('hidden');document.body.classList.remove('settings-open');
-  $('settingsToggle').setAttribute('aria-expanded','true');
-  if(opening)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  return;
- }
- panel.classList.toggle('hidden',!opening);backdrop.classList.toggle('hidden',!opening);document.body.classList.toggle('settings-open',opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));
+ panel.classList.toggle('hidden',!opening);
+ backdrop.classList.toggle('hidden',isDesktop||!opening);
+ document.body.classList.toggle('settings-open',!isDesktop&&opening);
+ $('settingsToggle').setAttribute('aria-expanded',String(opening));
 }
-$('settingsToggle').onclick=()=>setSettingsOpen(true);
+$('settingsToggle').onclick=()=>setSettingsOpen($('headerControls').classList.contains('hidden'));
 $('settingsClose').onclick=()=>setSettingsOpen(false);
 $('settingsBackdrop').onclick=()=>setSettingsOpen(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('headerControls').classList.contains('hidden')&&window.innerWidth<=600)setSettingsOpen(false);});
-const controlPanelAnchor=document.createComment('Boku desktop control panel position');
-$('headerControls').parentNode.insertBefore(controlPanelAnchor,$('headerControls'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('headerControls').classList.contains('hidden'))setSettingsOpen(false);});
 function syncControlPanelPlacement(){
- const panel=$('headerControls'),side=$('layoutSidePanel'),desktop=window.matchMedia?window.matchMedia('(min-width: 951px)').matches:window.innerWidth>950;
- if(desktop&&side){side.insertBefore(panel,side.firstChild);panel.classList.remove('hidden');$('settingsBackdrop').classList.add('hidden');document.body.classList.remove('settings-open');$('settingsToggle').setAttribute('aria-expanded','true');}
- else if(!desktop&&controlPanelAnchor.parentNode){controlPanelAnchor.parentNode.insertBefore(panel,controlPanelAnchor.nextSibling);panel.classList.add('hidden');$('settingsBackdrop').classList.add('hidden');$('settingsToggle').setAttribute('aria-expanded','false');}
+ const panel=$('headerControls'),desktop=window.matchMedia?window.matchMedia('(min-width: 951px)').matches:window.innerWidth>950;
+ if(desktop){
+  if(panel.parentNode!==$('headerControls').closest('header').querySelector('.header-inner'))$('settingsToggle').after(panel);
+  panel.classList.add('hidden');$('settingsBackdrop').classList.add('hidden');document.body.classList.remove('settings-open');$('settingsToggle').setAttribute('aria-expanded','false');
+ }else{
+  panel.classList.add('hidden');$('settingsBackdrop').classList.add('hidden');$('settingsToggle').setAttribute('aria-expanded','false');
+ }
 }
 syncControlPanelPlacement();window.addEventListener('resize',syncControlPanelPlacement);
 document.querySelectorAll('[data-side-action]').forEach(button=>button.addEventListener('click',()=>{

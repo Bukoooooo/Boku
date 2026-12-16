@@ -75,3 +75,16 @@ This automation checkpoint does not reduce or resolve any human-review, rights, 
 ## WordNet version-evidence refinement (2026-12-13)
 
 The open WordNet item is now described more precisely. The pinned `moos/wordnet-db` repository contains WordNet 3.1 database files with an embedded Princeton 3.1/2011 notice, but its root `LICENSE` remains 3.0/2006. The NLTK data registry separately lists `wordnet31` version 3.1, Princeton Copyright 2011, with archive SHA-256 `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`. This corroborates the 3.1 notice, not Boku's historical archive provenance. Retain the unresolved status and seek qualified review; no clearance is inferred.
+
+
+## 2026-12-16 supplementary external-candidate checkpoint
+
+The original ten automated research gates remain PASS. The private eight-source inventory was re-audited after restoring the private source register to exactly eight collections: run 49748896661 passed with 8 collections, 190 files, 5.628 GiB and zero inspection errors. The full dataset integration control suite and source-register validation passed again in runs 49749711013 and 49749710915.
+
+Two additional external candidates were researched separately and are deliberately excluded from the eight-source manifest and production package:
+- **BAWF V1:** all five pinned CSV assets were audited in run 49746612277, including schemas, row counts, cross-file word-key consistency and duplicate-payload classification. The project README declares CC BY 4.0, but MorphoLex noncommercial/share-alike training lineage and other component rights remain unresolved. Research/evaluation only.
+- **Lira Phonics:** pinned coverage, count reconciliation and conservative written-syllable reconstruction audits passed in run 49747664469. It provides candidate counts for 503 of Boku's 1,153 words missing a count, with 369 words having exact structural reconstruction across all pronunciation groups. The source remains heuristic and requires manual linguistic review. Research-only; no metadata changes.
+
+The external candidates have their own schema-validated register at research/datasets/external_candidate_source_register.json; the original private source_license_register.json remains exactly eight collections. Neither candidate has approved records or a production import.
+
+**Current completion boundary:** automated research and validation are complete. Remaining actions are the human/qualified-review decisions listed in section B: source-rights and distribution decisions, linguistic/content review, product taxonomy/ownership approval, and explicit authorization for any production package or merge. These cannot be completed or inferred by automated audits. Overall project estimate remains 80%; this is distinct from the ten automated research gates being 100% passed.

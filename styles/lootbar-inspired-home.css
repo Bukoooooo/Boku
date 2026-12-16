@@ -252,3 +252,126 @@
 @media (max-width: 950px) {
   body.layout-hybrid .market-shortcuts { display: none; }
 }
+
+
+/* Simplified pass: reduce stacked panels and visual chrome. */
+@media (min-width: 951px) {
+  body.layout-hybrid > main {
+    max-width: 1260px;
+    padding: 18px clamp(20px, 3vw, 42px) 38px;
+  }
+
+  /* The dashboard duplicates the actual dictionary home and pushes the
+     featured WordCard below the fold. Keep it for its own future view only. */
+  body.layout-hybrid #cryptoDashboardHome { display: none !important; }
+
+  body.layout-hybrid > header {
+    padding: 10px clamp(20px, 3vw, 42px) 0;
+    box-shadow: none;
+  }
+  body.layout-hybrid .header-inner {
+    max-width: 1260px;
+    grid-template-columns: auto minmax(260px, 440px) auto;
+    column-gap: 18px;
+    row-gap: 7px;
+    padding-bottom: 8px;
+  }
+  body.layout-hybrid .brand img { width: 36px; height: 36px; }
+  body.layout-hybrid .brand h1 { font-size: 20px; }
+  body.layout-hybrid .header-nav {
+    padding-top: 6px !important;
+    border-top-color: color-mix(in srgb, var(--line) 65%, transparent) !important;
+  }
+  body.layout-hybrid .header-nav .navtabs-main { gap: 4px !important; }
+  body.layout-hybrid .header-nav .navtabs-main button {
+    min-height: 31px !important;
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  body.layout-hybrid #wordHomeView .home-primary {
+    max-width: 1040px;
+  }
+  body.layout-hybrid .featured-word-panel {
+    min-height: 0;
+    margin-bottom: 12px;
+    padding: 14px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  body.layout-hybrid .featured-word-panel:after { display: none; }
+  body.layout-hybrid .featured-word-heading {
+    margin: 0 2px 8px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  body.layout-hybrid .featured-word-panel .word-card {
+    min-height: 0;
+    padding: clamp(20px, 2vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--panel);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  body.layout-hybrid .market-shortcuts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 auto 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  body.layout-hybrid .market-shortcut {
+    min-height: 48px;
+    padding: 8px 10px;
+    gap: 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    transition: color .15s ease, background .15s ease;
+  }
+  body.layout-hybrid .market-shortcut + .market-shortcut {
+    border-left: 1px solid var(--line);
+  }
+  body.layout-hybrid .market-shortcut:hover {
+    transform: none;
+    background: var(--panel);
+  }
+  body.layout-hybrid .market-shortcut-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 15px;
+  }
+  body.layout-hybrid .market-shortcut-copy strong { font-size: 11px; }
+  body.layout-hybrid .market-shortcut-copy small { display: none; }
+
+  body.layout-hybrid .word-history-panel {
+    margin: 0 auto;
+    padding: 10px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  body.layout-hybrid .word-history-heading { margin: 0 2px 8px; }
+  body.layout-hybrid .word-history-list {
+    grid-auto-columns: minmax(190px, 1fr);
+    gap: 8px;
+    padding-bottom: 5px;
+  }
+  body.layout-hybrid .word-history-list .word-card {
+    min-width: 190px;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+}
+@media (min-width: 951px) and (max-width: 1200px) {
+  body.layout-hybrid .market-shortcuts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

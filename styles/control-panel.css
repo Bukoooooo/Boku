@@ -49,9 +49,17 @@
 @media(max-width:600px){#headerControls .control-panel-intro{display:none}}
 
 
-/* User-adjustable active WordCard dimensions. */
-@media (min-width:601px){
- #wordHomeView #featuredWordCard .word-card{width:min(100%,var(--boku-wordcard-width-percent,100%));min-height:var(--boku-wordcard-min-height,320px);margin-inline:auto;}
+/* User-adjustable active WordCard dimensions. The active card now lives in the hero. */
+@media (min-width:951px){
+ body.layout-hybrid .hero-wordcard-stage #featuredWordCard .word-card{
+  box-sizing:border-box;
+  width:min(100%,var(--boku-wordcard-width-percent,100%));
+  height:var(--boku-wordcard-min-height,320px);
+  min-height:var(--boku-wordcard-min-height,320px);
+  max-height:var(--boku-wordcard-min-height,320px);
+  margin-inline:auto;
+  overflow-y:auto;
+ }
 }
 
 /* Override legacy single-column Browse rules on desktop; mobile retains its own renderer. */

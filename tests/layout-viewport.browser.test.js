@@ -644,9 +644,8 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
       assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
       assert.ok(state.shelfCards > 0, width + 'px interactive WordCard shelf is populated');
-      assert.equal(state.heroSlides, 3, width + 'px rotating hero has three slides');
-      await page.locator('[data-hero-dot="2"]').click();
-      assert.equal(await page.locator('[data-hero-slide="2"]').evaluate(el => el.classList.contains('is-active')), true, width + 'px hero navigation changes the active slide');
+      assert.equal(state.heroSlides, 1, width + 'px feature area contains one WordCard-only slide');
+      assert.equal(await page.locator('[data-hero-dot]').count(), 0, width + 'px promotional carousel dots are absent');
       await context.close();
     }
   } finally {

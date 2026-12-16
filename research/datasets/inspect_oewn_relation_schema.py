@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate-only OEWN schema profiler for relation-diff implementation."""
+"""Compare pinned OEWN 2025 and official 2026 core schemas; export field metadata only."""
 from __future__ import annotations
 import hashlib, json, os, tempfile, zipfile
 from collections import Counter, defaultdict

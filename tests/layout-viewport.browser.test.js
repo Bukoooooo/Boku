@@ -285,7 +285,7 @@ test('Browse renders the compact two-column mobile list and separate desktop wor
           wordFontSize: getComputedStyle(element.querySelector('.browse-word-entry button')).fontSize,
           wordWrap: getComputedStyle(element.querySelector('.browse-word-entry button')).overflowWrap
         }));
-        assert.equal(browse.columns, 3, 'mobile Browse uses exactly three compact columns');
+        assert.equal(browse.columns, 2, 'mobile Browse uses exactly two compact columns');
         assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
         assert.equal(browse.fullCards, 0, 'mobile Browse does not embed full WordCards in the list');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile entry opens through its own word button');

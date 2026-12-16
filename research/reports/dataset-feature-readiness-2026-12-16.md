@@ -1,0 +1,67 @@
+# Dataset feature readiness assessment
+
+Date: 2026-12-16  
+Branch: `research/dataset-integration-2026-12-12`  
+Scope: aggregate feature coverage and integration suitability for Boku. No raw lexical forms are included.
+
+## Executive finding
+
+The eight-source dataset collection has substantial potential coverage for morphology, etymology, definitions and semantic relations. It is not yet a production-ready word-family database. The candidate graph contains 4,628,037 unique edges, but every edge is supported by only one source dataset and one lineage group. No edge is independently corroborated by another dataset in the current exact-identity audit. All candidates remain unapproved.
+
+## Feature coverage
+
+| Boku feature area | Current source evidence | Main limitation |
+|---|---|---|
+| Derivational families | 184,213 derivation assertions across MorphyNet and a UniMorph derivation export | Shared lineage; unresolved CogNet non-commercial dependency; no independent exact-edge corroboration |
+| Inflections | 33,545 UniMorph inflection assertions; 11,220 unique non-target endpoint forms | These are inflected forms, not automatically new dictionary lemmas; POS and feature validation still needed |
+| Broad family candidates | 169,180 Linguabase target-anchored family assertions | Relation types are mixed; can include inflections and etymological relatives; upstream source rights and row-level provenance unresolved |
+| Historical etymology | 330,467 Etymology-DB candidate assertions; 9,691 target words with source term IDs | Wiktionary-derived CC BY-SA data; 9,319 endpoint review items; relation labels and hierarchy must be preserved |
+| Roots and affixes | Etymology-DB root/affix relations; Fixie 171 affix-sense rows; Fixie and MorphoSeg segmentation resources | Root/affix labels are not interchangeable; one Etymology-DB relation label is ambiguous; segmentation sources share Wiktionary/MorphyNet lineage |
+| Morpheme segmentation | Fixie 2,871 in-scope segmentation rows; MorphoSeg 9,550; UniMorph 33,496 | Surface segmentation can lose sense or historical context; MorphoSeg role/source review remains open |
+| Definitions | Linguabase 12,385 in-scope definition rows; Open English WordNet 39,984 in-scope definition senses | Linguabase duplicate keys and third-party provenance; OEWN redistribution review |
+| Antonyms and associations | Linguabase semantic normalization emits 803,636 antonym, 1,419,260 association and 1,490,897 sense-association assertions | Model-derived estimates, duplicates and ambiguous sense joins; no independent corroboration |
+| Synset relations | Open English WordNet 254,352 semantic relation assertions | Princeton WordNet lineage and redistribution/notice review; preserve synset/sense distinctions |
+| CatVar family candidates | 12,699 in-scope candidate edges | Withheld pending OSL-1.1 external-deployment and embedded-source rights review |
+
+## Important distinctions for Boku's data model
+
+1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.
+2. **Etymology is not modern word-family membership.** Historical borrowing, cognates, doublets, compounds and derivations should retain their original relation labels and direction.
+3. **Segmentation is not a family edge.** Prefix/root/suffix segments describe internal structure. They should not automatically create word-family relationships.
+4. **A root label is not necessarily a historical root.** Fixie's root field describes English base forms. Etymology-DB also has structured root/affix groups that must not be flattened into ordinary word pairs.
+5. **Semantic association is not synonymy.** Ranked associations, antonyms, sense associations and WordNet synset relations require separate relation types and sense scope.
+6. **Definitions are not sense inventories.** Linguabase sense labels are descriptors, not full definitions. Preserve definition sources and sense identifiers separately.
+7. **Shared lineage is not independent confirmation.** Fixie, MorphyNet, MorphoSeg, UniMorph derivation exports and Wiktionary-derived etymology have dependencies that must be respected when scoring confidence.
+
+## Candidate expansion interpretation
+
+- UniMorph contributes 11,220 unique non-target inflection endpoint forms in the current scoped audit. This is a form-coverage measure, not 11,220 approved new lemmas.
+- Etymology-DB contributes 155,998 unique non-target English endpoint forms in its separate endpoint audit, including 4,688 multiword forms. They are not approved headwords; some are historical terms, multiword expressions or relation endpoints that need editorial screening.
+- Linguabase family expansion was deliberately restricted to Boku target anchors. External anchors were skipped rather than used to inflate the current dictionary vocabulary.
+- The current normalization did not approve any new words or relationships.
+
+## Recommended integration architecture
+
+Keep separate, provenance-bearing data layers rather than a single flat family list:
+
+- `lexical_entries`: approved headwords with POS, spelling variants and source-specific evidence.
+- `inflection_forms`: lemma, inflected form, POS and morphological features.
+- `derivational_relations`: typed derivation edges with direction, POS, evidence and lineage.
+- `etymology_relations`: historical source/target terms, language, relation label, hierarchy and source IDs.
+- `morpheme_segments`: surface form, segmentation, segment role, base form, gloss and source.
+- `roots_and_affixes`: typed prefix/root/suffix entries with explicit definitions and sense/provenance.
+- `definitions_and_senses`: source-specific definitions, sense labels and stable source identifiers.
+- `semantic_relations`: antonym, association, sense association and synset relations, never collapsed into derivational families.
+
+The WordCard should consume only reviewed, approved lexical records and their explicitly allowed relation types. Review-only candidates should remain outside the user-facing dictionary until their evidence, rights and editorial status are resolved.
+
+## Readiness decision
+
+- Research normalization: successful.
+- Schema validation: successful for the current component outputs.
+- Independent exact-edge corroboration: none found.
+- Human linguistic review: incomplete.
+- Rights and lineage clearance: incomplete.
+- Production import authorization: false.
+
+This assessment is a research design recommendation, not legal advice or approval to redistribute any source data.

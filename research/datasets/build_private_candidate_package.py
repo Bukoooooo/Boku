@@ -32,8 +32,21 @@ except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index, build_dataset_version_index
 
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 def load_schema(path):
-    schema = json.loads(Path(path).read_text(encoding="utf-8"))
+    schema = strict_json_loads(Path(path).read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     return schema
 
@@ -175,9 +188,9 @@ def main():
             parse_errors += count
         if parse_errors:
             parser.error("input contains invalid JSONL records")
-        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
-        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        lineage_requirements = strict_json_loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        source_manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = strict_json_loads(args.license_register.read_text(encoding="utf-8"))
         result = build_package(*rows, lineage_requirements, schemas, private_root, args.output_name,
                                source_manifest, license_register)
         print(json.dumps({"package_built": True, **result,

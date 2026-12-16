@@ -215,6 +215,12 @@ The lineage attestation schema now requires exactly one upstream requirement ID 
 
 The dedicated inventory and coverage workflow passed **22 inventory tests** and **16 coverage tests** in [run 49814220756](https://github.com/Bukoooooo/Boku/actions/runs/49814220756). The full dataset control suite passed **722 tests** in [run 49815452425](https://github.com/Bukoooooo/Boku/actions/runs/49815452425). These checks validate the fail-closed software behavior only; no human rights or lineage decisions have been made.
 
+## Supplemental candidate registration and latest regression suite
+
+ESDB/SCOWL and the Simple English Dictionary mirror are now recorded in the separate external-candidate register alongside BAWF and Lira Phonics. They remain outside the private eight-source manifest and production allowlist. The ESDB entry preserves the exact source and generated-output commits, plain-word-list notice scope, and aggregate 69,440 novel lowercase spelling-candidate count. The Simple English Dictionary entry explicitly separates MIT generator-code licensing from unresolved WordNet-derived data provenance and notice requirements.
+
+The register schema and candidate-specific regression tests passed in the latest full dataset control suite: **724 tests passed** in [run 49818532002](https://github.com/Bukoooooo/Boku/actions/runs/49818532002). This is a software validation result, not rights clearance or approval of any candidate records.
+
 ## Latest private mirror coverage and structural audit
 
 The latest metadata-only audit of the private Hugging Face mirror completed successfully ([run 49813934408](https://github.com/Bukoooooo/Boku/actions/runs/49813934408)). At pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca), it found 8 collections, 190 files and approximately 5.63 GiB. It inspected 133 data files and obtained 111 record counts, with zero inspection errors. Raw source payloads were neither committed nor uploaded as artifacts.

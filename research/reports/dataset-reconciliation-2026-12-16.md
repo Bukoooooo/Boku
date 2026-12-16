@@ -10,7 +10,7 @@ Scope: private-source normalization and aggregate-only research audit. This repo
 - Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030) — success.
 - Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007) — success.
 
-All normalization and reconciliation steps completed. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
+All normalization and reconciliation steps completed. The control suite ran 671 tests successfully. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
 
 ## Candidate graph
 

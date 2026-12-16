@@ -59,6 +59,9 @@ def summarize_word_list(
     lowercase_no_apostrophe = set()
     capitalized_forms = set()
     normalized_capitalized_forms = set()
+    title_case_forms = set()
+    uppercase_forms = set()
+    mixed_case_forms = set()
     rejected_shapes = Counter()
     for line in lines:
         raw = line.strip()
@@ -74,6 +77,12 @@ def summarize_word_list(
         if raw != raw.lower():
             capitalized_forms.add(raw)
             normalized_capitalized_forms.add(form)
+            if raw.istitle():
+                title_case_forms.add(raw)
+            elif raw.isupper():
+                uppercase_forms.add(raw)
+            else:
+                mixed_case_forms.add(raw)
             rejected_shapes["capitalized_or_uppercase"] += 1
             continue
         if not WORD_PATTERN.fullmatch(raw):
@@ -96,6 +105,9 @@ def summarize_word_list(
         "lowercase_forms_without_apostrophes_hyphens_retained": len(lowercase_no_apostrophe),
         "capitalized_or_uppercase_forms_excluded": len(normalized_capitalized_forms),
         "unique_raw_capitalized_forms_excluded": len(capitalized_forms),
+        "unique_title_case_forms_excluded": len(title_case_forms),
+        "unique_all_uppercase_forms_excluded": len(uppercase_forms),
+        "unique_mixed_case_forms_excluded": len(mixed_case_forms),
         "novel_lowercase_spelling_candidates": len(novel),
         "existing_boku_vocabulary_overlap": len(lowercase_no_apostrophe & boku_vocabulary),
         "novel_candidates_already_in_curated_family_groups": len(novel & boku_family_words),

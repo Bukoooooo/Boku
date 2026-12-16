@@ -19,6 +19,19 @@ except ModuleNotFoundError:
     from source_snapshot_identity import build_snapshot_digest_index, build_dataset_version_index
 
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 def canonical_digest(value):
     payload = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -190,11 +203,11 @@ def main():
     parser.add_argument("--license-register", type=Path, default=Path("research/datasets/source_license_register.json"))
     args = parser.parse_args()
     try:
-        package = json.loads(args.package.read_text(encoding="utf-8"))
-        schema = json.loads(args.assertion_schema.read_text(encoding="utf-8"))
-        lineage_requirements = json.loads(args.lineage_requirements.read_text(encoding="utf-8"))
-        source_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        license_register = json.loads(args.license_register.read_text(encoding="utf-8"))
+        package = strict_json_loads(args.package.read_text(encoding="utf-8"))
+        schema = strict_json_loads(args.assertion_schema.read_text(encoding="utf-8"))
+        lineage_requirements = strict_json_loads(args.lineage_requirements.read_text(encoding="utf-8"))
+        source_manifest = strict_json_loads(args.manifest.read_text(encoding="utf-8"))
+        license_register = strict_json_loads(args.license_register.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         summary = inspect_package(package, schema, lineage_requirements, source_manifest, license_register)
         print(json.dumps(summary, indent=2))

@@ -58,6 +58,8 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertEqual(record["upstream_dependencies"]["CMUdict_0_7b"]["license"], "BSD 2-clause")
         self.assertEqual(record["snapshot"]["boku_vocabulary_words_missing_syllable_count"], 1153)
         self.assertEqual(record["snapshot"]["boku_missing_count_words_with_lira_data"], 503)
+        self.assertEqual(record["snapshot"]["boku_missing_count_words_with_any_exact_written_reconstruction"], 370)
+        self.assertEqual(record["snapshot"]["boku_missing_count_words_with_all_pronunciation_groups_exact"], 369)
         self.assertEqual(record["snapshot"]["boku_unambiguous_count_mismatches"], 16)
         self.assertEqual(record["snapshot"]["boku_variant_count_disagreements"], 8)
         self.assertEqual(record["snapshot"]["records_approved"], 0)

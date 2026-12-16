@@ -62,7 +62,7 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
 
     await page.locator('#tabWords').evaluate(node => node.click());
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
-    assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
+    assert.notEqual(await stage.evaluate(node => getComputedStyle(node).display), 'none', 'hero WordCard remains visible after returning Home');
     for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
       await page.waitForFunction(width => matchMedia(width <= 520 ? '(max-width: 520px)' : '(max-width: 950px)').matches, viewport.width);

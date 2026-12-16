@@ -19,6 +19,8 @@ on:
       - "research/datasets/test_source_license_register.py"
       - "research/datasets/audit_bawf_pinned.py"
       - "research/datasets/test_audit_bawf_pinned.py"
+      - "research/datasets/audit_bawf_remaining_assets.py"
+      - "research/datasets/test_audit_bawf_remaining_assets.py"
       - "research/datasets/source_license_register.json"
       - "research/datasets/test_dataset_audit_summary.py"
       - ".github/workflows/dataset-inventory.yml"
@@ -76,6 +78,12 @@ jobs:
 
       - name: Run pinned BAWF metadata-only comparison
         run: python research/datasets/audit_bawf_pinned.py
+
+      - name: Test remaining BAWF asset schema audit
+        run: python -m unittest research.datasets.test_audit_bawf_remaining_assets -v
+
+      - name: Audit remaining pinned BAWF assets
+        run: python research/datasets/audit_bawf_remaining_assets.py
 
       - name: Upload metadata-only audit reports
         uses: actions/upload-artifact@v4

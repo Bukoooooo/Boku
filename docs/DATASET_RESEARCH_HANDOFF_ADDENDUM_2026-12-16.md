@@ -1047,4 +1047,4 @@ Final regression checkpoint after pinning the BAWF README licence evidence: sour
 
 The external-candidate human review actions are now registered: LIC-16/17 and LING-01/02 in the action register, and HD-09/10 in the owner decision register. The review-queue index records that locator/hash-only row queues should be generated only after an explicit decision to adopt BAWF or Lira; no raw rows or lexical payloads are published for unselected candidates.
 
-Final branch-isolation check: `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`; the research branch is at `54d1b3001d8892bd1f0f8d5b97ceaba62fa19733`. The branch heads are distinct; no merge, production import or live-site change occurred.
+Final branch-isolation check: `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`; all work in this handoff was committed only to `research/dataset-integration-2026-12-12`. No merge, production import or live-site change occurred.

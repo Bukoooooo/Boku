@@ -38,7 +38,7 @@ body.layout-hybrid .boku-hero-arrow{z-index:5}
  body.layout-hybrid .hero-copy{max-width:100%;margin:0}
  body.layout-hybrid .hero-copy h2{font-size:21px}
  body.layout-hybrid .hero-copy p{max-width:270px;font-size:10px}
- body.layout-hybrid .hero-wordcard-stage{left:7%;right:7%;bottom:24px;width:86%;height:245px;max-height:calc(100% - 30px);min-height:0;overflow:hidden}
+ body.layout-hybrid .hero-wordcard-stage{left:7%;right:7%;bottom:12px;width:86%;height:210px;max-height:calc(100% - 24px);min-height:0;box-sizing:border-box;overflow:hidden}
  body.layout-hybrid #featuredWordCard .word-card{padding:10px 12px}
  body.layout-hybrid #featuredWordCard .word-meta{font-size:9px}
  body.layout-hybrid #featuredWordCard .answer-input-wrap input{min-width:0}

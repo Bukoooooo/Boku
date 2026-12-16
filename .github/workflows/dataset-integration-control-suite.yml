@@ -61,4 +61,56 @@ jobs:
             research.datasets.test_audit_bawf_pinned \
             research.datasets.test_audit_bawf_remaining_assets \
             research.datasets.test_audit_lira_phonics_candidate \
+            research.datasets.test_audit_etymology_db \
+            research.datasets.test_audit_family_shortlist_evidence_quality \
+            research.datasets.test_audit_oewn_derivation_sense_pos \
+            research.datasets.test_audit_oewn_sense_pos_shortlist_impact \
+            research.datasets.test_build_etymology_morphynet_reconciliation \
+            research.datasets.test_build_top_oewn_family_review_pack \
+            research.datasets.test_candidate_endpoint_hashes \
+            research.datasets.test_candidate_graph \
+            research.datasets.test_candidate_graph_aggregate \
+            research.datasets.test_compare_etymology_morphynet_pairs \
+            research.datasets.test_crosscheck_source_only_review_with_oewn \
+            research.datasets.test_dataset_audit_summary \
+            research.datasets.test_dataset_comparison \
+            research.datasets.test_enrich_family_review_definitions \
+            research.datasets.test_enrich_source_only_review_with_linguabase \
+            research.datasets.test_etymology_release_integrity \
+            research.datasets.test_extract_oewn_review_evidence \
+            research.datasets.test_inspect_repeated_payload_rows \
+            research.datasets.test_legacy_source_manifest \
+            research.datasets.test_linguabase_definition_duplicate_logic \
+            research.datasets.test_linguabase_definition_policy \
+            research.datasets.test_linguabase_duplicate_payload_logic \
+            research.datasets.test_linguabase_family_tier_logic \
+            research.datasets.test_linguabase_topic_member_logic \
+            research.datasets.test_morphoseg_source_row_number \
+            research.datasets.test_morphoseg_split_policy \
+            research.datasets.test_morphynet_family_queue \
+            research.datasets.test_normalizer_jsonl_export_policy \
+            research.datasets.test_oewn_private_review_triage \
+            research.datasets.test_oewn_relation_diff \
+            research.datasets.test_oewn_vocabulary_impact \
+            research.datasets.test_prepare_family_review_template \
+            research.datasets.test_prioritize_source_only_pair_queues \
+            research.datasets.test_publish_private_etymology_graph_queue \
+            research.datasets.test_publish_private_etymology_review_materials \
+            research.datasets.test_publish_private_linguabase_review_queue \
+            research.datasets.test_publish_private_morphoseg_role_review \
+            research.datasets.test_publish_private_morphynet_review_queue \
+            research.datasets.test_rank_morphynet_candidates \
+            research.datasets.test_rank_source_only_family_review_oewn \
+            research.datasets.test_relation_lineage_review_packet \
+            research.datasets.test_relation_pair_artifacts \
+            research.datasets.test_relation_pair_hashes \
+            research.datasets.test_semantic_review_policy \
+            research.datasets.test_source_only_family_review \
+            research.datasets.test_unimorph_segmentation_field_logic \
+            research.datasets.test_upstream_file_integrity \
+            research.datasets.test_upstream_pin_gap_audit \
+            research.datasets.test_validate_family_review_decisions \
+            research.datasets.test_validate_morphoseg_role_review_decisions \
+            research.datasets.test_validate_oewn_sense_pos_review_decisions \
+            research.datasets.test_validate_private_oewn_review_packet \
             research.datasets.test_external_candidate_source_register

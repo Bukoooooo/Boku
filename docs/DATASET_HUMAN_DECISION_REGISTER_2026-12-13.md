@@ -76,3 +76,12 @@ The MorphyNet paper explicitly documents CogNet as the cognate evidence database
 The CogNet author repository README explicitly declares CC BY-NC-SA 4.0. Its CogNet-v2.0 ZIP was added on 2021-03-21 (commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a), making it a strong candidate for the version used by MorphyNet, but no exact MorphyNet build pin has been located. MorphyNet's repository README declares CC BY-SA 3.0. The released TSV has no row-level marker for CogNet-inferred derivations, so the reported English 3% cannot be cleanly separated from the full English output.
 
 This raises a specific compatibility and provenance question between CogNet CC BY-NC-SA 4.0 and MorphyNet CC BY-SA 3.0. It does not prove that all MorphyNet rows are subject to CogNet's terms, nor that the use of CogNet as inferential evidence is licence-neutral. Keep LIC-07 and LIC-15 open; require qualified review and continue withholding the affected MorphyNet-derived English derivation partition, its UniMorph reformat and dependent Fixie segmentation from public/commercial distribution. No owner decision or rights clearance is recorded.
+
+
+
+## Supplementary external-candidate decisions (2026-12-16)
+
+| ID | Decision | Evidence already prepared | Why automation must stop | Current safe state |
+|---|---|---|---|---|
+| HD-09 | Decide whether BAWF V1 should be considered for any Boku feature class (morphological family, compound, root, affix or etymological kin). | Five pinned assets audited; CC BY 4.0 project declaration recorded; component-level rights issues and model-quality limits documented. | Rights treatment of MorphoLex training, MorphyNet/Wiktionary share-alike sources and Nation/Brysbaert components is unresolved; model output is not human-verified and feature classes are not interchangeable. | External research candidate only; no source manifest, graph, package or production import. |
+| HD-10 | Decide whether Lira Phonics should be considered for syllable-count and written-syllable support. | Pinned CC BY 4.0 dataset and BSD 2-clause CMUdict dependency; Boku overlap, count agreement, missing-count coverage and conservative reconstruction metrics recorded. | Lira is General American and heuristic; structural alignment is not linguistic correctness, and 16 count mismatches/8 variant disagreements remain. The learner-facing syllable policy is an owner/editorial decision. | External research candidate only; no WordCard metadata changes or automatic syllable import. |

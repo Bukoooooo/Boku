@@ -40,6 +40,18 @@ The pinned source-license register makes an important distinction between techni
 
 A source marked technically available or a source file verified byte-for-byte is not thereby cleared for Boku redistribution or production use.
 
+## Fixie and MorphoSeg segmentation reconciliation
+
+The latest dedicated role audit completed successfully:
+
+- Fixie covers 2,871 target words, with one row per word and no malformed or token-alignment mismatch rows.
+- MorphoSeg contributes 9,550 target rows across 8,795 unique words. There are 685 words with multiple source rows, 81 rows with missing segment-role labels (94 missing labels), and one segment/role length mismatch.
+- The sources share 2,443 target words. Of those, 1,429 have an exact surface segmentation match and 1,014 have different surface segmentations.
+- Across 1,437 exact segmentation pairs, roles agree in 1,402, conflict in 20 and remain unresolved in 15.
+- The private review queue contains 1,786 items. No role is resolved automatically, and no raw words or segmentation strings appear in the public aggregate report.
+
+The observed role conflicts are concentrated in prefix/root and root/suffix boundaries. These need human linguistic decisions; the two sources share MorphyNet/Wiktionary lineage and therefore their agreement is not fully independent corroboration.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

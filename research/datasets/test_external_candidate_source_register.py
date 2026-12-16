@@ -47,7 +47,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["family_overlap_candidates_with_both_pos_and_syllable_metadata"], 5)
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["production_import"])
-        self.assertIn("plain word-list", record["conditions"][0])
+        self.assertIn("plain word lists", record["conditions"][0])
 
     def test_wordnet_derived_dictionary_is_not_cleared_by_mit_code_license(self):
         record = self.external["datasets"]["Simple-English-Dictionary"]

@@ -47,10 +47,9 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
     packet = load_packet(packet_path)
     errors = []
     seen = set()
-    counts = Counter()
     decision_rows = 0
-    valid_rows = 0
-    valid_decided = set()
+    valid_decisions = {}
+    duplicate_pairs = set()
     with decisions_path.open(encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, 1):
             if not line.strip():
@@ -80,6 +79,7 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
             if isinstance(pair_id, str):
                 if pair_id in seen:
                     errors.append({"line": line_number, "error": "duplicate_pair_decision"})
+                    duplicate_pairs.add(pair_id)
                 seen.add(pair_id)
             decision = row.get("review_decision", "")
             if not isinstance(decision, str) or decision not in ALLOWED:
@@ -119,12 +119,12 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
             if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in refs):
                 errors.append({"line": line_number, "error": "evidence_refs_must_be_nonempty_strings"})
             if len(errors) == line_error_start:
-                valid_rows += 1
-                valid_decided.add(pair_id)
-                counts[decision] += 1
+                valid_decisions[pair_id] = decision
+    valid_decided = set(valid_decisions) - duplicate_pairs
+    counts = Counter(valid_decisions[pair_id] for pair_id in valid_decided)
     return {
         "decision_rows": decision_rows,
-        "valid_rows": valid_rows,
+        "valid_rows": len(valid_decided),
         "decision_counts": dict(sorted(counts.items())),
         "error_count": len(errors),
         "errors": errors,

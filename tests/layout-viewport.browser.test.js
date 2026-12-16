@@ -554,6 +554,8 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       } else {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-open[data-desktop-word]').length > 0);
       }
+      const browseColumns = await page.locator('#wordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+      assert.equal(browseColumns, viewport.width > 600 ? 4 : 2, 'Browse uses four desktop columns and two mobile columns');
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-browse.png') });
       await context.close();
     }

@@ -97,6 +97,19 @@ class MorphoSegRoleDecisionValidationTests(unittest.TestCase):
         self.assertEqual(result["undecided_pairs"], 1)
         self.assertEqual(result["decision_counts"], {})
 
+    def test_invalid_duplicate_still_invalidates_first_valid_decision(self):
+        first = self.valid_row()
+        second = self.valid_row()
+        second["review_decision"] = "not_a_real_decision"
+        self.decisions.write_text(
+            json.dumps(first) + "\n" + json.dumps(second) + "\n", encoding="utf-8"
+        )
+        result = validate(self.decisions, self.packet)
+        self.assertEqual(result["valid_rows"], 0)
+        self.assertEqual(result["decided_pairs"], 0)
+        self.assertEqual(result["undecided_pairs"], 1)
+        self.assertEqual(result["decision_counts"], {})
+
     def test_utc_offset_timestamp_is_rejected(self):
         row = self.valid_row()
         row["reviewed_at_utc"] = "2026-12-14T12:00:00+03:00"

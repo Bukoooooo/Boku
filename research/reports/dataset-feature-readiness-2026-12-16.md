@@ -60,7 +60,7 @@ These are source relation-row counts, not unique approved roots or affixes. The 
 
 ## Fixie and MorphoSeg segmentation reconciliation
 
-The latest dedicated role audit completed successfully ([run 49805216025](https://github.com/Bukoooooo/Boku/actions/runs/49805216025)); the associated full control suite passed 685 tests ([run 49806277916](https://github.com/Bukoooooo/Boku/actions/runs/49806277916)). The decision validator invalidates every decision for a duplicated pair ID, and its JSON Schema validates UTC-Z timestamps correctly. The assertion-to-review-to-rights mapper also withholds every record sharing a duplicated assertion, rights-decision or mapping identity.
+The latest dedicated role audit completed successfully ([run 49805216025](https://github.com/Bukoooooo/Boku/actions/runs/49806740818)); the associated full control suite passed 685 tests ([run 49806277916](https://github.com/Bukoooooo/Boku/actions/runs/49806277916)). The decision validator invalidates every decision for a duplicated pair ID, and its JSON Schema validates UTC-Z timestamps correctly. The assertion-to-review-to-rights mapper also withholds every record sharing a duplicated assertion, rights-decision or mapping identity.
 
 - Fixie covers 2,871 target words, with one row per word and no malformed or token-alignment mismatch rows.
 - MorphoSeg contributes 9,550 target rows across 8,795 unique words. There are 685 words with multiple source rows, 81 rows with missing segment-role labels (94 missing labels), and one segment/role length mismatch.
@@ -68,7 +68,7 @@ The latest dedicated role audit completed successfully ([run 49805216025](https:
 - Across 1,437 exact segmentation pairs, roles agree in 1,402, conflict in 20 and remain unresolved in 15.
 - The aggregate word-level review queue contains 1,786 locator/hash-only items. Separately, the private pair-level decision packet contains 35 exact-surface pairs requiring role adjudication: 20 role conflicts and 15 unresolved alignments. It does not contain the 1,014 different-surface-segmentation cases, which need a separate segmentation review path. No role is resolved automatically, and no raw words or segmentation strings appear in the public aggregate report.
 
-The private packet's pair IDs now include the exact pinned source revision and both source-row locators, so repeated identical payloads at different rows remain separately reviewable. The audit aborts rather than publishing if any pair IDs collide. The intake validator also invalidates every decision for a duplicated pair ID; no role decisions have been made.
+The private packet's pair IDs now include the exact pinned source revision and both source-row locators, so repeated identical payloads at different rows remain separately reviewable. Fixie locators are physical CSV line numbers including the header; MorphoSeg locators are one-based Parquet data-row numbers within each split. The audit aborts rather than publishing if any pair IDs collide. The intake validator also invalidates every decision for a duplicated pair ID; no role decisions have been made.
 
 The observed role conflicts are concentrated in prefix/root and root/suffix boundaries. These need human linguistic decisions; the two sources share MorphyNet/Wiktionary lineage and therefore their agreement is not fully independent corroboration.
 

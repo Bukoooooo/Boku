@@ -58,6 +58,7 @@ def summarize_word_list(
     lowercase_forms = set()
     lowercase_no_apostrophe = set()
     capitalized_forms = set()
+    normalized_capitalized_forms = set()
     rejected_shapes = Counter()
     for line in lines:
         raw = line.strip()
@@ -72,6 +73,7 @@ def summarize_word_list(
         normalized_counts[form] += 1
         if raw != raw.lower():
             capitalized_forms.add(raw)
+            normalized_capitalized_forms.add(form)
             rejected_shapes["capitalized_or_uppercase"] += 1
             continue
         if not WORD_PATTERN.fullmatch(raw):
@@ -92,7 +94,8 @@ def summarize_word_list(
         "duplicate_normalized_forms_excess": sum(count - 1 for count in normalized_counts.values()),
         "lowercase_alphabetic_apostrophe_hyphen_forms": len(lowercase_forms),
         "lowercase_forms_without_apostrophes_hyphens_retained": len(lowercase_no_apostrophe),
-        "capitalized_or_uppercase_forms_excluded": len(capitalized_forms),
+        "capitalized_or_uppercase_forms_excluded": len(normalized_capitalized_forms),
+        "unique_raw_capitalized_forms_excluded": len(capitalized_forms),
         "novel_lowercase_spelling_candidates": len(novel),
         "existing_boku_vocabulary_overlap": len(lowercase_no_apostrophe & boku_vocabulary),
         "novel_candidates_already_in_curated_family_groups": len(novel & boku_family_words),

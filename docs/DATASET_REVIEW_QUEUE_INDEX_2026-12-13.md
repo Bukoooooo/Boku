@@ -132,3 +132,13 @@ BAWF V1 and Lira Phonics have completed aggregate-only structural/coverage audit
 | Lira Phonics | 16 Boku syllable-count mismatches, 8 variant-count disagreements; 503 Boku words missing a count have Lira data, 369 with all pronunciation groups structurally reconstructable; silent-letter and alignment issues remain. | Research-only; no Boku metadata changes; no raw rows exported. | Generate locator/hash-only review batches for the 503 missing-count candidates and mismatch/variant cases, then conduct a stratified linguistic review before any import proposal. |
 
 These aggregate counts are not queue item counts and are not additive to the original eight-source review queues. No human decisions or approvals have been recorded for either candidate.
+
+
+## ESDB and Simple English Dictionary candidate queue status (2026-12-16)
+
+| Candidate | Aggregate evidence | Current queue state | Next step if selected |
+|---|---|---|---|
+| ESDB/SCOWL | 69,440 novel lowercase forms; 8,720 additional apostrophe-bearing forms held separately; 543 candidates already have POS and syllable metadata; 65 overlap curated family groups. | No row-level review queue generated. External candidate only; no raw forms or hashes published. | After owner selection and qualified rights review, generate private locator/hash-only candidate batches and a lexical triage protocol. Keep inflections, spelling variants, abbreviations and uncertain forms distinct from headwords. |
+| Simple English Dictionary | WordNet-derived JSON output; exact historical corpus version and generated snapshot/notice chain unknown. | No queue. Excluded from ingestion and independent evidence counts. | First obtain and pin the exact output archive, generation environment and WordNet notice; only then reconsider a private review queue. |
+
+These candidate counts are not additive to the eight-source relation queues. No human decisions have been submitted.

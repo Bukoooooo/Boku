@@ -50,7 +50,8 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertIn("code only", record["license"])
         self.assertEqual(record["integration_status"], "review_required")
         self.assertIn("exact_corpus_version", record["review_gate"])
-        self.assertIn("not an independent", " ".join(record["conditions"]))
+        self.assertIn("independent definition", " ".join(record["conditions"]))
+        self.assertTrue(any(item.startswith("Do not count") for item in record["conditions"]))
 
     def test_bawf_component_licensing_and_duplicate_audit_are_preserved(self):
         record = self.external["datasets"]["BAWF"]

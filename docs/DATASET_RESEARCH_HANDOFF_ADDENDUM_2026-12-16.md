@@ -771,8 +771,7 @@ No BAWF data bytes have been added to Boku. No family edges have been approved, 
 ### BAWF pinned metadata-only audit implementation
 
 The pinned BAWF audit now verifies the downloaded compressed-file byte length and Git blob object ID before decompression.
-Scope note: the current automated BAWF comparison intentionally covers the two principal word-family files (`BAWF_FINAL.csv.gz` and the curated familiar-family CSV). The two compound exports and the alternative Wiktionary baseword file remain outside this audit and must not be described as inspected or compared until a separate schema-aware pass is implemented.
- Its CSV decoder tries strict UTF-8 with BOM handling, then strict Windows-1252, then Windows-1252 with Python's lossless `surrogateescape` fallback for undefined code points. The final fallback preserves undecodable source bytes rather than replacing or dropping them. The audit emits only aggregate counts, headers, encoding labels, and checksums; it does not export raw source rows.
+Scope note: the principal word-family comparison covers `BAWF_FINAL.csv.gz` and the curated familiar-family CSV. The other three assets are now covered by a separate schema-only audit described below. Its CSV decoder tries strict UTF-8 with BOM handling, then strict Windows-1252, then Windows-1252 with Python's lossless `surrogateescape` fallback for undefined code points. The final fallback preserves undecodable source bytes rather than replacing or dropping them. The audit emits only aggregate counts, headers, encoding labels, and checksums; it does not export raw source rows.
 
 Three decoder tests now cover UTF-8 BOM handling, Windows-1252 punctuation, and undefined Windows-1252 byte preservation. The dataset integration control suite passed on commit `bb043fb3783a4d2883b6a6380a4dedcb9dd532ce` (run 49742820590). The pinned BAWF metadata-only audit is queued as run 49742820605. An earlier audit run failed at BAWF decoding after the private-dataset inspection and Boku coverage comparison had both succeeded (run 49741599826). Do not mark BAWF comparison complete until the latest audit run passes and its aggregate report is inspected.
 
@@ -791,3 +790,17 @@ Evidence:
 - DOI 20788428: https://doi.org/10.5281/zenodo.20788428
 
 No licence status was upgraded, no data was approved or imported, and no production or `main` changes were made.
+
+
+### BAWF remaining-assets schema audit added (2026-12-16)
+
+A separate aggregate-only audit now covers the three assets previously outside the principal family comparison:
+- `BAWF_Compound_Words_FINAL__Main_Compound.csv.gz`
+- `BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz`
+- `BAWF_alt_basewords_Wiktionary_etymology.csv`
+
+All three are pinned to upstream commit `be24901b2083e7662bef5a1e53588f5d5a12e24f`; their expected byte lengths and Git blob SHA-1 identities were read from that commit's Git tree. The new script verifies both before parsing. It reports headers, row counts, blank-row counts, nonempty-cell counts per column, encoding, byte sizes, and SHA-256. It does not export source rows, infer semantic relationships, or approve records.
+
+Added unit tests for compressed and uncompressed CSV handling and connected the audit and tests to `.github/workflows/dataset-inventory.yml`. The schema audit has been added to the research branch, but it is not considered complete until the queued dataset workflow passes and its aggregate artifact is inspected. The corrected principal BAWF audit is still running as run 49742820605; the schema-audit workflow is queued behind it as run 49743968801.
+
+No data approvals or imports were made. No changes were made to `main` or the live website.

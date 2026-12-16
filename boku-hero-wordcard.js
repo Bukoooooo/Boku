@@ -2,7 +2,7 @@
  'use strict';
  const stage=document.getElementById('featuredWordStage');
  const left=document.getElementById('featuredWordLeft');
- const center=document.getElementById('featuredWordCenter');
+ const center=document.getElementById('featuredWordCard');
  const right=document.getElementById('featuredWordRight');
  const positionLabel=document.getElementById('featuredWordPosition');
  if(!stage||!left||!center||!right)return;

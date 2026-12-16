@@ -866,10 +866,10 @@ Against Boku's 10,927-word vocabulary:
 - 5,895 words are present (53.95% coverage); 5,032 are not covered.
 - The 36,002 pronunciation rows represent 34,809 unique words.
 - 326 Boku words have multiple pronunciation variants in this source; the maximum number of variants for a word is four.
-- The matched Boku words account for 6,238 word/pronunciation rows in `words.parquet` and 6,164 distinct word/pronunciation groups in `letter_sound_pairs.parquet`; this discrepancy requires follow-up before using the pair table to reconstruct written syllable boundaries.
-- 557 unique words have at least one `unknown` syllable type. The card's stated 570 figure may count pronunciation rows/variants rather than unique spellings; the audit should report both measures.
-- 7,282 unique words have a null `syllable_division` pattern; the publisher's schema says this is expected for one-syllable words, so the next audit should separate monosyllables from multisyllabic rows lacking a pattern.
-- The dataset has 184 rule rows and 221,840 letter-sound pair rows.
+- The matched Boku words account for 6,238 pronunciation rows but 6,164 distinct word/pronunciation groups. The letter-sound table has exactly the same 6,164 matched groups, so the apparent 74-row discrepancy is explained by multiple variant rows sharing an identical pronunciation string; group-level coverage is consistent.
+- The publisher's 570 unknown-syllable-type figure is 570 pronunciation rows, representing 569 word/pronunciation groups and 557 unique spellings.
+- Of the 7,282 unique words with a null `syllable_division` pattern, 7,376 pronunciation rows are monosyllables (expected nulls) and only 13 multisyllabic pronunciation rows lack a pattern.
+- The dataset has 184 rule rows (177 enabled, 7 disabled) and 221,840 letter-sound pair rows.
 
 **Decision:** Lira Phonics is a useful supplemental candidate, not a universal syllabification authority. It covers only about half of Boku's vocabulary, is General American, and uses heuristic syllable divisions. Before any integration, determine the exact cause of the 74-group discrepancy, verify the syllable-index-to-grapheme reconstruction including silent letters and multi-phoneme graphemes, separate pronunciation variants, and manually review a stratified sample. Its `word_family` field is a rime family; prefixes/suffixes remain heuristic and are not morphological evidence. Automatic approval and production import remain false.
 

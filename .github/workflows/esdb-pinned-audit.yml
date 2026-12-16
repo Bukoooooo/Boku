@@ -9,6 +9,7 @@ on:
       - "research/datasets/test_audit_esdb_pinned.py"
       - "vocabulary.json"
       - "word-families.json"
+      - "word-metadata.json"
       - ".github/workflows/esdb-pinned-audit.yml"
   workflow_dispatch:
 

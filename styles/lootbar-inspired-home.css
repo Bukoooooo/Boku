@@ -47,6 +47,9 @@
     font-size: 12px;
   }
   body.layout-hybrid .header-search-row {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1;
     grid-area: search;
     display: flex !important;
     align-items: center;
@@ -58,6 +61,9 @@
   body.layout-hybrid .header-word-search input { width: 100%; min-height: 39px; background: #20232b; border: 1px solid #383d48; border-radius: 9px; }
   body.layout-hybrid #addWordAction { min-height: 39px; padding: 7px 12px; border-radius: 9px; white-space: nowrap; font-size: 12px; }
   body.layout-hybrid .header-nav {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2;
     grid-area: nav;
     width: 100% !important;
     max-width: none !important;

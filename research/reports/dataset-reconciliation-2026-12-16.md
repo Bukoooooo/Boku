@@ -101,7 +101,7 @@ The assertion-to-review-to-rights mapping validator was hardened as well: every 
 
 Validation:
 - [MorphoSeg/Fixie audit with source-row-specific pair IDs](https://github.com/Bukoooooo/Boku/actions/runs/49806740818) — success.
-- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49806740846) — 685 tests passed.
+- [Latest full dataset control suite](https://github.com/Bukoooooo/Boku/actions/runs/49808128832) — 693 tests passed.
 - [Assertion-rights mapping tests](https://github.com/Bukoooooo/Boku/actions/runs/49806277964) — success.
 - [MorphyNet family queue tests](https://github.com/Bukoooooo/Boku/actions/runs/49805593901) — success.
 

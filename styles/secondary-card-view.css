@@ -20,7 +20,6 @@
 .collection-study-card>.secondary-card-view{width:100%}
 .collection-study-card>.secondary-card-view>.word-card{padding:14px}
 #wordList.browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#practiceWordList.practice-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .browse-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .morph-grid,#practiceCategoryGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -37,6 +36,3 @@
  #wordList.browse-word-grid,.browse-word-grid,.collection-grid,.morph-grid,#practiceCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-@media(min-width:1101px){
- body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}

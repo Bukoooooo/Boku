@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v167');
+      const cache = await caches.open('boku-dictionary-v168');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -405,15 +405,43 @@ test('the installable app service worker successfully precaches every release as
         base: await has('./styles/base.css'),
         heroWordcard: await has('./boku-hero-wordcard.js'),
         heroWordcardStyles: await has('./styles/hero-wordcard.css'),
-        homePracticeStyles: await has('./styles/home-practice-refinements.css')
+        homePracticeStyles: await has('./styles/home-practice-refinements.css'),
+        wordcardStackStyles: await has('./styles/three-wordcard-stack.css')
       };
     });
     assert.deepEqual(cached, {
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true, wordcardStackStyles: true
     }, 'the Boku service worker installs and stores the key app assets');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('mobile three-card WordCard carousel fits while the homepage remains intact', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelectorAll('.boku-stack-card .word-card').length === 3);
+    const feature = page.locator('.boku-wordcard-carousel');
+    const stage = page.locator('[data-wordcard-stack]');
+    assert.ok(await feature.isVisible());
+    assert.equal(await stage.locator('.boku-stack-card').count(), 3);
+    assert.ok(await page.locator('.boku-stack-card.is-center .word-card').isVisible());
+    for (const selector of ['.market-shortcuts', '#wordHistoryPanel', '#wordBrowsePanel']) assert.equal(await page.locator(selector).count(), 1, selector + ' remains in the app');
+    assert.equal(await page.locator('#bokuWordShelf').count(), 0, 'the retired word shelf stays removed');
+    const stageBox = await stage.boundingBox();
+    const featureBox = await feature.boundingBox();
+    assert.ok(stageBox.width <= featureBox.width + 1 && stageBox.height <= featureBox.height + 1);
     await context.close();
   } finally {
     await browser.close();
@@ -608,7 +636,7 @@ test('desktop Browse uses six columns and WordCard dimensions are adjustable', a
 });
 
 
-test('LootBar-inspired desktop home features WordCard, shortcuts and compact history', async () => {
+test('desktop home shows three large WordCards without removing the rest of Boku', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -617,35 +645,36 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       const page = await context.newPage();
       await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
-      await page.waitForFunction(() => document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length > 0);
+      await page.waitForFunction(() => document.querySelectorAll('.boku-stack-card .word-card').length === 3);
       const state = await page.evaluate(() => {
         const nav = document.querySelector('body.layout-hybrid .header-nav');
-        const card = document.querySelector('#featuredWordCard .word-card');
-        const history = document.getElementById('wordHistoryPanel');
-        const shortcuts = document.querySelector('.boku-category-row');
+        const cards = [...document.querySelectorAll('.boku-stack-card')];
+        const center = cards.find(card => card.dataset.position === 'center').getBoundingClientRect();
+        const sides = cards.filter(card => card.dataset.position !== 'center').map(card => card.getBoundingClientRect());
         return {
           navDirection: getComputedStyle(nav.querySelector('.navtabs-main')).flexDirection,
-          cardVisible: Boolean(card && card.getBoundingClientRect().width > 400),
-          historyVisible: Boolean(history && getComputedStyle(history).display !== 'none'),
-          shortcutsVisible: Boolean(shortcuts && getComputedStyle(shortcuts).display !== 'none'),
+          cardCount: document.querySelectorAll('.boku-stack-card .word-card').length,
+          centerLargest: sides.every(box => center.width > box.width && center.height > box.height),
+          historyVisible: getComputedStyle(document.getElementById('wordHistoryPanel')).display !== 'none',
+          shelfExists: Boolean(document.querySelector('#bokuWordShelf')),
+          shortcutsExist: Boolean(document.querySelector('.market-shortcuts')),
           leftRail: getComputedStyle(document.getElementById('layoutProgressPanel')).display,
           rightRail: getComputedStyle(document.getElementById('layoutSidePanel')).display,
-          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css')),
-          shelfCards: document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length,
+          stackStylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('three-wordcard-stack.css')),
           heroSlides: document.querySelectorAll('.boku-hero-slide').length
         };
       });
-      assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
-      assert.equal(state.cardVisible, true, width + 'px active WordCard is the featured hero');
-      assert.equal(state.historyVisible, true, width + 'px recently viewed WordCards are visible');
-      assert.equal(state.shortcutsVisible, false, width + 'px removed category shortcuts stay hidden');
-      assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
-      assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
-      assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
-      assert.ok(state.shelfCards > 0, width + 'px interactive WordCard shelf is populated');
-      assert.equal(state.heroSlides, 1, width + 'px feature area contains one WordCard-only slide');
-      assert.equal(await page.locator('[data-hero-dot]').count(), 0, width + 'px promotional carousel dots are absent');
+      assert.equal(state.navDirection, 'row');
+      assert.equal(state.cardCount, 3);
+      assert.equal(state.centerLargest, true);
+      assert.equal(state.historyVisible, true);
+      assert.equal(state.shelfExists, false);
+      assert.equal(state.shortcutsExist, true);
+      assert.equal(state.leftRail, 'none');
+      assert.equal(state.rightRail, 'none');
+      assert.equal(state.stackStylesheet, true);
+      assert.equal(state.heroSlides, 1);
+      assert.equal(await page.locator('[data-hero-dot]').count(), 0);
       await context.close();
     }
   } finally {
@@ -653,3 +682,4 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
     await new Promise(resolve => server.close(resolve));
   }
 });
+

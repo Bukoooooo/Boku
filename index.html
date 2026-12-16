@@ -80,7 +80,8 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
  body.layout-hybrid #addWordAction{padding:6px 8px!important;font-size:10px!important}
  body.layout-hybrid #headerControls,body.layout-hybrid #headerControls.hidden{width:calc(100vw - 24px)!important;max-height:84vh!important;padding:15px!important}
 }
-</style></head>
+</style><link rel="stylesheet" href="./styles/three-wordcard-stack.css">
+</head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
@@ -130,7 +131,7 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
   <section class="crypto-dash-card"><h3>Your learning rhythm</h3><p>A simple visual space for your study activity. We can connect real practice history here later.</p><div class="crypto-dash-bars" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:76%"></i><i style="height:59%"></i><i style="height:88%"></i><i style="height:68%"></i></div><div class="crypto-dash-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></section>
  </div>
 </section>
-<section class="boku-promo-shell boku-wordcard-only"><section class="boku-hero-carousel boku-wordcard-carousel" role="region" aria-label="Featured WordCards"><article class="boku-hero-slide is-active" data-hero-slide="0" role="group" aria-label="Featured WordCards"><div class="hero-wordcard-stage" aria-label="Recent WordCards"><section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word"><div class="featured-word-heading" aria-label="Word category"><strong id="featuredWordGroup"></strong><span id="featuredWordCategory"></span></div><div id="featuredWordCard" aria-live="polite"></div></section><div class="hero-wordcard-controls"><button type="button" data-hero-word-prev aria-label="Show previous recent word">‹</button><span data-hero-word-position aria-live="polite">1 / 2</span><button type="button" data-hero-word-next aria-label="Show next recent word">›</button></div></div></article></section></section><section id="wordSection">
+<section class="boku-promo-shell boku-wordcard-only"><section class="boku-hero-carousel boku-wordcard-carousel" role="region" aria-label="Featured WordCards"><article class="boku-hero-slide is-active" data-hero-slide="0" role="group" aria-label="Featured WordCards"><div class="hero-wordcard-stage" aria-label="Featured WordCards"><div class="boku-wordcard-stack-stage" data-wordcard-stack role="group" aria-label="Three featured WordCards"></div><div class="boku-stack-state-sink" aria-hidden="true"><div class="featured-word-heading"><strong id="featuredWordGroup"></strong><span id="featuredWordCategory"></span></div><div id="featuredWordCard"></div></div></div></article></section></section><section id="wordSection">
 <div id="wordHomeView" class="home-layout"><div class="home-primary">
 <nav class="market-shortcuts" aria-label="Explore Boku">
  <button class="market-shortcut" type="button" data-market-target="tabTopics"><span class="market-shortcut-icon" aria-hidden="true">▦</span><span class="market-shortcut-copy"><strong>Vocabulary Topics</strong><small>Explore by subject</small></span></button>
@@ -143,7 +144,7 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
-</div></div><section id="bokuWordShelf" class="boku-word-shelf"><div class="boku-shelf-heading"><div><span class="shelf-kicker">THE BOKU LIBRARY</span><h2>Words worth knowing</h2><p>Open any word to explore its complete WordCard.</p></div><button type="button" data-boku-target="tabBrowse">Browse all words ›</button></div><div id="bokuWordShelfGrid" class="boku-word-shelf-grid">Preparing your WordCards…</div></section><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Browse dictionary">
+</div></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Browse dictionary">
 <section id="wordToolbar" class="toolbar separated hidden" aria-label="Browse search controls">
 <section id="wordSearchField" class="browse-search-section" aria-label="Search and filter vocabulary">
  <div class="browse-search-heading"><label for="search">Search words</label><span id="browseTitle">Browse all words</span></div>

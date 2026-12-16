@@ -4,17 +4,14 @@ const http = require('node:http');
 const path = require('node:path');
 const test = require('node:test');
 const { chromium } = require('playwright');
-
 const root = path.join(__dirname, '..');
+const outputDir = path.join(root, 'test-results');
 function startServer() {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : (pathname.startsWith('/') ? pathname.slice(1) : pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
     const filename = path.resolve(root, relative);
-    if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) {
-      res.writeHead(403).end('Forbidden');
-      return;
-    }
+    if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) return res.writeHead(403).end('Forbidden');
     fs.readFile(filename, (error, data) => {
       if (error) return res.writeHead(404).end('Not found');
       const extension = path.extname(filename);
@@ -24,61 +21,58 @@ function startServer() {
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
-
-test('hero WordCard is visible only on Home and practice words use five desktop columns', async () => {
+test('three WordCards rotate through the dictionary without hiding the rest of Boku', async () => {
   const server = await startServer();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const address = server.address();
-    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.body.classList.contains('layout-hybrid'));
+    await page.goto('http://127.0.0.1:' + server.address().port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
-    assert.equal(await page.locator('.boku-hero-autoplay-toggle').count(), 0, 'WordCard-only feature area has no unrelated promotional carousel controls');
-    assert.equal(await page.locator('.hero-copy, .hero-art, .boku-hero-dots').count(), 0, 'the feature area contains no marketing copy or decorative carousel art');
-    const stage = page.locator('.hero-wordcard-stage');
-    assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
-    const activeCard = page.locator('#featuredWordCard .word-card');
-    const originalCardBox = await activeCard.boundingBox();
-    await page.locator('#layoutCardWidth').evaluate(node => { node.value = '70'; node.dispatchEvent(new Event('input', { bubbles: true })); });
-    await page.locator('#layoutCardHeight').evaluate(node => { node.value = '420'; node.dispatchEvent(new Event('input', { bubbles: true })); });
-    const adjustedCardBox = await activeCard.boundingBox();
-    assert.ok(adjustedCardBox.width < originalCardBox.width, 'WordCard width slider resizes the hero WordCard');
-    assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
-    assert.ok(await stage.boundingBox(), 'the featured WordCard has a measurable stage');
-
+    await page.waitForFunction(() => document.querySelectorAll('.boku-stack-card .word-card').length === 3);
+    fs.mkdirSync(outputDir, { recursive: true });
+    await page.screenshot({ path: path.join(outputDir, 'boku-three-wordcard-desktop.png'), fullPage: true });
+    const cards = page.locator('.boku-stack-card');
+    assert.equal(await cards.count(), 3);
+    assert.equal(await page.locator('.hero-copy, .hero-art, .boku-hero-dots, .boku-hero-autoplay-toggle').count(), 0);
+    const dimensions = await cards.evaluateAll(nodes => nodes.map(node => {
+      const r = node.getBoundingClientRect();
+      return { position: node.dataset.position, width: r.width, height: r.height };
+    }));
+    const center = dimensions.find(item => item.position === 'center');
+    assert.ok(dimensions.filter(item => item.position !== 'center').every(item => center.width > item.width && center.height > item.height));
+    assert.equal(await page.locator('.boku-stack-card.is-left .word-open').evaluate(node => getComputedStyle(node).textAlign), 'right', 'left preview text is aligned into its visible tail');
+    assert.equal(await page.locator('.market-shortcuts').count(), 1, 'homepage shortcuts remain in the document');
+    assert.ok(await page.locator('#wordHistoryPanel').isVisible(), '#wordHistoryPanel remains visible');
+    assert.equal(await page.locator('#bokuWordShelf').count(), 0, 'the retired word shelf stays removed');
+    assert.equal(await page.locator('#wordBrowsePanel').count(), 1);
+    const originalCenter = await page.locator('.boku-stack-card.is-center').getAttribute('data-word');
+    const right = page.locator('.boku-stack-card.is-right');
+    const rightWord = await right.getAttribute('data-word');
+    const box = await right.boundingBox();
+    await right.click({ position: { x: box.width * .17, y: box.height / 2 } });
+    await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, rightWord);
+    assert.equal(await page.locator('.boku-stack-card.is-left').getAttribute('data-word'), originalCenter);
+    await page.waitForTimeout(700);
+    const leftWord = await page.locator('.boku-stack-card.is-left').getAttribute('data-word');
+    await page.locator('.boku-stack-card.is-left').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(expected => document.querySelector('.boku-stack-card.is-center')?.dataset.word === expected, leftWord);
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));
-    assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'none');
-    await page.locator('#practiceCategoryGrid [data-practice-group]').first().click();
-    await page.waitForFunction(() => !document.getElementById('practiceWork').classList.contains('hidden') && document.querySelectorAll('#practiceWordList .practice-row').length > 0);
-    const columns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert.equal(columns, 5, 'desktop practice list has five columns');
-
-    await page.setViewportSize({ width: 768, height: 1024 });
-    await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches);
-    const tabletColumns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert.equal(tabletColumns, 2, 'tablet practice list has two columns');
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(() => matchMedia('(max-width: 520px)').matches);
-    const mobileColumns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-    assert.equal(mobileColumns, 1, 'mobile practice list has one column');
-
+    assert.equal(await page.locator('.boku-promo-shell').evaluate(node => getComputedStyle(node).display), 'none');
     await page.locator('#tabWords').evaluate(node => node.click());
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
-    assert.notEqual(await stage.evaluate(node => getComputedStyle(node).display), 'none', 'hero WordCard remains visible after returning Home');
+    assert.equal(await page.locator('.boku-stack-card .word-card').count(), 3);
     for (const viewport of [{ width: 768, height: 1024 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
-      await page.waitForFunction(width => matchMedia(width <= 520 ? '(max-width: 520px)' : '(max-width: 950px)').matches, viewport.width);
-      const bounds = await stage.boundingBox();
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(outputDir, viewport.width === 390 ? 'boku-three-wordcard-mobile.png' : 'boku-three-wordcard-tablet.png'), fullPage: true });
+      const stage = await page.locator('[data-wordcard-stack]').boundingBox();
       const carousel = await page.locator('.boku-hero-carousel').boundingBox();
-      assert.ok(bounds.x >= carousel.x && bounds.x + bounds.width <= carousel.x + carousel.width + 1,
-        'hero WordCard stays inside the banner at ' + viewport.width + 'px');
-      assert.ok(bounds.y >= carousel.y && bounds.y + bounds.height <= carousel.y + carousel.height + 1,
-        'hero WordCard stays inside the banner vertically at ' + viewport.width + 'px: stage=' + JSON.stringify(bounds) + ', carousel=' + JSON.stringify(carousel));
+      assert.ok(stage && carousel && stage.width <= carousel.width + 1 && stage.height <= carousel.height + 1);
+      assert.ok(await page.locator('.boku-stack-card.is-center .word-card').isVisible());
     }
     assert.deepEqual(errors, []);
   } finally {

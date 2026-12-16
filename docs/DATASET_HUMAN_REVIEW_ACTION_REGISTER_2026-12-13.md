@@ -266,3 +266,16 @@ These items concern BAWF V1 and Lira Phonics, which are recorded in the separate
 | LING-02 | Lira Phonics syllable count and written-boundary quality. | Pinned audit shows 5,895-word Boku overlap; 4,872 words with conservative exact reconstruction overall; 503 currently missing-count words have Lira counts, of which 369 have exact reconstruction across all pronunciation groups. There are 16 count mismatches, 8 Lira variant disagreements, silent-grapheme and internal alignment/count failures. | Linguistic reviewer evaluates a stratified sample, accounts for General American pronunciation and silent letters, and decides whether candidate counts/segments can be used for manual review or import. | Any automatic fill of Boku syllable counts or WordCard syllable chunks from Lira. |
 
 All four items remain open. No row-level external-candidate review queues have been emitted because neither source has been selected for integration. If the owner elects to adopt either source, generate locator/hash-only review batches from the pinned files before any editorial decision; do not copy raw source rows into public artifacts.
+
+
+## ESDB and WordNet-derived supplemental candidates (2026-12-16)
+
+These sources remain in the separate external-candidate register, outside the eight-source private manifest.
+
+| ID | Decision / review | Evidence already prepared | Required resolution | Blocks |
+|---|---|---|---|---|
+| LIC-18 | ESDB/SCOWL plain-word-list permission scope. | Exact source and generated-output commits, Git blob, SHA-256 and maintainer Copyright notice are pinned; only the qualifying non-Australian plain word-list interpretation is proposed. | Qualified rights reviewer confirms the exact generated output, notice-preservation requirements, dialect/size restrictions and intended public/commercial distribution scope. | Any redistribution or public packaging of ESDB-derived word lists. |
+| LING-03 | ESDB spelling-candidate lexical triage. | Reproducible audit reports 69,440 novel lowercase forms, 8,720 additional apostrophe-bearing forms held separately, 543 novel forms already having POS and syllable metadata, and 65 overlaps with curated family groups. No definitions or senses are supplied. | Linguistic/editorial reviewer defines inclusion rules and classifies headwords, inflections, variants, abbreviations, rare/technical forms and uncertain forms. Do not create family edges from word-list co-occurrence. | Any ESDB candidate headword batch or WordCard import proposal. |
+| LIC-19 | Simple English Dictionary generated-data provenance and WordNet notice. | Generator uses NLTK WordNet; repository MIT licence is code-only evidence. Historical corpus version, exact Dropbox output bytes and accompanying Princeton notice are unverified. | Qualified rights reviewer evaluates the exact corpus/version and notice chain after the original output snapshot and generation environment are obtained. | Any ingestion or redistribution of generated dictionary content. |
+
+All three items remain open. No row-level ESDB queue is generated until the owner explicitly selects the source for review. The Simple English Dictionary remains excluded from ingestion and is not independent corroboration for OEWN.

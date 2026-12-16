@@ -177,11 +177,11 @@ def check_written_syllable_alignment(word_row: dict, pair_rows: list[dict]) -> d
 
 
 def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], boku_vocab: set[str]) -> dict:
-    words_by_group = {}
+    words_by_group = defaultdict(list)
     for row in words:
         key = (norm(row.get("word")), str(row.get("pronunciation") or ""))
         if key[0]:
-            words_by_group.setdefault(key, row)
+            words_by_group[key].append(row)
 
     pairs_by_group = defaultdict(list)
     for row in pairs:
@@ -193,10 +193,41 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
     boku_status_counts = Counter()
     exact_words = set()
     boku_exact_words = set()
-    for key, word_row in words_by_group.items():
-        pair_rows = pairs_by_group.get(key, [])
-        result = check_written_syllable_alignment(word_row, pair_rows)
-        status = result["status"]
+    groups_with_duplicate_rows = 0
+    groups_with_conflicting_paths = 0
+    groups_with_conflicting_counts = 0
+    boku_groups_with_duplicate_rows = 0
+    boku_groups_with_conflicting_paths = 0
+    boku_groups_with_conflicting_counts = 0
+
+    for key, word_rows in words_by_group.items():
+        path_signatures = {
+            tuple(
+                (str(item.get("grapheme") or ""), str(item.get("phoneme") or ""), str(item.get("rule") or ""))
+                for item in (row.get("path") or [])
+            )
+            for row in word_rows
+        }
+        syllable_counts = {row.get("syllable_count") for row in word_rows}
+        if len(word_rows) > 1:
+            groups_with_duplicate_rows += 1
+            if key[0] in boku_vocab:
+                boku_groups_with_duplicate_rows += 1
+        if len(path_signatures) > 1:
+            groups_with_conflicting_paths += 1
+            if key[0] in boku_vocab:
+                boku_groups_with_conflicting_paths += 1
+            status = "conflicting_paths"
+        elif len(syllable_counts) > 1:
+            groups_with_conflicting_counts += 1
+            if key[0] in boku_vocab:
+                boku_groups_with_conflicting_counts += 1
+            status = "conflicting_syllable_counts"
+        else:
+            pair_rows = pairs_by_group.get(key, [])
+            result = check_written_syllable_alignment(word_rows[0], pair_rows)
+            status = result["status"]
+
         status_counts[status] += 1
         if key[0] in boku_vocab:
             boku_status_counts[status] += 1
@@ -206,10 +237,17 @@ def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], b
                 boku_exact_words.add(key[0])
 
     return {
+        "word_pronunciation_rows": sum(len(rows) for rows in words_by_group.values()),
         "word_pronunciation_groups_checked": len(words_by_group),
         "word_pronunciation_groups_with_pair_rows": len(set(words_by_group) & set(pairs_by_group)),
+        "groups_with_duplicate_word_rows": groups_with_duplicate_rows,
+        "groups_with_conflicting_paths": groups_with_conflicting_paths,
+        "groups_with_conflicting_syllable_counts": groups_with_conflicting_counts,
         "alignment_status_counts": dict(sorted(status_counts.items())),
         "boku_word_pronunciation_groups_checked": sum(1 for word, _ in words_by_group if word in boku_vocab),
+        "boku_groups_with_duplicate_word_rows": boku_groups_with_duplicate_rows,
+        "boku_groups_with_conflicting_paths": boku_groups_with_conflicting_paths,
+        "boku_groups_with_conflicting_syllable_counts": boku_groups_with_conflicting_counts,
         "boku_alignment_status_counts": dict(sorted(boku_status_counts.items())),
         "unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(exact_words),
         "boku_unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(boku_exact_words),

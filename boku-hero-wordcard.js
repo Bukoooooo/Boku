@@ -98,7 +98,7 @@
   if(rebuilding)return;
   rebuilding=true;
   buildDeck();
-  if(deck.length===3){
+  if(deck.length>=3){
    createSlots();
    assignSlots();
    if(typeof bindWordCardActions==='function')bindWordCardActions(stage);

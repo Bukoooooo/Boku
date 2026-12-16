@@ -94,6 +94,7 @@ jobs:
             research.datasets.test_normalizer_jsonl_export_policy \
             research.datasets.test_oewn_private_review_triage \
             research.datasets.test_oewn_relation_diff \
+            research.datasets.test_oewn_strict_json \
             research.datasets.test_oewn_vocabulary_impact \
             research.datasets.test_prepare_family_review_template \
             research.datasets.test_prioritize_source_only_pair_queues \

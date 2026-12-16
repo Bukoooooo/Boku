@@ -10,9 +10,10 @@ Scope: private-source normalization and aggregate-only research audit. This repo
 - Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030) — success.
 - Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007) — success.
 - MorphoSeg/Fixie role audit: [run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011) — success.
-- Latest dataset integration control suite: [run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964) — 673 tests passed, including the new fail-closed MorphoSeg decision-accounting tests.
+- Latest dataset integration control suite: [run 49803150964](https://github.com/Bukoooooo/Boku/actions/runs/49803150964) — 673 tests passed.
+- Duplicate-decision safeguards and schema validation: [control suite run 49804780331](https://github.com/Bukoooooo/Boku/actions/runs/49804780331) — 676 tests passed; [MorphoSeg audit run 49804815199](https://github.com/Bukoooooo/Boku/actions/runs/49804815199) — success.
 
-All normalization and reconciliation steps completed. The latest control suite ran 673 tests successfully. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
+All normalization and reconciliation steps completed. The latest control suite ran 676 tests successfully. The private role-review validator now invalidates every decision for a duplicated pair ID, and the JSON Schema timestamp pattern accepts UTC-Z timestamps while rejecting offsets. Temporary normalized assertions, private review queues, fingerprints and row-level staging were removed before aggregate artifact upload. No production files were modified.
 
 ## Candidate graph
 

@@ -380,7 +380,7 @@
           "note": "The article is CC BY 4.0 and identifies the word-family data as supplementary material; retain attribution and confirm exact supplement scope."
         },
         "MorphyNet_Batsuren_2021": {
-          "upstream": "https://github.com/EnglishNLP/MorphyNet",
+          "upstream": "https://github.com/kbatsuren/MorphyNet",
           "license": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
           "note": "Alternative-baseword column is attributed to Batsuren et al. 2021/MorphyNet; share-alike and attribution obligations require separate review."

@@ -3355,7 +3355,7 @@ window.openCollectionStudyPage=function(id){
   const records=collectionWordRecords(c);
   $('collectionStudyCards').innerHTML=records.length?records.map(w=>{
    try{
-    return '<div class="collection-study-card secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>';
+    return '<div class="collection-study-card"><div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'</div><button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>';
    }catch(wordError){
     console.error('Boku collection WordCard failed for '+w.word+':',wordError);
     return '<div class="collection-study-card collection-study-error"><strong>'+esc(w.word)+'</strong><p>This WordCard could not be rendered.</p><small>'+esc(wordError&&wordError.message?wordError.message:String(wordError))+'</small></div>';
@@ -3444,7 +3444,7 @@ $('collectionStudyRename').addEventListener('click',()=>{const c=customCollectio
 $('collectionStudyDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);closeCollectionStudyPage();persist();renderCollections()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudyPage').classList.contains('hidden'))closeCollectionStudyPage()});
 // Keep the active WordCard and library shelf exclusive to Home, including secondary navigation routes.
-document.addEventListener('click',event=>{const nav=event.target.closest('#tabWords,#homeLogo,#tabBrowse,#tabCollections,#tabCollectionsHeader,#tabTopics,#tabBuild,#tabPartPractice,#tabTransform,#tabCheat,#tabReading,[data-mobile-target]');if(!nav)return;const target=nav.matches('[data-mobile-target]')?nav.dataset.mobileTarget:nav.id;if(target!=='tabWords'&&nav.id!=='homeLogo')setHomeOnlySectionsVisible(false);},true);
+document.addEventListener('click',event=>{const origin=event.target instanceof Element?event.target:null;const nav=origin?.closest('#tabWords,#homeLogo,#tabBrowse,#tabCollections,#tabCollectionsHeader,#tabTopics,#tabBuild,#tabPartPractice,#tabTransform,#tabCheat,#tabReading,[data-mobile-target],[data-market-target],[data-boku-target]');if(!nav)return;const target=nav.dataset.mobileTarget||nav.dataset.marketTarget||nav.dataset.bokuTarget||nav.id;if(target!=='tabWords'&&nav.id!=='homeLogo')setHomeOnlySectionsVisible(false);},true);
 </script>
 
 <script>

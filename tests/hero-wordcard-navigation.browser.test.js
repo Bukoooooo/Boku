@@ -36,14 +36,8 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.body.classList.contains('layout-hybrid'));
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
-    const autoplay = page.locator('.boku-hero-autoplay-toggle');
-    assert.equal(await autoplay.getAttribute('aria-pressed'), 'false');
-    await autoplay.click();
-    assert.equal(await autoplay.getAttribute('aria-pressed'), 'true', 'pause control exposes its pressed state');
-    assert.equal(await autoplay.getAttribute('aria-label'), 'Play automatic highlights');
-    await autoplay.click();
-    assert.equal(await autoplay.getAttribute('aria-pressed'), 'false', 'play control resumes automatic highlights');
-    assert.equal(await autoplay.getAttribute('aria-label'), 'Pause automatic highlights');
+    assert.equal(await page.locator('.boku-hero-autoplay-toggle').count(), 0, 'WordCard-only feature area has no unrelated promotional carousel controls');
+    assert.equal(await page.locator('.hero-copy, .hero-art, .boku-hero-dots').count(), 0, 'the feature area contains no marketing copy or decorative carousel art');
     const stage = page.locator('.hero-wordcard-stage');
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
     const activeCard = page.locator('#featuredWordCard .word-card');
@@ -53,9 +47,7 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     const adjustedCardBox = await activeCard.boundingBox();
     assert.ok(adjustedCardBox.width < originalCardBox.width, 'WordCard width slider resizes the hero WordCard');
     assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
-    const homeCopy = await page.locator('[data-hero-slide="0"] .hero-copy').boundingBox();
-    const cardStage = await stage.boundingBox();
-    assert.ok(homeCopy.x + homeCopy.width <= cardStage.x + 2, 'hero copy does not overlap the WordCard');
+    assert.ok(await stage.boundingBox(), 'the featured WordCard has a measurable stage');
 
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));

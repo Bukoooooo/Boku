@@ -421,7 +421,7 @@ test('the installable app service worker successfully precaches every release as
   }
 });
 
-test('mobile LootBar carousel is styled and shows only its active slide', async () => {
+test('mobile WordCard-only feature area stays compact and contains no promotional carousel content', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -429,37 +429,24 @@ test('mobile LootBar carousel is styled and shows only its active slide', async 
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelectorAll('.boku-hero-slide').length === 3);
+    await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
     const state = await page.evaluate(() => {
-      const carousel = document.querySelector('.boku-hero-carousel');
-      const slides = [...document.querySelectorAll('.boku-hero-slide')];
-      const active = slides.find(slide => slide.classList.contains('is-active'));
-      const inactive = slides.filter(slide => !slide.classList.contains('is-active'));
-      const rect = carousel.getBoundingClientRect();
+      const feature = document.querySelector('.boku-wordcard-carousel');
+      const stage = feature?.querySelector('.hero-wordcard-stage');
+      const featureRect = feature.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
       return {
-        carouselHeight: rect.height,
-        carouselWidth: rect.width,
-        position: getComputedStyle(carousel).position,
-        activePosition: getComputedStyle(active).position,
-        activeOpacity: getComputedStyle(active).opacity,
-        inactiveOpacity: inactive.map(slide => getComputedStyle(slide).opacity),
-        categoryDisplay: getComputedStyle(document.querySelector('.boku-category-row')).display,
-        announcementBackground: getComputedStyle(document.querySelector('.boku-announcement')).backgroundColor,
-        callToActionBottom: active.querySelector('.hero-copy button').getBoundingClientRect().bottom,
-        carouselBottom: rect.bottom,
-        dotHeight: getComputedStyle(document.querySelector('[data-hero-dot="0"]')).height
+        featureWidth: featureRect.width,
+        stageWidth: stageRect.width,
+        stageInsideFeature: stageRect.left >= featureRect.left - 1 && stageRect.right <= featureRect.right + 1,
+        marketingElements: feature.querySelectorAll('.hero-copy, .hero-art, .boku-hero-dots, .boku-category-row').length,
+        cardVisible: Boolean(feature.querySelector('#featuredWordCard .word-card'))
       };
     });
-    assert.ok(state.carouselHeight >= 220 && state.carouselHeight <= 240, 'mobile carousel has a compact fixed height');
-    assert.ok(state.carouselWidth > 300, 'mobile carousel fills the available width');
-    assert.equal(state.position, 'relative', 'mobile carousel establishes the slide positioning context');
-    assert.equal(state.activePosition, 'absolute', 'mobile slides overlap instead of stacking vertically');
-    assert.equal(state.activeOpacity, '1', 'the active mobile slide is visible');
-    assert.ok(state.inactiveOpacity.every(value => value === '0'), 'inactive mobile slides remain hidden');
-    assert.notEqual(state.categoryDisplay, 'none', 'mobile category shortcuts remain visible');
-    assert.notEqual(state.announcementBackground, 'rgba(0, 0, 0, 0)', 'announcement strip receives the new theme');
-    assert.ok(state.callToActionBottom <= state.carouselBottom - 12, 'mobile slide call-to-action stays inside the banner');
-    assert.equal(state.dotHeight, '3px', 'mobile carousel dots remain compact horizontal indicators');
+    assert.ok(state.featureWidth > 300, 'mobile WordCard feature fills the available width');
+    assert.ok(state.stageWidth > 0 && state.stageInsideFeature, 'the WordCard stage stays inside the feature area');
+    assert.equal(state.marketingElements, 0, 'no promotional copy, art, dots, or category shortcuts remain');
+    assert.equal(state.cardVisible, true, 'the active WordCard is visible on mobile');
     await context.close();
   } finally {
     await browser.close();
@@ -652,14 +639,13 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
       assert.equal(state.cardVisible, true, width + 'px active WordCard is the featured hero');
       assert.equal(state.historyVisible, true, width + 'px recently viewed WordCards are visible');
-      assert.equal(state.shortcutsVisible, true, width + 'px LootBar-style category row is visible');
+      assert.equal(state.shortcutsVisible, false, width + 'px removed category shortcuts stay hidden');
       assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
       assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
       assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
       assert.ok(state.shelfCards > 0, width + 'px interactive WordCard shelf is populated');
-      assert.equal(state.heroSlides, 3, width + 'px rotating hero has three slides');
-      await page.locator('[data-hero-dot="2"]').click();
-      assert.equal(await page.locator('[data-hero-slide="2"]').evaluate(el => el.classList.contains('is-active')), true, width + 'px hero navigation changes the active slide');
+      assert.equal(state.heroSlides, 1, width + 'px feature area contains one WordCard-only slide');
+      assert.equal(await page.locator('[data-hero-dot]').count(), 0, width + 'px promotional carousel dots are absent');
       await context.close();
     }
   } finally {

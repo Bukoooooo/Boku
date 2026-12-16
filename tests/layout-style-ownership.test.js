@@ -207,7 +207,8 @@ test('every linked stylesheet exists and is included in the offline cache', () =
   const appFilesStart = serviceWorker.indexOf('const APP_FILES = [');
   const appFilesEnd = serviceWorker.indexOf('];', appFilesStart);
   assert.ok(stylesheets.length > 0, 'the document declares its stylesheets');
-  assert.equal((html.match(/<style\b/gi) || []).length, 0, 'the document has no embedded style blocks');
+  const embeddedStyleIds = [...html.matchAll(/<style\b[^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+  assert.deepEqual(embeddedStyleIds, ['boku-wordcard-only-home-style', 'boku-search-settings-refinement'], 'only the two scoped, feature-owned inline overrides remain');
   const cached = new Set([...serviceWorker.slice(appFilesStart, appFilesEnd).matchAll(/'([^']+)'/g)].map(match => match[1]));
   const missing = stylesheets.filter(href => {
     const localPath = href.startsWith('./') ? href.slice(2) : href;

@@ -76,6 +76,31 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         result = run(rights, attestations)
         self.assertEqual(result["error_categories"]["manifest_dependency_unresolved"], 1)
 
+    def test_duplicate_rights_decision_ids_invalidate_every_scope(self):
+        rights, attestations = fixtures()
+        rights[1]["decision_id"] = rights[0]["decision_id"]
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["duplicate_rights_decision_id"], 2)
+        self.assertEqual(result["cleared_scopes_seen"], 0)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 0)
+
+    def test_duplicate_rights_scopes_invalidate_every_decision(self):
+        parent = scope("downstream", suffix="1")
+        rights = [decision(parent), decision(parent, did="b" * 32)]
+        attestations = [attestation(parent, status="no_dependencies_confirmed")]
+        result = run(rights, attestations, requirements(()))
+        self.assertEqual(result["error_categories"]["ambiguous_rights_decision_scope"], 2)
+        self.assertEqual(result["cleared_scopes_seen"], 0)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 0)
+
+    def test_duplicate_attestation_ids_invalidate_every_occurrence(self):
+        rights, attestations = fixtures()
+        duplicate = dict(attestations[0])
+        attestations.append(duplicate)
+        result = run(rights, attestations)
+        self.assertEqual(result["error_categories"]["duplicate_lineage_attestation_id"], 2)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 0)
+
     def test_no_dependency_source_requires_qualified_confirmation(self):
         upstream = scope("upstream", suffix="2")
         result = run([decision(upstream, did="b" * 32)], [attestation(upstream)],

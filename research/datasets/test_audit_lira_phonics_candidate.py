@@ -143,6 +143,7 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
         }
         result = summarize_boku_syllable_count_agreement(rows, metadata, {"cat", "read", "record", "shore", "tomato", "extra"})
         self.assertEqual(result["boku_words_compared_with_lira"], 5)
+        self.assertEqual(result["boku_vocabulary_metadata_words_with_syllable_count"], 5)
         self.assertEqual(result["boku_words_with_unambiguous_matching_count"], 2)
         self.assertEqual(result["boku_words_with_unambiguous_count_mismatch"], 2)
         self.assertEqual(result["boku_words_with_lira_variant_count_disagreement"], 1)

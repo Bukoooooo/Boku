@@ -962,3 +962,11 @@ Lira also supplies a candidate syllable count for 503 of the 1,153 Boku vocabula
 ### Separation of external candidates from the private eight-source inventory
 
 BAWF and Lira Phonics are external candidate sources, not collections in the private Hugging Face mirror. They therefore live in `research/datasets/external_candidate_source_register.json`, with dedicated tests in `test_external_candidate_source_register.py`. The original `source_license_register.json` has been restored to exactly the eight mirrored collections so that the private inventory audit remains scoped correctly. The external-candidate register does not feed the source manifest, package builder, or production export allowlist.
+
+
+For the 503 missing-count words covered by Lira, the conservative written-alignment audit found:
+- 370 words with at least one exact written reconstruction without silent-letter guessing.
+- 369 words where every pronunciation group has an exact reconstruction.
+- Across their pronunciation groups: 376 exact, 5 path/pair mismatches, 103 silent-grapheme cases and 29 syllable-count mismatches.
+
+Thus Lira could provide a *candidate* count and structurally reconstructed spelling segments for up to 369 of Boku's currently missing-count words (about 32.0% of the 1,153-word gap), subject to manual linguistic review. The remaining 134 Lira-covered words have at least one unresolved alignment issue. These counts are structural checks only; Lira's boundaries remain heuristic and no Boku metadata was changed.

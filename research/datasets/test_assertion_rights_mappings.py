@@ -220,7 +220,31 @@ class AssertionRightsMappingTests(unittest.TestCase):
         second = copy.deepcopy(first)
         second["mapping_id"] = "f" * 32
         summary = run(mappings=[first, second])
-        self.assertEqual(summary["error_categories"]["assertion_has_multiple_rights_mappings"], 1)
+        self.assertEqual(summary["error_categories"]["assertion_has_multiple_rights_mappings"], 2)
+
+    def test_duplicate_assertion_ids_invalidate_every_record(self):
+        row = assertion()
+        duplicate = copy.deepcopy(row)
+        summary = run(rows=[row, duplicate])
+        self.assertEqual(summary["valid_assertions_indexed"], 0)
+        self.assertEqual(summary["error_categories"]["duplicate_assertion_id"], 2)
+        self.assertEqual(summary["valid_mappings"], 0)
+
+    def test_duplicate_rights_decision_ids_invalidate_every_record(self):
+        first = decision()
+        second = copy.deepcopy(first)
+        second["rationale"] = "Conflicting second synthetic rights decision."
+        summary = run(decisions=[first, second])
+        self.assertEqual(summary["valid_rights_decisions_indexed"], 0)
+        self.assertEqual(summary["error_categories"]["duplicate_rights_decision_id"], 2)
+        self.assertEqual(summary["valid_mappings"], 0)
+
+    def test_duplicate_mapping_ids_invalidate_every_mapping(self):
+        first = mapping()
+        second = copy.deepcopy(first)
+        summary = run(mappings=[first, second])
+        self.assertEqual(summary["valid_mappings"], 0)
+        self.assertEqual(summary["error_categories"]["duplicate_mapping_id"], 2)
 
     def test_unqualified_rights_reviewer_fails(self):
         rights = decision()

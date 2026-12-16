@@ -52,6 +52,8 @@ The latest dedicated role audit completed successfully:
 
 The observed role conflicts are concentrated in prefix/root and root/suffix boundaries. These need human linguistic decisions; the two sources share MorphyNet/Wiktionary lineage and therefore their agreement is not fully independent corroboration.
 
+UniMorph adds 33,496 in-scope segmentation rows, but two source rows have malformed field counts (one two-field row and one three-field row against the expected four-field layout). The parser does not silently repair missing fields; only an extra trailing empty field is structurally safe to trim. These two malformed rows remain excluded from automatic normalization.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

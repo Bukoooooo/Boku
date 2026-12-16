@@ -110,11 +110,23 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         first = valid_record()
         second = copy.deepcopy(first)
         summary, errors = validate_decisions([first, second], SCHEMA)
-        self.assertEqual(summary["valid_unique_decisions"], 1)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
         self.assertEqual(summary["duplicate_decision_identities"], 1)
-        self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
+        self.assertEqual(sum(e["category"] == "duplicate_decision_identity" for e in errors), 2)
 
 
+
+    def test_schema_invalid_duplicate_still_invalidates_first_valid_decision(self):
+        first = valid_record()
+        second = copy.deepcopy(first)
+        second["unexpected_raw_field"] = "must not be echoed"
+        summary, errors = validate_decisions([first, second], SCHEMA)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertEqual(summary["duplicate_decision_identities"], 1)
+        categories = {e["category"] for e in errors}
+        self.assertIn("duplicate_decision_identity", categories)
+        self.assertIn("schema_validation", categories)
+        self.assertNotIn("must not be echoed", repr(errors))
 
     def test_same_source_row_allows_separate_linguistic_and_audience_reviews(self):
         linguistic = valid_record()

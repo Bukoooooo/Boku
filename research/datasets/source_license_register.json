@@ -313,6 +313,59 @@
       "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
       "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review.",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "BAWF": {
+      "license": "CC BY 4.0 declared by the publisher; component-level rights are not fully cleared",
+      "source": "BAWF Morphological Database V1",
+      "upstream": "https://github.com/CGG-PROJECTS/BAWF_V1",
+      "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
+      "evidence": "The publisher's paper/site declares CC BY 4.0. Pinned audit verified five BAWF CSV assets: two principal word-family exports (50,326 and 319,999 rows), two compound/family-stat exports (57,945 rows each), and one alternative-baseword/Wiktionary-etymology export (320,011 rows). The latter names Nation 2017, Brysbaert et al. 2016, Batsuren et al. 2021/MorphyNet, and Wiktionary in separate columns.",
+      "conditions": [
+        "Preserve BAWF publisher attribution and the declared CC BY 4.0 notice.",
+        "Do not assume the top-level BAWF CC BY 4.0 declaration clears third-party material incorporated into alternative-baseword and etymology columns.",
+        "The official Nation BNC/COCA list description and citation were located, but the official PDF/description reviewed did not state a reuse licence. A secondary package reports CC BY-SA 4.0, which is not sufficient by itself to clear the source. Keep the Nation-derived column rights unresolved pending authoritative confirmation.",
+        "Brysbaert et al. 2016 is an open-access CC BY article and its supplementary material contains the lemma/family data; retain the original citation and confirm the supplement's exact licence scope in any redistribution review.",
+        "The Batsuren et al. 2021/MorphyNet source is CC BY-SA 3.0. Preserve its attribution and share-alike obligations; do not assume it can be republished solely under BAWF's CC BY 4.0 notice.",
+        "Wiktionary-derived etymology/root/meaning fields are under CC BY-SA 4.0 source terms. Preserve attribution and share-alike obligations; keep these columns separately traceable.",
+        "BAWF's Baseword and GPT-assisted root/affix fields are candidate analyses, not explicit POS/sense-typed morphological relations. No automatic family-edge approvals.",
+        "Compound exports remain separate from derivational morphology. Family-size statistics are not independent lexical evidence.",
+        "No raw BAWF rows are committed to Boku and no records are approved for import."
+      ],
+      "integration_status": "research_only_composite_source_rights_and_linguistic_review_required",
+      "snapshot": {
+        "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
+        "pinned_audit_run_id": 49743968801,
+        "assets": [
+          {
+            "file": "BAWF_FINAL.csv.gz",
+            "rows": 319999,
+            "scope": "principal word-family export"
+          },
+          {
+            "file": "BAWF__freq_and_familair_families.csv.gz",
+            "rows": 50326,
+            "scope": "curated familiar-family export"
+          },
+          {
+            "file": "BAWF_Compound_Words_FINAL__Main_Compound.csv.gz",
+            "rows": 57945,
+            "scope": "compound export"
+          },
+          {
+            "file": "BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz",
+            "rows": 57945,
+            "scope": "compound/family-size statistics"
+          },
+          {
+            "file": "BAWF_alt_basewords_Wiktionary_etymology.csv",
+            "rows": 320011,
+            "scope": "alternative basewords and etymology; composite upstream sources"
+          }
+        ],
+        "raw_rows_exported": false,
+        "approved_records": 0
+      },
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     }
   }
 }

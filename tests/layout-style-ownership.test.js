@@ -203,6 +203,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card\{[^}]*aspect-ratio:1\/1/);
   const practiceCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
   assert.match(practiceCss, /#practiceWordList\.practice-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(practiceCss, /\.boku-word-shelf-grid\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);

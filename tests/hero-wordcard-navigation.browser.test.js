@@ -49,6 +49,17 @@ test('hero WordCard is visible only on Home and practice words use five desktop 
     assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
     assert.ok(await stage.boundingBox(), 'the featured WordCard has a measurable stage');
 
+    for (const tabId of ['tabBrowse', 'tabTopics', 'tabReading', 'tabCollectionsHeader', 'tabBuild', 'tabTransform', 'tabCheat']) {
+      await page.locator('#' + tabId).evaluate(node => node.click());
+      await page.waitForFunction(() => document.querySelector('.boku-promo-shell')?.classList.contains('hidden'));
+      assert.equal(await page.locator('#bokuWordShelf').evaluate(node => node.classList.contains('hidden')), true,
+        'Boku Library shelf is hidden in ' + tabId);
+      await page.locator('#tabWords').evaluate(node => node.click());
+      await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
+      assert.equal(await page.locator('#bokuWordShelf').evaluate(node => node.classList.contains('hidden')), false,
+        'Boku Library shelf returns on Home after ' + tabId);
+    }
+
     await page.locator('#tabPartPractice').evaluate(node => node.click());
     await page.waitForFunction(() => !document.body.classList.contains('boku-home-view'));
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'none');

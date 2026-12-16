@@ -511,3 +511,28 @@ Evidence:
 - Later research using GPT familiarity estimates and comparing them with human norms: https://link.springer.com/article/10.3758/s13428-026-03051-8
 
 Disposition: NoRaRe mapped subset inspected (3,158 unique strings); source is GPT-4o familiarity plus separate MultiLex frequency, not human prevalence. OSF item-level licence and full workbook remain unverified. No values imported and no production change.
+
+
+### New 2026 English expected-utility norms identified for Boku vocabulary prioritisation (2026-12-16)
+
+A newly published and highly relevant resource was identified: Wang, Brysbaert and Günther (2026), “Adding volition to word processing: Expected utility norms for 80,000 English words and multiword expressions,” *Behavior Research Methods*, published 27 May 2026, DOI 10.3758/s13428-026-03051-8.
+
+The paper reports a human best–worst scaling study of **82,880 English entries**, comprising **34,893 individual words** and **47,987 multiword expressions**. A final sample of 5,526 usable adult participants from the USA and UK rated usefulness; each item was evaluated 18 times across the design. The authors provide an overall data file and raw data through OSF project `https://osf.io/4nwgx/`, alongside their analysis code. The paper explicitly describes the expected-utility scores as freely available for research and education. This is a much more directly human-derived usefulness signal than the GPT-4o familiarity estimates audited above.
+
+The measure is not a simple spelling/frequency list. Participants judged how useful it is to know each word or expression, using a best–worst comparison design. The authors report that expected utility predicts word knowledge for both first- and second-language English speakers, and that usefulness varies with familiarity, prevalence, frequency, age of acquisition, semantic centrality and other factors. In their analysis, GPT familiarity was the strongest predictor of utility, while the utility scores also provide a human judgement of perceived usefulness. The paper reports that utility was more informative about whether words are known than about recognition speed.
+
+Important scope limits for Boku:
+- The dataset contains nearly 48,000 multiword expressions as well as individual words. Do not load phrases into the single-word WordCard dictionary without a separate expression model and product decision.
+- The study population was adult monolingual native English speakers recruited in the USA and UK. Scores should not be treated as universal usefulness rankings for every English learner or region.
+- The source authors filtered stimuli using GPT-generated familiarity before collecting human utility ratings; this is not an exhaustive lexicon and may omit unfamiliar/rare items.
+- Utility is a prioritisation signal, not a definition, POS label, spelling authority, frequency count, derivation relation, affix boundary, syllable count or objective difficulty score.
+- The paper says research and education use is free. That wording does not automatically grant unrestricted commercial redistribution or cover every underlying OSF file. Inspect the OSF project-level and file-level licence/terms before copying scores into a public Boku dataset. Do not infer a licence from open-access article status alone.
+
+This candidate is especially promising for a future “core/useful vocabulary” or learning-priority feature, potentially informing Grammar & Fundamentals and vocabulary topic sequencing after careful POS/word-form mapping. It should be kept as an optional provenance-tagged feature, separate from lexical identity and morphology. No source values have been downloaded or imported in this pass.
+
+Evidence:
+- Publisher article, methods, participant/sample details, analysis and data availability: https://link.springer.com/article/10.3758/s13428-026-03051-8
+- PubMed bibliographic record: https://pubmed.ncbi.nlm.nih.gov/42204047/
+- OSF repository identified by the authors: https://osf.io/4nwgx/
+
+Disposition: strong new candidate for learning-priority enrichment; dataset totals, method, sample and stated research/education-use scope verified from the paper. OSF file inventory and item-level licence still require inspection. No values imported, no relations approved, and no production changes.

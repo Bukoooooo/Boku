@@ -45,7 +45,7 @@ def fixtures(requirement_ids=(REQ1, REQ2)):
 
 
 def run(rights, attestations, inventory=None):
-    return validate_coverage(rights, attestations, inventory or requirements(),
+    return validate_coverage(rights, attestations, inventory if inventory is not None else requirements(),
                              RIGHTS_SCHEMA, ATTESTATION_SCHEMA)
 
 

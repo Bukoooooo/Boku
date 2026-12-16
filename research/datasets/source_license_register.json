@@ -335,7 +335,7 @@
       "integration_status": "review_required",
       "snapshot": {
         "upstream_commit": "be24901b2083e7662bef5a1e53588f5d5a12e24f",
-        "pinned_audit_run_id": 49743968801,
+        "pinned_audit_run_id": 49746612277,
         "assets": [
           {
             "file": "BAWF_FINAL.csv.gz",
@@ -364,7 +364,13 @@
           }
         ],
         "raw_rows_exported": false,
-        "approved_records": 0
+        "approved_records": 0,
+        "compound_and_family_stats_unique_word_keys": 57943,
+        "compound_and_family_stats_word_key_sets_match": true,
+        "compound_and_family_stats_conflicting_duplicate_word_keys_per_file": 2,
+        "alternative_basewords_unique_word_keys": 319948,
+        "alternative_basewords_identical_duplicate_rows": 63,
+        "alternative_basewords_conflicting_duplicate_rows": 0
       },
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "review_gate": "composite_source_rights_and_linguistic_review_required",

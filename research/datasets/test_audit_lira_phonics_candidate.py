@@ -133,6 +133,7 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
             {"word": "shore", "syllable_count": 1, "variant": 0},
             {"word": "tomato", "syllable_count": 2, "variant": 0},
             {"word": "extra", "syllable_count": 1, "variant": 0, "syllable_types": ["closed"], "path": [{"grapheme": "e", "phoneme": "EH", "rule": "e"}], "syllable_division": None},
+            {"word": "outside", "syllable_count": 2, "variant": 0},
         ]
         metadata = {
             "cat": {"syllables": 1},
@@ -140,10 +141,12 @@ class LiraPhonicsCandidateTests(unittest.TestCase):
             "record": {"syllables": 3},
             "shore": {"syllables": 1, "syllablesEstimated": True},
             "tomato": {"syllables": 3, "syllablesEstimated": True},
+            "outside": {"syllables": 2},
         }
         result = summarize_boku_syllable_count_agreement(rows, metadata, {"cat", "read", "record", "shore", "tomato", "extra"})
         self.assertEqual(result["boku_words_compared_with_lira"], 5)
         self.assertEqual(result["boku_vocabulary_metadata_words_with_syllable_count"], 5)
+        self.assertEqual(result["boku_metadata_words_with_syllable_count"], 6)
         self.assertEqual(result["boku_words_with_unambiguous_matching_count"], 2)
         self.assertEqual(result["boku_words_with_unambiguous_count_mismatch"], 2)
         self.assertEqual(result["boku_words_with_lira_variant_count_disagreement"], 1)

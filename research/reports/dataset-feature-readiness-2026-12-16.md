@@ -131,7 +131,26 @@ The WordCard should consume only reviewed, approved lexical records and their ex
 
 A separate audit found that the source-only family decision validator could include invalid decisions in its aggregate decision counts, and a duplicate pair could leave the first occurrence counted. The validator now pre-identifies duplicate source/pair identities and invalidates every occurrence; it increments decision counts only when the entire row passes validation. Regression tests cover valid deferrals, invalid acceptances, duplicate pairs and out-of-shortlist pairs.
 
-The updated full control suite passed **713 tests** in [run 49812319538](https://github.com/Bukoooooo/Boku/actions/runs/49812319538). This validates the software checks only; it does not mean any human review decisions have been submitted or approved.
+The updated full control suite passed **717 tests** in [run 49813602869](https://github.com/Bukoooooo/Boku/actions/runs/49813602869). This validates the software checks only; it does not mean any human review decisions have been submitted or approved.
+
+## Granular upstream lineage inventory
+
+The lineage generator was tightened so identifiable components inside bundled dependency statements are split into separate review requirements. The generated register now contains **23 individual upstream requirements** and **45 separate rights/editorial review conditions** across all eight datasets. All 23 requirements remain `requires_lineage_review`; all 45 conditions remain `requires_rights_or_editorial_review`.
+
+| Dataset | Individual upstream requirements |
+|---|---:|
+| CatVar | 6 |
+| Etymology-DB | 1 |
+| Fixie | 2 |
+| Linguabase | 5 |
+| MorphoSeg-English | 2 |
+| MorphyNet | 3 |
+| Open English WordNet | 1 |
+| UniMorph | 3 |
+
+CatVar's six named embedded materials, Linguabase's four historical inputs, and UniMorph's derivation, inflection and segmentation sources now have separate requirement IDs. Original source context is retained on each requirement. Unenumerated CogNet/UKC transitive inputs remain an unresolved umbrella item; the generator does not invent missing component identities.
+
+The generator's exact inventory check and dedicated dependency-coverage tests passed in [run 49813602954](https://github.com/Bukoooooo/Boku/actions/runs/49813602954). The full control suite passed **717 tests** in [run 49813602869](https://github.com/Bukoooooo/Boku/actions/runs/49813602869). These are software validation results, not rights clearance or human approval.
 
 ## Readiness decision
 

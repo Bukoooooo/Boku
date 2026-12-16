@@ -8,6 +8,7 @@ on:
       - "research/datasets/source_license_register.json"
       - "research/datasets/external_candidate_source_register.json"
       - "research/datasets/test_external_candidate_source_register.py"
+      - "schemas/source-license-register.schema.json"
       - "research/datasets/test_source_license_register.py"
       - "research/datasets/source_export_policy.py"
       - "research/datasets/test_normalizer_jsonl_export_policy.py"
@@ -26,5 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema
       - name: Validate source-license register and verified release pins
         run: python -m unittest research.datasets.test_source_license_register research.datasets.test_external_candidate_source_register research.datasets.test_normalizer_jsonl_export_policy -v

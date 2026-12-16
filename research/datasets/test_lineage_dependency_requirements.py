@@ -35,6 +35,16 @@ class LineageDependencyRequirementTests(unittest.TestCase):
         self.assertTrue(any("Wiktionary" in label for label in labels))
         self.assertTrue(any("CogNet" in label for label in labels))
 
+    def test_oewn_2026_refresh_is_tracked_without_changing_the_2025_pin(self):
+        result = build_requirements(self.manifest, self.license_register)
+        source = next(row for row in self.manifest["sources"] if row["id"] == "open_english_wordnet")
+        self.assertTrue(any("2026 core release" in item and "2025 core" in item
+                            for item in source["cautions"]))
+        conditions = [row["condition"] for row in result["review_conditions"]
+                      if row["dataset_id"] == "open_english_wordnet"]
+        self.assertTrue(any("2026 core release" in item and "2025 pinned snapshot" in item
+                            for item in conditions))
+
     def test_cognet_transitive_ukc_inputs_are_a_separate_requirement(self):
         result = build_requirements(self.manifest, self.license_register)
         labels = [row["dependency_label"] for row in result["requirements"]
@@ -82,7 +92,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
             )
         actual = [(row["dataset_id"], row["condition"]) for row in result["review_conditions"]]
         self.assertCountEqual(actual, expected)
-        self.assertEqual(len(actual), 44)
+        self.assertEqual(len(actual), 45)
 
     def test_requirement_ids_are_unique_and_source_bound(self):
         result = build_requirements(self.manifest, self.license_register)

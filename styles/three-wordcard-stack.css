@@ -21,13 +21,13 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 }
 .boku-wordcard-stack-stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;perspective:1600px;touch-action:pan-y}
 .boku-stack-card{
- position:absolute;top:50%;left:50%;width:min(1500px,88%);height:94%;max-height:790px;overflow:hidden;
+ position:absolute;top:50%;left:50%;width:min(1500px,78%);height:94%;max-height:790px;overflow:hidden;
  border-radius:20px;transform-origin:center center;
  transition:transform .62s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease;
  will-change:transform;cursor:pointer
 }
-.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
-.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-88%) scale(.86);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(88%) scale(.86);opacity:.78;filter:saturate(.72) brightness(.76)}
 .boku-stack-card.is-center{z-index:3;transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;cursor:default}
 .boku-stack-card-content{
  width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--boku-gold,#f5bd19) 34%,#45464d);
@@ -55,9 +55,9 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 .boku-stack-state-sink{display:none!important}
 @media(max-width:950px){
  body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{height:min(650px,calc(100svh - 180px))!important;min-height:520px!important;margin-top:12px!important}
- .boku-stack-card{width:92%;height:94%;border-radius:17px}
- .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-78%) scale(.82)}
- .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(78%) scale(.82)}
+ .boku-stack-card{width:78%;height:94%;border-radius:17px}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-90%) scale(.82)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(90%) scale(.82)}
  .boku-stack-card-content,.boku-stack-card .word-card{border-radius:17px}
  .boku-stack-card .word-card{padding:clamp(17px,4vw,30px)}
  .boku-stack-card .word{font-size:clamp(31px,7vw,48px);letter-spacing:-1px}
@@ -68,9 +68,9 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 }
 @media(max-width:600px){
  body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{width:100%!important;height:min(570px,calc(100svh - 150px))!important;min-height:500px!important;margin:8px auto 0!important;border-radius:14px}
- .boku-stack-card{width:94%;height:96%;border-radius:14px}
- .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-82%) scale(.8)}
- .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(82%) scale(.8)}
+ .boku-stack-card{width:78%;height:96%;border-radius:14px}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-90%) scale(.8)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(90%) scale(.8)}
  .boku-stack-card .word-card{padding:15px 14px}
  .boku-stack-card .word{font-size:clamp(28px,8vw,39px)}
  .boku-stack-card .chunks{font-size:20px}

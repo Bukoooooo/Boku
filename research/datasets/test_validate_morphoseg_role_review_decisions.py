@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from jsonschema import Draft202012Validator
 
 from research.datasets.validate_morphoseg_role_review_decisions import validate
 
@@ -35,6 +36,16 @@ class MorphoSegRoleDecisionValidationTests(unittest.TestCase):
             "reviewed_by": "reviewer-01",
             "reviewed_at_utc": "2026-12-14T12:00:00Z",
         }
+
+    def test_review_schema_accepts_utc_z_and_rejects_offset(self):
+        schema_path = Path(__file__).with_name("morphoseg_role_review_decision_schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        valid = self.valid_row()
+        self.assertEqual(list(validator.iter_errors(valid)), [])
+        offset = dict(valid)
+        offset["reviewed_at_utc"] = "2026-12-14T12:00:00+03:00"
+        self.assertTrue(any(error.validator == "pattern" for error in validator.iter_errors(offset)))
 
     def test_valid_decision_passes_and_summary_is_aggregate_only(self):
         self.write_decision(self.valid_row())

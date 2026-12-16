@@ -972,10 +972,21 @@ For the 503 missing-count words covered by Lira, the conservative written-alignm
 Thus Lira could provide a *candidate* count and structurally reconstructed spelling segments for up to 369 of Boku's currently missing-count words (about 32.0% of the 1,153-word gap), subject to manual linguistic review. The remaining 134 Lira-covered words have at least one unresolved alignment issue. These counts are structural checks only; Lira's boundaries remain heuristic and no Boku metadata was changed.
 
 
-The separated external-candidate register passed its JSON Schema and content checks in run 49748105023, and the complete dataset integration control suite passed in run 49748105059. The private source register is again exactly the eight mirrored collections. A fresh private dataset audit is running as 49747843259 to reconfirm the inventory/coverage stages against that restored scope.
+The separated external-candidate register passed its JSON Schema and content checks in run 49748105023, and the complete dataset integration control suite passed in run 49748105059. The private source register is again exactly the eight mirrored collections. The fresh private dataset audit passed in run 49747843259: 8 collections, 190 files, 5.628 GiB, and zero inspection errors; inventory and coverage stages both completed.
 
 
 Both registers now have separate JSON Schemas and regression tests: the private register is constrained to the eight mirrored collections, while the external-candidate register is constrained to BAWF and Lira Phonics. External-candidate schema/content tests passed in runs 49748281020 and 49748105023; the private register's schema/content tests passed again in run 49748300045. The complete control suite has also passed after the external-candidate split (run 49748273095); the latest full-suite rerun is in progress.
 
 
 A fresh check of Linguabase's official download page and its latest Hugging Face README commit (`5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e`) confirms both distribution sources cite DOI `10.5281/zenodo.20788427`; the IDEA.org reports page remains the only located source citing `20788428`. This makes a reports-page typographical error plausible, but the Zenodo record/API for `20788428` was not accessible for direct metadata verification. Keep the DOI discrepancy technically unresolved and cite `20788427` as the publisher's current dataset-download citation, not as proof that `20788428` is invalid.
+
+
+The final private audit's coverage report records:
+- CatVar: 10,514 of 10,927 Boku words (96.22%).
+- MorphyNet and UniMorph derivations: 10,342 (94.65%).
+- Open English WordNet: 10,204 (93.38%).
+- UniMorph inflection: 9,986 (91.39%).
+- Current MorphoSeg split: 8,733 (79.92%); the historical `val` split is tracked separately and is not a clean holdout.
+- Linguabase vocabulary full: 10,927 (100%), with family relations and table-level lineage still subject to separate quality/licensing gates.
+
+The pairwise and split analyses are in the uploaded metadata-only report. They do not grant approval to import relation rows or bypass the source-specific release gates.

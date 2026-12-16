@@ -46,6 +46,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check word-card.js
+          node --check boku-hero-wordcard.js
           node --check browse-topics.js
           node --check desktop-browse.js
           node --check novel-library.js

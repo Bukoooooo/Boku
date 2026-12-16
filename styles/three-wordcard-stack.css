@@ -1,0 +1,56 @@
+/* Three-card WordCard stack: layered carousel with clickable side tails. */
+body.layout-hybrid>main{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
+body.mobile-layout-101-active #mobileAppShell>main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#cryptoDashboardHome{display:none!important}
+.boku-three-card-home{display:none;position:relative;width:100%;margin:0;padding:0;overflow:visible;background:transparent;border:0}
+body.boku-home-view .boku-three-card-home{display:block}
+body:not(.boku-home-view) .boku-three-card-home{display:none!important}
+body.boku-home-view #wordSection,body.boku-home-view #wordHistoryPanel,body.boku-home-view #bokuWordShelf,body.boku-home-view .market-shortcuts{display:none!important}
+body.boku-home-view .boku-promo-shell{display:block!important}
+.boku-three-card-home .boku-wordcard-stack-stage{position:relative;width:100%;height:min(820px,calc(100svh - 142px));min-height:560px;margin:0 auto;overflow:hidden;isolation:isolate;perspective:1600px;touch-action:pan-y}
+.boku-stack-card{position:absolute;top:50%;left:50%;width:min(1500px,88%);height:94%;max-height:790px;overflow:hidden;border-radius:20px;transform-origin:center center;transition:transform .62s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease;will-change:transform;cursor:pointer}
+.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(75%) scale(.84);opacity:.78;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-center{z-index:3;transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;cursor:default}
+.boku-stack-card-content{width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--boku-gold,#f5bd19) 34%,#45464d);border-radius:20px;background:linear-gradient(145deg,#202126 0%,#18191e 55%,#141519 100%);box-shadow:0 28px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)}
+.boku-stack-card.is-center .boku-stack-card-content{border-color:color-mix(in srgb,var(--boku-gold,#f5bd19) 44%,#5a5b63);box-shadow:0 32px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.06)}
+.boku-stack-card:not(.is-center) .boku-stack-card-content{pointer-events:none}
+.boku-stack-card .word-card{display:flex;flex-direction:column;width:100%;min-width:0;min-height:100%;height:100%;max-width:none;margin:0;padding:clamp(26px,3.2vw,54px);overflow-y:auto;border:0;border-radius:20px;background:transparent;box-shadow:none}
+.boku-stack-card .word-head{gap:16px}
+.boku-stack-card .word{font-size:clamp(38px,4.1vw,66px);line-height:1.06;letter-spacing:-1.8px}
+.boku-stack-card .word-meta{gap:12px;margin-top:12px;font-size:14px}
+.boku-stack-card .chunks{font-size:clamp(23px,2.1vw,32px);line-height:1.4}
+.boku-stack-card .chunks-row{margin-top:18px}
+.boku-stack-card .definition{max-width:1050px;margin:22px 0;font-size:clamp(16px,1.25vw,19px);line-height:1.75}
+.boku-stack-card .answer-row{max-width:720px;margin-top:20px}
+.boku-stack-card .answer-input-wrap input{min-height:52px;font-size:16px}
+.boku-stack-card .answer-check{min-width:52px}
+.boku-stack-card .feedback{font-size:14px}
+.boku-stack-card .family-tree-toggle{margin-top:auto;padding-top:18px}
+.boku-stack-card.is-left:focus-visible,.boku-stack-card.is-right:focus-visible{outline:3px solid var(--boku-gold,#f5bd19);outline-offset:5px}
+.boku-stack-state-sink{display:none!important}
+@media(max-width:950px){
+ .boku-three-card-home .boku-wordcard-stack-stage{height:min(720px,calc(100svh - 150px));min-height:500px}
+ .boku-stack-card{width:92%;height:94%;border-radius:17px}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-78%) scale(.82)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(78%) scale(.82)}
+ .boku-stack-card-content,.boku-stack-card .word-card{border-radius:17px}
+ .boku-stack-card .word-card{padding:clamp(17px,4vw,30px)}
+ .boku-stack-card .word{font-size:clamp(31px,7vw,48px);letter-spacing:-1px}
+ .boku-stack-card .chunks{font-size:clamp(20px,4.8vw,27px)}
+ .boku-stack-card .definition{font-size:15px;line-height:1.6}
+ .boku-stack-card .word-meta{font-size:12px;gap:8px}
+ .boku-stack-card .answer-row{margin-top:14px}
+}
+@media(max-width:520px){
+ .boku-three-card-home .boku-wordcard-stack-stage{height:min(680px,calc(100svh - 142px));min-height:470px}
+ .boku-stack-card{width:94%;height:96%}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-82%) scale(.8)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(82%) scale(.8)}
+ .boku-stack-card .word-card{padding:15px 14px}
+ .boku-stack-card .word{font-size:clamp(28px,8vw,39px)}
+ .boku-stack-card .chunks{font-size:20px}
+ .boku-stack-card .definition{font-size:14px;margin:14px 0}
+ .boku-stack-card .answer-input-wrap input{min-width:0;min-height:46px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.boku-stack-card{transition:none!important}}

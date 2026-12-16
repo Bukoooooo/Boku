@@ -137,16 +137,17 @@ def category_antonym_resource(path,row_no,raw,targets):
             issues.append({"reason":"category_antonym_invalid_rating_token","item_index":i})
             continue
         members.append(member(form.strip(),"opposite",i,rating))
-    if issues:
-        return None,issues
-    if not target_filter([x["form"] for x in members],targets):
+    if not members or not target_filter([x["form"] for x in members],targets):
         return None,issues
     duplicates=duplicate_member_forms([x["form"] for x in members])
     if duplicates:
         issues.append({"reason":"duplicate_normalized_antonym_members",
                        "duplicate_member_count":len(duplicates)})
-    review_reason=("Duplicate normalized antonym members in source row; inspect the source row."
-                   if duplicates else None)
+    review_reason=("Invalid antonym tokens were skipped; inspect the source row."
+                   if issues else None)
+    if duplicates:
+        review_reason=("Duplicate normalized antonym members in source row; inspect the source row."
+                       if not review_reason else review_reason+" Duplicate normalized members also require review.")
     group={"group_id":f"category-antonym:{row_no}:{sha([raw.get('category'),raw.get('axis')])[:16]}",
       "label":raw.get("category"),"members":members,"source_order":row_no,
       "axis":raw.get("axis"),"opposite_names":names}

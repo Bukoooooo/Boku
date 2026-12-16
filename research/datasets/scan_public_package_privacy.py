@@ -7,6 +7,19 @@ import re
 from collections import Counter
 from pathlib import Path
 
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str):
+    return json.loads(value, object_pairs_hook=reject_duplicate_keys)
+
+
 TEXT_EXTENSIONS = {".json", ".jsonl", ".md", ".txt", ".csv", ".tsv", ".yaml", ".yml"}
 FORBIDDEN_KEYS = {
     "source_record_locator", "source_record_hash", "row_hash", "pair_hash",
@@ -67,16 +80,16 @@ def scan_tree(root):
         if path.suffix.casefold() in {".json", ".jsonl"}:
             if path.suffix.casefold() == ".json":
                 try:
-                    inspect_json(json.loads(text), findings)
-                except json.JSONDecodeError:
+                    inspect_json(strict_json_loads(text), findings)
+                except (json.JSONDecodeError, ValueError):
                     findings["invalid_json"] += 1
             else:
                 for line in text.splitlines():
                     if not line.strip():
                         continue
                     try:
-                        inspect_json(json.loads(line), findings)
-                    except json.JSONDecodeError:
+                        inspect_json(strict_json_loads(line), findings)
+                    except (json.JSONDecodeError, ValueError):
                         findings["invalid_jsonl_line"] += 1
         for category, pattern in PATTERNS.items():
             matches = len(pattern.findall(text))

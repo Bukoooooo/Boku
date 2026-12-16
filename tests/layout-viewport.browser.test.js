@@ -441,7 +441,10 @@ test('mobile LootBar carousel is styled and shows only its active slide', async 
         activeOpacity: getComputedStyle(active).opacity,
         inactiveOpacity: inactive.map(slide => getComputedStyle(slide).opacity),
         categoryDisplay: getComputedStyle(document.querySelector('.boku-category-row')).display,
-        announcementBackground: getComputedStyle(document.querySelector('.boku-announcement')).backgroundColor
+        announcementBackground: getComputedStyle(document.querySelector('.boku-announcement')).backgroundColor,
+        callToActionBottom: active.querySelector('.hero-copy button').getBoundingClientRect().bottom,
+        carouselBottom: rect.bottom,
+        dotHeight: getComputedStyle(document.querySelector('[data-hero-dot="0"]')).height
       };
     });
     assert.ok(state.carouselHeight >= 220 && state.carouselHeight <= 240, 'mobile carousel has a compact fixed height');
@@ -452,6 +455,8 @@ test('mobile LootBar carousel is styled and shows only its active slide', async 
     assert.ok(state.inactiveOpacity.every(value => value === '0'), 'inactive mobile slides remain hidden');
     assert.notEqual(state.categoryDisplay, 'none', 'mobile category shortcuts remain visible');
     assert.notEqual(state.announcementBackground, 'rgba(0, 0, 0, 0)', 'announcement strip receives the new theme');
+    assert.ok(state.callToActionBottom <= state.carouselBottom - 12, 'mobile slide call-to-action stays inside the banner');
+    assert.equal(state.dotHeight, '3px', 'mobile carousel dots remain compact horizontal indicators');
     await context.close();
   } finally {
     await browser.close();

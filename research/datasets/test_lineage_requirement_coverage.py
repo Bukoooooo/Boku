@@ -99,7 +99,8 @@ class LineageRequirementCoverageTests(unittest.TestCase):
         attestations.append(duplicate)
         result = run(rights, attestations)
         self.assertEqual(result["error_categories"]["duplicate_lineage_attestation_id"], 2)
-        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 0)
+        self.assertEqual(result["error_categories"]["cleared_scope_missing_dependency_dispositions"], 1)
+        self.assertEqual(result["cleared_scopes_with_complete_dependency_coverage"], 1)
 
     def test_no_dependency_source_requires_qualified_confirmation(self):
         upstream = scope("upstream", suffix="2")

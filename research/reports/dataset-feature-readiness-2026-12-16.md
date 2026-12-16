@@ -98,6 +98,7 @@ The OEWN 2026 comparison shows this is not merely a vocabulary-count refresh. No
 4. **A root label is not necessarily a historical root.** Fixie's root field describes English base forms. Etymology-DB also has structured root/affix groups that must not be flattened into ordinary word pairs.
 5. **Semantic association is not synonymy.** Ranked associations, antonyms, sense associations and WordNet synset relations require separate relation types and sense scope.
 6. **Definitions are not sense inventories.** Linguabase sense labels are descriptors, not full definitions. Preserve definition sources and sense identifiers separately.
+7. **OEWN `exemplifies` is not derivation.** It links senses to synsets and changed target type in 2026; keep it in the semantic relation layer, never in word-family edges.
 7. **Shared lineage is not independent confirmation.** Fixie, MorphyNet, MorphoSeg, UniMorph derivation exports and Wiktionary-derived etymology have dependencies that must be respected when scoring confidence.
 
 ## Candidate expansion interpretation

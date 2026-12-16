@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v169');
+      const cache = await caches.open('boku-dictionary-v170');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),

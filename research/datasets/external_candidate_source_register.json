@@ -152,7 +152,13 @@
         "boku_missing_count_words_with_unambiguous_lira_count": 503,
         "boku_missing_count_words_with_unknown_syllable_type": 29,
         "boku_missing_count_words_with_silent_graphemes": 100,
-        "boku_missing_count_words_with_division_pattern": 438
+        "boku_missing_count_words_with_division_pattern": 438,
+        "boku_missing_count_words_with_any_exact_written_reconstruction": 370,
+        "boku_missing_count_words_with_all_pronunciation_groups_exact": 369,
+        "boku_missing_count_pronunciation_groups_exact": 376,
+        "boku_missing_count_pronunciation_groups_path_mismatch": 5,
+        "boku_missing_count_pronunciation_groups_silent_graphemes": 103,
+        "boku_missing_count_pronunciation_groups_syllable_count_mismatch": 29
       },
       "evidence": "Hugging Face dataset card declares CC BY 4.0 for annotations and identifies CMUdict 0.7b as the pronunciation source. Exact pinned revision and all three Parquet files were SHA-256 recorded by research workflow run 49745967323; aggregate coverage and conservative grapheme/syllable alignment were inspected."
     }

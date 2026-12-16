@@ -78,7 +78,7 @@ MorphyNet's transitive lineage has an additional blocker: the [pinned CogNet v2.
 
 A source-pin check on 2026-12-16 found that the current GitHub heads for CatVar, Etymology-DB, MorphyNet and UniMorph still matched Boku's exact pinned commits. Open English WordNet is the only checked GitHub source with a newer release requiring a separate refresh decision.
 
-Open English WordNet has a newer core release (2026-12-11). Its published metadata reports 136,018 words, 107,535 synsets and 348,517 relations, compared with 135,969 words, 107,519 synsets and 355,064 relations for 2025. Boku's exact 2025 snapshot remains pinned; the 2026 archive has not been imported or normalized. Treat the refresh as a separate versioned audit, not an in-place update.
+Open English WordNet has a newer core release (2026-12-11). Its published metadata reports 136,018 words, 107,535 synsets and 348,517 relations, compared with 135,969 words, 107,519 synsets and 355,064 relations for 2025. Boku's exact 2025 snapshot remains pinned. The source register records a separate 2026 file comparison that found changed file layout and record payloads, but that comparison has not been reconciled into the current candidate graph. A full schema, graph-impact and notice migration review is required before any refresh; do not update in place.
 
 ## Important distinctions for Boku's data model
 

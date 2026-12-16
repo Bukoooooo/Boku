@@ -65,9 +65,12 @@ body.layout-hybrid #practiceWordList .practice-entry button{min-height:30px}
  body.layout-hybrid .hero-copy{max-width:100%}
  body.layout-hybrid .hero-copy h2{font-size:20px}
  body.layout-hybrid .hero-copy p{max-width:100%;font-size:9px}
- body.layout-hybrid .hero-wordcard-stage{left:6%;right:6%;width:88%}
+ body.layout-hybrid .hero-wordcard-stage{position:absolute!important;top:14px!important;left:6%!important;right:6%!important;bottom:12px!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;box-sizing:border-box;display:flex!important;overflow:hidden}
  body.layout-hybrid .boku-shelf-heading{align-items:flex-start;gap:8px}
  body.layout-hybrid .boku-shelf-heading>button{white-space:nowrap;font-size:8px}
  body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  body.layout-hybrid #practiceWordList.practice-list{grid-template-columns:1fr !important}
 }
+
+/* Final mobile hero bounds: keep the banner tall enough for the complete WordCard. */
+@media(max-width:520px){.boku-hero-carousel{position:relative!important;height:485px!important;min-height:485px!important}.boku-hero-carousel>.hero-wordcard-stage{position:absolute!important;inset:14px 6% 12px!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;box-sizing:border-box;display:flex!important;overflow:hidden}}

@@ -1,16 +1,21 @@
 """Guard the source/license register against missing dataset provenance controls."""
 import json
 import unittest
+
+import jsonschema
 from pathlib import Path
 
 
 REGISTER = Path(__file__).with_name("source_license_register.json")
+SCHEMA = Path(__file__).parents[2] / "schemas/source-license-register.schema.json"
 
 
 class SourceLicenseRegisterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads(REGISTER.read_text(encoding="utf-8"))
+        schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        jsonschema.validate(instance=cls.data, schema=schema)
 
     def test_supported_schema_and_expected_collections(self):
         self.assertEqual(self.data["schema_version"], 1)

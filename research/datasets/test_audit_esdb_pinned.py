@@ -31,7 +31,8 @@ class EsdbPinnedAuditTests(unittest.TestCase):
 
     def test_capitalization_variants_are_counted_as_one_normalized_form(self):
         result = summarize_word_list(["Apple", "APPLE"], set(), set())
-        self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 1)
+        self.assertEqual(result["capitalized_or_uppercase_forms_excluded"], 2)
+        self.assertEqual(result["unique_normalized_capitalized_or_uppercase_forms_excluded"], 1)
         self.assertEqual(result["unique_raw_capitalized_forms_excluded"], 2)
 
     def test_titlecase_uppercase_and_mixed_case_are_separated(self):

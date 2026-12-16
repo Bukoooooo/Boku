@@ -77,3 +77,19 @@ The following psycholinguistic sources extend the earlier feature map. They are 
 5. **No psycholinguistic score creates a lexical relation.** AoA, usefulness, familiarity, frequency, concreteness and semantic centrality must never create derivational, inflectional, segmentation, synonym or antonym edges.
 6. **Keep multiword expressions separate.** Do not force idioms, collocations or particle verbs into the single-word WordCard data model. Any future MWE feature requires a product-owner decision and its own schema/navigation design.
 7. **No production clearance is implied.** The new rows in this map record research relevance only. Source rights, exact data-file versions, editorial fit, audience review and product approval remain independent gates.
+
+
+## Linguabase v1.1: broad lexical and semantic enrichment candidate (2026-12-16)
+
+| Boku feature | Candidate source | Potential use | Constraints and status |
+|---|---|---|---|
+| Vocabulary coverage and familiarity ordering | Linguabase vocabulary core/full | Compare Boku's existing word inventory against a large curated core and broader ranked English vocabulary. Familiarity score/rank may help create optional browsing or review priorities. | CC0 1.0; ~2M terms, ~400K curated core. Contains MWEs, capitalization variants, proper nouns and sensitive terms. Familiarity is not corpus frequency, CEFR, spelling difficulty or learner proficiency. Research candidate. |
+| Word-family discovery | Linguabase word_families core/full | Generate candidate relatives for cross-checking against Boku's existing family database. | 358,708 core and 1,458,814 full rows; one headword plus list of relatives. Combines morphological and etymological kin, without typed relation/POS/evidence/confidence fields. v1.1 removed 288K false cognates, but source admits ongoing LLM and false-cognate error risk. Never auto-approve family edges. |
+| Definitions and sense coverage | Linguabase definitions and senses | Identify missing senses or candidate short definitions for editorial review. | CC0 declaration; inspect individual fields and examples. Sense distinctions and capitalization variants must be retained. Do not replace Boku's curated definitions without quality review. |
+| Antonym and semantic relations | Linguabase antonyms, category_antonyms, opposite_pairs, associations and sense_associations | Candidate semantic relations for a future word-relations feature and topic browsing. | Keep associations distinct from synonyms, antonyms and morphology. Antonym edges are axis- and sense-dependent; preserve axis and sense context. Validate each relation for learner-facing presentation. |
+| Content and audience filters | Linguabase scores_labels and categories | Candidate sensitivity/content labels to help filter audience-facing vocabulary. | Source warns that profanity, slurs, sexual and otherwise sensitive terms are present. Boku needs its own audience policy and must inspect coverage/false negatives before relying on the filters. |
+| Multiword expressions | Linguabase MWE entries and phrase relations | Future separate phrase/expression layer. | Do not mix entries with single-word WordCards. Keep is_mwe and n_words flags; exclude from single-word import. |
+
+### Integration rule
+
+Linguabase should first be evaluated as a **candidate generator and coverage comparator**, not as an authority that overrides Boku's source-evidence standard. Use the v1.1 versioned archive, record hashes and schemas, begin with core tables, and reconcile every family relation against an independent morphological/etymological source. A CC0 source can be reused, but Boku must preserve its own review status and must not collapse source claims into a single untraceable relation.

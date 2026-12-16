@@ -48,7 +48,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
                             for item in source["cautions"]))
         conditions = [row["condition"] for row in result["review_conditions"]
                       if row["dataset_id"] == "open_english_wordnet"]
-        self.assertTrue(any("2026 core release" in item and "2025 pinned snapshot" in item
+        self.assertTrue(any("2026 archive provenance" in item and "2025 target model" in item
                             for item in conditions))
 
     def test_cognet_transitive_ukc_inputs_are_a_separate_requirement(self):

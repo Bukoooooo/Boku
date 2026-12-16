@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from research.datasets.build_lineage_dependency_requirements import build_requirements, condition_type, strict_json_loads
+from research.datasets.build_lineage_dependency_requirements import build_requirements, condition_type, matched_dependency_components, strict_json_loads
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "data/research/dataset_source_manifest_2026-12-12.json"
@@ -32,7 +32,42 @@ class LineageDependencyRequirementTests(unittest.TestCase):
 
     def test_known_dependency_inventory_count_is_stable(self):
         result = build_requirements(self.manifest, self.license_register)
-        self.assertEqual(len(result["requirements"]), 13)
+        self.assertEqual(len(result["requirements"]), 23)
+
+    def test_catvar_embedded_sources_are_individual_requirements(self):
+        result = build_requirements(self.manifest, self.license_register)
+        labels = {row["dependency_label"] for row in result["requirements"]
+                  if row["dependent_dataset_id"] == "catvar"}
+        self.assertEqual(labels, {
+            "WordNet 1.6", "Brown Corpus", "ENGLEX", "NOMLEX",
+            "LCS Verb Lexicon", "LDOCE",
+        })
+        self.assertTrue(all(row["dependency_contexts"] for row in result["requirements"]
+                            if row["dependent_dataset_id"] == "catvar"))
+
+    def test_linguabase_historical_inputs_are_individual_requirements(self):
+        result = build_requirements(self.manifest, self.license_register)
+        labels = {row["dependency_label"] for row in result["requirements"]
+                  if row["dependent_dataset_id"] == "linguabase"}
+        self.assertTrue({
+            "WordNet", "Roget's Thesaurus", "NASA Thesaurus",
+            "Library of Congress classifications",
+        }.issubset(labels))
+
+    def test_unimorph_feature_sources_are_separate_requirements(self):
+        result = build_requirements(self.manifest, self.license_register)
+        labels = {row["dependency_label"] for row in result["requirements"]
+                  if row["dependent_dataset_id"] == "unimorph"}
+        self.assertEqual(labels, {
+            "MorphyNet English derivation export",
+            "UniMorph English inflection source",
+            "UniMorph English segmentation source",
+        })
+
+    def test_dependency_component_matcher_does_not_guess_unnamed_inputs(self):
+        self.assertEqual(matched_dependency_components(
+            "CogNet v2.0 transitive inputs: wordnets and dictionaries in UKC"
+        ), [])
 
     def test_morphynet_cognet_and_wiktionary_dependencies_are_present(self):
         result = build_requirements(self.manifest, self.license_register)

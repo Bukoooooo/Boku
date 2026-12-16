@@ -74,6 +74,8 @@ The observed role conflicts are concentrated in prefix/root and root/suffix boun
 
 UniMorph adds 33,496 in-scope segmentation rows, but two source rows have malformed field counts (one two-field row and one three-field row against the expected four-field layout). The parser does not silently repair missing fields; only an extra trailing empty field is structurally safe to trim. These two malformed rows remain excluded from automatic normalization.
 
+MorphyNet's transitive lineage has an additional blocker: the [pinned CogNet v2.0 README](https://github.com/kbatsuren/CogNet/blob/819c3aeb373ec66621a7ea6b74ff082a91d8b03a/README.md) declares CC BY-NC-SA 4.0 and says CogNet was built from wordnets and dictionaries within the UKC resource, without identifying the component resources or record-level lineage. This is in addition to the unresolved question of which CogNet release MorphyNet used. The manifest and rights register now track this as a separate requirement; it is not cleared.
+
 ## Important distinctions for Boku's data model
 
 1. **Derivation is not inflection.** Keep lemma-to-derived-lemma relationships separate from grammatical forms. Do not promote inflected forms to headwords without lexical and POS review.

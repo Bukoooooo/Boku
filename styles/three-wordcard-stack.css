@@ -24,8 +24,8 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
  transition:transform .62s cubic-bezier(.2,.78,.18,1),opacity .62s ease,filter .62s ease;
  will-change:transform;cursor:pointer
 }
-.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-88%) scale(.82);opacity:.76;filter:saturate(.72) brightness(.76)}
-.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(88%) scale(.82);opacity:.76;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-left{z-index:1;transform:translate(-50%,-50%) translateX(-50%) scale(.82);opacity:.76;filter:saturate(.72) brightness(.76)}
+.boku-stack-card.is-right{z-index:1;transform:translate(-50%,-50%) translateX(50%) scale(.82);opacity:.76;filter:saturate(.72) brightness(.76)}
 .boku-stack-card.is-center{z-index:3;transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;cursor:default}
 .boku-stack-card-content{
  width:100%;height:100%;overflow:hidden;border:1px solid color-mix(in srgb,var(--boku-gold,#f5bd19) 34%,#45464d);
@@ -61,8 +61,8 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 @media(max-width:950px){
  body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{height:250px!important;min-height:250px!important;margin-top:12px!important}
  .boku-stack-card{width:min(520px,64%);height:92%;max-height:230px}
- .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-90%) scale(.8)}
- .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(90%) scale(.8)}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-40%) scale(.8)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(40%) scale(.8)}
  .boku-stack-card .word-card{padding:15px 16px}
  .boku-stack-card .word{font-size:27px}
  .boku-stack-card .chunks{font-size:19px}
@@ -70,8 +70,8 @@ body.layout-hybrid .hero-wordcard-stage,body.mobile-layout-101-active .hero-word
 @media(max-width:600px){
  body.layout-hybrid .boku-hero-carousel,body.mobile-layout-101-active .boku-hero-carousel{height:230px!important;min-height:230px!important;margin:8px auto 0!important;border-radius:0}
  .boku-stack-card{width:78%;height:92%;max-height:212px;border-radius:10px}
- .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-90%) scale(.78)}
- .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(90%) scale(.78)}
+ .boku-stack-card.is-left{transform:translate(-50%,-50%) translateX(-30%) scale(.78)}
+ .boku-stack-card.is-right{transform:translate(-50%,-50%) translateX(30%) scale(.78)}
  .boku-stack-card-content,.boku-stack-card .word-card{border-radius:10px}
  .boku-stack-card .word-card{padding:12px}
  .boku-stack-card .word{font-size:24px}

@@ -110,6 +110,114 @@ def summarize_letter_sound_pairs(rows: list[dict], boku_vocab: set[str]) -> dict
     }
 
 
+
+def check_written_syllable_alignment(word_row: dict, pair_rows: list[dict]) -> dict:
+    """Check whether grapheme-to-phoneme path entries align to syllable-indexed pairs.
+
+    Silent graphemes are deliberately not assigned to a syllable: doing so without
+    a reviewed rule would guess at written syllable boundaries.
+    """
+    path = word_row.get("path") or []
+    if not path:
+        return {"status": "missing_path"}
+    pairs = sorted(pair_rows, key=lambda row: row.get("pair_index", 0))
+    cursor = 0
+    aligned_graphemes = []
+    silent_graphemes = 0
+
+    for item in path:
+        grapheme = str(item.get("grapheme") or "")
+        phoneme_text = str(item.get("phoneme") or "").strip()
+        phonemes = phoneme_text.split()
+        if not phonemes:
+            silent_graphemes += 1
+            continue
+        chunk = pairs[cursor:cursor + len(phonemes)]
+        if len(chunk) != len(phonemes):
+            return {"status": "pair_rows_incomplete", "silent_graphemes": silent_graphemes}
+        expected_phonemes = [norm(value) for value in phonemes]
+        actual_phonemes = [norm(row.get("phoneme")) for row in chunk]
+        actual_graphemes = [norm(row.get("grapheme")) for row in chunk]
+        if actual_phonemes != expected_phonemes or any(value != norm(grapheme) for value in actual_graphemes):
+            return {"status": "path_pair_mismatch", "silent_graphemes": silent_graphemes}
+        indices = {row.get("syllable_index") for row in chunk}
+        if None in indices or len(indices) != 1:
+            return {"status": "grapheme_spans_syllables", "silent_graphemes": silent_graphemes}
+        aligned_graphemes.append((grapheme, next(iter(indices))))
+        cursor += len(phonemes)
+
+    if cursor != len(pairs):
+        return {"status": "extra_pair_rows", "silent_graphemes": silent_graphemes}
+    if silent_graphemes:
+        return {"status": "silent_grapheme_requires_review", "silent_graphemes": silent_graphemes}
+
+    indices_in_order = [index for _, index in aligned_graphemes]
+    if any(indices_in_order[i] > indices_in_order[i + 1] for i in range(len(indices_in_order) - 1)):
+        return {"status": "non_monotonic_syllable_indices", "silent_graphemes": 0}
+
+    segments = []
+    for grapheme, syllable_index in aligned_graphemes:
+        if not segments or segments[-1][0] != syllable_index:
+            segments.append([syllable_index, grapheme])
+        else:
+            segments[-1][1] += grapheme
+
+    reconstructed = "".join(segment for _, segment in segments)
+    if norm(reconstructed) != norm(word_row.get("word")):
+        return {"status": "orthographic_reconstruction_mismatch", "silent_graphemes": 0}
+
+    syllable_count = word_row.get("syllable_count")
+    if isinstance(syllable_count, int) and len(segments) != syllable_count:
+        return {"status": "syllable_count_mismatch", "silent_graphemes": 0}
+    return {
+        "status": "exact_no_silent_graphemes",
+        "silent_graphemes": 0,
+        "reconstructed_syllable_count": len(segments),
+    }
+
+
+def summarize_written_syllable_alignment(words: list[dict], pairs: list[dict], boku_vocab: set[str]) -> dict:
+    words_by_group = {}
+    for row in words:
+        key = (norm(row.get("word")), str(row.get("pronunciation") or ""))
+        if key[0]:
+            words_by_group.setdefault(key, row)
+
+    pairs_by_group = defaultdict(list)
+    for row in pairs:
+        key = (norm(row.get("word")), str(row.get("pronunciation") or ""))
+        if key[0]:
+            pairs_by_group[key].append(row)
+
+    status_counts = Counter()
+    boku_status_counts = Counter()
+    exact_words = set()
+    boku_exact_words = set()
+    for key, word_row in words_by_group.items():
+        pair_rows = pairs_by_group.get(key, [])
+        result = check_written_syllable_alignment(word_row, pair_rows)
+        status = result["status"]
+        status_counts[status] += 1
+        if key[0] in boku_vocab:
+            boku_status_counts[status] += 1
+        if status == "exact_no_silent_graphemes":
+            exact_words.add(key[0])
+            if key[0] in boku_vocab:
+                boku_exact_words.add(key[0])
+
+    return {
+        "word_pronunciation_groups_checked": len(words_by_group),
+        "word_pronunciation_groups_with_pair_rows": len(set(words_by_group) & set(pairs_by_group)),
+        "alignment_status_counts": dict(sorted(status_counts.items())),
+        "boku_word_pronunciation_groups_checked": sum(1 for word, _ in words_by_group if word in boku_vocab),
+        "boku_alignment_status_counts": dict(sorted(boku_status_counts.items())),
+        "unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(exact_words),
+        "boku_unique_words_with_exact_reconstruction_and_no_silent_graphemes": len(boku_exact_words),
+        "boku_exact_reconstruction_coverage_pct": round(100 * len(boku_exact_words) / max(1, len(boku_vocab)), 2),
+        "silent_graphemes_are_not_assigned_by_guess": True,
+        "raw_source_rows_exported": False,
+    }
+
 def load_boku_vocab() -> set[str]:
     data = json.loads((ROOT / "vocabulary.json").read_text(encoding="utf-8"))
     return {norm(row[0]) for row in data if isinstance(row, list) and row and norm(row[0])}
@@ -153,6 +261,7 @@ def main() -> None:
         },
         "words_summary": summarize_words(words, boku_vocab),
         "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
+        "written_syllable_alignment_summary": summarize_written_syllable_alignment(words, pairs, boku_vocab),
         "rule_rows": len(rules),
         "enabled_rule_rows": sum(1 for row in rules if row.get("enabled") is True),
         "disabled_rule_rows": sum(1 for row in rules if row.get("enabled") is False),

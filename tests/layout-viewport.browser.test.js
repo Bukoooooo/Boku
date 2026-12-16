@@ -256,7 +256,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
   }
 });
 
-test('Browse renders the compact two-column mobile list and separate desktop word index', async () => {
+test('Browse renders SecondaryWordCardViewer cards on mobile and desktop', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });

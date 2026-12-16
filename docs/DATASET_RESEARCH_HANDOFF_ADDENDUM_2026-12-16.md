@@ -976,3 +976,6 @@ The separated external-candidate register passed its JSON Schema and content che
 
 
 Both registers now have separate JSON Schemas and regression tests: the private register is constrained to the eight mirrored collections, while the external-candidate register is constrained to BAWF and Lira Phonics. External-candidate schema/content tests passed in runs 49748281020 and 49748105023; the private register's schema/content tests passed again in run 49748300045. The complete control suite has also passed after the external-candidate split (run 49748273095); the latest full-suite rerun is in progress.
+
+
+A fresh check of Linguabase's official download page and its latest Hugging Face README commit (`5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e`) confirms both distribution sources cite DOI `10.5281/zenodo.20788427`; the IDEA.org reports page remains the only located source citing `20788428`. This makes a reports-page typographical error plausible, but the Zenodo record/API for `20788428` was not accessible for direct metadata verification. Keep the DOI discrepancy technically unresolved and cite `20788427` as the publisher's current dataset-download citation, not as proof that `20788428` is invalid.

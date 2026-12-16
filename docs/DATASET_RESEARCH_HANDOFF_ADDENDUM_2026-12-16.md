@@ -946,11 +946,14 @@ The compound duplicates remain review items; do not silently deduplicate conflic
 
 ### Lira versus Boku's existing syllable-count metadata
 
-A separate comparison against `word-metadata.json` was completed in run 49746715388. Of 10,320 Boku metadata entries with a syllable count, 5,648 also have Lira pronunciation data:
-- 5,622 have an unambiguous Lira count matching Boku.
+A separate comparison against `word-metadata.json` was completed in run 49746715388. Boku's metadata file contains 11,473 entries, including 546 words outside the current vocabulary. Within the current 10,927-word vocabulary, 9,774 words have an existing syllable count and 1,153 do not. Lira has pronunciation data for 5,392 of the vocabulary words that already have a count:
+- 5,368 have an unambiguous Lira count matching Boku.
 - 16 have an unambiguous count mismatch (7 Lira counts lower by one; 9 higher by one).
-- 10 have Lira pronunciation variants that disagree with each other on syllable count.
+- 8 have Lira pronunciation variants that disagree with each other on syllable count.
 - Of the 52 Boku entries marked `syllablesEstimated` that overlap Lira, all 52 counts match; none mismatch or has variant disagreement.
-- Among non-estimated Boku counts, 5,570 match, 16 mismatch and 10 have Lira variant disagreement.
+- Among non-estimated Boku counts, 5,316 match, 16 mismatch and 8 have Lira variant disagreement.
 
 This is a useful consistency check, but not independent proof: Boku's non-estimated counts are derived from CMUdict vowel-phoneme counts, and Lira also uses CMUdict 0.7b as its pronunciation source. The 16 mismatches and 10 variant-disagreement words should be reviewed rather than automatically overwritten. The 52 matching manually estimated entries are encouraging but too small to establish broad validation. No lexical forms were exported in the report and no metadata values were changed.
+
+
+Lira also supplies a candidate syllable count for 503 of the 1,153 Boku vocabulary words that currently lack one (43.63% of that gap). All 503 have a single Lira syllable-count value across their pronunciation variants. Of those 503, 29 have at least one unknown syllable type, 100 include silent graphemes in their alignment path, and 438 have a syllable-division pattern. These conditions overlap and do not establish correctness. They are candidate metadata only; do not automatically fill the 503 missing Boku counts.

@@ -970,3 +970,6 @@ For the 503 missing-count words covered by Lira, the conservative written-alignm
 - Across their pronunciation groups: 376 exact, 5 path/pair mismatches, 103 silent-grapheme cases and 29 syllable-count mismatches.
 
 Thus Lira could provide a *candidate* count and structurally reconstructed spelling segments for up to 369 of Boku's currently missing-count words (about 32.0% of the 1,153-word gap), subject to manual linguistic review. The remaining 134 Lira-covered words have at least one unresolved alignment issue. These counts are structural checks only; Lira's boundaries remain heuristic and no Boku metadata was changed.
+
+
+The separated external-candidate register passed its JSON Schema and content checks in run 49748105023, and the complete dataset integration control suite passed in run 49748105059. The private source register is again exactly the eight mirrored collections. A fresh private dataset audit is running as 49747843259 to reconfirm the inventory/coverage stages against that restored scope.

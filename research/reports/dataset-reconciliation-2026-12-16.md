@@ -10,7 +10,8 @@ Scope: private-source normalization and aggregate-only research audit. This repo
 - Full relation-pair reconciliation: [run 49794095030](https://github.com/Bukoooooo/Boku/actions/runs/49794095030): success.
 - Dataset integration control suite: [run 49794095007](https://github.com/Bukoooooo/Boku/actions/runs/49794095007): success.
 - MorphoSeg/Fixie role audit: [run 49803151011](https://github.com/Bukoooooo/Boku/actions/runs/49803151011): success.
-- Latest dataset integration control suite: [run 49813602869](https://github.com/Bukoooooo/Boku/actions/runs/49813602869): 717 tests passed.
+- Latest dataset integration control suite: [run 49814220738](https://github.com/Bukoooooo/Boku/actions/runs/49814220738): 718 tests passed.
+- One-to-one lineage requirement and duplicate-attestation checks: [run 49814220756](https://github.com/Bukoooooo/Boku/actions/runs/49814220756): 22 inventory tests and 16 coverage tests passed.
 - Granular lineage inventory and coverage checks: [run 49813602954](https://github.com/Bukoooooo/Boku/actions/runs/49813602954): success.
 - Duplicate-decision safeguards and schema validation: [control suite run 49804780331](https://github.com/Bukoooooo/Boku/actions/runs/49804780331): 676 tests passed; [MorphoSeg audit run 49804815199](https://github.com/Bukoooooo/Boku/actions/runs/49804815199): success.
 

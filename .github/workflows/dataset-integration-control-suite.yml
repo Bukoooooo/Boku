@@ -119,3 +119,4 @@ jobs:
             research.datasets.test_validate_oewn_sense_pos_review_decisions \
             research.datasets.test_validate_private_oewn_review_packet \
             research.datasets.test_external_candidate_source_register
+            research.datasets.test_audit_esdb_pinned

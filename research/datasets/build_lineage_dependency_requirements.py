@@ -47,7 +47,7 @@ DEPENDENCY_COMPONENT_PATTERNS = (
     ("Library of Congress classifications", r"\bLibrary of Congress classifications\b"),
     ("MorphyNet English derivation export", r"\bMorphyNet English derivation export\b"),
     ("MorphyNet English", r"\bMorphyNet English\b"),
-    ("UniMorph English inflection source", r"\bUniMorph English inflection(?: sources?)?\b"),
+    ("UniMorph English inflection source", r"\bUniMorph English inflection(?: and segmentation)? sources?\b"),
     ("UniMorph English segmentation source", r"\bUniMorph English segmentation(?: sources?)?\b"),
     ("MorphoLex", r"\bMorphoLex\b"),
     ("morph_candidates.json", r"\bmorph_candidates\.json\b"),

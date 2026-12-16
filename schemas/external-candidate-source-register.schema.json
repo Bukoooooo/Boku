@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/external-candidate-source-register.schema.json",
+  "title": "Boku External Candidate Source Register",
+  "description": "Structured register of external candidate datasets that are not in the private mirrored-source inventory. Validation does not constitute legal or linguistic approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "purpose",
+    "datasets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "datasets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "conditions",
+          "integration_status"
+        ],
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "license"
+                ]
+              },
+              {
+                "required": [
+                  "data_license"
+                ]
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "license_url"
+                ]
+              },
+              {
+                "required": [
+                  "data_license_url"
+                ]
+              }
+            ]
+          }
+        ],
+        "properties": {
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "data_license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "code_license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "license_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+          },
+          "data_license_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+          },
+          "code_license_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+          },
+          "source_notice_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "maxLength": 2048
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "integration_status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "upstream_dependencies": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "license": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "license_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https?://",
+                  "maxLength": 2048
+                },
+                "repository": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https?://",
+                  "maxLength": 2048
+                },
+                "role": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "exact_historical_release_used_by_morphynet": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "upstream": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https?://",
+                  "maxLength": 2048
+                },
+                "license_status": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "dependency": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "row_level_provenance": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "source": {
+                  "type": "string",
+                  "maxLength": 1024
+                }
+              },
+              "additionalProperties": true,
+              "anyOf": [
+                {
+                  "required": [
+                    "license",
+                    "license_url",
+                    "repository",
+                    "role"
+                  ]
+                },
+                {
+                  "required": [
+                    "upstream",
+                    "note"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

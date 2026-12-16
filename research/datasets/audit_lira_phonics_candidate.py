@@ -13,7 +13,6 @@ from huggingface_hub import hf_hub_download
 
 REPO_ID = "tysonchernen/lira-phonics"
 REVISION = "0e89a5cabe76d9bb63770f283bd90c4d3f2b79e3"
-FILES = ("data/words.parquet", "data/letter_sound_pairs.parquet", "data/rules.parquet")
 ROOT = Path(".")
 OUT = ROOT / "dataset-audit" / "lira-phonics"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -26,10 +25,15 @@ def norm(value: object) -> str:
 def summarize_words(rows: list[dict], boku_vocab: set[str]) -> dict:
     variants_by_word: dict[str, set[object]] = defaultdict(set)
     matched_rows = []
+    matched_word_pronunciations = set()
     syllable_distribution = Counter()
     unknown_words = set()
+    unknown_groups = set()
+    unknown_rows = 0
     no_syllable_type_words = set()
     no_division_words = set()
+    no_division_single_rows = 0
+    no_division_multi_rows = 0
     words = set()
 
     for row in rows:
@@ -38,8 +42,10 @@ def summarize_words(rows: list[dict], boku_vocab: set[str]) -> dict:
             continue
         words.add(word)
         variants_by_word[word].add(row.get("variant"))
+        pronunciation = str(row.get("pronunciation") or "")
         if word in boku_vocab:
             matched_rows.append(row)
+            matched_word_pronunciations.add((word, pronunciation))
         syllable_count = row.get("syllable_count")
         if isinstance(syllable_count, int):
             syllable_distribution[str(syllable_count)] += 1
@@ -47,9 +53,16 @@ def summarize_words(rows: list[dict], boku_vocab: set[str]) -> dict:
         if not types:
             no_syllable_type_words.add(word)
         elif "unknown" in types:
+            unknown_rows += 1
             unknown_words.add(word)
-        if not row.get("syllable_division"):
+            unknown_groups.add((word, pronunciation))
+        division = row.get("syllable_division")
+        if not division:
             no_division_words.add(word)
+            if syllable_count == 1:
+                no_division_single_rows += 1
+            elif isinstance(syllable_count, int) and syllable_count > 1:
+                no_division_multi_rows += 1
 
     multi_variant = {word for word, variants in variants_by_word.items() if len(variants) > 1}
     boku_multi_variant = multi_variant & boku_vocab
@@ -61,13 +74,18 @@ def summarize_words(rows: list[dict], boku_vocab: set[str]) -> dict:
         "boku_vocabulary_coverage_pct": round(100 * len(boku_matched_words) / max(1, len(boku_vocab)), 2),
         "boku_vocabulary_not_covered": len(boku_vocab - words),
         "matched_boku_pronunciation_rows": len(matched_rows),
+        "matched_boku_distinct_word_pronunciation_groups": len(matched_word_pronunciations),
         "words_with_multiple_pronunciation_variants": len(multi_variant),
         "matched_boku_words_with_multiple_variants": len(boku_multi_variant),
         "maximum_pronunciation_variants_for_one_word": max((len(v) for v in variants_by_word.values()), default=0),
         "syllable_count_distribution_by_pronunciation_row": dict(sorted(syllable_distribution.items(), key=lambda x: int(x[0]))),
+        "pronunciation_rows_with_unknown_syllable_type": unknown_rows,
+        "distinct_word_pronunciation_groups_with_unknown_syllable_type": len(unknown_groups),
         "unique_words_with_unknown_syllable_type": len(unknown_words),
         "unique_words_with_missing_syllable_types": len(no_syllable_type_words),
         "unique_words_without_syllable_division_pattern": len(no_division_words),
+        "pronunciation_rows_without_division_pattern_for_monosyllables": no_division_single_rows,
+        "pronunciation_rows_without_division_pattern_for_multisyllabic_words": no_division_multi_rows,
         "raw_source_rows_exported": False,
     }
 
@@ -136,6 +154,8 @@ def main() -> None:
         "words_summary": summarize_words(words, boku_vocab),
         "letter_sound_pairs_summary": summarize_letter_sound_pairs(pairs, boku_vocab),
         "rule_rows": len(rules),
+        "enabled_rule_rows": sum(1 for row in rules if row.get("enabled") is True),
+        "disabled_rule_rows": sum(1 for row in rules if row.get("enabled") is False),
         "records_approved": 0,
         "production_import": False,
         "raw_source_rows_exported": False,
@@ -143,6 +163,8 @@ def main() -> None:
             "Syllable divisions are publisher-described as heuristic and General American.",
             "The word_family field is a phonological rime family, not a morphological family.",
             "Prefix and suffix fields are heuristic and are not approved as derivation edges.",
+            "Compare matched pronunciation groups, not raw variant row counts, when reconciling words and letter-sound pairs.",
+            "The null syllable_division field is expected for monosyllables; multisyllabic nulls need separate review.",
             "Letter-sound syllable indices require reconstruction tests before written syllable chunks can be trusted.",
         ],
     }

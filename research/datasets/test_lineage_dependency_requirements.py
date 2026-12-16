@@ -26,7 +26,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
 
     def test_known_dependency_inventory_count_is_stable(self):
         result = build_requirements(self.manifest, self.license_register)
-        self.assertEqual(len(result["requirements"]), 12)
+        self.assertEqual(len(result["requirements"]), 13)
 
     def test_morphynet_cognet_and_wiktionary_dependencies_are_present(self):
         result = build_requirements(self.manifest, self.license_register)
@@ -34,6 +34,16 @@ class LineageDependencyRequirementTests(unittest.TestCase):
                   if row["dependent_dataset_id"] == "morphynet"]
         self.assertTrue(any("Wiktionary" in label for label in labels))
         self.assertTrue(any("CogNet" in label for label in labels))
+
+    def test_cognet_transitive_ukc_inputs_are_a_separate_requirement(self):
+        result = build_requirements(self.manifest, self.license_register)
+        labels = [row["dependency_label"] for row in result["requirements"]
+                  if row["dependent_dataset_id"] == "morphynet"]
+        self.assertTrue(any("transitive inputs" in label and "UKC" in label for label in labels))
+        conditions = [row["condition"] for row in result["review_conditions"]
+                      if row["dataset_id"] == "morphynet"]
+        self.assertTrue(any("wordnets and dictionaries" in condition and "UKC" in condition
+                            for condition in conditions))
 
     def test_ambiguous_linguabase_lineage_is_preserved_as_requirements(self):
         result = build_requirements(self.manifest, self.license_register)
@@ -72,7 +82,7 @@ class LineageDependencyRequirementTests(unittest.TestCase):
             )
         actual = [(row["dataset_id"], row["condition"]) for row in result["review_conditions"]]
         self.assertCountEqual(actual, expected)
-        self.assertEqual(len(actual), 43)
+        self.assertEqual(len(actual), 44)
 
     def test_requirement_ids_are_unique_and_source_bound(self):
         result = build_requirements(self.manifest, self.license_register)

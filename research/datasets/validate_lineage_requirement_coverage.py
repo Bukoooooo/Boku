@@ -84,27 +84,44 @@ def validate_coverage(decisions, attestations, requirements_manifest, rights_sch
                 errors["source_requirement_reference_invalid"] += 1
 
     decision_by_scope = {}
+    decision_id_counts = Counter(
+        item.get("decision_id") for item in decisions
+        if isinstance(item, dict) and isinstance(item.get("decision_id"), str)
+    )
+    duplicate_decision_ids = {key for key, count in decision_id_counts.items() if count > 1}
+    decision_scope_counts = Counter(
+        scope_key(item["scope"]) for item in decisions
+        if isinstance(item, dict) and isinstance(item.get("scope"), dict)
+        and all(field in item["scope"] for field in SCOPE_FIELDS)
+    )
+    duplicate_decision_scopes = {key for key, count in decision_scope_counts.items() if count > 1}
     for decision in decisions:
         if not isinstance(decision, dict) or list(rights_validator.iter_errors(decision)):
             errors["rights_decision_invalid"] += 1
             continue
         key = scope_key(decision["scope"])
-        if key in decision_by_scope:
+        if decision["decision_id"] in duplicate_decision_ids:
+            errors["duplicate_rights_decision_id"] += 1
+            continue
+        if key in duplicate_decision_scopes:
             errors["ambiguous_rights_decision_scope"] += 1
-        else:
-            decision_by_scope[key] = decision
+            continue
+        decision_by_scope[key] = decision
 
     by_scope = defaultdict(list)
-    seen_attestation_ids = set()
+    attestation_id_counts = Counter(
+        item.get("attestation_id") for item in attestations
+        if isinstance(item, dict) and isinstance(item.get("attestation_id"), str)
+    )
+    duplicate_attestation_ids = {key for key, count in attestation_id_counts.items() if count > 1}
     for attestation in attestations:
         if not isinstance(attestation, dict) or list(attestation_validator.iter_errors(attestation)):
             errors["lineage_attestation_invalid"] += 1
             continue
         aid = attestation["attestation_id"]
-        if aid in seen_attestation_ids:
+        if aid in duplicate_attestation_ids:
             errors["duplicate_lineage_attestation_id"] += 1
             continue
-        seen_attestation_ids.add(aid)
         by_scope[scope_key(attestation["dependent_scope"])].append(attestation)
 
     complete_scopes = 0

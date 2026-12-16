@@ -645,3 +645,35 @@ Evidence:
 - Original publisher article and its analyzed sample/cleaning details: https://link.springer.com/article/10.3758/s13428-025-02843-8
 
 Disposition: source-linked CC BY 4.0 evidence established for the IRW-hosted raw human-response table; exact OSF node licence should be checked again before production. AI-generated norms and other supplementary files remain separate rights questions. Raw counts and IRW respondent-label ambiguity documented. No data imported or approved, no production or live-site changes.
+
+
+### Linguabase v1.1 (November 2026): high-value CC0 lexical and relation source audit (2026-12-16)
+
+Linguabase is a major new candidate from IDEA.org. The v1.1 release is mirrored on Hugging Face, Zenodo and Kaggle and declares CC0 1.0 Universal. The publisher states that the data are dedicated to the public domain, with commercial use permitted. The release describes 13 linked tables, 22 core/full subsets, 29,212,759 rows and approximately 5.9 GB. The vocabulary tables contain approximately 2 million ranked entries, including multiword expressions, with a curated ~400,000-word core. The dataset exposes word-family relations, senses, sense-level associations, general associations, antonyms, definitions, clues, categories and topics.
+
+**Important direct relevance to Boku:**
+- The vocabulary table has fields word, familiarity_score, familiarity_rank, in_core, core_rank, is_mwe, n_chars and n_words. The score is a 0–1 familiarity estimate/ranking signal, not corpus frequency, learner proficiency, spelling difficulty or a CEFR level.
+- The word-family table has word and a list of relatives; the dataset guide describes these as morphological and etymological kin. It reports 1,458,814 rows in full and 358,708 in core. It is a candidate-relation list, not a typed edge list: the documented schema does not expose relation type, POS, derivation/inflection distinction, source evidence per edge or confidence per edge.
+- The release says v1.1 removed 288,000 false cognates from word families. Its build notes describe LLM generation/validation, human curation, reference-source integration and ongoing false-cognate review. This is meaningful quality work, but the source's own methodology also acknowledges that LLMs can wrongly confirm false relations and that false cognate auditing is ongoing.
+- The word-family data combine morphological and etymological kin. Boku must not display every relatives item as a strict derivational family link without further evidence. In particular, runway may be grouped with run in the source's illustrative family example; such cases need manual/lexicographic adjudication rather than assuming every item is transparently derived from the headword.
+- The vocabulary includes capitalization variants, proper nouns, sensitive vocabulary and MWEs. The source explicitly warns audience-facing users to apply content filters. It also acknowledges that the long tail contains OCR artifacts, sentence fragments, gibberish and obscure proper nouns. Core membership is curated, not merely a familiarity-rank cutoff.
+- The core word-family table is described as additionally cleaned compared with full, including false-etymological-cognate and string-similarity filtering. This makes core the safer first evaluation slice, but not a substitute for Boku's own POS/sense/source review.
+
+**Recommended evaluation plan (not yet performed):**
+1. Retrieve the versioned v1.1 archive and record DOI/version, file hashes, schema and row counts before processing.
+2. Start with vocabulary.core and word_families.core; retain is_mwe=false for single-word WordCards and hold all multiword expressions separately.
+3. Normalize lookup keys conservatively while preserving source spelling and capitalization variants. Do not merge homographs or capitalization variants without POS/sense evidence.
+4. Compare candidate headwords and relatives against Boku's vocabulary and existing word-families.json. Produce separate counts for exact coverage, new candidate words, duplicates, MWE contamination, proper nouns/sensitive content and relation conflicts.
+5. Do not auto-approve source relatives. For every candidate edge, seek corroboration from MorphyNet, Wiktionary etymology/inflection evidence, OEWN/WordNet or another licensed lexical source; classify as derivational, inflectional, compound, etymological-only, semantic-only or rejected.
+6. Preserve Linguabase as one source claim with its CC0 notice and version metadata. The CC0 status permits reuse of its release, but does not magically relicense Boku's own data or other upstream sources if copied separately.
+7. Evaluate definitions, associations, antonyms and clues as independent feature candidates. Do not use associations as synonyms or family edges; do not treat a general antonym as a universal binary opposite without its axis/sense.
+
+**Current disposition:** highest-priority broad lexical/semantic candidate discovered in this audit because of its CC0 terms and broad table coverage. It is not yet approved as a Boku word-family authority. Dataset archive bytes, individual row content, checksums and comparison against Boku have not yet been inspected in this pass. No data imported, no family edges approved and no production/live-site changes.
+
+Evidence:
+- Dataset card, release version, schemas, size, tables and CC0 declaration: https://huggingface.co/datasets/linguabase/linguabase
+- Official data-table guide and word-family schema/count: https://www.linguabase.org/sample-data.html
+- Official downloads, row counts, CC0 statement and DOI: https://www.linguabase.org/download.html
+- Official build methodology, reference sources, LLM validation and false-cognate removal: https://www.linguabase.org/how-it-was-built.html
+- IDEA.org description of public-domain release and methodology: https://www.idea.org/linguabase/
+- Versioned Zenodo record: https://doi.org/10.5281/zenodo.20788427

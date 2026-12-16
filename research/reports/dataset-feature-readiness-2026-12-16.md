@@ -122,6 +122,12 @@ Keep separate, provenance-bearing data layers rather than a single flat family l
 
 The WordCard should consume only reviewed, approved lexical records and their explicitly allowed relation types. Review-only candidates should remain outside the user-facing dictionary until their evidence, rights and editorial status are resolved.
 
+## Review-validator safeguard
+
+A separate audit found that the source-only family decision validator could include invalid decisions in its aggregate decision counts, and a duplicate pair could leave the first occurrence counted. The validator now pre-identifies duplicate source/pair identities and invalidates every occurrence; it increments decision counts only when the entire row passes validation. Regression tests cover valid deferrals, invalid acceptances, duplicate pairs and out-of-shortlist pairs.
+
+The updated full control suite passed **713 tests** in [run 49812319538](https://github.com/Bukoooooo/Boku/actions/runs/49812319538). This validates the software checks only; it does not mean any human review decisions have been submitted or approved.
+
 ## Readiness decision
 
 - Research normalization: successful.

@@ -8,6 +8,21 @@
  if(!panel||!card||!position||!previous||!next)return;
  let index=0,timer=null,pair=[];
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wordSection=document.getElementById('wordSection');
+ const homeView=document.getElementById('wordHomeView');
+ const browsePanel=document.getElementById('wordBrowsePanel');
+ function syncHomeVisibility(){
+  const homeIsActive=!!(wordSection&&homeView&&browsePanel&&!wordSection.classList.contains('hidden')&&!homeView.classList.contains('hidden')&&browsePanel.classList.contains('hidden'));
+  document.body.classList.toggle('boku-home-view',homeIsActive);
+  if(!homeIsActive)stop();else start();
+ }
+ document.addEventListener('boku:word-home',syncHomeVisibility);
+ document.addEventListener('boku:app-render',syncHomeVisibility);
+ if(typeof MutationObserver!=='undefined'){
+  const observer=new MutationObserver(syncHomeVisibility);
+  [wordSection,homeView,browsePanel,document.getElementById('topicsSection'),document.getElementById('buildSection'),document.getElementById('partPracticeSection'),document.getElementById('transformSection'),document.getElementById('cheatSection'),document.getElementById('collectionsSection'),document.getElementById('readingSection')].filter(Boolean).forEach(node=>observer.observe(node,{attributes:true,attributeFilter:['class']}));
+ }
+
  function recentWords(){
   const selected=typeof getSelectedWord==='function'?getSelectedWord():null;
   const history=typeof viewHistory!=='undefined'&&Array.isArray(viewHistory)?viewHistory:[];
@@ -41,7 +56,7 @@
  function start(){
   stop();
   pair=recentWords();
-  if(!reduced&&pair.length>1&&!document.hidden)timer=setInterval(()=>show(index+1),6500);
+  if(!reduced&&pair.length>1&&!document.hidden&&document.body.classList.contains('boku-home-view'))timer=setInterval(()=>show(index+1),6500);
  }
  previous.addEventListener('click',()=>{show(index-1);start();});
  next.addEventListener('click',()=>{show(index+1);start();});
@@ -56,5 +71,6 @@
   };
  }
  show(0);
+ syncHomeVisibility();
  start();
 })();

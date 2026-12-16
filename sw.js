@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boku-dictionary-v162';
+const CACHE_NAME = 'boku-dictionary-v165';
 const APP_FILES = [
   './',
   './index.html',
@@ -39,6 +39,8 @@ const APP_FILES = [
   './styles/control-panel.css',
   './styles/clean-wordcard-home.css',
   './styles/lootbar-inspired-home.css',
+  './styles/lootbar-full-rebuild.css',
+  './boku-market-home.js',
   './word-card.js',
   './novel-library.js',
   './novel-glossaries.json',

@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v162');
+      const cache = await caches.open('boku-dictionary-v165');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -411,6 +411,52 @@ test('the installable app service worker successfully precaches every release as
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
       responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true
     }, 'the Boku service worker installs and stores the key app assets');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('mobile LootBar carousel is styled and shows only its active slide', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelectorAll('.boku-hero-slide').length === 3);
+    const state = await page.evaluate(() => {
+      const carousel = document.querySelector('.boku-hero-carousel');
+      const slides = [...document.querySelectorAll('.boku-hero-slide')];
+      const active = slides.find(slide => slide.classList.contains('is-active'));
+      const inactive = slides.filter(slide => !slide.classList.contains('is-active'));
+      const rect = carousel.getBoundingClientRect();
+      return {
+        carouselHeight: rect.height,
+        carouselWidth: rect.width,
+        position: getComputedStyle(carousel).position,
+        activePosition: getComputedStyle(active).position,
+        activeOpacity: getComputedStyle(active).opacity,
+        inactiveOpacity: inactive.map(slide => getComputedStyle(slide).opacity),
+        categoryDisplay: getComputedStyle(document.querySelector('.boku-category-row')).display,
+        announcementBackground: getComputedStyle(document.querySelector('.boku-announcement')).backgroundColor,
+        callToActionBottom: active.querySelector('.hero-copy button').getBoundingClientRect().bottom,
+        carouselBottom: rect.bottom,
+        dotHeight: getComputedStyle(document.querySelector('[data-hero-dot="0"]')).height
+      };
+    });
+    assert.ok(state.carouselHeight >= 220 && state.carouselHeight <= 240, 'mobile carousel has a compact fixed height');
+    assert.ok(state.carouselWidth > 300, 'mobile carousel fills the available width');
+    assert.equal(state.position, 'relative', 'mobile carousel establishes the slide positioning context');
+    assert.equal(state.activePosition, 'absolute', 'mobile slides overlap instead of stacking vertically');
+    assert.equal(state.activeOpacity, '1', 'the active mobile slide is visible');
+    assert.ok(state.inactiveOpacity.every(value => value === '0'), 'inactive mobile slides remain hidden');
+    assert.notEqual(state.categoryDisplay, 'none', 'mobile category shortcuts remain visible');
+    assert.notEqual(state.announcementBackground, 'rgba(0, 0, 0, 0)', 'announcement strip receives the new theme');
+    assert.ok(state.callToActionBottom <= state.carouselBottom - 12, 'mobile slide call-to-action stays inside the banner');
+    assert.equal(state.dotHeight, '3px', 'mobile carousel dots remain compact horizontal indicators');
     await context.close();
   } finally {
     await browser.close();
@@ -582,11 +628,12 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
       const page = await context.newPage();
       await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.getElementById('featuredWordCard')?.querySelector('.word-card'));
+      await page.waitForFunction(() => document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length > 0);
       const state = await page.evaluate(() => {
         const nav = document.querySelector('body.layout-hybrid .header-nav');
         const card = document.querySelector('#featuredWordCard .word-card');
         const history = document.getElementById('wordHistoryPanel');
-        const shortcuts = document.querySelector('.market-shortcuts');
+        const shortcuts = document.querySelector('.boku-category-row');
         return {
           navDirection: getComputedStyle(nav.querySelector('.navtabs-main')).flexDirection,
           cardVisible: Boolean(card && card.getBoundingClientRect().width > 400),
@@ -594,16 +641,22 @@ test('LootBar-inspired desktop home features WordCard, shortcuts and compact his
           shortcutsVisible: Boolean(shortcuts && getComputedStyle(shortcuts).display !== 'none'),
           leftRail: getComputedStyle(document.getElementById('layoutProgressPanel')).display,
           rightRail: getComputedStyle(document.getElementById('layoutSidePanel')).display,
-          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css'))
+          stylesheet: [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('lootbar-inspired-home.css')),
+          shelfCards: document.querySelectorAll('#bokuWordShelfGrid .boku-shelf-card .word-card').length,
+          heroSlides: document.querySelectorAll('.boku-hero-slide').length
         };
       });
       assert.equal(state.navDirection, 'row', width + 'px desktop navigation is horizontal');
       assert.equal(state.cardVisible, true, width + 'px active WordCard is the featured hero');
       assert.equal(state.historyVisible, true, width + 'px recently viewed WordCards are visible');
-      assert.equal(state.shortcutsVisible, true, width + 'px category shortcut row is visible');
+      assert.equal(state.shortcutsVisible, true, width + 'px LootBar-style category row is visible');
       assert.equal(state.leftRail, 'none', width + 'px permanent left rail is removed');
       assert.equal(state.rightRail, 'none', width + 'px permanent right rail is removed');
       assert.equal(state.stylesheet, true, width + 'px LootBar-inspired stylesheet is loaded');
+      assert.ok(state.shelfCards > 0, width + 'px interactive WordCard shelf is populated');
+      assert.equal(state.heroSlides, 3, width + 'px rotating hero has three slides');
+      await page.locator('[data-hero-dot="2"]').click();
+      assert.equal(await page.locator('[data-hero-slide="2"]').evaluate(el => el.classList.contains('is-active')), true, width + 'px hero navigation changes the active slide');
       await context.close();
     }
   } finally {

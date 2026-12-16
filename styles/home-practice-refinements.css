@@ -21,7 +21,7 @@ body.layout-hybrid .boku-shelf-heading .shelf-kicker{font-size:7px;letter-spacin
 body.layout-hybrid .boku-shelf-heading h2{margin:3px 0 2px;font-size:15px;line-height:1.2}
 body.layout-hybrid .boku-shelf-heading p{font-size:9px;line-height:1.35}
 body.layout-hybrid .boku-shelf-heading>button{font-size:9px}
-body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 body.layout-hybrid .boku-shelf-card .word-card,
 body.layout-hybrid .word-history-list .word-card{min-width:0;padding:9px 10px;border-radius:7px}
 body.layout-hybrid .boku-shelf-card .word{font-size:14px;line-height:1.2}

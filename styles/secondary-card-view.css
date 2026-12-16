@@ -1,18 +1,18 @@
 /* Final presentation layer for SecondaryCardView and four-column section grids. */
 .secondary-card-view{box-sizing:border-box;min-width:0;width:100%;height:auto;display:flex;align-items:stretch}
-.secondary-card-view>.word-card{box-sizing:border-box;width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1/1;padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:7px;overflow:auto}
+.secondary-card-view>.word-card{box-sizing:border-box;width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1/1;padding:10px;border-radius:14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
 .secondary-card-view>.word-card .word-head{gap:6px}
-.secondary-card-view>.word-card .word{font-size:clamp(18px,1.5vw,24px)}
+.secondary-card-view>.word-card .word{font-size:clamp(18px,1.35vw,21px)}
 .secondary-card-view>.word-card .word-listen{width:25px;height:25px;min-width:25px;min-height:25px;flex-basis:25px}
-.secondary-card-view>.word-card .word-meta{font-size:11px;gap:6px}
-.secondary-card-view>.word-card .chunks{font-size:15px;line-height:1.25}
-.secondary-card-view>.word-card .definition{font-size:12px;line-height:1.4;margin:2px 0}
-.secondary-card-view>.word-card .actions{gap:5px}
-.secondary-card-view>.word-card .actions button{font-size:11px;min-height:30px;padding:5px 7px}
+.secondary-card-view>.word-card .word-meta{font-size:10px;gap:5px;min-height:0;margin:2px 0 4px!important}
+.secondary-card-view>.word-card .chunks{font-size:14px;line-height:1.15;margin:3px 0 4px!important}
+.secondary-card-view>.word-card .definition{font-size:11px;line-height:1.25;margin:0 0 2px!important}
+.secondary-card-view>.word-card .actions{gap:4px;margin:3px 0!important}
+.secondary-card-view>.word-card .actions button{font-size:10px;min-height:26px;padding:4px 6px}
 .secondary-card-view>.word-card .answer-row{margin-top:auto}
-.secondary-card-view>.word-card .answer-input-wrap input{min-width:0;font-size:12px}
+.secondary-card-view>.word-card .answer-input-wrap input{min-width:0;min-height:34px;font-size:11px;padding-top:4px;padding-bottom:4px}
 .secondary-card-view>.word-card .family-tree-toggle{margin-top:4px;padding-top:5px}
-.secondary-card-view>.word-card .family-tree-toggle>summary{min-height:27px;padding:4px 7px;font-size:10px}
+.secondary-card-view>.word-card .family-tree-toggle>summary{min-height:24px;padding:3px 6px;font-size:9px}
 .word-history-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch;gap:12px}
 .word-history-list>.secondary-card-view{min-width:0}
 .word-history-list>.secondary-card-view>.word-card{padding:14px}

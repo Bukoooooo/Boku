@@ -730,3 +730,37 @@ Evidence checked 2026-12-16:
 - BAWF V2 live database and column definitions: https://cgg-projects.github.io/BAWF_V2/
 - Green, Hiebert & Coxhead (2026), methods, scope, limitations and data availability: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/
 - OSF project link cited by the paper: https://osf.io/53ya4sks/
+
+
+## BAWF licence and release pin correction (2026-12-16)
+
+The exact BAWF repository has now been located and its own README inspected. This corrects the earlier statements that the specific licence was unidentified.
+
+**Licence declaration:** the upstream repository README explicitly states: “This work is licensed under a Creative Commons Attribution 4.0 International License.” This is a source-owner-published CC BY 4.0 declaration, not merely the generic “Creative Commons” wording on the website. The GitHub repository metadata still reports no SPDX licence object and has no separate LICENSE file in its root listing; for attribution and audit purposes, retain the README itself as the evidence of the declared terms. The public V1 repository is `CGG-PROJECTS/BAWF_V1`.
+
+**Version pin:** repository commit `be24901b2083e7662bef5a1e53588f5d5a12e24f` (2026-10-26, “Update README.md”) is the inspected release snapshot. At that revision, the downloadable files listed by the repository include:
+
+| File | Compressed bytes | Git blob SHA |
+|---|---:|---|
+| `BAWF_FINAL.csv.gz` (full word-family database) | 15,156,179 | `6e7e14916a908f6a338166a5bc257309b6acddd4` |
+| `BAWF__freq_and_familair_families.csv.gz` (curated familiar-family list) | 3,024,345 | `90524e1e15b90e109c7660db300d0878fbb0a678` |
+| `BAWF_Compound_Words_FINAL__Main_Compound.csv.gz` | 1,798,814 | `54d14fb7739c339b4bc8903b6f9dfd73603295d1` |
+| `BAWF_Compound_Words_FINAL__Word_Family_Size_Stats.csv.gz` | 3,155,882 | `239858affbf116e1519fa0be0d61ad70d20ca70b` |
+| `BAWF_alt_basewords_Wiktionary_etymology.csv` | 11,569,757 | `a7b41255e84b84892461ca24f32c7c9d01ab0710` |
+
+These are Git blob object identifiers, not SHA-256 checksums. The archive bytes have not yet been downloaded or hashed locally, and no row-level comparison with Boku has been run. The V1 repository has no GitHub release/tag identified in this check; use the full commit SHA above rather than a mutable branch name for reproducible retrieval.
+
+**V2 correction:** the public `CGG-PROJECTS/BAWF_V2` GitHub Pages URL currently redirects to the V1 site. Its GitHub repository is a redirect-only stub. Therefore, do not describe V2 as a separately verified dataset release or assign V2-specific schemas/counts to a distinct export. The V1 live page currently reports 50,326 curated rows, while the paper reports 50,237 wordforms in its curated subset; preserve this discrepancy as a live-export versus paper-snapshot difference until the actual file is inspected.
+
+**Rights and upstream dependency caveats:** CC BY 4.0 is the BAWF repository's declared licence and materially improves its reuse status. It does not erase third-party rights or settle the legal treatment of every upstream contribution. In particular, the BAWF paper describes a GPT-4.1 fine-tuning set based on MorphoLex, whose repository declares CC BY-NC-SA 4.0. Whether and how that training dependency affects particular BAWF outputs is a qualified rights-review question; do not assume either that every output is automatically restricted or that the BAWF README alone resolves all upstream rights. Preserve BAWF attribution and its CC BY 4.0 notice if any permitted material is used.
+
+**Updated disposition:** BAWF is now cleared at the level of an explicit source-owner CC BY 4.0 declaration for the repository work, subject to the upstream-component review above. It can advance from “licence unknown” to a **pinned research/evaluation input**. It is not approved as an automatic source of Boku family links or as a production import. Next technical step is to download the pinned compressed files, compute SHA-256 checksums, inspect schemas and row counts, compare curated single-word entries against Boku's 10,927-word baseline, and perform a stratified linguistic review against independent sources. Keep compounds, basewords, roots, Greek/Latin etymological roots, and predicted affixes as separate feature classes.
+
+Evidence:
+- Upstream repository and README at the pinned revision: https://github.com/CGG-PROJECTS/BAWF_V1/tree/be24901b2083e7662bef5a1e53588f5d5a12e24f
+- Pinned full database file: https://github.com/CGG-PROJECTS/BAWF_V1/blob/be24901b2083e7662bef5a1e53588f5d5a12e24f/BAWF_FINAL.csv.gz
+- Pinned curated-family file: https://github.com/CGG-PROJECTS/BAWF_V1/blob/be24901b2083e7662bef5a1e53588f5d5a12e24f/BAWF__freq_and_familair_families.csv.gz
+- V2 redirect repository: https://github.com/CGG-PROJECTS/BAWF_V2
+- Research paper and upstream methodology caveats: https://pmc.ncbi.nlm.nih.gov/articles/PMC13724558/
+
+No BAWF data bytes have been added to Boku. No family edges have been approved, no production files changed, and no changes were made to `main` or the live site.

@@ -60,10 +60,30 @@
 
 <link rel="stylesheet" href="./styles/hero-wordcard.css">
 <link rel="stylesheet" href="./styles/home-practice-refinements.css">
-<style id="boku-wordcard-only-home-style">.boku-wordcard-only{padding:clamp(18px,3vw,34px);}.boku-wordcard-carousel{min-height:0;height:auto;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}.boku-wordcard-carousel .hero-wordcard-stage{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,760px);margin:0 auto;padding:0;transform:none}.boku-wordcard-carousel .featured-word-panel{width:100%;max-width:100%;}.boku-wordcard-carousel .hero-wordcard-controls{position:relative;inset:auto;margin:14px auto 0;}</style></head>
+<style id="boku-wordcard-only-home-style">.boku-wordcard-only{padding:clamp(18px,3vw,34px);}.boku-wordcard-carousel{min-height:0;height:auto;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}.boku-wordcard-carousel .hero-wordcard-stage{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,760px);margin:0 auto;padding:0;transform:none}.boku-wordcard-carousel .featured-word-panel{width:100%;max-width:100%;}.boku-wordcard-carousel .hero-wordcard-controls{position:relative;inset:auto;margin:14px auto 0;}</style><style id="boku-search-settings-refinement">
+body.layout-hybrid .header-search-row{width:min(100%,920px)!important;margin:12px auto 0!important;gap:0!important}
+body.layout-hybrid .header-word-search{display:flex!important;align-items:center;gap:8px;min-width:0;padding:5px;border:1px solid #383d48;border-radius:11px;background:#20232b}
+body.layout-hybrid .header-word-search input{flex:1;min-width:0;width:100%!important;min-height:36px!important;padding:7px 10px!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
+body.layout-hybrid #addWordAction{flex:0 0 auto;min-height:34px!important;padding:6px 11px!important;border-radius:8px!important;font-size:11px!important}
+body.layout-hybrid .settings-toggle{min-height:32px!important;padding:5px 9px!important;border-radius:8px!important;font-size:11px!important;gap:6px}
+body.layout-hybrid .settings-toggle .settings-icon{font-size:13px}
+body.layout-hybrid #settingsBackdrop{position:fixed!important;inset:0!important;z-index:199!important;display:block!important;background:rgba(5,7,11,.68)!important;backdrop-filter:blur(3px)}
+body.layout-hybrid #settingsBackdrop.hidden{display:none!important}
+body.layout-hybrid #headerControls,body.layout-hybrid #headerControls.hidden{position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;z-index:200!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;gap:10px!important;width:min(560px,calc(100vw - 32px))!important;max-width:560px!important;max-height:min(82vh,760px)!important;overflow-y:auto!important;margin:0!important;padding:20px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--panel)!important;box-shadow:0 24px 70px rgba(0,0,0,.58)!important}
+body.layout-hybrid #headerControls.hidden{display:none!important}
+body.layout-hybrid #headerControls .settings-modal-heading{display:flex!important;align-items:flex-start;justify-content:space-between;gap:12px}
+body.layout-hybrid #headerControls #settingsClose{display:inline-flex!important}
+body.layout-hybrid.settings-open{overflow:hidden!important}
+@media(max-width:600px){
+ body.layout-hybrid .header-search-row{margin-top:8px!important}
+ body.layout-hybrid .header-word-search{gap:5px;padding:4px}
+ body.layout-hybrid #addWordAction{padding:6px 8px!important;font-size:10px!important}
+ body.layout-hybrid #headerControls,body.layout-hybrid #headerControls.hidden{width:calc(100vw - 24px)!important;max-height:84vh!important;padding:15px!important}
+}
+</style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
-<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Controls</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
+<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
  <div class="settings-modal-heading"><div><strong>Control Panel</strong><small class="control-panel-intro">Adjust Boku while keeping your workspace in view.</small></div><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
  <div class="control-section-title">General</div>
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
@@ -93,8 +113,8 @@
   <label class="visually-hidden" for="headerWordSearch">Find a word</label>
   <input id="headerWordSearch" type="text" placeholder="Search the dictionary..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="headerWordSuggestions">
   <div id="headerWordSuggestions" class="header-word-suggestions hidden" role="listbox" aria-label="Matching dictionary words"></div>
+  <button id="addWordAction" type="button" class="primary">＋ Add Word</button>
  </div>
- <button id="addWordAction" type="button" class="primary">＋ Add Word</button>
 </div></div></header>
 <main>
 <div id="MobileLayOut101" class="mobile-layout-101" data-mobile-layout="default">

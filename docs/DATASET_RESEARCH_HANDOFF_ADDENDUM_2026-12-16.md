@@ -998,9 +998,12 @@ A final rerun of the private inventory audit is underway as run 49748896661 afte
 **Licence clarification:** the BAWF repository README is the controlling version-specific evidence for the project-level declaration: it explicitly states CC BY 4.0. The Frontiers article uses the generic CC BY wording without a version number. The external-candidate register now points to the README as the CC BY 4.0 evidence. This corrects the temporary generic-version wording in an intermediate register edit; it does not change the unresolved third-party dependencies or the research-only status.
 
 
-The latest source-register tests and full control suite both passed after pinning the final Lira audit run in the external register: runs 49749366397 and 49749366546. The private audit workflow's JSON Schema dependency is now installed explicitly; its verification run 49748896661 has passed all control steps and is currently inspecting the private mirror before the coverage comparison.
+The latest source-register tests and full control suite both passed after pinning the final Lira audit run in the external register: runs 49749366397 and 49749366546. The private audit workflow's JSON Schema dependency is now installed explicitly; its verification run 49748896661 completed successfully, including private-mirror inspection and the coverage comparison.
 
 
 ### Branch isolation checkpoint
 
 At the latest check, `research/dataset-integration-2026-12-12` is at `cb7639753ba0448690aa6305cb6f42d5577eea59`; `main` remains at `6a87479b3b471d295da85e58c1de2d1bc223a668`. The branch heads are distinct. No changes were made to `main`, no merge was performed, and no dataset records were imported into the live app.
+
+
+The final private audit with the JSON Schema dependency installed completed successfully in run 49748896661. It confirms the eight-collection inventory, 190-file inspection, zero inspection errors, and coverage comparison; this supersedes the earlier in-progress checkpoint.

@@ -7,8 +7,9 @@
  if(!bridge||!panel)return;
  const $=id=>document.getElementById(id);
  const search=$('search'),filter=$('filter'),alphabet=$('browseAlphabet');
- const list=$('wordList'),pagination=$('wordPagination');
+ const list=$('wordList'),pagination=$('wordPagination'),paginationTop=$('wordPaginationTop');
  const previous=$('prevPage'),next=$('nextPage'),pageInfo=$('pageInfo');
+ const previousTop=$('prevPageTop'),nextTop=$('nextPageTop'),pageInfoTop=$('pageInfoTop');
  const summary=$('summary'),title=$('browseTitle'),selectPage=$('collectionSelectPage');
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  let page=0,activeLetter='',selectionMode=false;
@@ -66,9 +67,12 @@
   if(modeButton){modeButton.textContent=selectionMode?'Done':'Select';modeButton.setAttribute('aria-pressed',String(selectionMode));}
   const tools=$('browseSelectionTools');
   if(tools)tools.classList.toggle('selection-tools-active',selectionMode);
-  pageInfo.textContent='Page '+(page+1)+' of '+pages;
-  previous.disabled=page===0;next.disabled=page>=pages-1;
+  const pageLabel='Page '+(page+1)+' of '+pages;
+  pageInfo.textContent=pageLabel;pageInfoTop.textContent=pageLabel;
+  previous.disabled=previousTop.disabled=page===0;
+  next.disabled=nextTop.disabled=page>=pages-1;
   pagination.classList.toggle('hidden',pages<=1);
+  paginationTop.classList.toggle('hidden',pages<=1);
   selectPage.classList.toggle('hidden',visible.length===0);
   bridge.bindCardActions(list);
   bridge.updateSelection();
@@ -91,8 +95,10 @@
   const button=event.target.closest('[data-desktop-word]');
   if(button&&selectionMode){event.preventDefault();event.stopImmediatePropagation();const key=bridge.normalizeWordKey(button.dataset.desktopWord),selected=bridge.collectionSelection||new Set();if(selected.has(key))selected.delete(key);else selected.add(key);render();}
  },true);
- previous.addEventListener('click',()=>{if(page>0){page--;render();}});
- next.addEventListener('click',()=>{page++;render();});
+ const goPrevious=()=>{if(page>0){page--;render();}};
+ const goNext=()=>{page++;render();};
+ previous.addEventListener('click',goPrevious);previousTop.addEventListener('click',goPrevious);
+ next.addEventListener('click',goNext);nextTop.addEventListener('click',goNext);
  const selectionToggle=$('browseSelectionToggle');
  if(selectionToggle)selectionToggle.addEventListener('click',()=>{selectionMode=!selectionMode;if(!selectionMode){/* Keep chosen words until explicitly cleared or added. */}render();});
  window.addEventListener('boku:desktop-browse-open',render);

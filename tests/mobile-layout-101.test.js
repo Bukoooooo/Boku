@@ -59,7 +59,7 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse restores the earlier search, alphabet, pagination, and word-only index', () => {
+test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared controls', () => {
   assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
   assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
   assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
@@ -67,13 +67,13 @@ test('Desktop Browse restores the earlier search, alphabet, pagination, and word
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);
   assert.match(desktopBrowse, /\$\('wordList'\)/);
-  assert.match(desktopBrowse, /class="browse-word-tile"/);
-  assert.match(desktopBrowse, /data-desktop-word=/);
+  assert.match(desktopBrowse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.match(desktopBrowse, /data-collection-select=/);
-  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
-  assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
+  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
+  assert.match(browse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(browse, /data-open-word=/);
 });
-
 test('Mobile Browse retains its independent compact renderer and interactions', () => {
   assert.match(browse, /search\.addEventListener\('input'/);
   assert.match(browse, /category\.addEventListener\('change'/);

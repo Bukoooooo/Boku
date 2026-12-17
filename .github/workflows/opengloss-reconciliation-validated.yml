@@ -1,0 +1,51 @@
+name: OpenGloss dictionary reconciliation (validated run)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/reconcile_opengloss.py"
+      - "research/datasets/test_reconcile_opengloss.py"
+      - "research/datasets/source_license_register.json"
+      - ".github/workflows/opengloss-reconciliation-validated.yml"
+      - "vocabulary.json"
+      - "word-families.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-opengloss-reconciliation-validated
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install public dataset download dependency
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+
+      - name: Test OpenGloss extraction and filtering
+        run: python -m unittest research.datasets.test_reconcile_opengloss -v
+
+      - name: Reconcile OpenGloss with Boku
+        run: python research/datasets/reconcile_opengloss.py
+
+      - name: Upload aggregate-only reconciliation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-opengloss-reconciliation
+          path: opengloss-audit/opengloss-reconciliation.json
+          if-no-files-found: error
+          retention-days: 30

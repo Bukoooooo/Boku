@@ -141,7 +141,7 @@ test('desktop Browse uses the original controls with SecondaryWordCardViewer car
   const selectedLetter = letter.dataset.browseLetter;
   letter.click();
   tiles = [...document.querySelectorAll('#wordList .word-open[data-open-word]')];
-  const letterWords = tiles.map(node => node.querySelector('[data-open-word]').textContent.trim().toLocaleUpperCase());
+  const letterWords = tiles.map(node => node.dataset.openWord.trim().toLocaleUpperCase());
   assert.ok(letterWords.length > 0 && letterWords.every(word => word.startsWith(selectedLetter)), 'alphabet filtering should show only matching words');
   document.querySelector('#browseAlphabet [data-browse-letter=""]').click();
 
@@ -184,7 +184,8 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
-  assert.ok(document.querySelectorAll('#wordList .word-open[data-open-word]').length > 0, 'Browse should render actual dictionary words');
+  assert.ok(document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0, 'mobile Browse should render SecondaryWordCardViewer cards');
+  assert.equal(document.querySelectorAll('#wordList .secondary-card-view .answer-row').length, 0, 'mobile secondary cards omit spelling practice inputs');
   dom.window.close();
 });
 
@@ -220,7 +221,7 @@ test('homepage history shows four recent WordCards with an expandable full list'
   assert.ok(!toggle.classList.contains('hidden'), 'show-all control should appear when more than four entries exist');
   assert.equal(toggle.textContent, 'Show all history');
   toggle.click();
-  assert.equal(list.querySelectorAll('.word-card').length, 4, 'show-all should reveal every previous word except the active WordCard');
+  assert.equal(list.querySelectorAll('.word-card').length, 5, 'show-all should reveal every previous word except the active WordCard');
   assert.equal(toggle.textContent, 'Show less');
   toggle.click();
   assert.equal(list.querySelectorAll('.word-card').length, 4, 'show-less should restore the four-card homepage history');

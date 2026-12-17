@@ -319,7 +319,31 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
         assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');
+
         assert.equal(browse.entries, 40, 'wide desktop Browse displays eight rows of five cards');
+
+        const firstSelector = page.locator('#wordList button[data-collection-select]').first();
+        const firstEntry = page.locator('#wordList .browse-word-entry').first();
+        const firstWordButton = firstEntry.locator('[data-desktop-word]').first();
+        await page.locator('#browseSelectionToggle').click();
+        assert.equal(await page.locator('#wordList').evaluate(element => element.classList.contains('selection-mode')), true,
+          'Select activates Browse selection mode');
+        assert.equal(await firstSelector.isVisible(), true, 'selection controls appear only after Select is activated');
+        await firstSelector.click();
+        assert.equal(await firstEntry.evaluate(element => element.classList.contains('is-selected')), true,
+          'the separate selection control marks its word as selected');
+        assert.equal(await page.locator('#collectionSelectionCount').innerText(), '1',
+          'the collection selection count updates immediately');
+        await firstWordButton.click();
+        assert.equal(await firstEntry.evaluate(element => element.classList.contains('is-selected')), false,
+          'clicking a word while selecting toggles its selection instead of opening it');
+        assert.equal(await page.locator('#wordHomeView').evaluate(element => element.classList.contains('hidden')), true,
+          'selection mode keeps the user in Browse');
+        await page.locator('#browseSelectionToggle').click();
+        assert.equal(await page.locator('#wordList').evaluate(element => element.classList.contains('selection-mode')), false,
+          'Done exits Browse selection mode');
+        assert.equal(await firstSelector.isVisible(), false, 'selection controls are hidden again after Done');
+
       }
       assert.deepEqual(pageErrors, [], width + 'px Browse renders without uncaught browser errors');
       await context.close();

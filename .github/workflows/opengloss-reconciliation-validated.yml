@@ -9,6 +9,8 @@ on:
       - "research/datasets/inspect_oewn_archive.py"
       - "research/datasets/reconcile_opengloss_oewn.py"
       - "research/datasets/screen_opengloss_definition_quality.py"
+      - "research/datasets/export_opengloss_review_candidates.py"
+      - "research/datasets/test_export_opengloss_review_candidates.py"
       - "research/datasets/test_screen_opengloss_definition_quality.py"
       - "research/datasets/test_reconcile_opengloss_oewn.py"
       - "research/datasets/reconcile_opengloss.py"
@@ -69,6 +71,23 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/screen_opengloss_definition_quality.py
+
+      - name: Test ranked review-candidate export
+        run: python -m unittest research.datasets.test_export_opengloss_review_candidates -v
+
+      - name: Export ranked review-candidate batch (research artifact only)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          BOKU_CANDIDATE_BATCH_SIZE: "5000"
+        run: python research/datasets/export_opengloss_review_candidates.py
+
+      - name: Upload ranked review-candidate batch (research artifact only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-opengloss-review-candidates-5000
+          path: opengloss-candidate-batch/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Upload aggregate-only definition quality screen
         if: always()

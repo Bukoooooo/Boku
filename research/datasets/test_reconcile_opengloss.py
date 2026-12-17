@@ -2,7 +2,8 @@
 import unittest
 
 from research.datasets.reconcile_opengloss import (
-    WORD_RE, collect_definitions, collect_pos, collect_relation_words, norm, pair_key,
+    WORD_RE, collect_definitions, collect_pos, collect_relation_words,
+    collect_typed_derivation_edges, normalize_morphynet_pos, norm, pair_key,
 )
 
 
@@ -66,6 +67,41 @@ class OpenGlossExtractionTests(unittest.TestCase):
         self.assertEqual(
             collect_relation_words(record, {"all_inflections"}),
             {"ran"},
+        )
+
+    def test_morphynet_pos_normalization(self):
+        self.assertEqual(normalize_morphynet_pos("noun"), "noun")
+        self.assertEqual(normalize_morphynet_pos("J"), "adjective")
+        self.assertEqual(normalize_morphynet_pos("R"), "adverb")
+        self.assertEqual(normalize_morphynet_pos("unknown"), "")
+
+    def test_typed_derivation_requires_direction_and_endpoint_pos(self):
+        record = {
+            "word": "runner",
+            "parts_of_speech": ["noun"],
+            "edges": [
+                {
+                    "source_word": "run",
+                    "target_word": "runner",
+                    "relationship_type": "derivation_noun",
+                    "source_pos": "verb",
+                },
+                {
+                    "source_word": "runner",
+                    "target_word": "run",
+                    "relationship_type": "synonym",
+                    "source_pos": "noun",
+                },
+                {
+                    "source_word": "run",
+                    "target_word": "runner",
+                    "relationship_type": "derivation_noun",
+                },
+            ],
+        }
+        self.assertEqual(
+            collect_typed_derivation_edges(record),
+            {("run", "runner", "verb", "noun")},
         )
 
     def test_normalization(self):

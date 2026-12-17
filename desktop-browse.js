@@ -61,6 +61,7 @@
    const spelling=String(item.word),key=bridge.normalizeWordKey(spelling),checked=selected.has(key);
    return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><button type="button" class="browse-card-select" data-collection-select="'+escape(key)+'" aria-label="'+(checked?'Deselect ':'Select ')+escape(spelling)+'" aria-pressed="'+checked+'" tabindex="'+(selectionMode?'0':'-1')+'"><span aria-hidden="true">'+(checked?'✓':'')+'</span></button><div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
   }).join('')||'<p class="muted browse-empty">No words match this filter.</p>';
+  list.querySelectorAll('.word-open[data-open-word]').forEach(button=>button.setAttribute('data-desktop-word',button.dataset.openWord));
   const modeButton=$('browseSelectionToggle');
   if(modeButton){modeButton.textContent=selectionMode?'Done':'Select';modeButton.setAttribute('aria-pressed',String(selectionMode));}
   const tools=$('browseSelectionTools');
@@ -88,8 +89,8 @@
    render();return;
   }
   const button=event.target.closest('[data-desktop-word]');
-  if(button){if(selectionMode){const key=bridge.normalizeWordKey(button.dataset.desktopWord),selected=bridge.collectionSelection||new Set();if(selected.has(key))selected.delete(key);else selected.add(key);render();return;}bridge.openWord(button.dataset.desktopWord);}
- });
+  if(button&&selectionMode){event.preventDefault();event.stopImmediatePropagation();const key=bridge.normalizeWordKey(button.dataset.desktopWord),selected=bridge.collectionSelection||new Set();if(selected.has(key))selected.delete(key);else selected.add(key);render();}
+ },true);
  previous.addEventListener('click',()=>{if(page>0){page--;render();}});
  next.addEventListener('click',()=>{page++;render();});
  const selectionToggle=$('browseSelectionToggle');

@@ -81,6 +81,7 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
  body.layout-hybrid #headerControls,body.layout-hybrid #headerControls.hidden{width:calc(100vw - 24px)!important;max-height:84vh!important;padding:15px!important}
 }
 </style><link rel="stylesheet" href="./styles/secondary-card-view.css">
+<link rel="stylesheet" href="./styles/browse-selection-mode.css">
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -158,8 +159,9 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 </section>
 </section>
 <div class="browse-create-list-area">
+ <button type="button" id="browseSelectionToggle" class="browse-selection-mode-toggle" aria-pressed="false">Select</button>
  <button type="button" id="collectionAddSelected" class="primary browse-create-list" disabled>Create a list from selected words</button>
- <div class="browse-selection-tools"><strong><span id="collectionSelectionCount">0</span> words selected</strong><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionSelectPage" class="hidden">Select page</button></div>
+ <div id="browseSelectionTools" class="browse-selection-tools"><strong><span id="collectionSelectionCount">0</span> words selected</strong><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionSelectPage" class="hidden">Select page</button></div>
 </div>
 <div class="summary" id="summary" aria-live="polite"></div>
 <select id="wireframeCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select>

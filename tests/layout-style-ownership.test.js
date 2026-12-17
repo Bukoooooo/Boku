@@ -224,7 +224,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v178/);
+  assert.match(serviceWorker, /boku-dictionary-v179/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {
@@ -269,7 +269,7 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view\s*\{[^}]*height:250px!important/);
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view>\.word-card\s*\{[^}]*max-height:250px!important/);
   assert.match(secondaryCss, /@media\(max-width:600px\)[\s\S]*#wordHistoryList[\s\S]*grid-auto-rows:230px!important/);
-  assert.match(serviceWorker, /boku-dictionary-v178/);
+  assert.match(serviceWorker, /boku-dictionary-v179/);
 });
 
 

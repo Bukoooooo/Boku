@@ -61,7 +61,7 @@
  // collection state, but owns its own DOM, filtering, paging, and compact rows.
  let browsePage=0;
  let activeLetter='';
- const pageSize=50;
+ const pageSize=16;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  const panel=document.getElementById('wordBrowsePanel');
  const search=document.getElementById('search');

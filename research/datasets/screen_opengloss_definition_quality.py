@@ -22,7 +22,8 @@ try:
 except ImportError:
     from reconcile_opengloss import (
         REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
-        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_boku,
+        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs,
+        load_morphynet_relations, collect_typed_derivation_edges, load_boku,
     )
 
 PRIVATE_REPO = "Gwizdo/Boku-Datasets"

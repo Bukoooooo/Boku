@@ -33,6 +33,12 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const address = server.address();
+    await page.addInitScript(() => {
+      localStorage.setItem('simpleSpellingList.v1', JSON.stringify({
+        selectedWordId: 's0',
+        viewHistory: ['beautiful', 'different', 'important']
+      }));
+    });
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.body.classList.contains('layout-hybrid'));
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
@@ -41,6 +47,16 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
     const stage = page.locator('.hero-wordcard-stage');
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
     const activeCard = page.locator('#featuredWordCard .word-card');
+    await page.waitForFunction(() => document.querySelector('[data-hero-word-position]')?.textContent.trim() === '1 / 3');
+    assert.match(await activeCard.innerText(), /beautiful/i, 'the first featured card comes from the most recent Viewing History word');
+    await page.locator('[data-hero-word-next]').click();
+    await page.waitForFunction(() => document.querySelector('[data-hero-word-position]')?.textContent.trim() === '2 / 3');
+    assert.match(await activeCard.innerText(), /different/i, 'the next control rotates to the second recent history WordCard');
+    await page.locator('[data-hero-word-next]').click();
+    await page.waitForFunction(() => document.querySelector('[data-hero-word-position]')?.textContent.trim() === '3 / 3');
+    assert.match(await activeCard.innerText(), /important/i, 'the third recent history WordCard is included');
+    await page.locator('[data-hero-word-prev]').click();
+    await page.waitForFunction(() => document.querySelector('[data-hero-word-position]')?.textContent.trim() === '2 / 3');
     const originalCardBox = await activeCard.boundingBox();
     await page.locator('#layoutCardWidth').evaluate(node => { node.value = '70'; node.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#layoutCardHeight').evaluate(node => { node.value = '420'; node.dispatchEvent(new Event('input', { bubbles: true })); });

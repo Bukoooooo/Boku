@@ -58,7 +58,8 @@
   previous.disabled=page===0;next.disabled=page>=pages-1;
   pagination.classList.toggle('hidden',pages<=1);
   selectPage.classList.toggle('hidden',visible.length===0);
-  bridge.bindCardActions(list);\n  bridge.updateSelection();
+  bridge.bindCardActions(list);
+  bridge.updateSelection();
  }
  search.addEventListener('input',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});
  filter.addEventListener('change',()=>{if(panel.classList.contains('hidden'))bridge.showBrowse();page=0;render();});

@@ -117,7 +117,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v173/);
+  assert.match(serviceWorker, /boku-dictionary-v174/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -202,7 +202,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
   assert.match(secondaryCss, /aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(secondaryCss, /SecondaryWordCardViewer: content-sized cards/);
-  assert.match(secondaryCss, /height:auto!important/);
+  assert.match(secondaryCss, /height:100%!important/);
   assert.match(secondaryCss, /\.answer-row,[\s\S]*?display:none!important/);
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);

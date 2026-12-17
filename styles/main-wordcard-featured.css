@@ -117,7 +117,10 @@ body.layout-hybrid>header .settings-toggle{
  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
   position:relative!important;
   inset:auto!important;
-  display:block!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
   width:65%!important;
   max-width: none!important;
   min-width:560px;

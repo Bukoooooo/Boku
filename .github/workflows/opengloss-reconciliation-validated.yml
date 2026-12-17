@@ -7,6 +7,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/inspect_oewn_archive.py"
+      - "research/datasets/reconcile_opengloss_oewn.py"
+      - "research/datasets/test_reconcile_opengloss_oewn.py"
       - "research/datasets/reconcile_opengloss.py"
       - "research/datasets/test_reconcile_opengloss.py"
       - "research/datasets/source_license_register.json"
@@ -50,12 +52,29 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/reconcile_opengloss.py
 
+      - name: Test OEWN cross-check parser
+        run: python -m unittest research.datasets.test_reconcile_opengloss_oewn -v
+
+      - name: Cross-check OpenGloss candidates against pinned OEWN
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/reconcile_opengloss_oewn.py
+
       - name: Upload aggregate-only reconciliation report
         uses: actions/upload-artifact@v4
         with:
           name: boku-opengloss-reconciliation
           path: opengloss-audit/opengloss-reconciliation.json
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload OpenGloss-OEWN cross-check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-opengloss-oewn-crosscheck
+          path: opengloss-audit/opengloss-oewn-crosscheck.json
+          if-no-files-found: warn
           retention-days: 30
 
       - name: Upload OEWN schema inspection (including diagnostics on failure)

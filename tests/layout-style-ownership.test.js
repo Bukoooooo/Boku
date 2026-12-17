@@ -93,7 +93,7 @@ test('desktop Browse uses the restored controls with SecondaryWordCardViewer car
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
-  assert.match(desktopBrowse, /return columns\*8/);
+  assert.match(desktopBrowse, /const columns=width<=950\?3:4/);\n  assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
 });
@@ -118,7 +118,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v179/);
+  assert.match(serviceWorker, /boku-dictionary-v180/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -210,7 +210,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /\.answer-row,[\s\S]*?display:none!important/);
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
-  assert.match(secondaryCss, /@media\(min-width:1200px\)[\s\S]*#wordBrowsePanel #wordList\.browse-word-grid\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /body\.layout-hybrid #wordBrowsePanel #wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card\{[^}]*aspect-ratio:1\/1/);
   const practiceCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');
@@ -284,5 +284,5 @@ test('Browse uses the Boku Library SecondaryWordCardViewer design with eight row
   assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
   assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
-  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
+  assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });

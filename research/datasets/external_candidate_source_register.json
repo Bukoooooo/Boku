@@ -311,6 +311,35 @@
         "production_import": false,
         "raw_rows_exported": false
       }
+    },
+    "OpenGloss-v1.3-Dictionary": {
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "OpenGloss Dictionary v1.3 (word-level lexicon)",
+      "upstream": "https://huggingface.co/datasets/mjbommar/opengloss-v1.3-dictionary",
+      "upstream_revision": "23e762f81d82e860e6fac1421b377d1688dda9c1",
+      "evidence": "The publisher dataset card declares CC BY 4.0 and describes a synthetic English dictionary with 205,988 word-level lexeme records. The v1.3 word-level dictionary is pinned to the immutable Hugging Face revision recorded here. Records include lexical metadata and nested definitions/senses; the dataset is LLM-generated rather than a primary lexicographic authority.",
+      "conditions": [
+        "Attribute OpenGloss and its author Michael J. Bommarito II; retain the CC BY 4.0 notice and link to the licence.",
+        "Treat definitions, POS annotations, etymologies, and lexical relations as synthetic generated content requiring quality review. Dataset-level licence declaration does not establish factual accuracy.",
+        "Keep single-word headwords separate from compounds, phrases, proper nouns, abbreviations, affixes, and likely inflection forms.",
+        "OpenGloss derivation relations are candidate hypotheses only. Do not promote them to approved Boku word-family links without independent corroboration and review.",
+        "Do not infer or fabricate syllable counts; preserve unknown syllable metadata until a suitable source is verified.",
+        "The reconciliation workflow emits aggregate counts only and does not import words or definitions into Boku.",
+        "Review upstream acknowledgements and any embedded third-party or WordNet-derived material before public redistribution of derived content; this entry is not legal clearance."
+      ],
+      "integration_status": "review_required",
+      "review_gate": "synthetic_dictionary_lexical_quality_and_provenance_review_required",
+      "quality_status": "synthetic_content_requires_manual_sampling",
+      "snapshot": {
+        "revision": "23e762f81d82e860e6fac1421b377d1688dda9c1",
+        "dictionary_shards": 10,
+        "declared_lexemes": 205988,
+        "declared_license": "CC BY 4.0",
+        "approved_records": 0,
+        "production_import": false,
+        "raw_rows_exported": false
+      }
     }
   }
 }

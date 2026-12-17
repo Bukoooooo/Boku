@@ -37,6 +37,37 @@ class OpenGlossExtractionTests(unittest.TestCase):
             {"runner", "running"},
         )
 
+    def test_opengloss_flattened_derivations_and_inflections(self):
+        record = {
+            "all_derivations": ["runner", "running"],
+            "all_inflections": ["runs", "ran"],
+        }
+        self.assertEqual(
+            collect_relation_words(record, {"all_derivations"}),
+            {"runner", "running"},
+        )
+        self.assertEqual(
+            collect_relation_words(record, {"all_inflections"}),
+            {"runs", "ran"},
+        )
+
+    def test_typed_derivation_edges(self):
+        record = {
+            "edges": [
+                {"relationship_type": "derivation_noun", "target_word": "runner"},
+                {"relationship_type": "synonym", "target_word": "jogger"},
+                {"relationship_type": "inflection", "target_word": "ran"},
+            ]
+        }
+        self.assertEqual(
+            collect_relation_words(record, {"all_derivations"}),
+            {"runner"},
+        )
+        self.assertEqual(
+            collect_relation_words(record, {"all_inflections"}),
+            {"ran"},
+        )
+
     def test_normalization(self):
         self.assertEqual(norm("  HELLO   World  "), "hello world")
 

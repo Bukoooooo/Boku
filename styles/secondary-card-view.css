@@ -97,13 +97,6 @@ body.layout-hybrid .browse-word-entry>.secondary-card-view {
   width:100%;
   height:100%;
 }
-body.layout-hybrid .browse-word-entry>.secondary-card-view>.word-card {
-  width:100%;
-  height:auto;
-  min-height:0;
-  aspect-ratio:1/1;
-  padding:12px;
-}
 body.layout-hybrid .market-shortcuts {
   display:grid!important;
   grid-template-columns:repeat(5,minmax(0,1fr));

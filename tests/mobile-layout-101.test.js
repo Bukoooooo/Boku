@@ -72,7 +72,7 @@ test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared
   assert.match(desktopBrowse, /data-collection-select=/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
   assert.match(browse, /class="secondary-card-view" data-secondary-card-view="true"/);
-  assert.match(browse, /data-open-word=/);
+  assert.match(browse, /closest\('\[data-open-word\]'\)/);
 });
 test('Mobile Browse retains its independent compact renderer and interactions', () => {
   assert.match(browse, /search\.addEventListener\('input'/);

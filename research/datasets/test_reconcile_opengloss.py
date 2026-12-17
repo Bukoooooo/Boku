@@ -1,0 +1,45 @@
+"""Unit tests for OpenGloss candidate extraction policies."""
+import unittest
+
+from research.datasets.reconcile_opengloss import (
+    WORD_RE, collect_definitions, collect_pos, collect_relation_words, norm,
+)
+
+
+class OpenGlossExtractionTests(unittest.TestCase):
+    def test_single_word_policy(self):
+        self.assertTrue(WORD_RE.fullmatch("beautiful"))
+        self.assertTrue(WORD_RE.fullmatch("can't"))
+        self.assertFalse(WORD_RE.fullmatch("ice cream"))
+        self.assertFalse(WORD_RE.fullmatch("well-being"))
+
+    def test_definition_extraction_handles_nested_senses(self):
+        record = {
+            "senses": [{"definition": "A clear explanation."}],
+            "all_definitions": ["A clear explanation.", "A second meaning."],
+        }
+        self.assertEqual(
+            collect_definitions(record),
+            {"A clear explanation.", "A second meaning."},
+        )
+
+    def test_pos_is_normalized_and_restricted(self):
+        record = {
+            "parts_of_speech": ["noun", "proper_noun", "adjetivo", "verb"],
+            "senses": [{"part_of_speech": "adjective"}],
+        }
+        self.assertEqual(collect_pos(record), {"noun", "verb", "adjective"})
+
+    def test_derivations_are_extracted_as_candidate_words(self):
+        record = {"derivations": [{"word": "runner"}, {"derived": "running"}]}
+        self.assertEqual(
+            collect_relation_words(record, {"derivations"}),
+            {"runner", "running"},
+        )
+
+    def test_normalization(self):
+        self.assertEqual(norm("  HELLO   World  "), "hello world")
+
+
+if __name__ == "__main__":
+    unittest.main()

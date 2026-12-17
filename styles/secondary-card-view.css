@@ -224,3 +224,14 @@ body.layout-hybrid .word-history-list>.secondary-card-view>.word-card {
   }
   body.layout-hybrid .secondary-card-view>.word-card {padding:10px}
 }
+
+
+/* Override the earlier shelf and Browse square-card rules as well. */
+body.layout-hybrid .boku-shelf-card.secondary-card-view>.word-card,
+body.layout-hybrid .browse-word-entry>.secondary-card-view>.word-card {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+}

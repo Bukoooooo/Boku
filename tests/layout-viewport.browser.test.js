@@ -318,9 +318,9 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
         assert.equal(browse.selectionControls, browse.entries, 'each desktop entry has a separate selection-mode control');
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
-        assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');
+        assert.equal(browse.pageSize, 32, 'desktop Browse shows eight rows of four SecondaryWordCardViewer cards per page');
 
-        assert.equal(browse.entries, 40, 'wide desktop Browse displays eight rows of five cards');
+        assert.equal(browse.entries, 32, 'wide desktop Browse displays eight rows of four SecondaryWordCardViewer cards');
 
         const firstSelector = page.locator('#wordList button[data-collection-select]').first();
         const firstEntry = page.locator('#wordList .browse-word-entry').first();
@@ -603,7 +603,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
       }
       const browseColumns = await page.locator('#wordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-      assert.equal(browseColumns, viewport.width >= 1200 ? 5 : viewport.width > 600 ? 4 : 2, 'Browse uses five wide-desktop, four compact-desktop, and two mobile columns');
+      assert.equal(browseColumns, viewport.width >= 1200 ? 4 : viewport.width > 600 ? 3 : 2, 'Browse uses four wide-desktop, three compact-desktop, and two mobile columns');
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-browse.png') });
       await context.close();
     }
@@ -626,7 +626,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 });
 
 
-test('desktop Browse uses five columns and main WordCard dimensions remain adjustable', async () => {
+test('desktop Browse uses four columns and main WordCard dimensions remain adjustable', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -644,7 +644,7 @@ test('desktop Browse uses five columns and main WordCard dimensions remain adjus
     const columns = await page.locator('#wordList').evaluate(element =>
       getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
-    assert.equal(columns, 5, 'wide desktop Browse presents five word columns');
+    assert.equal(columns, 4, 'wide desktop Browse presents four SecondaryWordCardViewer columns');
 
     await page.locator('#layoutCardWidth').evaluate(element => {
       element.value = '72';

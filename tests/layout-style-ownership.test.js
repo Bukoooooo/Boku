@@ -86,14 +86,15 @@ test('Reading Library and collection presentation have feature-owned stylesheets
   }
 });
 
-test('desktop Browse uses the restored controls with an independent word-only renderer', () => {
+test('desktop Browse uses the restored controls with SecondaryWordCardViewer cards', () => {
   assert.ok(html.includes('id="wordBrowsePanel"'));
   assert.ok(html.includes('id="browseAlphabet"'));
   assert.ok(html.includes('id="wordPagination"'));
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(desktopBrowse, /\$\('wordList'\)/);
-  assert.match(desktopBrowse, /data-desktop-word=/);
-  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid|bridge\.renderCard\(/);
+  assert.match(desktopBrowse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
+  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
 });
 
 test('responsive feature overrides are extracted from the global style block', () => {
@@ -116,7 +117,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v171/);
+  assert.match(serviceWorker, /boku-dictionary-v173/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -200,6 +201,9 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.ok(html.includes('<link rel="stylesheet" href="./styles/secondary-card-view.css">'));
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
   assert.match(secondaryCss, /aspect-ratio:\s*1\s*\/\s*1/);
+  assert.match(secondaryCss, /SecondaryWordCardViewer: content-sized cards/);
+  assert.match(secondaryCss, /height:auto!important/);
+  assert.match(secondaryCss, /\.answer-row,[\\s\\S]*?display:none!important/);
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
@@ -215,7 +219,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v171/);
+  assert.match(serviceWorker, /boku-dictionary-v173/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {

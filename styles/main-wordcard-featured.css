@@ -228,3 +228,42 @@ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
  body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(22px,9px) scale(.96)!important}
  body.layout-hybrid #featuredWordCard .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
 }
+
+
+/* Keep the layout editor's width and height controls functional while using the requested defaults. */
+@media (min-width: 601px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:var(--boku-wordcard-width-percent,100%)!important;
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer,
+ body.layout-hybrid #featuredWordCard .word-card {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  max-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+}
+@media (max-width: 600px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:var(--boku-wordcard-width-percent,100%)!important;
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer,
+ body.layout-hybrid #featuredWordCard .word-card {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  max-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+}

@@ -77,3 +77,108 @@ body.layout-hybrid>header .settings-toggle{
  body.layout-hybrid>header .header-search-row{gap:6px!important}
  body.layout-hybrid>header .header-word-search input{min-width:0!important}
 }
+
+
+/* Centered home search and a properly balanced three-card deck. */
+@media (min-width: 601px) {
+ body.layout-hybrid>header .header-inner {
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"brand settings" "nav nav" "search search"!important;
+  align-items:center!important;
+  row-gap:10px!important;
+ }
+ body.layout-hybrid>header .header-search-row {
+  justify-self:center!important;
+  width:min(100%,680px)!important;
+  max-width:680px!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid>header .header-word-search {width:100%!important;max-width:none!important}
+ body.layout-hybrid .boku-wordcard-carousel {
+  width:100%!important;
+  max-width:none!important;
+  margin:24px auto 22px!important;
+  padding:0!important;
+  min-height:0!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:65%!important;
+  max-width: none!important;
+  min-width:560px;
+  height:330px!important;
+  min-height:330px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  overflow:visible!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  position:relative!important;
+  width:100%!important;
+  height:330px!important;
+  min-height:330px!important;
+  margin:0 auto!important;
+  isolation:isolate;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer {inset:0!important;width:100%!important;height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer .word-card {
+  width:100%!important;
+  height:330px!important;
+  min-height:330px!important;
+  max-height:330px!important;
+  box-sizing:border-box!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {
+  z-index:calc(4 - var(--stack-index))!important;
+  transform:translateX(calc(var(--stack-side, 1)*54px)) translateY(13px) scale(.965)!important;
+  filter:saturate(.78) brightness(.82)!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind:hover {
+  transform:translateX(calc(var(--stack-side, 1)*62px)) translateY(10px) scale(.97)!important;
+  filter:saturate(.95) brightness(.96)!important;
+ }
+}
+@media (max-width: 950px) and (min-width:601px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {width:88%!important;min-width:0;height:330px!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:0!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {transform:translateX(calc(var(--stack-side, 1)*32px)) translateY(10px) scale(.96)!important}
+}
+@media (max-width:600px) {
+ body.layout-hybrid>header .header-inner {
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"brand settings" "nav nav" "search search"!important;
+ }
+ body.layout-hybrid>header .header-search-row {
+  justify-self:center!important;
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel {width:100%!important;margin:18px auto!important;padding:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  position:relative!important;inset:auto!important;display:block!important;
+  width:100%!important;min-width:0!important;height:330px!important;
+  min-height:330px!important;margin:0 auto!important;padding:0 18px!important;
+  overflow:visible!important;box-sizing:border-box;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {height:330px!important;min-height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {transform:translateX(calc(var(--stack-side, 1)*22px)) translateY(9px) scale(.96)!important}
+}

@@ -45,7 +45,8 @@ def pair_key(left, right):
     return tuple(sorted((a, b)))
 
 
-def load_morphynet_pairs():
+def load_morphynet_relations():
+    """Load directed MorphyNet derivations with endpoint POS, not just word pairs."""
     token = os.environ.get("HF_TOKEN")
     if not token:
         raise RuntimeError("HF_TOKEN is required to cross-check OpenGloss against the pinned private MorphyNet mirror.")
@@ -53,14 +54,21 @@ def load_morphynet_pairs():
         repo_id=PRIVATE_REPO, repo_type="dataset", filename=MORPHYNET_PATH,
         revision=PRIVATE_REVISION, token=token,
     )
-    pairs = set()
+    relations = set()
     with open(path, encoding="utf-8-sig", newline="") as handle:
         for row in csv.reader(handle, delimiter=chr(9)):
             if len(row) == 6:
-                key = pair_key(row[0], row[1])
-                if key:
-                    pairs.add(key)
-    return pairs
+                source, target = norm(row[0]), norm(row[1])
+                source_pos, target_pos = norm(row[2]), norm(row[3])
+                if source and target and source != target and source_pos and target_pos:
+                    relations.add((source, target, source_pos, target_pos))
+    return relations
+
+
+def load_morphynet_pairs():
+    """Compatibility helper for legacy aggregate comparisons."""
+    return {pair_key(row[0], row[1]) for row in load_morphynet_relations()
+            if pair_key(row[0], row[1])}
 
 
 def norm(value):

@@ -219,7 +219,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v173/);
+  assert.match(serviceWorker, /boku-dictionary-v174/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {

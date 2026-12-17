@@ -55,7 +55,7 @@ def load_morphynet_pairs():
     )
     pairs = set()
     with open(path, encoding="utf-8-sig", newline="") as handle:
-        for row in csv.reader(handle, delimiter="\\t"):
+        for row in csv.reader(handle, delimiter="\t"):
             if len(row) == 6:
                 key = pair_key(row[0], row[1])
                 if key:

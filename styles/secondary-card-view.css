@@ -412,9 +412,44 @@ body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
 }
 
 
-/* Browse alone uses five SecondaryWordCardViewers across each desktop row. */
-@media(min-width:1200px){
+/* Browse uses the same four-column SecondaryWordCardViewer grid and fixed frame as the approved secondary cards. */
+@media(min-width:601px){
  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:250px!important;
+  align-items:stretch!important;
+  gap:12px;
+ }
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry,
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry>.boku-shelf-card.secondary-card-view,
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry>.boku-shelf-card.secondary-card-view>.word-card{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:250px!important;
+  min-height:250px!important;
+  max-height:250px!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+ }
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry>.boku-shelf-card.secondary-card-view>.word-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  padding:14px!important;
+ }
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry>.boku-shelf-card.secondary-card-view>.word-card .word{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+ }
+ body.layout-hybrid #wordBrowsePanel .browse-word-entry>.boku-shelf-card.secondary-card-view>.word-card .chunks{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  text-overflow:ellipsis;
  }
 }

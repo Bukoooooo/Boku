@@ -16,7 +16,7 @@
  const words=()=>Array.isArray(bridge.words)?bridge.words.filter(item=>item&&item.word):[];
  function getPageSize(){
   const width=window.innerWidth||document.documentElement.clientWidth;
-  const columns=width<=950?3:width<=1199?4:5;
+  const columns=width<=950?3:4;
   return columns*8;
  }
  function filteredWords(){

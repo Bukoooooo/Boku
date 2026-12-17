@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from huggingface_hub import HfApi, hf_hub_download
+from research.datasets.reconcile_opengloss import DERIVATION_KEYS, collect_relation_words, load_morphynet_pairs, pair_key
 
 OPEN_REPO = "mjbommar/opengloss-v1.3-dictionary"
 OPEN_REVISION = "23e762f81d82e860e6fac1421b377d1688dda9c1"
@@ -130,6 +131,48 @@ def main():
         raise RuntimeError("HF_TOKEN is required for the pinned private OEWN mirror")
     candidates = collect_opengloss_candidates()
     entries, synsets, entry_shards, synset_shards = load_oewn(token)
+    with open("vocabulary.json", encoding="utf-8") as handle:
+        boku_words = {norm(row[0]) for row in json.load(handle) if isinstance(row, list) and row}
+    with open("word-families.json", encoding="utf-8") as handle:
+        family_data = json.load(handle)
+    family_groups = family_data.get("groups", []) if isinstance(family_data, dict) else []
+    family_words = {
+        norm(word) for group in family_groups if isinstance(group, dict)
+        for word in group.get("words", []) if norm(word)
+    }
+    derivation_pairs_to_boku = set()
+    derivation_pairs_to_family = set()
+    for shard in SHARDS:
+        local = hf_hub_download(repo_id=OPEN_REPO, repo_type="dataset", filename=shard,
+                                revision=OPEN_REVISION, token=False)
+        with open(local, encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                if not isinstance(record, dict):
+                    continue
+                word = simple_headword(record.get("word"))
+                if word not in candidates:
+                    continue
+                for target in collect_relation_words(record, DERIVATION_KEYS):
+                    if target in boku_words:
+                        pair = pair_key(word, target)
+                        if pair:
+                            derivation_pairs_to_boku.add(pair)
+                    if target in family_words:
+                        pair = pair_key(word, target)
+                        if pair:
+                            derivation_pairs_to_family.add(pair)
+    morphynet_pairs = load_morphynet_pairs()
+    shared_to_boku = derivation_pairs_to_boku & morphynet_pairs
+    shared_to_family = derivation_pairs_to_family & morphynet_pairs
+    shared_candidate_words_to_boku = {
+        left if right in boku_words else right for left, right in shared_to_boku
+    } & set(candidates)
+    shared_candidate_words_to_family = {
+        left if right in family_words else right for left, right in shared_to_family
+    } & set(candidates)
     counts = Counter()
     matched_pos = Counter()
     candidate_pos = Counter()
@@ -137,9 +180,6 @@ def main():
     with_exact_pos = set()
     with_any_oewn_sense = set()
     synset_overlap_with_boku = set()
-
-    with open("vocabulary.json", encoding="utf-8") as handle:
-        boku_words = {norm(row[0]) for row in json.load(handle) if isinstance(row, list) and row}
 
     for word, pos_set in candidates.items():
         for pos in pos_set:
@@ -167,6 +207,12 @@ def main():
     counts["candidate_words_with_oewn_gloss_coverage"] = len(with_gloss)
     counts["candidate_words_sharing_oewn_synset_with_existing_boku_word"] = len(synset_overlap_with_boku)
     counts["candidate_words_not_found_in_oewn"] = len(candidates) - len(with_any_oewn_sense)
+    counts["morphynet_shared_derivation_candidates_to_boku"] = len(shared_candidate_words_to_boku)
+    counts["morphynet_shared_derivation_candidates_to_boku_also_found_in_oewn"] = len(shared_candidate_words_to_boku & with_any_oewn_sense)
+    counts["morphynet_shared_derivation_candidates_to_boku_with_exact_oewn_pos"] = len(shared_candidate_words_to_boku & with_exact_pos)
+    counts["morphynet_shared_derivation_candidates_to_curated_family"] = len(shared_candidate_words_to_family)
+    counts["morphynet_shared_derivation_candidates_to_curated_family_also_found_in_oewn"] = len(shared_candidate_words_to_family & with_any_oewn_sense)
+    counts["morphynet_shared_derivation_candidates_to_curated_family_with_exact_oewn_pos"] = len(shared_candidate_words_to_family & with_exact_pos)
 
     rates = {
         "oewn_headword_match_rate_pct": round(100 * len(with_any_oewn_sense) / len(candidates), 2) if candidates else 0.0,
@@ -189,7 +235,7 @@ def main():
             "coverage": "Exact normalized headword presence and POS agreement are dictionary coverage checks, not proof that OpenGloss definitions are correct.",
             "gloss": "A candidate has gloss coverage when at least one linked OEWN synset has a non-empty definition.",
             "synset_overlap": "Shared synsets with existing Boku words indicate semantic/synonym-group overlap only. They are not derivational or word-family evidence.",
-            "family_links": "The inspected OEWN entry and synset structures do not provide a direct derivational family relation field. No family links are inferred from hypernyms, synonyms, or other semantic relations.",
+            "family_links": "The inspected OEWN entry and synset structures do not provide a direct derivational family relation field. No family links are inferred from hypernyms, synonyms, or other semantic relations. MorphyNet-shared OpenGloss derivation candidates are still candidates, not confirmed links; matching is undirected and does not compare POS or relation direction.",
             "pos_scope": "This regular OEWN edition covers nouns, verbs, adjectives, and adverbs; lack of a match for other POS categories is not evidence that a word is invalid.",
             "review": "OEWN presence is corroboration for lexical existence and POS only. OpenGloss synthetic definitions and family claims still require review.",
             "export": "Aggregate-only; no headwords, definitions, examples, or raw lexical records are exported."

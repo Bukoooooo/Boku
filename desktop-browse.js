@@ -10,7 +10,7 @@
  const list=$('wordList'),pagination=$('wordPagination');
  const previous=$('prevPage'),next=$('nextPage'),pageInfo=$('pageInfo');
  const summary=$('summary'),title=$('browseTitle'),selectPage=$('collectionSelectPage');
- const pageSize=25,letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ const pageSize=40,letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  let page=0,activeLetter='';
  const escape=bridge.esc;
  const words=()=>Array.isArray(bridge.words)?bridge.words.filter(item=>item&&item.word):[];
@@ -52,7 +52,7 @@
   const selected=bridge.collectionSelection||new Set();
   list.innerHTML=visible.map(item=>{
    const spelling=String(item.word),key=bridge.normalizeWordKey(spelling),checked=selected.has(key);
-   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><input type="checkbox" data-collection-select="'+escape(key)+'" '+(checked?'checked':'')+' aria-label="Select '+escape(spelling)+'"><div class="secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
+   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><input type="checkbox" data-collection-select="'+escape(key)+'" '+(checked?'checked':'')+' aria-label="Select '+escape(spelling)+'"><div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
   }).join('')||'<p class="muted browse-empty">No words match this filter.</p>';
   pageInfo.textContent='Page '+(page+1)+' of '+pages;
   previous.disabled=page===0;next.disabled=page>=pages-1;

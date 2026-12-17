@@ -55,3 +55,7 @@ This directory is the stylesheet ownership boundary. `index.html` no longer cont
 - `min-width: 951px`: the persistent desktop Control Panel dock is eligible to appear in the right workspace panel.
 
 The browser regression suite covers both sides of these boundaries, tests horizontal overflow, checks desktop shell-region intersections, and resizes one browser session across shell states.
+
+## Approved UI component defaults
+
+The approved reusable component and layout contract is documented in [`docs/UI-COMPONENT-BASELINE.md`](../docs/UI-COMPONENT-BASELINE.md). Treat it as the default for new sections and future UI changes. Update the owning stylesheet and regression tests when a baseline rule changes; do not create parallel card implementations or append workaround overrides.

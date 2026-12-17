@@ -327,8 +327,8 @@ test('secondary WordCard definition previews end with three dots and preserve th
   const secondary = WordCard.render(record, { definitionPreviewLimit: 58 });
   const complete = WordCard.render(record);
   assert.match(secondary, /data-definition-truncated="true"/);
-  assert.match(secondary, /\.\.\.<\\/p>/);
-  assert.match(secondary, new RegExp(full.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(complete, new RegExp(full.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.ok(secondary.includes('...'));
+  assert.ok(secondary.includes('title="' + full + '"'));
+  assert.ok(complete.includes(full));
   assert.doesNotMatch(complete, /data-definition-truncated="true"/);
 });

@@ -77,3 +77,196 @@ body.layout-hybrid>header .settings-toggle{
  body.layout-hybrid>header .header-search-row{gap:6px!important}
  body.layout-hybrid>header .header-word-search input{min-width:0!important}
 }
+
+
+/* Centered home search and a properly balanced three-card deck. */
+@media (min-width: 601px) {
+ body.layout-hybrid>header .header-inner {
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"brand settings" "nav nav" "search search"!important;
+  align-items:center!important;
+  row-gap:10px!important;
+ }
+ body.layout-hybrid>header .header-search-row {
+  justify-self:center!important;
+  width:min(100%,680px)!important;
+  max-width:680px!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid>header .header-word-search {width:100%!important;max-width:none!important}
+ body.layout-hybrid .boku-wordcard-carousel {
+  width:100%!important;
+  max-width:none!important;
+  margin:24px auto 22px!important;
+  padding:0!important;
+  min-height:0!important;
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:65%!important;
+  max-width: none!important;
+  min-width:560px;
+  height:330px!important;
+  min-height:330px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  overflow:visible!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  position:relative!important;
+  width:100%!important;
+  height:330px!important;
+  min-height:330px!important;
+  margin:0 auto!important;
+  isolation:isolate;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer {inset:0!important;width:100%!important;height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer .word-card {
+  width:100%!important;
+  height:330px!important;
+  min-height:330px!important;
+  max-height:330px!important;
+  box-sizing:border-box!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {
+  z-index:calc(4 - var(--stack-index))!important;
+  transform:translateX(calc(var(--stack-side, 1)*54px)) translateY(13px) scale(.965)!important;
+  filter:saturate(.78) brightness(.82)!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind:hover {
+  transform:translateX(calc(var(--stack-side, 1)*62px)) translateY(10px) scale(.97)!important;
+  filter:saturate(.95) brightness(.96)!important;
+ }
+}
+@media (max-width: 950px) and (min-width:601px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {width:88%!important;min-width:0;height:330px!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:0!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {transform:translateX(calc(var(--stack-side, 1)*32px)) translateY(10px) scale(.96)!important}
+}
+@media (max-width:600px) {
+ body.layout-hybrid>header .header-inner {
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"brand settings" "nav nav" "search search"!important;
+ }
+ body.layout-hybrid>header .header-search-row {
+  justify-self:center!important;
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel {width:100%!important;margin:18px auto!important;padding:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  position:relative!important;inset:auto!important;display:block!important;
+  width:100%!important;min-width:0!important;height:330px!important;
+  min-height:330px!important;margin:0 auto!important;padding:0 18px!important;
+  overflow:visible!important;box-sizing:border-box;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {height:330px!important;min-height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind {transform:translateX(calc(var(--stack-side, 1)*22px)) translateY(9px) scale(.96)!important}
+}
+
+/* Remove the old LootBar hero-slide positioning from the WordCard-only home section. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+ width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;
+}
+body.layout-hybrid .boku-wordcard-carousel.boku-hero-carousel {
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide {
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ opacity:1!important;transform:none!important;pointer-events:auto!important;
+ background:transparent!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+ align-items:center!important;justify-content:center!important;
+}
+@media(max-width:600px) {
+ body.layout-hybrid .boku-wordcard-carousel.boku-hero-carousel {height:auto!important;min-height:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide {height:auto!important;min-height:0!important}
+}
+
+/* Explicit left/right offsets avoid unsupported CSS arithmetic in transforms. */
+@media(min-width:601px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-54px,13px) scale(.965)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(54px,13px) scale(.965)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left:hover {transform:translate(-62px,10px) scale(.97)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right:hover {transform:translate(62px,10px) scale(.97)!important}
+ body.layout-hybrid #featuredWordCard .word-card {width:100%!important;height:330px!important;min-height:330px!important;max-height:330px!important}
+}
+@media(max-width:950px) and (min-width:601px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-32px,10px) scale(.96)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(32px,10px) scale(.96)!important}
+}
+@media(max-width:600px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-22px,9px) scale(.96)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(22px,9px) scale(.96)!important}
+ body.layout-hybrid #featuredWordCard .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
+}
+
+
+/* Keep the layout editor's width and height controls functional while using the requested defaults. */
+@media (min-width: 601px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:var(--boku-wordcard-width-percent,100%)!important;
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer,
+ body.layout-hybrid #featuredWordCard .word-card {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  max-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+}
+@media (max-width: 600px) {
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:var(--boku-wordcard-width-percent,100%)!important;
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  margin:0 auto!important;
+ }
+ body.layout-hybrid .boku-wordcard-stack-layer,
+ body.layout-hybrid #featuredWordCard .word-card {
+  height:var(--boku-wordcard-min-height,330px)!important;
+  min-height:var(--boku-wordcard-min-height,330px)!important;
+  max-height:var(--boku-wordcard-min-height,330px)!important;
+ }
+}
+
+/* The featured deck belongs exclusively to the Home view. */
+body.layout-hybrid:not(.boku-home-view) .boku-wordcard-carousel .hero-wordcard-stage{display:none!important}

@@ -122,7 +122,7 @@ test('mobile Browse and the full page keep the active theme background while scr
 test('Mobile and desktop Browse use SecondaryWordCardViewer cards at their responsive column counts', () => {
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
+  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.boku-shelf-card \.word-open\{[\s\S]*?font-size\s*:\s*17px!important/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);

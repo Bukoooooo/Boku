@@ -22,6 +22,7 @@ try:
 except ImportError:
     from reconcile_opengloss import (
         REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
+        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_boku,
     )
 
 PRIVATE_REPO = "Gwizdo/Boku-Datasets"
@@ -128,8 +129,17 @@ def main():
     morphynet_pairs = load_morphynet_pairs()
     shared_to_boku = pairs_to_boku & morphynet_pairs
     shared_to_family = pairs_to_family & morphynet_pairs
-    shared_words_to_boku = {left if right in boku_words else right for left, right in shared_to_boku}
-    shared_words_to_family = {left if right in family_words else right for left, right in shared_to_family}
+    candidate_names = set(candidates)
+    shared_words_to_boku = {
+        left if right in boku_words else right
+        for left, right in shared_to_boku
+        if (left in candidate_names and right in boku_words) or (right in candidate_names and left in boku_words)
+    }
+    shared_words_to_family = {
+        left if right in family_words else right
+        for left, right in shared_to_family
+        if (left in candidate_names and right in family_words) or (right in candidate_names and left in family_words)
+    }
     entries, glosses = load_oewn_glosses(token)
     counts = Counter()
     score_bands = Counter()

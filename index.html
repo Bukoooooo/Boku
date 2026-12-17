@@ -3438,7 +3438,7 @@ $('collectionApply').addEventListener('click',applyCollectionPicker);$('collecti
 $('collectionModal').addEventListener('click',e=>{if(e.target.id==='collectionModal')closeCollectionPicker()});
 $('collectionAddSelected').addEventListener('click',()=>openCollectionPicker([...collectionSelection]));
 $('collectionClearSelection').addEventListener('click',()=>{collectionSelection.clear();render()});
-$('collectionSelectPage').addEventListener('click',()=>{document.querySelectorAll('#wordList [data-collection-select]').forEach(input=>{input.checked=true;collectionSelection.add(input.dataset.collectionSelect)});updateCollectionSelection()});
+$('collectionSelectPage').addEventListener('click',()=>{document.querySelectorAll('#wordList [data-collection-select]').forEach(control=>{collectionSelection.add(control.dataset.collectionSelect)});if(window.BokuDesktopBrowse)window.BokuDesktopBrowse.render();updateCollectionSelection()});
 $('wordList').addEventListener('change',e=>{const input=e.target.closest('[data-collection-select]');if(!input)return;if(input.checked)collectionSelection.add(input.dataset.collectionSelect);else collectionSelection.delete(input.dataset.collectionSelect);updateCollectionSelection()});
 
 $('collectionStudyClose').addEventListener('click',closeCollectionStudyPage);

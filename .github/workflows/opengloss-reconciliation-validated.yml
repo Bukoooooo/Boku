@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: boku-opengloss-reconciliation-validated
+  group: boku-opengloss-reconciliation-validated-v2
   cancel-in-progress: true
 
 jobs:

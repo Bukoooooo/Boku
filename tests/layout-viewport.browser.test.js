@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v174');
+      const cache = await caches.open('boku-dictionary-v175');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -550,9 +550,17 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       const historyColumns = await page.locator('#wordHistoryList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
       assert.equal(historyColumns, viewport.width > 600 ? 4 : 2,
         'history uses four desktop columns and two mobile columns');
-      const secondaryBox = await page.locator('#wordHistoryList .secondary-card-view .word-card').first().boundingBox();
-      assert.ok(secondaryBox.height > 0 && secondaryBox.width > 0,
-        'SecondaryWordCardViewer history cards have measurable content-sized dimensions');
+      const historyCardBoxes = await page.locator('#wordHistoryList .secondary-card-view .word-card').evaluateAll(nodes =>
+        nodes.map(node => {
+          const box = node.getBoundingClientRect();
+          return { width: box.width, height: box.height };
+        })
+      );
+      assert.ok(historyCardBoxes.length >= 4 && historyCardBoxes.every(box => box.width > 0),
+        'history SecondaryWordCardViewers have measurable dimensions');
+      const expectedHistoryHeight = viewport.width > 600 ? 250 : 230;
+      assert.ok(historyCardBoxes.every(box => Math.abs(box.height - expectedHistoryHeight) < 1),
+        'every history SecondaryWordCardViewer uses the same fixed height');
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-history.png') });
 
       await page.locator('#tabBrowse').click();

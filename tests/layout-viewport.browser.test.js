@@ -311,6 +311,7 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
           selectionControls: element.querySelectorAll('button[data-collection-select]').length,
           secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length,
           libraryCards: element.querySelectorAll('.browse-word-entry>.boku-shelf-card').length,
+          cardHeights: [...element.querySelectorAll('.browse-word-entry>.boku-shelf-card>.word-card')].map(card => Math.round(card.getBoundingClientRect().height)),
           pageSize: window.BokuDesktopBrowse?.pageSize
         }));
         assert.ok(browse.entries > 0, 'desktop Browse displays secondary-card entries');
@@ -319,6 +320,7 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
         assert.equal(browse.pageSize, 32, 'desktop Browse shows eight rows of four SecondaryWordCardViewer cards per page');
+        assert.ok(browse.cardHeights.every(height => height === 250), 'every desktop Browse SecondaryWordCardViewer is exactly 250px tall');
 
         assert.equal(browse.entries, 32, 'wide desktop Browse displays eight rows of four SecondaryWordCardViewer cards');
 

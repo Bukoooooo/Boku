@@ -161,13 +161,18 @@ def main():
             if any(norm(member.replace("_", " ")) in boku_words for member in members if isinstance(member, str)):
                 synset_overlap_with_boku.add(word)
 
-    counts["opengloss_new_candidates_with_supported_pos"] = len(candidates)
+    counts["opengloss_new_candidates_with_oewn_scope_pos"] = len(candidates)
     counts["candidate_words_found_in_oewn"] = len(with_any_oewn_sense)
     counts["candidate_words_with_exact_pos_match"] = len(with_exact_pos)
     counts["candidate_words_with_oewn_gloss_coverage"] = len(with_gloss)
     counts["candidate_words_sharing_oewn_synset_with_existing_boku_word"] = len(synset_overlap_with_boku)
     counts["candidate_words_not_found_in_oewn"] = len(candidates) - len(with_any_oewn_sense)
 
+    rates = {
+        "oewn_headword_match_rate_pct": round(100 * len(with_any_oewn_sense) / len(candidates), 2) if candidates else 0.0,
+        "exact_pos_match_rate_pct": round(100 * len(with_exact_pos) / len(candidates), 2) if candidates else 0.0,
+        "synset_overlap_with_boku_rate_pct": round(100 * len(synset_overlap_with_boku) / len(candidates), 2) if candidates else 0.0,
+    }
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "sources": {
@@ -177,6 +182,7 @@ def main():
                      "license": "CC BY 4.0; retain OEWN and Princeton WordNet attribution"}
         },
         "counts": dict(sorted(counts.items())),
+        "rates_pct": rates,
         "candidate_pos_counts": dict(sorted(candidate_pos.items())),
         "exact_pos_match_counts": dict(sorted(matched_pos.items())),
         "interpretation": {

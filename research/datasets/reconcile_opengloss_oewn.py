@@ -190,7 +190,7 @@ def main():
         }
     }
     OUT.mkdir(exist_ok=True)
-    (OUT / "opengloss-oewn-crosscheck.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    (OUT / "opengloss-oewn-crosscheck.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"counts": dict(counts), "candidate_pos_counts": dict(candidate_pos),
                       "exact_pos_match_counts": dict(matched_pos), "report": str(OUT / "opengloss-oewn-crosscheck.json")}, indent=2))
 

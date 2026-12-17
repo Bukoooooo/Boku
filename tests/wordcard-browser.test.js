@@ -211,7 +211,7 @@ test('Reading Library opens books and glossary WordCards, and Collections is rea
 });
 
 test('homepage history shows four recent WordCards with an expandable full list', async () => {
-  const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary'];
+  const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary', 'necessity'];
   const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });
   const list = document.querySelector('#wordHistoryList');
   const toggle = document.querySelector('#toggleWordHistory');

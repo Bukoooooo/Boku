@@ -6,7 +6,7 @@ on:
     branches:
       - research/dataset-integration-2026-12-12
     paths:
-      - "research/datasets/reconcile_opengloss.py"
+      - "research/datasets/inspect_oewn_archive.py"\n      - "research/datasets/reconcile_opengloss.py"
       - "research/datasets/test_reconcile_opengloss.py"
       - "research/datasets/source_license_register.json"
       - ".github/workflows/opengloss-reconciliation-validated.yml"
@@ -39,7 +39,7 @@ jobs:
       - name: Test OpenGloss extraction and filtering
         run: python -m unittest research.datasets.test_reconcile_opengloss -v
 
-      - name: Reconcile OpenGloss with Boku and pinned MorphyNet
+      - name: Inspect pinned private Open English WordNet archive schema\n        env:\n          HF_TOKEN: ${{ secrets.HF_TOKEN }}\n        run: python research/datasets/inspect_oewn_archive.py\n\n      - name: Reconcile OpenGloss with Boku and pinned MorphyNet
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/reconcile_opengloss.py
@@ -51,3 +51,4 @@ jobs:
           path: opengloss-audit/opengloss-reconciliation.json
           if-no-files-found: error
           retention-days: 30
+\n      - name: Upload OEWN schema inspection\n        uses: actions/upload-artifact@v4\n        with:\n          name: boku-oewn-schema-inspection\n          path: oewn-audit/oewn-schema-inspection.json\n          if-no-files-found: error\n          retention-days: 30\n

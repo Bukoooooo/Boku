@@ -152,7 +152,6 @@ body.layout-hybrid .market-shortcut-copy small{font-size:9px;color:#aeb3c1}
 }
 @media(max-width:600px){
  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
- body.layout-hybrid .browse-word-entry>.secondary-card-view>.word-card{padding:9px}
  body.layout-hybrid .market-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px auto 18px!important}
  body.layout-hybrid .market-shortcut{min-height:56px;padding:8px}
 }

@@ -308,14 +308,14 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
         const browse = await page.locator('#wordList').evaluate(element => ({
           entries: element.querySelectorAll('.browse-word-entry').length,
           wordButtons: element.querySelectorAll('.word-open[data-open-word]').length,
-          collectionCheckboxes: element.querySelectorAll('input[data-collection-select]').length,
+          selectionControls: element.querySelectorAll('button[data-collection-select]').length,
           secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length,
           libraryCards: element.querySelectorAll('.browse-word-entry>.boku-shelf-card').length,
           pageSize: window.BokuDesktopBrowse?.pageSize
         }));
         assert.ok(browse.entries > 0, 'desktop Browse displays secondary-card entries');
         assert.equal(browse.wordButtons, browse.entries, 'each desktop entry has a full-WordCard navigation control');
-        assert.equal(browse.collectionCheckboxes, browse.entries, 'each desktop entry has an independent collection checkbox');
+        assert.equal(browse.selectionControls, browse.entries, 'each desktop entry has a separate selection-mode control');
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
         assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');

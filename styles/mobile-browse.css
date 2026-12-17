@@ -21,7 +21,7 @@
  }
  body.mobile-layout-101-active #wordBrowsePanel #wordList .boku-shelf-card>.word-card{
   box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:220px!important;max-height:none!important;
-  aspect-ratio:auto!important;padding:10px!important;border:1px solid #2a2a30!important;border-radius:8px!important;
+  aspect-ratio:auto!important;padding:10px!important;border:1px solid #2a2a30!important;border-radius:14px!important;
   background:#19191e!important;box-shadow:none!important;overflow:hidden!important;
  }
  body.mobile-layout-101-active #wordBrowsePanel #wordList .boku-shelf-card .word{

@@ -88,10 +88,18 @@ The latest successful quality-screen run adds exact-direction and reverse-direct
 
 These are prioritization counts only. The derivation comparison is still dataset corroboration, and the definition comparison is a weak token-overlap heuristic. The best score is selected across multiple definitions and glosses, which can conceal sense mismatch. None of these counts are approved words or family links.
 
+## Ranked bulk review export
+
+A separate research-only exporter, `research/datasets/export_opengloss_review_candidates.py`, now prepares a ranked batch of 5,000 candidate records. The workflow is configured to publish it as the private GitHub Actions artifact `boku-opengloss-review-candidates-5000`, rather than committing lexical content into the repository.
+
+Each JSONL record carries the candidate headword, available OpenGloss definitions, supported POS, OEWN exact-POS/gloss-screen indicators, and explicit derivation evidence to existing Boku vocabulary or curated family words. Exact-direction typed matches, reverse-direction typed matches, and undirected pair corroboration are labelled separately. Records remain `unreviewed_candidate_not_approved`; priority tiers only order review and do not certify correctness.
+
+The batch is capped at 5,000 by default, with the full eligible pool retained as a larger research candidate set for later batches. The artifact includes source pins and attribution. It is not an import file for the live app.
+
 ## Quality and production boundary
 
 - OpenGloss definitions are synthetic. The token-overlap screen provides weak triage evidence only, not semantic verification or sense alignment. A non-empty OEWN gloss is not a semantic equivalence check.
 - OEWN headword presence and POS agreement corroborate lexical coverage, not full lexicographic validity.
 - Inflections remain separate; no syllable counts are inferred.
 - No raw words, definitions, examples, or source records are stored in the aggregate reports.
-- No words or family links were imported into `main`, the live site, or production data. All work remains on `research/dataset-integration-2026-12-12`.
+- No words or family links were imported into `main`, the live site, or production data. The bulk review export is a private, expiring workflow artifact only. All work remains on `research/dataset-integration-2026-12-12`.

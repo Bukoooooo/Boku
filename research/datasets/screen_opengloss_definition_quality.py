@@ -103,13 +103,6 @@ def load_candidates(boku_words, family_words):
                 base = norm(record.get("base_form") or record.get("lemma"))
                 if base and base != word:
                     continue
-                pos = collect_pos(record) & {"noun", "verb", "adjective", "adverb"}
-                definitions = collect_definitions(record)
-                if not pos or not definitions:
-                    continue
-                item = candidates.setdefault(word, {"pos": set(), "definitions": set()})
-                item["pos"].update(pos)
-                item["definitions"].update(definitions)
                 for target in collect_relation_words(record, DERIVATION_KEYS):
                     pair = pair_key(word, target)
                     if pair:
@@ -117,6 +110,13 @@ def load_candidates(boku_words, family_words):
                             pairs_to_boku.add(pair)
                         if target in family_words:
                             pairs_to_family.add(pair)
+                pos = collect_pos(record) & {"noun", "verb", "adjective", "adverb"}
+                definitions = collect_definitions(record)
+                if not pos or not definitions:
+                    continue
+                item = candidates.setdefault(word, {"pos": set(), "definitions": set()})
+                item["pos"].update(pos)
+                item["definitions"].update(definitions)
     return {w: v for w, v in candidates.items() if w not in boku_words}, pairs_to_boku, pairs_to_family
 
 

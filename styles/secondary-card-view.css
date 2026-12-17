@@ -383,3 +383,38 @@ body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
     max-height:230px!important;
   }
 }
+
+
+/* History sizing must not depend on the asynchronously selected layout class. */
+#wordHistoryList {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:250px!important;
+  align-items:stretch!important;
+}
+#wordHistoryList .secondary-card-view,
+#wordHistoryList .secondary-card-view .word-card {
+  box-sizing:border-box!important;
+  height:250px!important;
+  min-height:250px!important;
+  max-height:250px!important;
+  flex:none!important;
+  align-self:stretch!important;
+}
+#wordHistoryList .secondary-card-view .word-card {
+  width:100%!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+}
+@media(max-width:600px) {
+  #wordHistoryList {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:230px!important;
+  }
+  #wordHistoryList .secondary-card-view,
+  #wordHistoryList .secondary-card-view .word-card {
+    height:230px!important;
+    min-height:230px!important;
+    max-height:230px!important;
+  }
+}

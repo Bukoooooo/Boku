@@ -50,3 +50,9 @@ header .header-word-search input{width:100%}
 @media (min-width:601px) and (max-width:950px){
  #wordList.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
+
+/* Direct page-number navigation for both Browse pagination bars. */
+.browse-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.browse-page-jump{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.browse-page-jump select{min-width:64px;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px}
+#wordPaginationTop.hidden,#wordPagination.hidden{display:none!important}

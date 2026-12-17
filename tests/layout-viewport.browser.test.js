@@ -539,9 +539,9 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 
       await page.evaluate(() => {
         const bridge = window.BokuBrowseBridge;
-        const preferred = ['beautiful', 'because', 'different', 'important', 'necessary'];
+        const preferred = ['beautiful', 'because', 'different', 'important', 'necessary', 'unnecessary'];
         const records = preferred.map(word => bridge.words.find(item => item.word.toLowerCase() === word)).filter(Boolean);
-        const chosen = records.length >= 4 ? records : bridge.words.slice(0, 5);
+        const chosen = records.length >= 5 ? records : bridge.words.slice(0, 6);
         chosen.forEach(item => bridge.openWord(item.word));
       });
       await page.locator('#toggleWordHistory').click();

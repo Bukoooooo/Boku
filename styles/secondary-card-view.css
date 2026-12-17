@@ -427,8 +427,6 @@ body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
  }
 }
 
-
-/* Browse cards share the SecondaryWordCardViewer frame dimensions. */
 body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid {
   grid-auto-rows:250px!important;
   align-items:stretch!important;

@@ -212,8 +212,19 @@
     var syllable = record.syllables.count
       ? '<span class="syllable-count">' + (record.syllables.verification === 'estimated' ? '~' : '') + esc(record.syllables.count) + ' ' + (record.syllables.count === 1 ? 'syllable' : 'syllables') + '</span>'
       : '';
+    var definitionPreviewLimit = Number(opts.definitionPreviewLimit) || 0;
     var meanings = record.meanings.map(function (meaning) {
-      return meaning.definition ? '<p class="definition">' + esc(meaning.definition) + '</p>' : '';
+      if (!meaning.definition) return '';
+      var fullDefinition = String(meaning.definition);
+      var definitionText = fullDefinition;
+      var truncated = definitionPreviewLimit > 0 && fullDefinition.length > definitionPreviewLimit;
+      if (truncated) {
+        var preview = fullDefinition.slice(0, definitionPreviewLimit);
+        var lastSpace = preview.lastIndexOf(' ');
+        if (lastSpace > Math.floor(definitionPreviewLimit * 0.65)) preview = preview.slice(0, lastSpace);
+        definitionText = preview.trimEnd() + '...';
+      }
+      return '<p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p>';
     }).join('');
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml ? '<details class="family-tree-toggle"><summary><span class="family-tree-show">Show family tree</span><span class="family-tree-hide">Hide family tree</span></summary><div class="family-tree-content">' + opts.familyHtml + '</div></details>' : '';

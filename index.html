@@ -2789,8 +2789,8 @@ function wordCardPartsEnabled(word){
   ? Boolean(partOverrides[word.id])
   : highlightPartsDefault;
 }
-function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'</div>';}
-function renderWordCard(w){
+function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w,{definitionPreviewLimit:80})+'</div>';}
+function renderWordCard(w,renderOptions){
  const key=normalizeWordKey(w.word);
  const metadata={...getWordMetadata(w.word),...(w.metadata||{})};
  metadata.morphology={...(metadata.morphology||{}),likelySegments:inferLikelyWordParts(w.word)};
@@ -2802,6 +2802,7 @@ function renderWordCard(w){
   pendingFamily:Boolean(w.pendingFamily)
  });
  return BokuWordCard.render(record,{
+  ...(renderOptions||{}),
   showParts:wordCardPartsEnabled(w),
   familyHtml:renderWordFamily(w)
  });

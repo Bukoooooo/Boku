@@ -319,3 +319,16 @@ test('collection page becomes visible before WordCard rendering begins', () => {
   assert.match(html, /collection-study-error/);
   assert.match(html, /wordError\.message/);
 });
+
+
+test('secondary WordCard definition previews end with three dots and preserve the full definition', () => {
+  const full = 'A deliberately long definition that should be shortened in compact secondary WordCards while remaining complete in the active WordCard view.';
+  const record = WordCard.createRecord('example', {}, { id: 'preview-test', word: 'example', definition: full });
+  const secondary = WordCard.render(record, { definitionPreviewLimit: 58 });
+  const complete = WordCard.render(record);
+  assert.match(secondary, /data-definition-truncated="true"/);
+  assert.ok(secondary.includes('...'));
+  assert.ok(secondary.includes('title="' + full + '"'));
+  assert.ok(complete.includes(full));
+  assert.doesNotMatch(complete, /data-definition-truncated="true"/);
+});

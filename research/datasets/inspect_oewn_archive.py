@@ -66,8 +66,22 @@ def main():
 
     root_shapes, top_keys, nested_keys, value_types = Counter(), Counter(), Counter(), Counter()
     file_categories = Counter()
+    structure_samples = {}
     for filename, data in sources:
         inspect_json_payload(data, root_shapes, top_keys, nested_keys, value_types)
+        if filename.rsplit("/", 1)[-1].startswith("entries-") or filename.rsplit("/", 1)[-1] in ("noun.Tops.json", "verb.body.json", "adj.all.json"):
+            if isinstance(data, dict) and data:
+                first_value = next(iter(data.values()))
+                structure_samples[filename.rsplit("/", 1)[-1]] = {
+                    "root_value_type": type(first_value).__name__,
+                    "root_value_keys": sorted(first_value.keys()) if isinstance(first_value, dict) else [],
+                    "nested_value_types": {key: type(value).__name__ for key, value in first_value.items()} if isinstance(first_value, dict) else {},
+                    "list_item_keys": {
+                        key: sorted(value[0].keys())
+                        for key, value in first_value.items()
+                        if isinstance(value, list) and value and isinstance(value[0], dict)
+                    } if isinstance(first_value, dict) else {}
+                }
         basename = filename.rsplit("/", 1)[-1]
         if basename.startswith("entries-"):
             file_categories["lexical_entry_shards"] += 1
@@ -86,6 +100,7 @@ def main():
         "top_level_key_frequency": dict(top_keys.most_common(100)),
         "nested_object_key_frequency": dict(nested_keys.most_common(120)),
         "top_level_value_types": dict(value_types),
+        "structural_samples_by_file": structure_samples,
         "privacy_note": "No headwords, definitions, examples, or lexical records are included."
     }
     Path("oewn-audit").mkdir(exist_ok=True)

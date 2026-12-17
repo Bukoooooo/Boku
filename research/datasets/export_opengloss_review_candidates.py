@@ -187,16 +187,24 @@ def main():
                     for definition in item["definitions"]:
                         comparisons.append(overlap_score(definition, gloss))
         best = max(comparisons, default=0.0)
+        oewn_scope_applicable = bool(item["pos"] & {"noun", "verb", "adjective", "adverb"})
+        if not oewn_scope_applicable:
+            definition_screen = "not_in_regular_oewn_pos_scope"
+        elif not matched_pos:
+            definition_screen = "no_exact_oewn_pos_match"
+        else:
+            definition_screen = classify_overlap(best)
         evidence = links.get(word, [])
         record = {
             "word": word,
             "definitions": sorted(item["definitions"]),
             "parts_of_speech": sorted(item["pos"]),
+            "oewn_comparison_applicable": oewn_scope_applicable,
             "oewn_exact_pos": bool(matched_pos),
             "oewn_matching_parts_of_speech": matched_pos,
             "oewn_gloss_comparison_count": len(comparisons),
             "best_definition_gloss_overlap": round(best, 4),
-            "definition_screen": classify_overlap(best),
+            "definition_screen": definition_screen,
             "relationship_evidence": evidence,
             "review_status": "unreviewed_candidate_not_approved",
             "source": {

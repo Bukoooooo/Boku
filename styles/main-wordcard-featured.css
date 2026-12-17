@@ -380,26 +380,31 @@ body.layout-hybrid:not(.boku-home-view) .boku-wordcard-carousel .hero-wordcard-s
 }
 
 
-/* Home WordCard: one card only, full available width, fixed 300px height. */
+/* Home WordCard: one visible card, full-width default, 300px default height.
+   Keep both layout-editor controls connected through their CSS variables. */
 body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
  width:100%!important;
  max-width:none!important;
  min-width:0!important;
+ height:var(--boku-wordcard-min-height,300px)!important;
+ min-height:var(--boku-wordcard-min-height,300px)!important;
  padding:0!important;
  box-sizing:border-box!important;
 }
 body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {
  width:100%!important;
  max-width:none!important;
+ min-height:0!important;
  padding:0!important;
 }
 body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
- width:100%!important;
+ width:var(--boku-wordcard-width-percent,100%)!important;
  max-width:none!important;
- height:300px!important;
- min-height:300px!important;
- max-height:300px!important;
- margin:0!important;
+ height:var(--boku-wordcard-min-height,300px)!important;
+ min-height:var(--boku-wordcard-min-height,300px)!important;
+ max-height:var(--boku-wordcard-min-height,300px)!important;
+ margin:0 auto!important;
+ box-sizing:border-box!important;
 }
 body.layout-hybrid .boku-wordcard-stack-layer.is-behind {
  display:none!important;
@@ -410,21 +415,25 @@ body.layout-hybrid .boku-wordcard-stack-layer.is-front,
 body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
 body.layout-hybrid #featuredWordCard .word-card {
  width:100%!important;
- height:300px!important;
- min-height:300px!important;
- max-height:300px!important;
+ height:var(--boku-wordcard-min-height,300px)!important;
+ min-height:var(--boku-wordcard-min-height,300px)!important;
+ max-height:var(--boku-wordcard-min-height,300px)!important;
  box-sizing:border-box!important;
 }
 @media(max-width:600px) {
  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
   width:100%!important;
   max-width:none!important;
+  min-width:0!important;
+  height:var(--boku-wordcard-min-height,300px)!important;
+  min-height:var(--boku-wordcard-min-height,300px)!important;
   padding:0!important;
  }
  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
-  width:100%!important;
-  height:300px!important;
-  min-height:300px!important;
-  max-height:300px!important;
+  width:var(--boku-wordcard-width-percent,100%)!important;
+  max-width:100%!important;
+  height:var(--boku-wordcard-min-height,300px)!important;
+  min-height:var(--boku-wordcard-min-height,300px)!important;
+  max-height:var(--boku-wordcard-min-height,300px)!important;
  }
 }

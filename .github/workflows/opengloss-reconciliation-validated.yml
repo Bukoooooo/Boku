@@ -8,6 +8,8 @@ on:
     paths:
       - "research/datasets/inspect_oewn_archive.py"
       - "research/datasets/reconcile_opengloss_oewn.py"
+      - "research/datasets/screen_opengloss_definition_quality.py"
+      - "research/datasets/test_screen_opengloss_definition_quality.py"
       - "research/datasets/test_reconcile_opengloss_oewn.py"
       - "research/datasets/reconcile_opengloss.py"
       - "research/datasets/test_reconcile_opengloss.py"
@@ -59,6 +61,23 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/reconcile_opengloss_oewn.py
+
+      - name: Test aggregate definition quality screen
+        run: python -m unittest research.datasets.test_screen_opengloss_definition_quality -v
+
+      - name: Screen OpenGloss definitions against matching-POS OEWN glosses
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/screen_opengloss_definition_quality.py
+
+      - name: Upload aggregate-only definition quality screen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-opengloss-definition-quality-screen
+          path: opengloss-audit/opengloss-definition-quality-screen.json
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Upload aggregate-only reconciliation report
         uses: actions/upload-artifact@v4

@@ -10,6 +10,7 @@
  const list=$('wordList'),pagination=$('wordPagination'),paginationTop=$('wordPaginationTop');
  const previous=$('prevPage'),next=$('nextPage'),pageInfo=$('pageInfo');
  const previousTop=$('prevPageTop'),nextTop=$('nextPageTop'),pageInfoTop=$('pageInfoTop');
+ const pageSelect=$('pageSelect'),pageSelectTop=$('pageSelectTop');
  const summary=$('summary'),title=$('browseTitle'),selectPage=$('collectionSelectPage');
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  let page=0,activeLetter='',selectionMode=false;
@@ -69,6 +70,9 @@
   if(tools)tools.classList.toggle('selection-tools-active',selectionMode);
   const pageLabel='Page '+(page+1)+' of '+pages;
   pageInfo.textContent=pageLabel;pageInfoTop.textContent=pageLabel;
+  const pageOptions=Array.from({length:pages},(_,index)=>'<option value="'+index+'">'+(index+1)+'</option>').join('');
+  pageSelect.innerHTML=pageOptions;pageSelectTop.innerHTML=pageOptions;
+  pageSelect.value=pageSelectTop.value=String(page);
   previous.disabled=previousTop.disabled=page===0;
   next.disabled=nextTop.disabled=page>=pages-1;
   pagination.classList.toggle('hidden',pages<=1);
@@ -99,6 +103,9 @@
  const goNext=()=>{page++;render();};
  previous.addEventListener('click',goPrevious);previousTop.addEventListener('click',goPrevious);
  next.addEventListener('click',goNext);nextTop.addEventListener('click',goNext);
+ const jumpToPage=value=>{const target=Number(value);if(!Number.isInteger(target)||target<0)return;page=target;render();};
+ pageSelect.addEventListener('change',()=>jumpToPage(pageSelect.value));
+ pageSelectTop.addEventListener('change',()=>jumpToPage(pageSelectTop.value));
  const selectionToggle=$('browseSelectionToggle');
  if(selectionToggle)selectionToggle.addEventListener('click',()=>{selectionMode=!selectionMode;if(!selectionMode){/* Keep chosen words until explicitly cleared or added. */}render();});
  window.addEventListener('boku:desktop-browse-open',render);

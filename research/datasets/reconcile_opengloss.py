@@ -77,6 +77,46 @@ def norm(value):
     return re.sub(r"\s+", " ", value.strip().lower().replace("’", "'"))
 
 
+def normalize_morphynet_pos(value):
+    p = norm(value).replace("_", " ")
+    return {
+        "n": "noun", "noun": "noun",
+        "v": "verb", "verb": "verb",
+        "j": "adjective", "adj": "adjective", "adjective": "adjective",
+        "r": "adverb", "adv": "adverb", "adverb": "adverb",
+    }.get(p, "")
+
+
+def collect_typed_derivation_edges(record):
+    """Return only explicitly directed OpenGloss derivation edges with endpoint POS."""
+    word = norm(record.get("word"))
+    record_pos = collect_pos(record)
+    result = set()
+    edges = record.get("edges", [])
+    if not isinstance(edges, list):
+        return result
+    for edge in edges:
+        if not isinstance(edge, dict):
+            continue
+        relation = norm(edge.get("relationship_type") or edge.get("type"))
+        if not relation.startswith("derivation_"):
+            continue
+        source = norm(edge.get("source_word")) or word
+        target = norm(edge.get("target_word"))
+        if not source or not target or source == target:
+            continue
+        source_pos = normalize_morphynet_pos(edge.get("source_pos"))
+        target_pos = normalize_morphynet_pos(edge.get("target_pos"))
+        relation_pos = normalize_morphynet_pos(relation.removeprefix("derivation_"))
+        if not source_pos and source == word and len(record_pos) == 1:
+            source_pos = normalize_morphynet_pos(next(iter(record_pos)))
+        if not target_pos:
+            target_pos = relation_pos
+        if source_pos and target_pos:
+            result.add((source, target, source_pos, target_pos))
+    return result
+
+
 def walk_values(value, keys):
     """Yield strings stored beneath known semantic keys in nested JSON."""
     if isinstance(value, dict):
@@ -202,6 +242,8 @@ def main():
     opengloss_derivation_pairs = set()
     opengloss_derivation_pairs_to_boku = set()
     opengloss_derivation_pairs_to_family = set()
+    opengloss_typed_edges_to_boku = set()
+    opengloss_typed_edges_to_family = set()
     seen_ids = set()
 
     for shard in SHARDS:
@@ -270,6 +312,12 @@ def main():
                     new_definition_only.add(word)
                 elif pos:
                     new_pos_only.add(word)
+                for edge in collect_typed_derivation_edges(record):
+                    source, target, source_pos, target_pos = edge
+                    if source in new_words and target in boku_words or target in new_words and source in boku_words:
+                        opengloss_typed_edges_to_boku.add(edge)
+                    if source in new_words and target in boku_family_words or target in new_words and source in boku_family_words:
+                        opengloss_typed_edges_to_family.add(edge)
                 derivations = collect_relation_words(record, DERIVATION_KEYS)
                 if derivations:
                     relation_counts["records_with_derivation_candidates"] += 1
@@ -288,7 +336,19 @@ def main():
                 inflections = collect_relation_words(record, INFLECTION_KEYS)
                 inflection_forms.update(inflections)
 
-    morphynet_pairs = load_morphynet_pairs()
+    morphynet_relations = load_morphynet_relations()
+    morphynet_pairs = {pair_key(source, target) for source, target, _, _ in morphynet_relations}
+    morphynet_pairs.discard(None)
+    strict_edges_to_boku = opengloss_typed_edges_to_boku & morphynet_relations
+    strict_edges_to_family = opengloss_typed_edges_to_family & morphynet_relations
+    strict_words_to_boku = {
+        source if target in boku_words else target
+        for source, target, _, _ in strict_edges_to_boku
+    }
+    strict_words_to_family = {
+        source if target in boku_family_words else target
+        for source, target, _, _ in strict_edges_to_family
+    }
     shared_derivation_pairs = opengloss_derivation_pairs & morphynet_pairs
     shared_pairs_to_boku = opengloss_derivation_pairs_to_boku & morphynet_pairs
     shared_pairs_to_family = opengloss_derivation_pairs_to_family & morphynet_pairs
@@ -309,6 +369,10 @@ def main():
     counts["opengloss_derivation_pairs_to_curated_family_shared_with_morphynet"] = len(shared_pairs_to_family)
     counts["new_candidates_with_morphynet_shared_derivation_to_boku_word"] = len(shared_candidate_words_to_boku)
     counts["new_candidates_with_morphynet_shared_derivation_to_curated_family_word"] = len(shared_candidate_words_to_family)
+    counts["opengloss_explicit_directed_pos_edges_to_boku_matching_morphynet"] = len(strict_edges_to_boku)
+    counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_boku"] = len(strict_words_to_boku)
+    counts["opengloss_explicit_directed_pos_edges_to_family_matching_morphynet"] = len(strict_edges_to_family)
+    counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_family"] = len(strict_words_to_family)
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {
@@ -331,7 +395,7 @@ def main():
         "derivation_relation_counts": dict(sorted(relation_counts.items())),
         "interpretation": {
             "definition_and_pos": "A headword has at least one extractable definition string and at least one supported English POS. Synthetic definitions/POS still require sampling and review.",
-            "family_links": "OpenGloss derivation relations are synthetic candidate evidence only. Pair overlap with MorphyNet is an exact normalized undirected lexical-pair match, not proof of correctness; source direction and POS are not compared in this metric. MorphyNet and UniMorph share upstream lineage, and OpenGloss may share dictionary-derived sources, so this is cross-source overlap rather than independent validation.",
+            "family_links": "Legacy pair overlap is normalized and undirected. A separate stricter metric requires an explicit directed OpenGloss derivation edge with endpoint POS to exactly match MorphyNet source word, target word, source POS, and target POS. Only explicit typed edges with usable POS are counted; absence of a match is not evidence against a derivation. MorphyNet and UniMorph share upstream lineage, and OpenGloss is synthetic, so this is corroboration rather than independent proof.",
             "inflections": "Inflection forms are counted separately and never added to the new headword count.",
             "syllables": "No syllable counts are inferred or fabricated by this pipeline.",
             "export": "Aggregate-only report. No word list, definitions, or raw source records are written.",

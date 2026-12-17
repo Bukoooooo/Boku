@@ -8,7 +8,7 @@ class DefinitionQualityScreenTests(unittest.TestCase):
         self.assertEqual(informative_tokens("A thing in the house"), {"thing", "house"})
 
     def test_overlap_is_jaccard(self):
-        self.assertAlmostEqual(overlap_score("a small red bird", "small red animal"), 2 / 3)
+        self.assertAlmostEqual(overlap_score("a small red bird", "small red animal"), 1 / 2)
 
     def test_unrelated_definitions_have_zero_overlap(self):
         self.assertEqual(overlap_score("a musical instrument", "a financial agreement"), 0.0)

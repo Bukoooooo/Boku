@@ -11,7 +11,7 @@
  const previous=$('prevPage'),next=$('nextPage'),pageInfo=$('pageInfo');
  const summary=$('summary'),title=$('browseTitle'),selectPage=$('collectionSelectPage');
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
- let page=0,activeLetter='';
+ let page=0,activeLetter='',selectionMode=false;
  const escape=bridge.esc;
  const words=()=>Array.isArray(bridge.words)?bridge.words.filter(item=>item&&item.word):[];
  function getPageSize(){
@@ -56,10 +56,15 @@
   title.textContent=search.value.trim()?'Search results for "'+search.value.trim()+'"':category==='all'?'Browse all words':'Category: '+(filter.options[filter.selectedIndex]?.text||'Selected');
   summary.textContent=matches.length?'Showing '+(start+1)+'–'+end+' of '+matches.length.toLocaleString()+' matching words'+(activeLetter?' · '+activeLetter+' words':'')+' · '+base.length.toLocaleString()+' match your filters · '+words().length.toLocaleString()+' total':'No matching words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your filters · '+words().length.toLocaleString()+' total';
   const selected=bridge.collectionSelection||new Set();
+  list.classList.toggle('selection-mode',selectionMode);
   list.innerHTML=visible.map(item=>{
    const spelling=String(item.word),key=bridge.normalizeWordKey(spelling),checked=selected.has(key);
-   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><input type="checkbox" data-collection-select="'+escape(key)+'" '+(checked?'checked':'')+' aria-label="Select '+escape(spelling)+'"><div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
+   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'"><button type="button" class="browse-card-select" data-collection-select="'+escape(key)+'" aria-label="'+(checked?'Deselect ':'Select ')+escape(spelling)+'" aria-pressed="'+checked+'" tabindex="'+(selectionMode?'0':'-1')+'"><span aria-hidden="true">'+(checked?'✓':'')+'</span></button><div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+bridge.renderCard(item)+'</div></article>';
   }).join('')||'<p class="muted browse-empty">No words match this filter.</p>';
+  const modeButton=$('browseSelectionToggle');
+  if(modeButton){modeButton.textContent=selectionMode?'Done':'Select';modeButton.setAttribute('aria-pressed',String(selectionMode));}
+  const tools=$('browseSelectionTools');
+  if(tools)tools.classList.toggle('selection-tools-active',selectionMode);
   pageInfo.textContent='Page '+(page+1)+' of '+pages;
   previous.disabled=page===0;next.disabled=page>=pages-1;
   pagination.classList.toggle('hidden',pages<=1);
@@ -75,11 +80,20 @@
   activeLetter=button.dataset.browseLetter||'';page=0;render();
  });
  list.addEventListener('click',event=>{
+  const selector=event.target.closest('[data-collection-select]');
+  if(selector){
+   event.preventDefault();event.stopPropagation();
+   const key=selector.dataset.collectionSelect,selected=bridge.collectionSelection||new Set();
+   if(selected.has(key))selected.delete(key);else selected.add(key);
+   render();return;
+  }
   const button=event.target.closest('[data-desktop-word]');
-  if(button)bridge.openWord(button.dataset.desktopWord);
+  if(button){if(selectionMode){const key=bridge.normalizeWordKey(button.dataset.desktopWord),selected=bridge.collectionSelection||new Set();if(selected.has(key))selected.delete(key);else selected.add(key);render();return;}bridge.openWord(button.dataset.desktopWord);}
  });
  previous.addEventListener('click',()=>{if(page>0){page--;render();}});
  next.addEventListener('click',()=>{page++;render();});
+ const selectionToggle=$('browseSelectionToggle');
+ if(selectionToggle)selectionToggle.addEventListener('click',()=>{selectionMode=!selectionMode;if(!selectionMode){/* Keep chosen words until explicitly cleared or added. */}render();});
  window.addEventListener('boku:desktop-browse-open',render);
  window.addEventListener('boku:app-render',render);
  window.addEventListener('resize',()=>{if(!window.matchMedia||!window.matchMedia('(max-width:600px)').matches)render();});

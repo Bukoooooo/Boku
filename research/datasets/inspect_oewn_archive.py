@@ -18,8 +18,21 @@ def main():
     api = HfApi(token=token)
     files = api.list_repo_files(repo_id=PRIVATE_REPO, repo_type="dataset", revision=PRIVATE_REVISION)
     matches = [name for name in files if name.rsplit("/", 1)[-1] == TARGET]
+    related_files = [name for name in files if "wordnet" in name.lower() or "oewn" in name.lower()]
     if len(matches) != 1:
-        raise RuntimeError(f"Expected exactly one {TARGET} in pinned mirror; found {len(matches)}")
+        diagnostic = {
+            "source": {"repository": PRIVATE_REPO, "revision": PRIVATE_REVISION},
+            "expected_archive": TARGET,
+            "exact_match_count": len(matches),
+            "related_file_paths": related_files,
+            "all_repo_file_count": len(files),
+            "note": "Only dataset file paths are listed; no lexical records or definitions."
+        }
+        Path("oewn-audit").mkdir(exist_ok=True)
+        Path("oewn-audit/oewn-schema-inspection.json").write_text(
+            json.dumps(diagnostic, indent=2), encoding="utf-8")
+        print(json.dumps(diagnostic, indent=2))
+        raise RuntimeError(f"Expected exactly one {TARGET}; found {len(matches)}. Related file paths recorded in artifact.")
     archive_path = hf_hub_download(repo_id=PRIVATE_REPO, repo_type="dataset", filename=matches[0],
                                    revision=PRIVATE_REVISION, token=token)
     member_names = []

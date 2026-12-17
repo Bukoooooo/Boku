@@ -418,3 +418,11 @@ body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
     max-height:230px!important;
   }
 }
+
+
+/* Browse alone uses five SecondaryWordCardViewers across each desktop row. */
+@media(min-width:1200px){
+ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ }
+}

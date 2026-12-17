@@ -89,3 +89,82 @@
 @media(min-width:601px) and (max-width:950px){
  #wordList.browse-word-grid,.browse-word-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+
+/* Browse desktop: five-column SecondaryWordCardViewer pages and a full-width A–Z strip. */
+@media(min-width:1200px){
+ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:14px!important;
+ }
+}
+@media(min-width:951px) and (max-width:1199px){
+ body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ }
+}
+#wordBrowsePanel #wordSearchField .browse-search-combined{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ width:100%;
+}
+#wordBrowsePanel #wordSearchField .browse-search-combined input{
+ flex:1 1 auto;
+ min-width:0;
+}
+#wordBrowsePanel #wordSearchField .browse-search-combined select{
+ flex:0 0 240px;
+ width:240px;
+ min-width:180px;
+}
+#wordBrowsePanel #browseAlphabet.browse-alphabet{
+ display:grid!important;
+ grid-template-columns:repeat(27,minmax(0,1fr));
+ align-items:center;
+ width:100%;
+ min-width:0;
+ gap:5px;
+ overflow:visible;
+ padding:8px;
+ margin:10px 0 12px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--panel);
+}
+#wordBrowsePanel #browseAlphabet button{
+ width:100%;
+ min-width:0;
+ min-height:36px;
+ height:36px;
+ padding:4px 0;
+ flex:none;
+}
+#wordBrowsePanel #browseAlphabet button.alphabet-all{
+ width:100%;
+ min-width:0;
+}
+#wordBrowsePanel #wordPagination{
+ order:initial;
+ margin:18px 0 10px;
+}
+@media(max-width:950px){
+ #wordBrowsePanel #wordSearchField .browse-search-combined select{
+  flex-basis:190px;
+  width:190px;
+  min-width:150px;
+ }
+}
+@media(max-width:600px){
+ #wordBrowsePanel #wordSearchField .browse-search-combined{gap:6px}
+ #wordBrowsePanel #wordSearchField .browse-search-combined select{
+  flex:0 0 126px;
+  width:126px;
+  min-width:0;
+ }
+ #wordBrowsePanel #browseAlphabet.browse-alphabet{
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+ }
+ #wordBrowsePanel #browseAlphabet button{min-height:32px;height:32px}
+}

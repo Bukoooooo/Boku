@@ -256,7 +256,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
   }
 });
 
-test('Browse renders SecondaryWordCardViewer cards in two mobile and four desktop columns', async () => {
+test('Browse renders SecondaryWordCardViewer cards in two mobile and five wide-desktop columns', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -383,7 +383,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v175');
+      const cache = await caches.open('boku-dictionary-v176');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -570,7 +570,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
       }
       const browseColumns = await page.locator('#wordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-      assert.equal(browseColumns, viewport.width > 600 ? 4 : 2, 'Browse uses four desktop columns and two mobile columns');
+      assert.equal(browseColumns, viewport.width >= 1200 ? 5 : viewport.width > 600 ? 4 : 2, 'Browse uses five wide-desktop, four compact-desktop, and two mobile columns');
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-browse.png') });
       await context.close();
     }
@@ -593,7 +593,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 });
 
 
-test('desktop Browse uses four columns and main WordCard dimensions remain adjustable', async () => {
+test('desktop Browse uses five columns and main WordCard dimensions remain adjustable', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -611,7 +611,7 @@ test('desktop Browse uses four columns and main WordCard dimensions remain adjus
     const columns = await page.locator('#wordList').evaluate(element =>
       getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );
-    assert.equal(columns, 4, 'desktop Browse presents four word columns');
+    assert.equal(columns, 5, 'wide desktop Browse presents five word columns');
 
     await page.locator('#layoutCardWidth').evaluate(element => {
       element.value = '72';

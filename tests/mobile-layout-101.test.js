@@ -46,7 +46,7 @@ test('Browse owns one search field with its category selector and swipeable alph
   assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[^}]*flex-wrap:nowrap[^}]*overflow-x:auto[^}]*touch-action:pan-x/);
 });
 
-test('Create list from selected words sits between search controls and page navigation', () => {
+test('Create list controls appear before the Browse results and pagination', () => {
   const panelStart = html.indexOf('<section id="wordBrowsePanel"');
   const panelEnd = html.indexOf('<section id="topicsSection"', panelStart);
   const panel = html.slice(panelStart, panelEnd);
@@ -54,7 +54,7 @@ test('Create list from selected words sits between search controls and page navi
   const create = panel.indexOf('id="collectionAddSelected"');
   const pages = panel.indexOf('id="wordPagination"');
   const list = panel.indexOf('id="wordList"');
-  assert.ok(search >= 0 && create > search && pages > create && list > pages);
+  assert.ok(search >= 0 && create > search && list > create && pages > list);
   assert.match(panel, /Create a list from selected words/);
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });

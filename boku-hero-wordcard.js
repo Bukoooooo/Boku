@@ -1,27 +1,12 @@
 (function(){
  'use strict';
  const panel=document.getElementById('featuredWordPanel');
- const card=document.getElementById('featuredWordCard');
- const position=document.querySelector('[data-hero-word-position]');
- const previous=document.querySelector('[data-hero-word-prev]');
- const next=document.querySelector('[data-hero-word-next]');
- if(!panel||!card||!position||!previous||!next)return;
- let index=0,timer=null,rotation=[];
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const deck=document.getElementById('featuredWordCard');
+ if(!panel||!deck)return;
+ let activeWordKey='';
  const wordSection=document.getElementById('wordSection');
  const homeView=document.getElementById('wordHomeView');
  const browsePanel=document.getElementById('wordBrowsePanel');
- function syncHomeVisibility(){
-  const homeIsActive=!!(wordSection&&homeView&&browsePanel&&!wordSection.classList.contains('hidden')&&!homeView.classList.contains('hidden')&&browsePanel.classList.contains('hidden'));
-  document.body.classList.toggle('boku-home-view',homeIsActive);
-  if(!homeIsActive)stop();else start();
- }
- document.addEventListener('boku:word-home',syncHomeVisibility);
- document.addEventListener('boku:app-render',syncHomeVisibility);
- if(typeof MutationObserver!=='undefined'){
-  const observer=new MutationObserver(syncHomeVisibility);
-  [wordSection,homeView,browsePanel,document.getElementById('topicsSection'),document.getElementById('buildSection'),document.getElementById('partPracticeSection'),document.getElementById('transformSection'),document.getElementById('cheatSection'),document.getElementById('collectionsSection'),document.getElementById('readingSection')].filter(Boolean).forEach(node=>observer.observe(node,{attributes:true,attributeFilter:['class']}));
- }
  function recentWords(){
   const selected=typeof getSelectedWord==='function'?getSelectedWord():null;
   const history=typeof viewHistory!=='undefined'&&Array.isArray(viewHistory)?viewHistory:[];
@@ -31,47 +16,62 @@
    const word=typeof getOrCreateHistoryWord==='function'?getOrCreateHistoryWord(spelling):null;
    if(word&&!values.some(item=>String(item.word).toLocaleLowerCase()===String(word.word).toLocaleLowerCase()))values.push(word);
   });
-  if(selected&&!values.some(item=>String(item.word).toLocaleLowerCase()===String(selected.word).toLocaleLowerCase())){
-   while(values.length<3)values.push(selected);
-  }
+  if(selected&&!values.some(item=>String(item.word).toLocaleLowerCase()===String(selected.word).toLocaleLowerCase()))values.unshift(selected);
   return values.slice(0,3);
  }
- function show(which){
-  rotation=recentWords();
-  if(!rotation.length){position.textContent='0 / 0';card.innerHTML='';previous.disabled=true;next.disabled=true;return;}
-  index=((which%rotation.length)+rotation.length)%rotation.length;
-  const word=rotation[index];
-  card.innerHTML=typeof renderWordCard==='function'?renderWordCard(word):'';
-  if(typeof bindWordCardActions==='function')bindWordCardActions(card);
+ function keyOf(word){return String(word&&word.word||'').toLocaleLowerCase();}
+ function show(){
+  const words=recentWords();
+  if(!words.length){deck.innerHTML='';return;}
+  let active=words.findIndex(word=>keyOf(word)===activeWordKey);
+  if(active<0)active=0;
+  const ordered=[words[active],...words.filter((_,i)=>i!==active)];
+  deck.innerHTML='';
+  ordered.forEach((word,stackIndex)=>{
+   const layer=document.createElement('div');
+   layer.className='boku-wordcard-stack-layer'+(stackIndex===0?' is-front':' is-behind');
+   layer.style.setProperty('--stack-index',String(stackIndex));
+   layer.setAttribute('data-stack-word',keyOf(word));
+   layer.setAttribute('aria-label',stackIndex===0?'Front WordCard: '+word.word:'Bring '+word.word+' to the front');
+   layer.innerHTML=typeof renderWordCard==='function'?renderWordCard(word):'';
+   if(typeof bindWordCardActions==='function')bindWordCardActions(layer);
+   if(stackIndex>0){
+    layer.setAttribute('role','button');
+    layer.setAttribute('tabindex','0');
+    layer.addEventListener('click',()=>{activeWordKey=keyOf(word);show();});
+    layer.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activeWordKey=keyOf(word);show();}});
+   }
+   deck.appendChild(layer);
+  });
+  const front=ordered[0];
   const groupNames={1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
-  const group=word&&!word.custom&&Number.isInteger(Number(word.group))&&Number(word.group)>0?Number(word.group):null;
+  const group=front&&!front.custom&&Number.isInteger(Number(front.group))&&Number(front.group)>0?Number(front.group):null;
   const groupLabel=document.getElementById('featuredWordGroup');
   const categoryLabel=document.getElementById('featuredWordCategory');
   if(groupLabel)groupLabel.textContent=group?'Group '+group:'';
   if(categoryLabel)categoryLabel.textContent=group?(groupNames[group]||''):'';
-  position.textContent=(index+1)+' / '+rotation.length;
-  previous.disabled=rotation.length<2;
-  next.disabled=rotation.length<2;
  }
- function stop(){if(timer){clearInterval(timer);timer=null;}}
- function start(){
-  stop();
-  rotation=recentWords();
-  if(!reduced&&rotation.length>1&&!document.hidden&&document.body.classList.contains('boku-home-view'))timer=setInterval(()=>show(index+1),6500);
+ function syncHomeVisibility(){
+  const active=!!(wordSection&&homeView&&browsePanel&&!wordSection.classList.contains('hidden')&&!homeView.classList.contains('hidden')&&browsePanel.classList.contains('hidden'));
+  document.body.classList.toggle('boku-home-view',active);
  }
- previous.addEventListener('click',()=>{show(index-1);start();});
- next.addEventListener('click',()=>{show(index+1);start();});
- document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ document.addEventListener('boku:word-home',syncHomeVisibility);
+ document.addEventListener('boku:app-render',()=>{syncHomeVisibility();show();});
+ if(typeof MutationObserver!=='undefined'){
+  const observer=new MutationObserver(syncHomeVisibility);
+  [wordSection,homeView,browsePanel,document.getElementById('topicsSection'),document.getElementById('buildSection'),document.getElementById('partPracticeSection'),document.getElementById('transformSection'),document.getElementById('cheatSection'),document.getElementById('collectionsSection'),document.getElementById('readingSection')].filter(Boolean).forEach(node=>observer.observe(node,{attributes:true,attributeFilter:['class']}));
+ }
  const original=window.renderSelectedWord;
  if(typeof original==='function'){
   window.renderSelectedWord=function(){
    const result=original.apply(this,arguments);
-   show(0);
-   start();
+   const selected=typeof getSelectedWord==='function'?getSelectedWord():null;
+   if(selected)activeWordKey=keyOf(selected);
+   show();
    return result;
   };
  }
- show(0);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)show();});
+ show();
  syncHomeVisibility();
- start();
 })();

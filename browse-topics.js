@@ -123,7 +123,8 @@
     '<div class="secondary-card-view" data-secondary-card-view="true">'+window.BokuBrowseBridge.renderCard(word)+'</div></article>';
   }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
   document.getElementById('wireframeCategory').value=category.value;
-  window.BokuBrowseBridge.bindCardActions(listRoot);\n  updateCollectionSelection();
+  window.BokuBrowseBridge.bindCardActions(listRoot);
+  updateCollectionSelection();
   renderPageNavigation(pageCount);
  }
  window.BokuMobileBrowseRender=renderBrowse;

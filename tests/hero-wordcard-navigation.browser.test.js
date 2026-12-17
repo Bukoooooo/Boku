@@ -69,7 +69,7 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
     assert.equal(columns, 4, 'desktop practice list has four columns');
 
     await page.setViewportSize({ width: 768, height: 1024 });
-    await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches);
+    await page.waitForFunction(() => matchMedia('(max-width: 950px)').matches && getComputedStyle(document.getElementById('practiceWordList')).gridTemplateColumns.split(' ').length === 2);
     const tabletColumns = await page.locator('#practiceWordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
     assert.equal(tabletColumns, 2, 'tablet practice list has two columns');
 

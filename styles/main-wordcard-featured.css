@@ -182,3 +182,28 @@ body.layout-hybrid>header .settings-toggle{
  body.layout-hybrid .boku-wordcard-stack-layer .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
  body.layout-hybrid .boku-wordcard-stack-layer.is-behind {transform:translateX(calc(var(--stack-side, 1)*22px)) translateY(9px) scale(.96)!important}
 }
+
+/* Remove the old LootBar hero-slide positioning from the WordCard-only home section. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+ width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important;
+}
+body.layout-hybrid .boku-wordcard-carousel.boku-hero-carousel {
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide {
+ position:relative!important;inset:auto!important;display:block!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ opacity:1!important;transform:none!important;pointer-events:auto!important;
+ background:transparent!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+ align-items:center!important;justify-content:center!important;
+}
+@media(max-width:600px) {
+ body.layout-hybrid .boku-wordcard-carousel.boku-hero-carousel {height:auto!important;min-height:0!important}
+ body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide {height:auto!important;min-height:0!important}
+}

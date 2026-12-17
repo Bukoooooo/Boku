@@ -9,3 +9,23 @@
 @media(min-width:601px) and (max-width:950px){
  .morph-grid,#practiceCategoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+
+/* Center the two dedicated spelling-learning pages within the available workspace. */
+#transformSection,
+#cheatSection{
+  box-sizing:border-box;
+  width:min(100%, 1040px);
+  margin:0 auto;
+}
+#transformSection > .lesson-panel,
+#cheatSection > .lesson-panel{
+  width:100%;
+  box-sizing:border-box;
+}
+@media(max-width:950px){
+  #transformSection,
+  #cheatSection{
+    width:100%;
+  }
+}

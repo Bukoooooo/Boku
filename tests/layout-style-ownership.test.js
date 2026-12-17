@@ -117,7 +117,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v174/);
+  assert.match(serviceWorker, /boku-dictionary-v175/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -222,7 +222,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v174/);
+  assert.match(serviceWorker, /boku-dictionary-v175/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {
@@ -258,4 +258,14 @@ test('hero WordCard is home-only and compact home/practice refinements are loade
   assert.match(refinementCss, /\.boku-shelf-card \.word\{font-size:14px/);
   assert.ok(serviceWorker.includes("'./boku-hero-wordcard.js'"));
   assert.ok(serviceWorker.includes("'./styles/home-practice-refinements.css'"));
+});
+
+
+test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame', () => {
+  const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
+  assert.match(secondaryCss, /#wordHistoryList\s*\{[^}]*grid-auto-rows:250px!important/);
+  assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view\s*\{[^}]*height:250px!important/);
+  assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view>\.word-card\s*\{[^}]*max-height:250px!important/);
+  assert.match(secondaryCss, /@media\(max-width:600px\)[\s\S]*#wordHistoryList[\s\S]*grid-auto-rows:230px!important/);
+  assert.match(serviceWorker, /boku-dictionary-v175/);
 });

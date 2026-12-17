@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "Upstream license and provenance register for the eight datasets mirrored in Gwizdo/Boku-Datasets. This is a research control, not legal advice or a declaration that all sources are approved for redistribution.",
+  "purpose": "Upstream license and provenance register for the nine datasets mirrored in Gwizdo/Boku-Datasets. This is a research control, not legal advice or a declaration that all sources are approved for redistribution.",
   "datasets": {
     "CatVar": {
       "license": "Open Software License 1.1",
@@ -322,6 +322,32 @@
       "redundancy_warning": "In the 2026-12-16 private snapshot audit (run 49812581381), all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
       "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review.",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "OpenGloss-v1.3-Dictionary": {
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "OpenGloss Dictionary v1.3 (word-level lexicon)",
+      "upstream": "https://huggingface.co/datasets/mjbommar/opengloss-v1.3-dictionary",
+      "upstream_revision": "23e762f81d82e860e6fac1421b377d1688dda9c1",
+      "evidence": "The publisher dataset card declares CC BY 4.0 and describes a synthetic English dictionary with 205,988 word-level lexeme records. The v1.3 word-level dictionary is pinned to the immutable Hugging Face revision recorded here. Records include lexical metadata and nested definitions/senses; the dataset is LLM-generated rather than a primary lexicographic authority.",
+      "conditions": [
+        "Attribute OpenGloss and its author Michael J. Bommarito II; retain the CC BY 4.0 notice and link to the licence.",
+        "Treat all definitions, POS annotations, etymologies, and lexical relations as synthetic generated content requiring quality review. Dataset-level licence declaration does not establish factual accuracy.",
+        "Keep single-word headwords separate from compounds, phrases, proper nouns, abbreviations, affixes, and likely inflection forms.",
+        "OpenGloss derivation relations are candidate hypotheses only. Do not promote them to approved Boku word-family links without independent corroboration and review.",
+        "Do not infer or fabricate syllable counts; preserve unknown syllable metadata until a suitable source is verified.",
+        "The reconciliation workflow emits aggregate counts only and does not import words or definitions into Boku.",
+        "Review upstream acknowledgements and any embedded third-party or WordNet-derived material before public redistribution of derived content; this entry is not legal clearance."
+      ],
+      "integration_status": "research_only_synthetic_quality_review_required",
+      "upstream_snapshot": {
+        "revision": "23e762f81d82e860e6fac1421b377d1688dda9c1",
+        "dictionary_shards": 10,
+        "declared_lexemes": 205988,
+        "declared_license": "CC BY 4.0"
+      },
+      "quality_status": "synthetic_content_requires_manual_sampling",
+      "reconciliation_status": "pipeline_added_pending_first_run"
     }
   }
 }

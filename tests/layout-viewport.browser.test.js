@@ -287,7 +287,7 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
           wordWrap: getComputedStyle(element.querySelector('.browse-word-entry .word-open')).overflowWrap
         }));
         assert.equal(browse.columns, 2, 'mobile Browse uses exactly two compact columns');
-        assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
+        assert.equal(browse.entries, 16, 'mobile Browse displays eight rows of two cards');
         assert.equal(browse.secondaryCards, browse.entries, 'each mobile Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each mobile Browse entry uses the Boku Library card design');
         assert.equal(browse.wordFontSize, '17px', 'mobile Browse matches the Boku Library word title size');
@@ -319,7 +319,7 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
         assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');
-        assert.equal(browse.entries, 40, 'wide desktop Browse renders forty cards per page');
+        assert.equal(browse.entries, 40, 'wide desktop Browse displays eight rows of five cards');
       }
       assert.deepEqual(pageErrors, [], width + 'px Browse renders without uncaught browser errors');
       await context.close();

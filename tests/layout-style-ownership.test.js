@@ -203,7 +203,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(secondaryCss, /SecondaryWordCardViewer: content-sized cards/);
   assert.match(secondaryCss, /height:auto!important/);
-  assert.match(secondaryCss, /\.answer-row,[\\s\\S]*?display:none!important/);
+  assert.match(secondaryCss, /\.answer-row,[\s\S]*?display:none!important/);
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);

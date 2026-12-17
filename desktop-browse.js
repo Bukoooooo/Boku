@@ -10,10 +10,15 @@
  const list=$('wordList'),pagination=$('wordPagination');
  const previous=$('prevPage'),next=$('nextPage'),pageInfo=$('pageInfo');
  const summary=$('summary'),title=$('browseTitle'),selectPage=$('collectionSelectPage');
- const pageSize=40,letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  let page=0,activeLetter='';
  const escape=bridge.esc;
  const words=()=>Array.isArray(bridge.words)?bridge.words.filter(item=>item&&item.word):[];
+ function getPageSize(){
+  const width=window.innerWidth||document.documentElement.clientWidth;
+  const columns=width<=950?3:width<=1199?4:5;
+  return columns*8;
+ }
  function filteredWords(){
   const query=search.value.trim().toLocaleLowerCase('en-US');
   const category=filter.value;
@@ -39,6 +44,7 @@
  }
  function render(){
   if((window.matchMedia&&window.matchMedia('(max-width:600px)').matches)||panel.classList.contains('hidden'))return;
+  const pageSize=getPageSize();
   const base=filteredWords();
   renderLetters(base);
   const matches=activeLetter?base.filter(item=>String(item.word).toLocaleUpperCase('en-US').startsWith(activeLetter)):base;
@@ -77,5 +83,5 @@
  window.addEventListener('boku:desktop-browse-open',render);
  window.addEventListener('boku:app-render',render);
  window.addEventListener('resize',()=>{if(!window.matchMedia||!window.matchMedia('(max-width:600px)').matches)render();});
- window.BokuDesktopBrowse={render,get pageSize(){return pageSize;}};
+ window.BokuDesktopBrowse={render,get pageSize(){return getPageSize();}};
 })();

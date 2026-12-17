@@ -21,7 +21,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
 
     def test_external_register_has_exact_candidate_scope(self):
         self.assertEqual(self.external["schema_version"], 1)
-        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics", "ESDB-SCOWL", "Simple-English-Dictionary", "OpenGloss-v2.4-inflections", "CommonMorph-English-UK"})
+        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics", "ESDB-SCOWL", "Simple-English-Dictionary", "OpenGloss-v2.4-inflections", "CommonMorph-English-UK", "OpenGloss-v1.3-Dictionary"})
         self.assertTrue(self.external["purpose"].startswith("Research-only"))
 
     def test_external_candidates_are_not_private_mirrored_collections(self):
@@ -69,6 +69,16 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertEqual(record["snapshot"]["approved_records"], 0)
         self.assertFalse(record["snapshot"]["production_import"])
         self.assertIn("not ground truth", " ".join(record["conditions"]))
+
+    def test_opengloss_v13_dictionary_is_pinned_and_review_only(self):
+        record = self.external["datasets"]["OpenGloss-v1.3-Dictionary"]
+        self.assertEqual(record["snapshot"]["revision"], "23e762f81d82e860e6fac1421b377d1688dda9c1")
+        self.assertEqual(record["snapshot"]["dictionary_shards"], 10)
+        self.assertEqual(record["snapshot"]["declared_lexemes"], 205988)
+        self.assertEqual(record["integration_status"], "review_required")
+        self.assertFalse(record["snapshot"]["production_import"])
+        self.assertIn("synthetic", " ".join(record["conditions"]).lower())
+        self.assertIn("not promote", " ".join(record["conditions"]).lower())
 
     def test_commonmorph_uk_variety_is_preserved_and_review_only(self):
         record = self.external["datasets"]["CommonMorph-English-UK"]

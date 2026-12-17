@@ -267,3 +267,6 @@ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
   max-height:var(--boku-wordcard-min-height,330px)!important;
  }
 }
+
+/* The featured deck belongs exclusively to the Home view. */
+body.layout-hybrid:not(.boku-home-view) .boku-wordcard-carousel .hero-wordcard-stage{display:none!important}

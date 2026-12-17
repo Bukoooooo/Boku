@@ -245,7 +245,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
     assert.equal(await page.evaluate(() => document.body.classList.contains('mobile-browse-active')), false, 'desktop mode clears mobile Browse state');
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(() => document.body.classList.contains('mobile-browse-active') && document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
+    await page.waitForFunction(() => document.body.classList.contains('mobile-browse-active') && document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
     assert.ok(await page.locator('#wordList .browse-word-entry .word-open[data-desktop-word]').count() > 0, 'mobile Browse restores its secondary-card entries');
     assert.equal(await page.evaluate(() => document.body.classList.contains('mobile-browse-active')), true, 'returning to mobile restores mobile Browse state');
     assert.deepEqual(pageErrors, [], 'cross-breakpoint Browse switching produces no uncaught browser errors');

@@ -80,6 +80,19 @@ def main():
                         key: sorted(value[0].keys())
                         for key, value in first_value.items()
                         if isinstance(value, list) and value and isinstance(value[0], dict)
+                    } if isinstance(first_value, dict) else {},
+                    "second_level_shapes": {
+                        key: {
+                            "type": type(value).__name__,
+                            "keys": sorted(value.keys()) if isinstance(value, dict) else [],
+                            "value_types": {child: type(item).__name__ for child, item in value.items()} if isinstance(value, dict) else {},
+                            "list_item_keys": {
+                                child: sorted(item[0].keys())
+                                for child, item in value.items()
+                                if isinstance(item, list) and item and isinstance(item[0], dict)
+                            } if isinstance(value, dict) else {}
+                        }
+                        for key, value in first_value.items()
                     } if isinstance(first_value, dict) else {}
                 }
         basename = filename.rsplit("/", 1)[-1]

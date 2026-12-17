@@ -17,7 +17,7 @@ from huggingface_hub import HfApi, hf_hub_download
 try:
     from .reconcile_opengloss import (
         REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
-        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_boku,
+        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_morphynet_relations, collect_typed_derivation_edges, load_boku,
     )
 except ImportError:
     from reconcile_opengloss import (
@@ -85,6 +85,8 @@ def load_candidates(boku_words, family_words):
     candidates = {}
     pairs_to_boku = set()
     pairs_to_family = set()
+    typed_edges_to_boku = set()
+    typed_edges_to_family = set()
     for shard in SHARDS:
         local = hf_hub_download(repo_id=REPO, repo_type="dataset", filename=shard, revision=REVISION, token=False)
         with open(local, encoding="utf-8") as handle:
@@ -110,6 +112,12 @@ def load_candidates(boku_words, family_words):
                             pairs_to_boku.add(pair)
                         if target in family_words:
                             pairs_to_family.add(pair)
+                for edge in collect_typed_derivation_edges(record):
+                    source, target, source_pos, target_pos = edge
+                    if (source == word and target in boku_words) or (target == word and source in boku_words):
+                        typed_edges_to_boku.add(edge)
+                    if (source == word and target in family_words) or (target == word and source in family_words):
+                        typed_edges_to_family.add(edge)
                 pos = collect_pos(record) & {"noun", "verb", "adjective", "adverb"}
                 definitions = collect_definitions(record)
                 if not pos or not definitions:
@@ -129,6 +137,15 @@ def main():
     morphynet_pairs = load_morphynet_pairs()
     shared_to_boku = pairs_to_boku & morphynet_pairs
     shared_to_family = pairs_to_family & morphynet_pairs
+    morphynet_relations = load_morphynet_relations()
+    morphynet_relations_reversed = {
+        (target, source, target_pos, source_pos)
+        for source, target, source_pos, target_pos in morphynet_relations
+    }
+    strict_edges_to_boku = typed_edges_to_boku & morphynet_relations
+    strict_edges_to_family = typed_edges_to_family & morphynet_relations
+    reverse_edges_to_boku = typed_edges_to_boku & morphynet_relations_reversed
+    reverse_edges_to_family = typed_edges_to_family & morphynet_relations_reversed
     candidate_names = set(candidates)
     shared_words_to_boku = {
         left if right in boku_words else right
@@ -140,6 +157,17 @@ def main():
         for left, right in shared_to_family
         if (left in candidate_names and right in family_words) or (right in candidate_names and left in family_words)
     }
+    def candidate_words_from_edges(edges, known_words):
+        return {
+            source if source in candidate_names else target
+            for source, target, _, _ in edges
+            if (source in candidate_names and target in known_words)
+            or (target in candidate_names and source in known_words)
+        }
+    strict_words_to_boku = candidate_words_from_edges(strict_edges_to_boku, boku_words)
+    strict_words_to_family = candidate_words_from_edges(strict_edges_to_family, family_words)
+    reverse_words_to_boku = candidate_words_from_edges(reverse_edges_to_boku, boku_words)
+    reverse_words_to_family = candidate_words_from_edges(reverse_edges_to_family, family_words)
     entries, glosses = load_oewn_glosses(token)
     counts = Counter()
     score_bands = Counter()
@@ -166,13 +194,29 @@ def main():
             score_bands["best_token_jaccard_below_0_10_or_no_comparable_gloss"] += 1
         counts["definition_comparison_candidates"] += 1
         if word in shared_words_to_boku:
-            counts["morphynet_shared_derivation_to_boku_with_exact_oewn_pos"] += 1
+            counts["undirected_morphynet_shared_derivation_to_boku_with_exact_oewn_pos"] += 1
             if best >= 0.25:
-                counts["morphynet_shared_derivation_to_boku_with_overlap_at_least_0_25"] += 1
+                counts["undirected_morphynet_shared_derivation_to_boku_with_overlap_at_least_0_25"] += 1
         if word in shared_words_to_family:
-            counts["morphynet_shared_derivation_to_curated_family_with_exact_oewn_pos"] += 1
+            counts["undirected_morphynet_shared_derivation_to_curated_family_with_exact_oewn_pos"] += 1
             if best >= 0.25:
-                counts["morphynet_shared_derivation_to_curated_family_with_overlap_at_least_0_25"] += 1
+                counts["undirected_morphynet_shared_derivation_to_curated_family_with_overlap_at_least_0_25"] += 1
+        if word in strict_words_to_boku:
+            counts["strict_directed_pos_matched_derivation_to_boku_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["strict_directed_pos_matched_derivation_to_boku_with_overlap_at_least_0_25"] += 1
+        if word in strict_words_to_family:
+            counts["strict_directed_pos_matched_derivation_to_curated_family_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["strict_directed_pos_matched_derivation_to_curated_family_with_overlap_at_least_0_25"] += 1
+        if word in reverse_words_to_boku:
+            counts["reverse_direction_pos_matched_derivation_to_boku_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["reverse_direction_pos_matched_derivation_to_boku_with_overlap_at_least_0_25"] += 1
+        if word in reverse_words_to_family:
+            counts["reverse_direction_pos_matched_derivation_to_curated_family_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["reverse_direction_pos_matched_derivation_to_curated_family_with_overlap_at_least_0_25"] += 1
         counts["candidate_words_with_multiple_open_gloss_definitions"] += int(len(item["definitions"]) > 1)
         counts["candidate_words_with_multiple_oewn_pos_matches"] += int(len(matched_pos) > 1)
         counts["candidate_words_with_multiple_oewn_gloss_comparisons"] += int(len(comparisons) > 1)
@@ -188,11 +232,15 @@ def main():
         "candidate_headwords_with_definition_and_supported_oewn_pos": len(candidates),
         "morphynet_shared_opengloss_derivation_pairs_to_boku": len(shared_to_boku),
         "morphynet_shared_opengloss_derivation_pairs_to_curated_family": len(shared_to_family),
+        "strict_typed_edges_matching_morphynet_to_boku": len(strict_edges_to_boku),
+        "strict_typed_edges_matching_morphynet_to_curated_family": len(strict_edges_to_family),
+        "reverse_direction_typed_edges_matching_morphynet_to_boku": len(reverse_edges_to_boku),
+        "reverse_direction_typed_edges_matching_morphynet_to_curated_family": len(reverse_edges_to_family),
         "counts": dict(sorted(counts.items())),
         "best_definition_gloss_token_overlap": dict(sorted(score_bands.items())),
         "method": {
             "comparison": "For each exact headword and matching POS, compare OpenGloss definitions to linked OEWN synset glosses using Jaccard overlap of normalized informative tokens.",
-            "family_evidence": "MorphyNet overlap is normalized and undirected; it does not compare relation direction or POS. Counts are prioritization intersections, not approved derivational links.",
+            "family_evidence": "Legacy overlap is normalized and undirected. Separate strict counts require explicit OpenGloss directed derivation edges with endpoint POS matching MorphyNet exactly; reverse-direction matches are reported separately. Both are corroboration only, not approved derivational links.",
             "limitations": "Token overlap is only a weak triage heuristic. Low overlap can reflect paraphrase, sense differences, or vocabulary choice; high overlap can reflect shared wording without semantic correctness. No semantic model or human review is applied.",
             "multiple_senses": "The best score is taken across available matching-POS synset glosses and OpenGloss definitions; this may hide sense mismatch and must not be treated as sense alignment.",
             "production": "Aggregate-only research screening. No headwords, definitions, examples, or raw records are exported. No production import or family-link approval."

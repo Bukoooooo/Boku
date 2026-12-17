@@ -117,7 +117,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v176/);
+  assert.match(serviceWorker, /boku-dictionary-v177/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -223,7 +223,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v176/);
+  assert.match(serviceWorker, /boku-dictionary-v177/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {
@@ -268,5 +268,13 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view\s*\{[^}]*height:250px!important/);
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view>\.word-card\s*\{[^}]*max-height:250px!important/);
   assert.match(secondaryCss, /@media\(max-width:600px\)[\s\S]*#wordHistoryList[\s\S]*grid-auto-rows:230px!important/);
-  assert.match(serviceWorker, /boku-dictionary-v176/);
+  assert.match(serviceWorker, /boku-dictionary-v177/);
+});
+
+
+test('Browse cards use the shared SecondaryWordCardViewer fixed dimensions', () => {
+  const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
+  assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
+  assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid>[\s\S]*?\.secondary-card-view>[\s\S]*?\.word-card\s*\{[^}]*height:250px!important/);
+  assert.match(secondaryCss, /@media\(max-width:600px\)[\s\S]*#wordBrowsePanel #wordList\.browse-word-grid\s*\{grid-auto-rows:230px!important/);
 });

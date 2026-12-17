@@ -426,3 +426,30 @@ body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
   grid-template-columns:repeat(5,minmax(0,1fr))!important;
  }
 }
+
+
+/* Browse cards share the SecondaryWordCardViewer frame dimensions. */
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid {
+  grid-auto-rows:250px!important;
+  align-items:stretch!important;
+}
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry,
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry>.secondary-card-view,
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry>.secondary-card-view>.word-card {
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:250px!important;
+  min-height:250px!important;
+  max-height:250px!important;
+}
+body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry>.secondary-card-view>.word-card {
+  overflow:hidden!important;
+}
+@media(max-width:600px) {
+  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid {grid-auto-rows:230px!important;}
+  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry,
+  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry>.secondary-card-view,
+  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid>.browse-word-entry>.secondary-card-view>.word-card {
+    height:230px!important;min-height:230px!important;max-height:230px!important;
+  }
+}

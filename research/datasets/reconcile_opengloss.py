@@ -29,8 +29,8 @@ POS_ALIASES = {
     "adv": "adverb", "proper_noun": "proper noun",
 }
 DEFINITION_KEYS = {"definition", "gloss", "meaning", "short_definition"}
-DERIVATION_KEYS = {"derivations", "derivation", "derived_words", "derived_forms"}
-INFLECTION_KEYS = {"inflections", "inflection", "forms", "inflected_forms"}
+DERIVATION_KEYS = {"derivations", "derivation", "derived_words", "derived_forms", "all_derivations"}
+INFLECTION_KEYS = {"inflections", "inflection", "forms", "inflected_forms", "all_inflections"}
 
 
 def norm(value):
@@ -105,6 +105,21 @@ def collect_relation_words(record, keys):
         w = norm(item)
         if WORD_RE.fullmatch(w):
             found.add(w)
+    # OpenGloss v1.3 stores flattened morphology in all_derivations and
+    # all_inflections, and typed morphology in its edge list.
+    edges = record.get("edges", [])
+    if isinstance(edges, list):
+        for edge in edges:
+            if not isinstance(edge, dict):
+                continue
+            relation = norm(edge.get("relationship_type") or edge.get("type"))
+            is_derivation = relation.startswith("derivation")
+            is_inflection = relation == "inflection" or relation.startswith("inflection_")
+            if (is_derivation and "all_derivations" in keys) or (is_inflection and "all_inflections" in keys):
+                for field in ("target_word", "word", "form", "target"):
+                    w = norm(edge.get(field))
+                    if WORD_RE.fullmatch(w):
+                        found.add(w)
     # Relationship records may be dictionaries whose word is nested in a list.
     for key in keys:
         value = record.get(key)

@@ -61,7 +61,7 @@
  // collection state, but owns its own DOM, filtering, paging, and compact rows.
  let browsePage=0;
  let activeLetter='';
- const pageSize=50;
+ const pageSize=16;
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  const panel=document.getElementById('wordBrowsePanel');
  const search=document.getElementById('search');
@@ -120,7 +120,7 @@
    const checked=selected.has(key);
    return '<article class="browse-word-entry '+(checked?'is-selected':'')+'">'+
     '<input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
-    '<div class="secondary-card-view" data-secondary-card-view="true">'+window.BokuBrowseBridge.renderCard(word)+'</div></article>';
+    '<div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+window.BokuBrowseBridge.renderCard(word)+'</div></article>';
   }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
   document.getElementById('wireframeCategory').value=category.value;
   window.BokuBrowseBridge.bindCardActions(listRoot);

@@ -256,7 +256,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
   }
 });
 
-test('Browse renders SecondaryWordCardViewer cards in two mobile and five wide-desktop columns', async () => {
+test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive columns', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
@@ -281,16 +281,20 @@ test('Browse renders SecondaryWordCardViewer cards in two mobile and five wide-d
           columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
           entries: element.querySelectorAll('.browse-word-entry').length,
           secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length,
+          libraryCards: element.querySelectorAll('.browse-word-entry>.boku-shelf-card').length,
           wordButtons: element.querySelectorAll('.browse-word-entry button[data-open-word]').length,
-          wordFontSize: getComputedStyle(element.querySelector('.browse-word-entry button')).fontSize,
-          wordWrap: getComputedStyle(element.querySelector('.browse-word-entry button')).overflowWrap
+          wordFontSize: getComputedStyle(element.querySelector('.browse-word-entry .word-open')).fontSize,
+          wordWrap: getComputedStyle(element.querySelector('.browse-word-entry .word-open')).overflowWrap
         }));
         assert.equal(browse.columns, 2, 'mobile Browse uses exactly two compact columns');
-        assert.ok(browse.entries > 0, 'mobile Browse displays vocabulary entries');
+        assert.equal(browse.entries, 16, 'mobile Browse displays eight rows of two cards');
         assert.equal(browse.secondaryCards, browse.entries, 'each mobile Browse entry uses a SecondaryWordCardViewer');
+        assert.equal(browse.libraryCards, browse.entries, 'each mobile Browse entry uses the Boku Library card design');
+        assert.equal(browse.wordFontSize, '17px', 'mobile Browse matches the Boku Library word title size');
+        assert.equal(browse.wordWrap, 'anywhere', 'long mobile word titles remain contained');
         assert.equal(browse.wordButtons, browse.entries, 'each mobile secondary card has one word-open control');
-        assert.equal(browse.wordFontSize, '12px', 'mobile Browse uses compact word text');
-        assert.equal(browse.wordWrap, 'break-word', 'mobile Browse only breaks long words when needed');
+
+
         const firstWord = await page.locator('#wordList .browse-word-entry button[data-open-word]').first().getAttribute('data-open-word');
         await page.locator('#wordList .browse-word-entry button[data-open-word]').first().click();
         await page.waitForFunction(word => {
@@ -305,12 +309,17 @@ test('Browse renders SecondaryWordCardViewer cards in two mobile and five wide-d
           entries: element.querySelectorAll('.browse-word-entry').length,
           wordButtons: element.querySelectorAll('.word-open[data-open-word]').length,
           collectionCheckboxes: element.querySelectorAll('input[data-collection-select]').length,
-          secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length
+          secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length,
+          libraryCards: element.querySelectorAll('.browse-word-entry>.boku-shelf-card').length,
+          pageSize: window.BokuDesktopBrowse?.pageSize
         }));
         assert.ok(browse.entries > 0, 'desktop Browse displays secondary-card entries');
         assert.equal(browse.wordButtons, browse.entries, 'each desktop entry has a full-WordCard navigation control');
         assert.equal(browse.collectionCheckboxes, browse.entries, 'each desktop entry has an independent collection checkbox');
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
+        assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
+        assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');
+        assert.equal(browse.entries, 40, 'wide desktop Browse displays eight rows of five cards');
       }
       assert.deepEqual(pageErrors, [], width + 'px Browse renders without uncaught browser errors');
       await context.close();
@@ -383,7 +392,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v177');
+      const cache = await caches.open('boku-dictionary-v178');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),

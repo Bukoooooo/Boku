@@ -341,13 +341,29 @@ def main():
     morphynet_pairs.discard(None)
     strict_edges_to_boku = opengloss_typed_edges_to_boku & morphynet_relations
     strict_edges_to_family = opengloss_typed_edges_to_family & morphynet_relations
+    # Audit the possibility that OpenGloss encodes derivation direction opposite
+    # to MorphyNet. Keep this separate from exact-direction evidence.
+    morphynet_relations_reversed = {
+        (target, source, target_pos, source_pos)
+        for source, target, source_pos, target_pos in morphynet_relations
+    }
+    reverse_direction_edges_to_boku = opengloss_typed_edges_to_boku & morphynet_relations_reversed
+    reverse_direction_edges_to_family = opengloss_typed_edges_to_family & morphynet_relations_reversed
     strict_words_to_boku = {
-        source if target in boku_words else target
+        target if target not in boku_words else source
         for source, target, _, _ in strict_edges_to_boku
     }
     strict_words_to_family = {
-        source if target in boku_family_words else target
+        target if target not in boku_family_words else source
         for source, target, _, _ in strict_edges_to_family
+    }
+    reverse_words_to_boku = {
+        target if target not in boku_words else source
+        for source, target, _, _ in reverse_direction_edges_to_boku
+    }
+    reverse_words_to_family = {
+        target if target not in boku_family_words else source
+        for source, target, _, _ in reverse_direction_edges_to_family
     }
     shared_derivation_pairs = opengloss_derivation_pairs & morphynet_pairs
     shared_pairs_to_boku = opengloss_derivation_pairs_to_boku & morphynet_pairs
@@ -373,6 +389,10 @@ def main():
     counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_boku"] = len(strict_words_to_boku)
     counts["opengloss_explicit_directed_pos_edges_to_family_matching_morphynet"] = len(strict_edges_to_family)
     counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_family"] = len(strict_words_to_family)
+    counts["opengloss_explicit_directed_pos_edges_matching_morphynet_in_reverse_direction_to_boku"] = len(reverse_direction_edges_to_boku)
+    counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_boku_in_reverse_direction"] = len(reverse_words_to_boku)
+    counts["opengloss_explicit_directed_pos_edges_matching_morphynet_in_reverse_direction_to_family"] = len(reverse_direction_edges_to_family)
+    counts["new_candidates_with_directed_pos_matched_morphynet_derivation_to_family_in_reverse_direction"] = len(reverse_words_to_family)
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {
@@ -395,7 +415,7 @@ def main():
         "derivation_relation_counts": dict(sorted(relation_counts.items())),
         "interpretation": {
             "definition_and_pos": "A headword has at least one extractable definition string and at least one supported English POS. Synthetic definitions/POS still require sampling and review.",
-            "family_links": "Legacy pair overlap is normalized and undirected. A separate stricter metric requires an explicit directed OpenGloss derivation edge with endpoint POS to exactly match MorphyNet source word, target word, source POS, and target POS. Only explicit typed edges with usable POS are counted; absence of a match is not evidence against a derivation. MorphyNet and UniMorph share upstream lineage, and OpenGloss is synthetic, so this is corroboration rather than independent proof.",
+            "family_links": "Legacy pair overlap is normalized and undirected. Strict exact-direction matches require an explicit OpenGloss derivation edge with endpoint POS to match MorphyNet source word, target word, source POS, and target POS. A separate reverse-direction audit checks whether the same typed edge matches only after swapping both endpoints and POS; reverse matches are reported separately and are not silently treated as exact-direction matches. Only explicit typed edges with usable POS are counted; absence of a match is not evidence against a derivation. MorphyNet and UniMorph share upstream lineage, and OpenGloss is synthetic, so this is corroboration rather than independent proof.",
             "inflections": "Inflection forms are counted separately and never added to the new headword count.",
             "syllables": "No syllable counts are inferred or fabricated by this pipeline.",
             "export": "Aggregate-only report. No word list, definitions, or raw source records are written.",

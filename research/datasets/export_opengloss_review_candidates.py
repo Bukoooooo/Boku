@@ -167,7 +167,7 @@ def main():
 
     boku_words, family_words, _ = load_boku()
     candidates, pairs_to_boku, pairs_to_family, typed_to_boku, typed_to_family = load_candidates(
-        boku_words, family_words
+        boku_words, family_words, oewn_scope_only=False
     )
     morphynet_pairs = load_morphynet_pairs()
     morphynet_relations = load_morphynet_relations()

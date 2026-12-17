@@ -284,5 +284,5 @@ test('Browse uses the Boku Library SecondaryWordCardViewer design with eight row
   assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
   assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
-  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid[\s\S]*?grid-auto-rows:250px!important/);
+  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });

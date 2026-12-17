@@ -22,7 +22,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         expected = {
             "CatVar", "English-Morpheme-Segmentation", "Etymology-DB",
             "Linguabase", "MorphoSeg-English", "MorphyNet",
-            "Open-English-WordNet", "UniMorph",
+            "Open-English-WordNet", "UniMorph", "OpenGloss-v1.3-Dictionary",
         }
         self.assertEqual(set(self.data["datasets"]), expected)
 
@@ -40,6 +40,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
             "data_unavailable_in_mirror",
             "official_snapshot_acquired_research_only",
             "blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
+            "research_only_synthetic_quality_review_required",
         }
         for name, record in self.data["datasets"].items():
             with self.subTest(dataset=name):

@@ -43,9 +43,22 @@ Of the candidates in the four-POS OEWN scope:
 
 These are higher-priority research candidates, not approved family links. OEWN headword/POS presence corroborates lexical coverage only. The inspected OEWN entry/synset structure does not provide a direct derivational family relation field, so no family links are inferred from synonyms, hypernyms, or other semantic relations.
 
+### OpenGloss definition-to-OEWN gloss screening
+
+A follow-up aggregate-only screen compared the OpenGloss definitions of the 118,459 new candidates in OEWN's four-POS scope against linked OEWN synset glosses for the same normalized headword and matching POS.
+
+- 44,215 candidates had an exact OEWN POS match and could be compared.
+- 18,641 candidates had a best informative-token Jaccard overlap of at least 0.25.
+- 18,162 had a best overlap from 0.10 to below 0.25.
+- 7,412 scored below 0.10 or had no comparable informative gloss tokens.
+- 44,103 had multiple OpenGloss definitions; 44,110 had multiple OEWN gloss comparisons.
+- 27,215 had at least one very short OpenGloss definition (fewer than three informative tokens).
+
+These bands are triage signals only. The screen takes the best overlap across all definitions and matching-POS OEWN glosses, so it can hide sense mismatch. Token overlap can be low for valid paraphrases or high for definitions that share words but differ in meaning. It does not validate definitions and is not a replacement for human review. The full aggregate report is `opengloss-audit/opengloss-definition-quality-screen.json`.
+
 ## Quality and production boundary
 
-- OpenGloss definitions are synthetic and were not textually verified against OEWN glosses. A non-empty OEWN gloss is not a semantic equivalence check.
+- OpenGloss definitions are synthetic. The token-overlap screen provides weak triage evidence only, not semantic verification or sense alignment. A non-empty OEWN gloss is not a semantic equivalence check.
 - POS agreement and headword presence are corroboration, not full lexicographic validation.
 - Inflections remain separate; no syllable counts are inferred.
 - No raw words, definitions, examples, or source records are stored in the aggregate reports.

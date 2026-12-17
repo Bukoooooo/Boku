@@ -6,7 +6,9 @@ approved family edges. No source words or definitions are exported.
 """
 from __future__ import annotations
 
+import csv
 import json
+import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
@@ -16,6 +18,9 @@ from huggingface_hub import hf_hub_download
 
 REPO = "mjbommar/opengloss-v1.3-dictionary"
 REVISION = "23e762f81d82e860e6fac1421b377d1688dda9c1"
+PRIVATE_REPO = "Gwizdo/Boku-Datasets"
+PRIVATE_REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+MORPHYNET_PATH = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
 SHARDS = [f"train-{i:05d}-of-00010.jsonl" for i in range(10)]
 OUT = Path("opengloss-audit")
 OUT.mkdir(exist_ok=True)
@@ -31,6 +36,31 @@ POS_ALIASES = {
 DEFINITION_KEYS = {"definition", "gloss", "meaning", "short_definition"}
 DERIVATION_KEYS = {"derivations", "derivation", "derived_words", "derived_forms", "all_derivations"}
 INFLECTION_KEYS = {"inflections", "inflection", "forms", "inflected_forms", "all_inflections"}
+
+
+def pair_key(left, right):
+    a, b = norm(left), norm(right)
+    if not a or not b or a == b:
+        return None
+    return tuple(sorted((a, b)))
+
+
+def load_morphynet_pairs():
+    token = os.environ.get("HF_TOKEN")
+    if not token:
+        raise RuntimeError("HF_TOKEN is required to cross-check OpenGloss against the pinned private MorphyNet mirror.")
+    path = hf_hub_download(
+        repo_id=PRIVATE_REPO, repo_type="dataset", filename=MORPHYNET_PATH,
+        revision=PRIVATE_REVISION, token=token,
+    )
+    pairs = set()
+    with open(path, encoding="utf-8-sig", newline="") as handle:
+        for row in csv.reader(handle, delimiter="\\t"):
+            if len(row) == 6:
+                key = pair_key(row[0], row[1])
+                if key:
+                    pairs.add(key)
+    return pairs
 
 
 def norm(value):
@@ -161,6 +191,9 @@ def main():
     new_with_derivation_to_boku = set()
     new_with_derivation_to_family = set()
     inflection_forms = set()
+    opengloss_derivation_pairs = set()
+    opengloss_derivation_pairs_to_boku = set()
+    opengloss_derivation_pairs_to_family = set()
     seen_ids = set()
 
     for shard in SHARDS:
@@ -236,8 +269,23 @@ def main():
                     new_with_derivation_to_boku.add(word)
                 if derivations & boku_family_words:
                     new_with_derivation_to_family.add(word)
+                for target in derivations:
+                    pair = pair_key(word, target)
+                    if pair:
+                        opengloss_derivation_pairs.add(pair)
+                        if target in boku_words:
+                            opengloss_derivation_pairs_to_boku.add(pair)
+                        if target in boku_family_words:
+                            opengloss_derivation_pairs_to_family.add(pair)
                 inflections = collect_relation_words(record, INFLECTION_KEYS)
                 inflection_forms.update(inflections)
+
+    morphynet_pairs = load_morphynet_pairs()
+    shared_derivation_pairs = opengloss_derivation_pairs & morphynet_pairs
+    shared_pairs_to_boku = opengloss_derivation_pairs_to_boku & morphynet_pairs
+    shared_pairs_to_family = opengloss_derivation_pairs_to_family & morphynet_pairs
+    shared_candidate_words_to_boku = {left if right in boku_words else right for left, right in shared_pairs_to_boku}
+    shared_candidate_words_to_family = {left if right in boku_family_words else right for left, right in shared_pairs_to_family}
 
     counts["unique_new_single_word_candidates"] = len(new_words)
     counts["new_candidates_with_definition_and_pos"] = len(new_with_definition_pos)
@@ -246,12 +294,22 @@ def main():
     counts["new_candidates_with_opengloss_derivation_to_boku_word"] = len(new_with_derivation_to_boku)
     counts["new_candidates_with_opengloss_derivation_to_curated_family_word"] = len(new_with_derivation_to_family)
     counts["distinct_inflection_forms_seen"] = len(inflection_forms)
+    counts["opengloss_unique_derivation_pairs"] = len(opengloss_derivation_pairs)
+    counts["pinned_morphynet_unique_derivation_pairs"] = len(morphynet_pairs)
+    counts["opengloss_derivation_pairs_shared_with_morphynet"] = len(shared_derivation_pairs)
+    counts["opengloss_derivation_pairs_to_boku_shared_with_morphynet"] = len(shared_pairs_to_boku)
+    counts["opengloss_derivation_pairs_to_curated_family_shared_with_morphynet"] = len(shared_pairs_to_family)
+    counts["new_candidates_with_morphynet_shared_derivation_to_boku_word"] = len(shared_candidate_words_to_boku)
+    counts["new_candidates_with_morphynet_shared_derivation_to_curated_family_word"] = len(shared_candidate_words_to_family)
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "source": {
             "repository": REPO,
             "revision": REVISION,
             "shards": len(SHARDS),
+            "cross_check_source": PRIVATE_REPO,
+            "cross_check_revision": PRIVATE_REVISION,
+            "cross_check_file": MORPHYNET_PATH,
             "declared_license": "CC BY 4.0",
             "quality_note": "Synthetic LLM-generated dictionary content. Counts are candidates, not approval or verified lexical facts.",
         },
@@ -265,7 +323,7 @@ def main():
         "derivation_relation_counts": dict(sorted(relation_counts.items())),
         "interpretation": {
             "definition_and_pos": "A headword has at least one extractable definition string and at least one supported English POS. Synthetic definitions/POS still require sampling and review.",
-            "family_links": "OpenGloss derivation relations are synthetic candidate evidence only. They are not promoted to approved Boku family links. Links to Boku anchors are counted separately.",
+            "family_links": "OpenGloss derivation relations are synthetic candidate evidence only. Pair overlap with MorphyNet is an exact normalized undirected lexical-pair match, not proof of correctness; source direction and POS are not compared in this metric. MorphyNet and UniMorph share upstream lineage, and OpenGloss may share dictionary-derived sources, so this is cross-source overlap rather than independent validation.",
             "inflections": "Inflection forms are counted separately and never added to the new headword count.",
             "syllables": "No syllable counts are inferred or fabricated by this pipeline.",
             "export": "Aggregate-only report. No word list, definitions, or raw source records are written.",
@@ -281,6 +339,8 @@ def main():
         "new_candidates_with_definition_and_pos": len(new_with_definition_pos),
         "new_candidates_with_opengloss_derivation_to_boku_word": len(new_with_derivation_to_boku),
         "distinct_inflection_forms_seen": len(inflection_forms),
+        "morphynet_shared_derivation_pairs_to_boku": len(shared_pairs_to_boku),
+        "new_candidates_with_morphynet_shared_derivation_to_boku_word": len(shared_candidate_words_to_boku),
         "report": str(OUT / "opengloss-reconciliation.json"),
     }, indent=2))
 

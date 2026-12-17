@@ -203,10 +203,11 @@ def main():
                     if definitions:
                         counts["existing_boku_words_with_definition"] += 1
                     continue
+                # A curated-family member is still new to the vocabulary and
+                # should count as an expansion candidate.
+                new_words.add(word)
                 if word in boku_family_words:
                     counts["already_in_curated_family_not_vocabulary"] += 1
-                else:
-                    new_words.add(word)
                 if definitions and pos:
                     new_with_definition_pos.add(word)
                 elif definitions:

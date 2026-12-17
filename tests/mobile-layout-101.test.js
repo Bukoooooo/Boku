@@ -79,7 +79,7 @@ test('Mobile Browse retains its independent compact renderer and interactions', 
   assert.match(browse, /category\.addEventListener\('change'/);
   assert.match(browse, /letterNav\.addEventListener\('click'/);
   assert.match(browse, /pageNav\.addEventListener\('click'/);
-  assert.match(browse, /data-open-word=/);
+  assert.match(browse, /closest\('\[data-open-word\]'\)/);
   assert.match(browse, /const originalRender=render;[\s\S]*?render=function\(\)/);
 });
 

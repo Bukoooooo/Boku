@@ -126,7 +126,7 @@ def load_candidates(boku_words, family_words):
                 item = candidates.setdefault(word, {"pos": set(), "definitions": set()})
                 item["pos"].update(pos)
                 item["definitions"].update(definitions)
-    return {w: v for w, v in candidates.items() if w not in boku_words}, pairs_to_boku, pairs_to_family
+    return {w: v for w, v in candidates.items() if w not in boku_words}, pairs_to_boku, pairs_to_family, typed_edges_to_boku, typed_edges_to_family
 
 
 def main():
@@ -134,7 +134,7 @@ def main():
     if not token:
         raise RuntimeError("HF_TOKEN is required for the pinned private OEWN mirror")
     boku_words, family_words, _ = load_boku()
-    candidates, pairs_to_boku, pairs_to_family = load_candidates(boku_words, family_words)
+    candidates, pairs_to_boku, pairs_to_family, typed_edges_to_boku, typed_edges_to_family = load_candidates(boku_words, family_words)
     morphynet_pairs = load_morphynet_pairs()
     shared_to_boku = pairs_to_boku & morphynet_pairs
     shared_to_family = pairs_to_family & morphynet_pairs

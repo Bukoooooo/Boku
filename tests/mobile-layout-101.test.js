@@ -67,11 +67,11 @@ test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);
   assert.match(desktopBrowse, /\$\('wordList'\)/);
-  assert.match(desktopBrowse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.match(desktopBrowse, /data-collection-select=/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
-  assert.match(browse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(browse, /closest\('\[data-open-word\]'\)/);
 });
 test('Mobile Browse retains its independent compact renderer and interactions', () => {
@@ -123,7 +123,7 @@ test('Mobile and desktop Browse use SecondaryWordCardViewer cards at their respo
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);
   assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?\s*font-size\s*:\s*12px!important/);
-  assert.match(desktopBrowse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
-  assert.match(browse, /class="secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
 });

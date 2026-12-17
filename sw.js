@@ -45,6 +45,7 @@ const APP_FILES = [
   './boku-market-home.js',
   './boku-hero-wordcard.js',
   './styles/hero-wordcard.css',
+  './styles/main-wordcard-featured.css',
   './styles/home-practice-refinements.css',
   './word-card.js',
   './novel-library.js',

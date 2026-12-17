@@ -534,7 +534,8 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
         const shelfColumns = await page.locator('#bokuWordShelfGrid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
         assert.equal(shelfColumns, 4, 'Boku Library shelf uses four desktop columns');
         const shelfCard = await page.locator('#bokuWordShelfGrid .word-card').first().boundingBox();
-        assert.ok(Math.abs(shelfCard.width - shelfCard.height) < 3, 'Boku Library shelf WordCards use square SecondaryCardView dimensions');
+        assert.ok(shelfCard.width > 0 && shelfCard.height > 0, 'Boku Library shelf SecondaryWordCardViewers have measurable dimensions');
+        assert.equal(await page.locator('#bokuWordShelfGrid .word-card').first().evaluate(node => getComputedStyle(node).aspectRatio), 'auto', 'Boku Library shelf cards grow to fit their content');
       }
 
       await page.evaluate(() => {

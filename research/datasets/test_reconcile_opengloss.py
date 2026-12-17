@@ -2,7 +2,7 @@
 import unittest
 
 from research.datasets.reconcile_opengloss import (
-    WORD_RE, collect_definitions, collect_pos, collect_relation_words, norm,
+    WORD_RE, collect_definitions, collect_pos, collect_relation_words, norm, pair_key,
 )
 
 
@@ -70,6 +70,12 @@ class OpenGlossExtractionTests(unittest.TestCase):
 
     def test_normalization(self):
         self.assertEqual(norm("  HELLO   World  "), "hello world")
+
+    def test_pair_key_is_undirected_and_normalized(self):
+        self.assertEqual(pair_key(" Runner ", "run"), ("run", "runner"))
+        self.assertEqual(pair_key("run", "RUNNER"), pair_key("RUNNER", "run"))
+        self.assertIsNone(pair_key("same", "same"))
+        self.assertIsNone(pair_key("", "word"))
 
 
 if __name__ == "__main__":

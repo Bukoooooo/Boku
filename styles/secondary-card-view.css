@@ -361,3 +361,25 @@ body.layout-hybrid #wordHistoryList>.secondary-card-view>.word-card .definition 
     max-height:230px!important;
   }
 }
+
+
+/* Strong, explicit history sizing overrides the shared WordCard content sizing. */
+body.layout-hybrid #wordHistoryList .secondary-card-view,
+body.layout-hybrid #wordHistoryList .secondary-card-view > article.word-card,
+body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
+  box-sizing:border-box!important;
+  height:250px!important;
+  min-height:250px!important;
+  max-height:250px!important;
+  flex:none!important;
+  align-self:stretch!important;
+}
+@media(max-width:600px) {
+  body.layout-hybrid #wordHistoryList .secondary-card-view,
+  body.layout-hybrid #wordHistoryList .secondary-card-view > article.word-card,
+  body.layout-hybrid #wordHistoryList .secondary-card-view article.word-card {
+    height:230px!important;
+    min-height:230px!important;
+    max-height:230px!important;
+  }
+}

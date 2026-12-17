@@ -44,3 +44,42 @@ body.layout-hybrid .boku-hero-arrow{z-index:5}
  body.layout-hybrid #featuredWordCard .answer-input-wrap input{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){body.layout-hybrid .hero-wordcard-controls button{transition:none}}
+
+
+/* Main WordCard: full-size featured learning workspace, separate from secondary cards. */
+body.layout-hybrid .boku-wordcard-only{width:100%;box-sizing:border-box;padding:clamp(18px,2.5vw,34px) clamp(12px,2vw,28px);}
+body.layout-hybrid .boku-wordcard-carousel{width:100%;max-width:none;min-height:0;height:auto;padding:0;margin:0 auto;overflow:visible;background:transparent;border:0;box-shadow:none;}
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide{position:relative;inset:auto;width:100%;min-height:0;height:auto;display:block;padding:0;opacity:1;transform:none;pointer-events:auto;background:transparent;}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage{position:relative;inset:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:min(100%,1120px);max-width:1120px;margin:0 auto;padding:0;transform:none;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:clamp(18px,2.4vw,30px);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel2) 91%,var(--accent) 9%),var(--panel));box-shadow:0 18px 42px rgba(0,0,0,.18);}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel .featured-word-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 14px;font-size:12px;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel .featured-word-heading strong{font-size:12px;letter-spacing:.08em;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card{width:100%;min-height:360px;max-height:none;box-sizing:border-box;overflow:visible;padding:clamp(24px,3vw,38px);border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 96%,var(--bg));box-shadow:0 8px 22px rgba(0,0,0,.12);}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word{font-size:clamp(34px,3.1vw,46px);line-height:1.12;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .chunks{font-size:clamp(21px,2vw,27px);line-height:1.35;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-meta{font-size:13px;gap:10px;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .definition{font-size:clamp(16px,1.3vw,18px);line-height:1.65;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .answer-row{margin-top:22px;}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .answer-row input{min-height:46px;font-size:16px;}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;padding:0;}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls button{width:38px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:25px;}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls span{min-width:42px;color:var(--muted);font-size:12px;}
+@media(max-width:950px){
+ body.layout-hybrid .boku-wordcard-only{padding:14px 12px;}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage{width:100%;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel{padding:16px;border-radius:16px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card{min-height:0;padding:22px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word{font-size:clamp(29px,5vw,36px);}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .chunks{font-size:20px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .definition{font-size:15px;}
+}
+@media(max-width:520px){
+ body.layout-hybrid .boku-wordcard-only{padding:10px 9px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel{padding:11px;border-radius:13px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordPanel .featured-word-heading{margin:0 2px 9px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card{padding:17px 15px;border-radius:12px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word{font-size:29px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .chunks{font-size:18px;}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .definition{font-size:14px;}
+}
+@media(prefers-reduced-motion:reduce){body.layout-hybrid .boku-wordcard-carousel *{scroll-behavior:auto!important;}}

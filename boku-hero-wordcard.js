@@ -27,12 +27,12 @@
   const selected=typeof getSelectedWord==='function'?getSelectedWord():null;
   const history=typeof viewHistory!=='undefined'&&Array.isArray(viewHistory)?viewHistory:[];
   const values=[];
-  if(selected)values.push(selected);
   history.forEach(spelling=>{
-   if(values.length>=2)return;
+   if(values.length>=3)return;
    const word=typeof getOrCreateHistoryWord==='function'?getOrCreateHistoryWord(spelling):null;
    if(word&&!values.some(item=>String(item.word).toLowerCase()===String(word.word).toLowerCase()))values.push(word);
   });
+  if(selected&&values.length<3&&!values.some(item=>String(item.word).toLowerCase()===String(selected.word).toLowerCase()))values.push(selected);
   return values;
  }
  function show(which){

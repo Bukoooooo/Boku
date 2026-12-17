@@ -124,19 +124,27 @@ def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
 
 def priority(record):
     links = record["relationship_evidence"]
-    evidence = {item["evidence"] for item in links}
-    relation = {item["relationship"] for item in links}
-    if "curated_family_derivation_candidate" in relation and "exact_direction_and_endpoint_pos" in evidence:
+    exact_family = any(item["relationship"] == "curated_family_derivation_candidate"
+                       and item["evidence"] == "exact_direction_and_endpoint_pos" for item in links)
+    exact_boku = any(item["relationship"] == "derivation_candidate"
+                     and item["evidence"] == "exact_direction_and_endpoint_pos" for item in links)
+    reverse_family = any(item["relationship"] == "curated_family_derivation_candidate"
+                         and item["evidence"] == "reverse_direction_and_endpoint_pos" for item in links)
+    reverse_boku = any(item["relationship"] == "derivation_candidate"
+                       and item["evidence"] == "reverse_direction_and_endpoint_pos" for item in links)
+    has_family = any(item["relationship"] == "curated_family_derivation_candidate" for item in links)
+    has_boku = any(item["relationship"] == "derivation_candidate" for item in links)
+    if exact_family:
         tier = 0
-    elif "derivation_candidate" in relation and "exact_direction_and_endpoint_pos" in evidence:
+    elif exact_boku:
         tier = 1
-    elif "curated_family_derivation_candidate" in relation and "reverse_direction_and_endpoint_pos" in evidence:
+    elif reverse_family:
         tier = 2
-    elif "derivation_candidate" in relation and "reverse_direction_and_endpoint_pos" in evidence:
+    elif reverse_boku:
         tier = 3
-    elif "curated_family_derivation_candidate" in relation:
+    elif has_family:
         tier = 4
-    elif "derivation_candidate" in relation:
+    elif has_boku:
         tier = 5
     elif record["oewn_exact_pos"] and record["best_definition_gloss_overlap"] >= 0.25:
         tier = 6

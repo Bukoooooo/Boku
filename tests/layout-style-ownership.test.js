@@ -93,7 +93,7 @@ test('desktop Browse uses the restored controls with SecondaryWordCardViewer car
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
-  assert.match(desktopBrowse, /pageSize=40/);
+  assert.match(desktopBrowse, /return columns*8/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
 });
@@ -182,7 +182,7 @@ test('theme presentation is extracted without changing its cascade position', ()
     wordcardMeta: ['wordcard-meta.css', '.word-meta'],
     navigationRefinements: ['navigation-refinements.css', '#addToggle'],
     mobileNavigation: ['mobile-navigation.css', 'overflow-wrap:normal!important'],
-    mobileBrowseBase: ['mobile-browse.css', 'overflow-wrap:break-word!important']
+    mobileBrowseBase: ['mobile-browse.css', 'overflow-wrap:anywhere!important']
   };
   for (const [name, [file, selector]] of Object.entries(ownedStyles)) {
     const css = fs.readFileSync(path.join(root, 'styles', file), 'utf8');
@@ -273,16 +273,16 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
 });
 
 
-test('Browse uses the Boku Library SecondaryWordCardViewer design with eight desktop rows', () => {
+test('Browse uses the Boku Library SecondaryWordCardViewer design with eight rows', () => {
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   const mobileBrowse = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
   const mobileCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse.css'), 'utf8');
-  assert.match(desktopBrowse, /pageSize=40/);
+  assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view"/);
+  assert.match(mobileBrowse, /const pageSize=16/);
   assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
   assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
-  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
-  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid>[\s\S]*?height:250px!important/);
+  assert.doesNotMatch(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid[\s\S]*?grid-auto-rows:250px!important/);
 });

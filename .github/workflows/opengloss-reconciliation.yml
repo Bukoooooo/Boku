@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: boku-opengloss-reconciliation
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   reconcile:

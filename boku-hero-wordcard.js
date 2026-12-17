@@ -29,8 +29,9 @@
   deck.innerHTML='';
   ordered.forEach((word,stackIndex)=>{
    const layer=document.createElement('div');
-   layer.className='boku-wordcard-stack-layer'+(stackIndex===0?' is-front':' is-behind');
+   layer.className='boku-wordcard-stack-layer'+(stackIndex===0?' is-front':' is-behind stack-'+(stackIndex===1?'left':'right'));
    layer.style.setProperty('--stack-index',String(stackIndex));
+   layer.style.setProperty('--stack-side',stackIndex===1?'-1':'1');
    layer.setAttribute('data-stack-word',keyOf(word));
    layer.setAttribute('aria-label',stackIndex===0?'Front WordCard: '+word.word:'Bring '+word.word+' to the front');
    layer.innerHTML=typeof renderWordCard==='function'?renderWordCard(word):'';

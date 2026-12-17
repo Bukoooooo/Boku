@@ -17,6 +17,7 @@ from huggingface_hub import HfApi, hf_hub_download
 try:
     from .reconcile_opengloss import (
         REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
+        collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_boku,
     )
 except ImportError:
     from reconcile_opengloss import (
@@ -79,8 +80,10 @@ def load_oewn_glosses(token):
     return entry_senses, glosses
 
 
-def load_candidates():
+def load_candidates(boku_words, family_words):
     candidates = {}
+    pairs_to_boku = set()
+    pairs_to_family = set()
     for shard in SHARDS:
         local = hf_hub_download(repo_id=REPO, repo_type="dataset", filename=shard, revision=REVISION, token=False)
         with open(local, encoding="utf-8") as handle:
@@ -106,16 +109,27 @@ def load_candidates():
                 item = candidates.setdefault(word, {"pos": set(), "definitions": set()})
                 item["pos"].update(pos)
                 item["definitions"].update(definitions)
-    with open("vocabulary.json", encoding="utf-8") as handle:
-        boku = {norm(row[0]) for row in json.load(handle) if isinstance(row, list) and row}
-    return {w: v for w, v in candidates.items() if w not in boku}
+                for target in collect_relation_words(record, DERIVATION_KEYS):
+                    pair = pair_key(word, target)
+                    if pair:
+                        if target in boku_words:
+                            pairs_to_boku.add(pair)
+                        if target in family_words:
+                            pairs_to_family.add(pair)
+    return {w: v for w, v in candidates.items() if w not in boku_words}, pairs_to_boku, pairs_to_family
 
 
 def main():
     token = __import__("os").environ.get("HF_TOKEN")
     if not token:
         raise RuntimeError("HF_TOKEN is required for the pinned private OEWN mirror")
-    candidates = load_candidates()
+    boku_words, family_words, _ = load_boku()
+    candidates, pairs_to_boku, pairs_to_family = load_candidates(boku_words, family_words)
+    morphynet_pairs = load_morphynet_pairs()
+    shared_to_boku = pairs_to_boku & morphynet_pairs
+    shared_to_family = pairs_to_family & morphynet_pairs
+    shared_words_to_boku = {left if right in boku_words else right for left, right in shared_to_boku}
+    shared_words_to_family = {left if right in family_words else right for left, right in shared_to_family}
     entries, glosses = load_oewn_glosses(token)
     counts = Counter()
     score_bands = Counter()
@@ -141,6 +155,14 @@ def main():
         else:
             score_bands["best_token_jaccard_below_0_10_or_no_comparable_gloss"] += 1
         counts["definition_comparison_candidates"] += 1
+        if word in shared_words_to_boku:
+            counts["morphynet_shared_derivation_to_boku_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["morphynet_shared_derivation_to_boku_with_overlap_at_least_0_25"] += 1
+        if word in shared_words_to_family:
+            counts["morphynet_shared_derivation_to_curated_family_with_exact_oewn_pos"] += 1
+            if best >= 0.25:
+                counts["morphynet_shared_derivation_to_curated_family_with_overlap_at_least_0_25"] += 1
         counts["candidate_words_with_multiple_open_gloss_definitions"] += int(len(item["definitions"]) > 1)
         counts["candidate_words_with_multiple_oewn_pos_matches"] += int(len(matched_pos) > 1)
         counts["candidate_words_with_multiple_oewn_gloss_comparisons"] += int(len(comparisons) > 1)
@@ -154,10 +176,13 @@ def main():
                      "license": "CC BY 4.0; retain OEWN and Princeton WordNet attribution"}
         },
         "candidate_headwords_with_definition_and_supported_oewn_pos": len(candidates),
+        "morphynet_shared_opengloss_derivation_pairs_to_boku": len(shared_to_boku),
+        "morphynet_shared_opengloss_derivation_pairs_to_curated_family": len(shared_to_family),
         "counts": dict(sorted(counts.items())),
         "best_definition_gloss_token_overlap": dict(sorted(score_bands.items())),
         "method": {
             "comparison": "For each exact headword and matching POS, compare OpenGloss definitions to linked OEWN synset glosses using Jaccard overlap of normalized informative tokens.",
+            "family_evidence": "MorphyNet overlap is normalized and undirected; it does not compare relation direction or POS. Counts are prioritization intersections, not approved derivational links.",
             "limitations": "Token overlap is only a weak triage heuristic. Low overlap can reflect paraphrase, sense differences, or vocabulary choice; high overlap can reflect shared wording without semantic correctness. No semantic model or human review is applied.",
             "multiple_senses": "The best score is taken across available matching-POS synset glosses and OpenGloss definitions; this may hide sense mismatch and must not be treated as sense alignment.",
             "production": "Aggregate-only research screening. No headwords, definitions, examples, or raw records are exported. No production import or family-link approval."

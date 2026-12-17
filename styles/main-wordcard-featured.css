@@ -207,3 +207,21 @@ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
  body.layout-hybrid .boku-wordcard-carousel.boku-hero-carousel {height:auto!important;min-height:0!important}
  body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide {height:auto!important;min-height:0!important}
 }
+
+/* Explicit left/right offsets avoid unsupported CSS arithmetic in transforms. */
+@media(min-width:601px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-54px,13px) scale(.965)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(54px,13px) scale(.965)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left:hover {transform:translate(-62px,10px) scale(.97)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right:hover {transform:translate(62px,10px) scale(.97)!important}
+ body.layout-hybrid #featuredWordCard .word-card {width:100%!important;height:330px!important;min-height:330px!important;max-height:330px!important}
+}
+@media(max-width:950px) and (min-width:601px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-32px,10px) scale(.96)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(32px,10px) scale(.96)!important}
+}
+@media(max-width:600px) {
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-left {transform:translate(-22px,9px) scale(.96)!important}
+ body.layout-hybrid .boku-wordcard-stack-layer.is-behind.stack-right {transform:translate(22px,9px) scale(.96)!important}
+ body.layout-hybrid #featuredWordCard .word-card {height:330px!important;min-height:330px!important;max-height:330px!important}
+}

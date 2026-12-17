@@ -54,7 +54,18 @@ A follow-up aggregate-only screen compared the OpenGloss definitions of the 118,
 - 44,103 had multiple OpenGloss definitions; 44,110 had multiple OEWN gloss comparisons.
 - 27,215 had at least one very short OpenGloss definition (fewer than three informative tokens).
 
-These bands are triage signals only. The screen takes the best overlap across all definitions and matching-POS OEWN glosses, so it can hide sense mismatch. Token overlap can be low for valid paraphrases or high for definitions that share words but differ in meaning. It does not validate definitions and is not a replacement for human review. The full aggregate report is `opengloss-audit/opengloss-definition-quality-screen.json`.
+These bands are triage signals only. The screen takes the best overlap across all definitions and matching-POS OEWN glosses, so it can hide sense mismatch. Token overlap can be low for valid paraphrases or high for definitions that share words but differ in meaning. It does not validate definitions and is not a replacement for human review.
+
+#### Combined definition and derivation prioritization
+
+The latest combined screen also intersects the definition-overlap bands with OpenGloss derivation pairs shared with MorphyNet:
+
+- 3,800 candidates with a MorphyNet-shared derivation to existing Boku vocabulary have an exact OEWN POS match.
+- **1,827** of those also have definition-to-gloss token overlap of at least 0.25.
+- 72 candidates with a MorphyNet-shared derivation to an existing curated family word have an exact OEWN POS match.
+- **41** of those also have token overlap of at least 0.25.
+
+These are prioritization counts only. The derivation-pair comparison remains normalized and undirected, without direction or POS validation; the definition comparison is a weak token-overlap heuristic and does not establish sense equivalence. They are not approved words or family links. The full aggregate report is `opengloss-audit/opengloss-definition-quality-screen.json`.
 
 ## Quality and production boundary
 

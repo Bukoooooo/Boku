@@ -168,10 +168,10 @@ def main():
     shared_to_boku = derivation_pairs_to_boku & morphynet_pairs
     shared_to_family = derivation_pairs_to_family & morphynet_pairs
     shared_candidate_words_to_boku = {
-        left if right in boku_words else right for left, right in shared_to_boku
+        left if left in candidates else right for left, right in shared_to_boku
     } & set(candidates)
     shared_candidate_words_to_family = {
-        left if right in family_words else right for left, right in shared_to_family
+        left if left in candidates else right for left, right in shared_to_family
     } & set(candidates)
     counts = Counter()
     matched_pos = Counter()

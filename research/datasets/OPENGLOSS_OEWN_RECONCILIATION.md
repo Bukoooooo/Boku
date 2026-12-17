@@ -45,7 +45,7 @@ The regular OEWN edition covers nouns, verbs, adjectives, and adverbs. The cross
 ### OEWN overlap with MorphyNet-shared derivation candidates
 
 The previous cross-check identified:
-- 4,720 candidates with an OpenGloss derivation pair to an existing Boku word that also occurs in MorphyNet.
+- 4,700 candidates with an OpenGloss derivation pair to an existing Boku word that also occurs in MorphyNet.
 - 3,808 of those are OEWN headwords; 3,800 also have an exact OEWN POS match.
 - 101 have an OpenGloss derivation pair to a curated Boku family word that also occurs in MorphyNet.
 - 92 of those are OEWN headwords; 90 also have an exact OEWN POS match.

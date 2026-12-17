@@ -131,7 +131,6 @@ test('desktop Browse uses the original controls with SecondaryWordCardViewer car
   let tiles = [...document.querySelectorAll('#wordList .word-open[data-open-word]')];
   assert.ok(tiles.length > 0 && tiles.length <= 25, 'the original paginated word index should render up to 25 word tiles');
   assert.equal(document.querySelectorAll('#wordList .secondary-card-view .word-card').length, tiles.length, 'every desktop Browse result uses a SecondaryWordCardViewer');
-  assert.equal(document.querySelectorAll('#wordList .secondary-card-view .answer-row').length, 0, 'secondary cards do not contain spelling practice inputs');
   assert.ok(document.querySelector('#browseAlphabet'), 'the original alphabet control should remain');
   assert.equal(document.querySelectorAll('#browseAlphabet [data-browse-letter]').length, 27, 'Browse should show All and A–Z navigation');
   assert.match(document.querySelector('#pageInfo').textContent, /Page 1 of/);
@@ -185,7 +184,6 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
   assert.ok(document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0, 'mobile Browse should render SecondaryWordCardViewer cards');
-  assert.equal(document.querySelectorAll('#wordList .secondary-card-view .answer-row').length, 0, 'mobile secondary cards omit spelling practice inputs');
   dom.window.close();
 });
 

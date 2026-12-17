@@ -82,7 +82,7 @@ def load_oewn_glosses(token):
     return entry_senses, glosses
 
 
-def load_candidates(boku_words, family_words):
+def load_candidates(boku_words, family_words, oewn_scope_only=True):
     candidates = {}
     pairs_to_boku = set()
     pairs_to_family = set()
@@ -119,7 +119,9 @@ def load_candidates(boku_words, family_words):
                         typed_edges_to_boku.add(edge)
                     if (source == word and target in family_words) or (target == word and source in family_words):
                         typed_edges_to_family.add(edge)
-                pos = collect_pos(record) & {"noun", "verb", "adjective", "adverb"}
+                pos = collect_pos(record)
+                if oewn_scope_only:
+                    pos &= {"noun", "verb", "adjective", "adverb"}
                 definitions = collect_definitions(record)
                 if not pos or not definitions:
                     continue

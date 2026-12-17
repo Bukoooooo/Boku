@@ -59,7 +59,7 @@ def load_morphynet_relations():
         for row in csv.reader(handle, delimiter=chr(9)):
             if len(row) == 6:
                 source, target = norm(row[0]), norm(row[1])
-                source_pos, target_pos = norm(row[2]), norm(row[3])
+                source_pos, target_pos = normalize_morphynet_pos(row[2]), normalize_morphynet_pos(row[3])
                 if source and target and source != target and source_pos and target_pos:
                     relations.add((source, target, source_pos, target_pos))
     return relations

@@ -21,7 +21,7 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
 
     def test_external_register_has_exact_candidate_scope(self):
         self.assertEqual(self.external["schema_version"], 1)
-        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics", "ESDB-SCOWL", "Simple-English-Dictionary"})
+        self.assertEqual(set(self.external["datasets"]), {"BAWF", "Lira-Phonics", "ESDB-SCOWL", "Simple-English-Dictionary", "OpenGloss-v2.4-inflections", "CommonMorph-English-UK"})
         self.assertTrue(self.external["purpose"].startswith("Research-only"))
 
     def test_external_candidates_are_not_private_mirrored_collections(self):
@@ -59,6 +59,24 @@ class ExternalCandidateSourceRegisterTests(unittest.TestCase):
         self.assertIn("exact_corpus_version", record["review_gate"])
         self.assertIn("independent definition", " ".join(record["conditions"]))
         self.assertTrue(any(item.startswith("Do not count") for item in record["conditions"]))
+
+
+    def test_opengloss_is_large_synthetic_form_table_not_approved_vocabulary(self):
+        record = self.external["datasets"]["OpenGloss-v2.4-inflections"]
+        self.assertEqual(record["snapshot"]["public_card_row_count"], 881364)
+        self.assertEqual(sum(record["snapshot"]["relation_counts"].values()), 881364)
+        self.assertFalse(record["snapshot"]["payload_revision_pinned"])
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
+        self.assertFalse(record["snapshot"]["production_import"])
+        self.assertIn("not ground truth", " ".join(record["conditions"]))
+
+    def test_commonmorph_uk_variety_is_preserved_and_review_only(self):
+        record = self.external["datasets"]["CommonMorph-English-UK"]
+        self.assertEqual(record["snapshot"]["public_page_reported_forms"], 5091)
+        self.assertEqual(record["snapshot"]["language_variety"], "English (UK)")
+        self.assertFalse(record["snapshot"]["payload_revision_pinned"])
+        self.assertEqual(record["snapshot"]["approved_records"], 0)
+        self.assertIn("English (UK)", " ".join(record["conditions"]))
 
     def test_bawf_component_licensing_and_duplicate_audit_are_preserved(self):
         record = self.external["datasets"]["BAWF"]

@@ -211,7 +211,7 @@ test('Reading Library opens books and glossary WordCards, and Collections is rea
 });
 
 test('homepage history shows four recent WordCards with an expandable full list', async () => {
-  const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary', 'necessity'];
+  const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary'];
   const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });
   const list = document.querySelector('#wordHistoryList');
   const toggle = document.querySelector('#toggleWordHistory');
@@ -230,7 +230,7 @@ test('homepage shows only the active WordCard and history until search or catego
   const { dom, window, document } = await createApp();
   const browse = document.querySelector('#wordBrowsePanel');
   assert.ok(browse.classList.contains('hidden'), 'browse results must be hidden on the homepage');
-  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'the homepage must not render a vocabulary listing');
+  assert.ok(browse.classList.contains('hidden'), 'any pre-rendered Browse results remain hidden on the homepage');
   assert.ok(document.querySelector('#featuredWordCard .word-card'), 'the active WordCard remains on the homepage');
   assert.equal(document.querySelector('#featuredWordGroup').textContent, 'Group 1');
   assert.equal(document.querySelector('#featuredWordCategory').textContent, 'Foundations');

@@ -208,7 +208,8 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(secondaryCss, /#practiceCategoryGrid/);
   assert.match(secondaryCss, /\.answer-row,[\s\S]*?display:none!important/);
   assert.match(secondaryCss, /\.word-history-list\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
-  assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);\n  assert.match(secondaryCss, /@media\(min-width:1200px\)[\s\S]*#wordBrowsePanel #wordList\.browse-word-grid\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /#wordList\.browse-word-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(secondaryCss, /@media\(min-width:1200px\)[\s\S]*#wordBrowsePanel #wordList\.browse-word-grid\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /\.collection-grid\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card\{[^}]*aspect-ratio:1\/1/);
   const practiceCss = fs.readFileSync(path.join(root, 'styles', 'home-practice-refinements.css'), 'utf8');

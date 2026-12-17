@@ -39,7 +39,9 @@ jobs:
       - name: Test OpenGloss extraction and filtering
         run: python -m unittest research.datasets.test_reconcile_opengloss -v
 
-      - name: Reconcile OpenGloss with Boku
+      - name: Reconcile OpenGloss with Boku and pinned MorphyNet
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/reconcile_opengloss.py
 
       - name: Upload aggregate-only reconciliation report

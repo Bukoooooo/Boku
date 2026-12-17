@@ -93,7 +93,8 @@ test('desktop Browse uses the restored controls with SecondaryWordCardViewer car
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
-  assert.match(desktopBrowse, /const columns=width<=950\?3:4/);\n  assert.match(desktopBrowse, /return columns\*8/);
+  assert.match(desktopBrowse, /const columns=width<=950\?3:4/);
+  assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
 });

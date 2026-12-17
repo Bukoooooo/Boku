@@ -2789,7 +2789,7 @@ function wordCardPartsEnabled(word){
   ? Boolean(partOverrides[word.id])
   : highlightPartsDefault;
 }
-function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w)+'</div>';}
+function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w,{definitionPreviewLimit:80})+'</div>';}
 function renderWordCard(w){
  const key=normalizeWordKey(w.word);
  const metadata={...getWordMetadata(w.word),...(w.metadata||{})};

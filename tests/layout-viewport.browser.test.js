@@ -240,7 +240,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
     assert.ok(await page.locator('#wordList .browse-word-entry').count() > 0, 'mobile compact list is active initially');
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
     assert.ok(await page.locator('#wordList .browse-word-entry').count() > 0, 'desktop Browse renders its secondary-card entries');
     assert.equal(await page.evaluate(() => document.body.classList.contains('mobile-browse-active')), false, 'desktop mode clears mobile Browse state');
 
@@ -304,22 +304,46 @@ test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive co
           return home && !home.classList.contains('hidden') && openedWord && openedWord.toLocaleLowerCase('en-US') === String(word).toLocaleLowerCase('en-US');
         }, firstWord, { timeout: 5000 });
       } else {
-        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0, null, { timeout: 10000 });
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0, null, { timeout: 10000 });
         const browse = await page.locator('#wordList').evaluate(element => ({
           entries: element.querySelectorAll('.browse-word-entry').length,
           wordButtons: element.querySelectorAll('.word-open[data-open-word]').length,
-          collectionCheckboxes: element.querySelectorAll('input[data-collection-select]').length,
+          selectionControls: element.querySelectorAll('button[data-collection-select]').length,
           secondaryCards: element.querySelectorAll('.secondary-card-view .word-card').length,
           libraryCards: element.querySelectorAll('.browse-word-entry>.boku-shelf-card').length,
           pageSize: window.BokuDesktopBrowse?.pageSize
         }));
         assert.ok(browse.entries > 0, 'desktop Browse displays secondary-card entries');
         assert.equal(browse.wordButtons, browse.entries, 'each desktop entry has a full-WordCard navigation control');
-        assert.equal(browse.collectionCheckboxes, browse.entries, 'each desktop entry has an independent collection checkbox');
+        assert.equal(browse.selectionControls, browse.entries, 'each desktop entry has a separate selection-mode control');
         assert.equal(browse.secondaryCards, browse.entries, 'each desktop Browse entry uses a SecondaryWordCardViewer');
         assert.equal(browse.libraryCards, browse.entries, 'each desktop Browse entry uses the Boku Library card design');
         assert.equal(browse.pageSize, 40, 'desktop Browse shows eight rows of five cards per page');
+
         assert.equal(browse.entries, 40, 'wide desktop Browse displays eight rows of five cards');
+
+        const firstSelector = page.locator('#wordList button[data-collection-select]').first();
+        const firstEntry = page.locator('#wordList .browse-word-entry').first();
+        const firstWordButton = firstEntry.locator('[data-desktop-word]').first();
+        await page.locator('#browseSelectionToggle').click();
+        assert.equal(await page.locator('#wordList').evaluate(element => element.classList.contains('selection-mode')), true,
+          'Select activates Browse selection mode');
+        assert.equal(await firstSelector.isVisible(), true, 'selection controls appear only after Select is activated');
+        await firstSelector.click();
+        assert.equal(await firstEntry.evaluate(element => element.classList.contains('is-selected')), true,
+          'the separate selection control marks its word as selected');
+        assert.equal(await page.locator('#collectionSelectionCount').innerText(), '1',
+          'the collection selection count updates immediately');
+        await firstWordButton.click();
+        assert.equal(await firstEntry.evaluate(element => element.classList.contains('is-selected')), false,
+          'clicking a word while selecting toggles its selection instead of opening it');
+        assert.equal(await page.locator('#wordHomeView').evaluate(element => element.classList.contains('hidden')), true,
+          'selection mode keeps the user in Browse');
+        await page.locator('#browseSelectionToggle').click();
+        assert.equal(await page.locator('#wordList').evaluate(element => element.classList.contains('selection-mode')), false,
+          'Done exits Browse selection mode');
+        assert.equal(await firstSelector.isVisible(), false, 'selection controls are hidden again after Done');
+
       }
       assert.deepEqual(pageErrors, [], width + 'px Browse renders without uncaught browser errors');
       await context.close();
@@ -345,15 +369,15 @@ test('desktop Browse filters by letter and search, paginates, and opens the acti
       return bridge && Array.isArray(bridge.words) && bridge.words.length > 0;
     }, null, { timeout: 20000 });
     await page.locator('#tabBrowse').click();
-    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
 
     await page.locator('#browseAlphabet button[data-browse-letter="B"]').click();
-    let words = await page.locator('#wordList .browse-word-entry .word-open[data-open-word]').evaluateAll(nodes => nodes.map(node => node.dataset.openWord));
+    let words = await page.locator('#wordList .browse-word-entry .word-open[data-desktop-word]').evaluateAll(nodes => nodes.map(node => node.dataset.openWord));
     assert.ok(words.length > 0, 'letter B has matching dictionary words');
     assert.ok(words.every(word => word.toLocaleUpperCase('en-US').startsWith('B')), 'letter filter shows only B words');
 
     await page.locator('#search').fill('beautiful');
-    words = await page.locator('#wordList .browse-word-entry .word-open[data-open-word]').evaluateAll(nodes => nodes.map(node => node.dataset.openWord));
+    words = await page.locator('#wordList .browse-word-entry .word-open[data-desktop-word]').evaluateAll(nodes => nodes.map(node => node.dataset.openWord));
     assert.ok(words.some(word => word.toLocaleLowerCase('en-US') === 'beautiful'), 'search finds Beautiful while the B letter filter is active');
     assert.ok(words.every(word => word.toLocaleLowerCase('en-US').includes('beautiful')), 'search results match the entered spelling');
 
@@ -363,8 +387,8 @@ test('desktop Browse filters by letter and search, paginates, and opens the acti
     await page.waitForFunction(() => document.getElementById('pageInfo')?.textContent.includes('Page 2'));
     assert.ok((await page.locator('#pageInfo').innerText()).includes('Page 2'), 'desktop Browse advances to the next page');
 
-    const selectedWord = await page.locator('#wordList .browse-word-entry .word-open[data-open-word]').first().getAttribute('data-open-word');
-    await page.locator('#wordList .browse-word-entry .word-open[data-open-word]').first().click();
+    const selectedWord = await page.locator('#wordList .browse-word-entry .word-open[data-desktop-word]').first().getAttribute('data-open-word');
+    await page.locator('#wordList .browse-word-entry .word-open[data-desktop-word]').first().click();
     await page.waitForFunction(word => {
       const home = document.getElementById('wordHomeView');
       const card = document.getElementById('featuredWordCard');
@@ -392,7 +416,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v178');
+      const cache = await caches.open('boku-dictionary-v179');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -576,7 +600,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       if (viewport.width <= 600) {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);
       } else {
-        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
+        await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
       }
       const browseColumns = await page.locator('#wordList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
       assert.equal(browseColumns, viewport.width >= 1200 ? 5 : viewport.width > 600 ? 4 : 2, 'Browse uses five wide-desktop, four compact-desktop, and two mobile columns');
@@ -616,7 +640,7 @@ test('desktop Browse uses five columns and main WordCard dimensions remain adjus
     await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
 
     await page.locator('#tabBrowse').click();
-    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-open-word]').length > 0);
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
     const columns = await page.locator('#wordList').evaluate(element =>
       getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
     );

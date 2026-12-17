@@ -1,0 +1,11 @@
+/* Browse selection mode: controls sit above the card surface and never enter card layout. */
+.browse-selection-mode-toggle{min-height:34px;padding:7px 14px;border:1px solid var(--line,#3a414d);border-radius:9px;background:var(--panel,#20242c);color:var(--text,#eef1f6);font-weight:650;cursor:pointer}
+.browse-selection-mode-toggle[aria-pressed="true"]{border-color:var(--accent,#8da9cf);background:color-mix(in srgb,var(--accent,#8da9cf) 13%,var(--panel,#20242c))}
+.browse-selection-tools{display:none!important}
+.browse-selection-tools.selection-tools-active{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap}
+.browse-word-grid .browse-word-entry{position:relative;min-width:0}
+.browse-word-grid .browse-card-select{display:none;position:absolute;z-index:8;top:10px;right:10px;width:28px;height:28px;padding:0;border:1px solid rgba(190,202,220,.55);border-radius:50%;background:rgba(18,23,31,.88);color:#fff;box-shadow:0 2px 9px rgba(0,0,0,.25);align-items:center;justify-content:center;font-size:15px;font-weight:800;cursor:pointer}
+.browse-word-grid.selection-mode .browse-card-select{display:flex}
+.browse-word-grid .browse-word-entry.is-selected .browse-card-select{border-color:#a8c6ee;background:#6386b8;color:#fff}
+.browse-word-grid .browse-word-entry.is-selected .boku-shelf-card{outline:2px solid rgba(139,174,220,.78);outline-offset:2px;border-radius:inherit}
+@media(max-width:600px){.browse-selection-mode-toggle{min-height:32px}}

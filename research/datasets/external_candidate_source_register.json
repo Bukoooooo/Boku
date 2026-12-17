@@ -244,6 +244,73 @@
       "code_license_url": "https://github.com/tusharlock10/Dictionary/blob/master/LICENSE",
       "data_license": "Princeton WordNet terms may apply to generated corpus content; exact historical corpus version and notice chain unresolved",
       "data_license_url": "https://wordnet.princeton.edu/license-and-commercial-use"
+    },
+    "OpenGloss-v2.4-inflections": {
+      "source": "OpenGloss v2.4 inflections",
+      "upstream": "https://huggingface.co/datasets/mjbommar/opengloss-v2.4-inflections",
+      "license": "CC BY 4.0 declared by dataset card; WordNet-derived partition requires additional Princeton WordNet notice",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "Current public card reports 881,364 rows across two Parquet shards, comprising 421,643 derivation, 211,047 lemma, and 248,674 inflection rows. The card describes synthetic schema-constrained content and warns that errors remain. Companion lexicon card reports 160,724 lexemes, with a WordNet 3.0-derived partition of 40,643 lexemes. Public-card facts only; payload revision and row-level records have not yet been pinned or inspected.",
+      "conditions": [
+        "Do not count form rows as distinct headwords or as new Boku vocabulary.",
+        "Keep lemma, inflection, derivation, and alias relation labels distinct; do not convert derivation rows into approved word-family links.",
+        "Treat generated rows as hypotheses, not ground truth; require row-level validation against authoritative lexical evidence and Boku's existing records.",
+        "Preserve the WordNet 3.0 source partition and required Princeton copyright notice and disclaimer; do not claim OpenGloss is independent corroboration for WordNet-derived entries.",
+        "Pin the exact Hugging Face dataset revision, both Parquet shard names, byte sizes, and SHA-256 hashes before reproducible comparison.",
+        "No raw payloads, row-level examples, or private review queues may be committed to the public repository.",
+        "No records are approved for vocabulary, inflection, segmentation, or family import."
+      ],
+      "integration_status": "review_required",
+      "review_gate": "parquet_snapshot_pin_row_level_validation_and_wordnet_notice_review_required",
+      "snapshot": {
+        "public_card_row_count": 881364,
+        "relation_counts": {
+          "derivation": 421643,
+          "lemma": 211047,
+          "plural": 89229,
+          "comparative": 34788,
+          "superlative": 34779,
+          "present_participle": 23842,
+          "past_tense": 22293,
+          "third_person_singular": 22263,
+          "past_participle": 21480
+        },
+        "companion_lexicon_reported_lexemes": 160724,
+        "companion_lexicon_wordnet_3_0_derived_lexemes": 40643,
+        "parquet_shards": 2,
+        "payload_revision_pinned": false,
+        "payload_hashes_verified": false,
+        "row_level_comparison_completed": false,
+        "approved_records": 0,
+        "production_import": false,
+        "raw_rows_exported": false
+      }
+    },
+    "CommonMorph-English-UK": {
+      "source": "CommonMorph English (UK)",
+      "upstream": "https://www.common-morph.com/dataset/22",
+      "license": "CC BY 4.0 declared on the dataset page",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "Public dataset page reports 5,091 verified English (UK) forms and standard UniMorph-compatible, extended, and lexicon/stems exports. The associated LREC 2026 paper describes expert linguistic definition, contributor elicitation, and community validation. No pinned dataset release identifier, payload hashes, or row-level contributor/reviewer provenance has been verified in this audit.",
+      "conditions": [
+        "Preserve English (UK) variety labels and do not silently merge UK forms or spellings into US English.",
+        "Use as an inflectional cross-check, not a derivational-family source.",
+        "Pin the exact release and verify payload hashes, schemas, and row-level provenance before comparison or ingestion.",
+        "Preserve attribution to CommonMorph and the associated LREC 2026 paper.",
+        "No records are approved for vocabulary, inflection, segmentation, or family import."
+      ],
+      "integration_status": "review_required",
+      "review_gate": "release_pin_row_level_provenance_and_uk_variant_preservation_required",
+      "snapshot": {
+        "public_page_reported_forms": 5091,
+        "language_variety": "English (UK)",
+        "payload_revision_pinned": false,
+        "payload_hashes_verified": false,
+        "row_level_comparison_completed": false,
+        "approved_records": 0,
+        "production_import": false,
+        "raw_rows_exported": false
+      }
     }
   }
 }

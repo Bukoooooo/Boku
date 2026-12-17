@@ -1,0 +1,48 @@
+/* Main featured WordCard only. SecondaryWordCardViewer remains untouched. */
+@media (min-width: 951px) {
+ body.layout-hybrid .boku-wordcard-carousel {
+  width:100%;
+  max-width:1180px;
+  min-height:0;
+  margin:0 auto 22px;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  width:min(100%,1120px)!important;
+  max-width:1120px;
+ }
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {
+  width:100%;
+  max-width:1120px;
+  min-height:0;
+  box-sizing:border-box;
+  padding:clamp(24px,3vw,38px);
+  border-radius:20px;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card {
+  width:100%;
+  min-height:340px;
+  box-sizing:border-box;
+  padding:clamp(28px,3vw,42px);
+  border-radius:16px;
+ }
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word {font-size:clamp(38px,3.4vw,52px)}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .chunks {font-size:clamp(23px,2vw,30px)}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .definition {font-size:clamp(16px,1.25vw,19px);line-height:1.65}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls {justify-content:center;margin:16px auto 0}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls button {width:34px;height:32px;border-radius:8px}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-controls span {min-width:42px;font-size:12px}
+}
+@media (min-width:601px) and (max-width:950px) {
+ body.layout-hybrid .boku-wordcard-carousel {width:100%;max-width:900px;margin:0 auto 18px}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {width:min(100%,900px)!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:22px}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card {min-height:300px;padding:24px}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word {font-size:36px}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .chunks {font-size:22px}
+}
+@media (max-width:600px) {
+ body.layout-hybrid .boku-wordcard-carousel {width:100%;margin:0 auto 16px}
+ body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {width:100%!important}
+ body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {padding:14px}
+ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard .word-card {min-height:0;padding:18px}
+}

@@ -314,3 +314,9 @@ test('Home Main WordCard binds its speaker directly to the active word', () => {
   assert.match(homeRenderer, /layer\.querySelector\('\.word-listen\[data-audio\]'\)/);
   assert.match(homeRenderer, /window\.speak\(word\.word\)/);
 });
+
+
+test('Home Main WordCard audio prevents the delegated handler from firing twice', () => {
+  const homeRenderer = fs.readFileSync(path.join(root, 'boku-hero-wordcard.js'), 'utf8');
+  assert.match(homeRenderer, /homeSpeaker\.addEventListener\('click',[\s\S]*?event\.stopImmediatePropagation\(\)/);
+});

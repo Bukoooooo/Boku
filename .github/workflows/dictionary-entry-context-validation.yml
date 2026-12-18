@@ -1,0 +1,40 @@
+name: Boku Dictionary Entry Context Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/probe_dictionary_entry_context_validation.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-contexts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24"
+
+      - name: Extract candidate contexts for 20 stratified headwords
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/probe_dictionary_entry_context_validation.py
+
+      - name: Upload headword context validation packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-dictionary-entry-context-validation
+          path: dictionary-entry-context-validation/entry-context-validation.json
+          if-no-files-found: error
+          retention-days: 30

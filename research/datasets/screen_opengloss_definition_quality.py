@@ -21,7 +21,7 @@ try:
     )
 except ImportError:
     from reconcile_opengloss import (
-        REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
+        REPO, REVISION, SHARDS, WORD_RE, norm, is_nonlemma_form, collect_definitions, collect_pos,
         collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs,
         load_morphynet_relations, collect_typed_derivation_edges, load_boku,
     )

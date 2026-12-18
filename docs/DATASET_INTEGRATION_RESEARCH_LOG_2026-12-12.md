@@ -1247,3 +1247,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - No bold-font lines were detected in either PDF. The line-start candidate counts are not verified headword coverage because ordinary definition lines can also start with a sampled word.
 - Added `research/datasets/DICTIONARY_500_HEADWORD_STRUCTURE_PROBE_2026-12-18.md` with the metrics, caveats, and a recommended 50-headword manual precision validation.
 - Next: validate a stratified subset of candidate entries and improve column/entry-boundary detection before bulk extraction. No production import or website changes.
+
+
+## 2026-12-18 — Cross-source Light alignment documented
+
+- Added `research/datasets/LIGHT_CROSS_SOURCE_ALIGNMENT_2026-12-18.md`.
+- Mapped the Webster noun, adjective, verb, and adverb candidate clusters against the 47 OEWN 2025 sense IDs and the modern learner-source cross-check.
+- Identified Webster-only candidate senses (e.g. day/dawn, vision, window aperture/pane, life/existence, prosperity/joy, and cheaply as an adverb) and marked them for usage review rather than automatic import.
+- Confirmed that Webster Reliable's "become light or bright" verb is separately sourced and must not be assigned a fabricated OEWN synset.
+- No production import or website changes.

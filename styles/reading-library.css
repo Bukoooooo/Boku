@@ -9,3 +9,35 @@
 @media(max-width:700px){.reading-hero{align-items:flex-start;flex-direction:column}.reading-hero-stat{grid-template-columns:auto auto auto auto;column-gap:6px}.reading-library-tools{align-items:stretch;flex-direction:column}.reading-library-tools select{width:100%}.reading-detail-heading{flex-direction:column}.reading-progress{width:100%}.reading-glossary-tools input{flex-basis:100%}.reading-glossary-list{grid-template-columns:1fr}.reading-book-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}.reading-book-card{gap:9px;padding:10px}.reading-book-cover{flex-basis:60px;min-height:100px;font-size:10px}}
 
 
+
+
+/* Keep the Reading Library aligned with the centered learning-page workspace. */
+#readingSection{
+  box-sizing:border-box;
+  display:block;
+  width:min(100%, 1040px);
+  max-width:1040px;
+  margin-inline:auto;
+  justify-self:center;
+}
+#readingSection > .reading-hero,
+#readingSection > .reading-library-tools,
+#readingSection > .reading-library-summary,
+#readingSection > .reading-book-grid,
+#readingSection > .reading-book-detail,
+#readingSection > .reading-library-footnote{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  margin-inline:auto;
+}
+#readingSection .reading-book-grid,
+#readingSection .reading-glossary-list{
+  min-width:0;
+}
+@media(max-width:950px){
+  #readingSection{
+    width:100%;
+    max-width:100%;
+  }
+}

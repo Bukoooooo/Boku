@@ -74,7 +74,7 @@ Research documents:
 
 ## Rights position
 
-- The three Webster books have evidence of public-domain status in the United States and/or source country. That does not automatically settle every jurisdiction where Boku may be accessed. A Saudi and deployment-territory review remains open.
+- The three Webster books have public-domain evidence in the United States and/or source country. A preliminary review of Saudi Copyright Law Article 19's 50-year terms and Article 20's transitional provision indicates that these exact 1886, 1907, and 1911 editions are likely outside the ordinary term in Saudi Arabia too. Edition-specific additions and other deployment territories still need legal sign-off. See `research/datasets/WEBSTER_SAUDI_RIGHTS_PRELIMINARY_REVIEW_2026-12-18.md`.
 - The Easy Read and Oxford Collocations PDFs are copyrighted/restricted. Uploading them to the private repository does not grant republication rights.
 - No definitions, collocations, or examples from the restricted PDFs have been imported into Boku.
 

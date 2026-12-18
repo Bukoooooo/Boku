@@ -298,11 +298,20 @@ def main():
         records.append(record)
 
     records.sort(key=priority)
+    linked_records = [record for record in records if record["relationship_evidence"]]
+    standalone_records = [record for record in records if not record["relationship_evidence"]]
+    selected = linked_records[:BATCH_SIZE]
+    standalone_selected = standalone_records[:max(0, BATCH_SIZE - len(selected))]
+
     OUT.mkdir(exist_ok=True)
     data_path = OUT / "boku-opengloss-review-candidates.jsonl"
-    selected = records[:BATCH_SIZE]
     with data_path.open("w", encoding="utf-8") as handle:
         for record in selected:
+            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+    standalone_path = OUT / "boku-opengloss-standalone-candidates.jsonl"
+    with standalone_path.open("w", encoding="utf-8") as handle:
+        for record in standalone_selected:
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
 
     tier_counts = {}
@@ -323,24 +332,54 @@ def main():
             flagged_lexical_records += 1
         for flag in lexical["flags"]:
             lexical_flag_counts[flag] = lexical_flag_counts.get(flag, 0) + 1
+    standalone_definition_flag_counts = {}
+    standalone_flagged_definition_records = 0
+    standalone_lexical_flag_counts = {}
+    standalone_flagged_lexical_records = 0
+    for record in standalone_selected:
+        quality = record["definition_quality"]
+        if quality["flags"]:
+            standalone_flagged_definition_records += 1
+        for flag in quality["flags"]:
+            standalone_definition_flag_counts[flag] = standalone_definition_flag_counts.get(flag, 0) + 1
+        lexical = record["lexical_quality"]
+        if lexical["flags"]:
+            standalone_flagged_lexical_records += 1
+        for flag in lexical["flags"]:
+            standalone_lexical_flag_counts[flag] = standalone_lexical_flag_counts.get(flag, 0) + 1
+
     manifest = {
         "status": "research_only_unreviewed_not_for_production_import",
         "generated_records": len(selected),
         "available_candidate_pool": len(records),
+        "available_relationship_evidence_pool": len(linked_records),
+        "available_standalone_pool_without_relationship_evidence": len(standalone_records),
         "batch_size_requested": BATCH_SIZE,
+        "standalone_records_exported_separately": len(standalone_selected),
         "priority_tier_counts": tier_counts,
+        "candidate_files": {
+            "relationship_evidence_required": data_path.name,
+            "standalone_no_relationship_evidence": standalone_path.name,
+        },
         "lexical_quality_screen": {
             "records_with_any_lexical_pattern_flag": flagged_lexical_records,
             "flag_counts_record_level": lexical_flag_counts,
             "method": "Conservative review flags only. Short headwords and unusually broad POS sets are retained, not automatically excluded.",
         },
         "definition_quality_screen": {
-            "records_with_any_text_pattern_flag": flagged_definition_records,
-            "flag_counts_record_level": definition_flag_counts,
+            "relationship_evidence_batch_records_with_any_text_pattern_flag": flagged_definition_records,
+            "relationship_evidence_batch_flag_counts_record_level": definition_flag_counts,
+            "standalone_batch_records_with_any_text_pattern_flag": standalone_flagged_definition_records,
+            "standalone_batch_flag_counts_record_level": standalone_definition_flag_counts,
             "method": "Conservative pattern flags only. Original definitions are preserved. No flag means only that none of these obvious text patterns matched, not that a definition is correct.",
         },
+        "standalone_lexical_quality_screen": {
+            "records_with_any_lexical_pattern_flag": standalone_flagged_lexical_records,
+            "flag_counts_record_level": standalone_lexical_flag_counts,
+            "method": "Standalone candidates have no extracted relationship evidence to current Boku vocabulary or curated family words; kept in a separate file and never represented as family-linked.",
+        },
         "definition_fields": "OpenGloss synthetic definitions; retain source attribution and review before use. Each record includes non-destructive definition_quality flags.",
-        "relationship_fields": "Explicit OpenGloss derivation evidence with MorphyNet corroboration where available. Exact and reverse direction are separate. No link is approved.",
+        "relationship_fields": "The primary candidate file contains only records with explicit relationship evidence to an existing Boku vocabulary word or curated family word. Exact and reverse direction are separate. No link is approved. Records with no relationship evidence are isolated in the separate standalone file.",
         "definition_screen": "Best informative-token Jaccard overlap against matching-POS OEWN glosses. Weak triage only, not semantic validation or sense alignment.",
         "sources": {
             "opengloss": {"repository": REPO, "revision": REVISION, "license": "CC BY 4.0",

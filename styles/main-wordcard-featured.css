@@ -630,3 +630,125 @@ body.layout-hybrid .boku-wordcard-stack-layer.is-front .definition {
     padding:18px!important;
   }
 }
+
+
+/* Roomier single Home WordCard with an expandable family section. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+  min-height:400px!important;
+  padding:30px 24px!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  width:100%!important;
+  max-width:880px!important;
+  height:var(--boku-wordcard-min-height,340px)!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  padding:0!important;
+}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:min(var(--boku-wordcard-width-percent,100%),820px)!important;
+  max-width:820px!important;
+  height:var(--boku-wordcard-min-height,340px)!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  max-height:var(--boku-wordcard-min-height,340px)!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+body.layout-hybrid #featuredWordCard .word-card {
+  height:var(--boku-wordcard-min-height,340px)!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  max-height:var(--boku-wordcard-min-height,340px)!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card {
+  padding:26px!important;
+}
+@media(max-width:950px) and (min-width:601px) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    min-height:370px!important;
+    padding:26px 20px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+    max-width:780px!important;
+    height:320px!important;
+    min-height:320px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:min(var(--boku-wordcard-width-percent,100%),740px)!important;
+    max-width:740px!important;
+    height:320px!important;
+    min-height:320px!important;
+    max-height:320px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+  body.layout-hybrid #featuredWordCard .word-card {
+    height:320px!important;
+    min-height:320px!important;
+    max-height:320px!important;
+  }
+}
+@media(max-width:600px) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    min-height:0!important;
+    padding:20px 14px 24px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+    width:100%!important;
+    max-width:none!important;
+    height:320px!important;
+    min-height:320px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:100%!important;
+    max-width:100%!important;
+    height:320px!important;
+    min-height:320px!important;
+    max-height:320px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+  body.layout-hybrid #featuredWordCard .word-card {
+    height:320px!important;
+    min-height:320px!important;
+    max-height:320px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card {
+    padding:20px!important;
+  }
+}
+
+/* Opening the family tree must grow the Home card instead of clipping its words. */
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-stack-layer.is-front:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card:has(.family-tree-toggle[open]),
+body.layout-hybrid #featuredWordCard .word-card:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:340px!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .featured-word-panel:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-carousel:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content {
+  width:100%!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content .word-family {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  white-space:normal!important;
+  overflow:visible!important;
+}

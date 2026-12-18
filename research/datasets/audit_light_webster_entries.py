@@ -99,13 +99,14 @@ def extract_light(pdf_path):
                         "bold_line_count": sum(x["bold"] for x in excerpt),
                         "text": text,
                     })
+    page_count = len(doc)
     doc.close()
     # De-duplicate exact page/column/text matches caused by repeated text blocks.
     unique = {}
     for item in found:
         unique[(item["page"], item["column"], item["text"])] = item
     return {
-        "page_count": len(doc),
+        "page_count": page_count,
         "pages_with_extractable_text": page_text_count,
         "light_entry_blocks": sorted(unique.values(), key=lambda x:(x["page"],x["column"])),
     }

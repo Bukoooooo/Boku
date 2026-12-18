@@ -516,3 +516,117 @@ body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
   max-width:100%!important;
  }
 }
+
+
+
+/* Compact single-card Home layout. The stacked/fan-card concept is retired. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:320px!important;
+  height:auto!important;
+  padding:28px 20px!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:680px!important;
+  min-width:0!important;
+  height:var(--boku-wordcard-min-height,260px)!important;
+  min-height:var(--boku-wordcard-min-height,260px)!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  width:min(var(--boku-wordcard-width-percent,100%),620px)!important;
+  max-width:620px!important;
+  height:var(--boku-wordcard-min-height,260px)!important;
+  min-height:var(--boku-wordcard-min-height,260px)!important;
+  max-height:var(--boku-wordcard-min-height,260px)!important;
+  margin:0 auto!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer:not(.is-front) {
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+body.layout-hybrid #featuredWordCard .word-card {
+  width:100%!important;
+  height:var(--boku-wordcard-min-height,260px)!important;
+  min-height:var(--boku-wordcard-min-height,260px)!important;
+  max-height:var(--boku-wordcard-min-height,260px)!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card {
+  padding:22px!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word {
+  font-size:clamp(32px,3vw,42px)!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .chunks {
+  font-size:clamp(20px,1.8vw,25px)!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .definition {
+  font-size:15px!important;
+  line-height:1.5!important;
+}
+@media(max-width:950px) and (min-width:601px) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    min-height:300px!important;
+    padding:24px 18px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+    max-width:620px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:min(var(--boku-wordcard-width-percent,100%),580px)!important;
+    max-width:580px!important;
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+  body.layout-hybrid #featuredWordCard .word-card {
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+  }
+}
+@media(max-width:600px) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    display:block!important;
+    min-height:0!important;
+    padding:18px 14px 22px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+    width:100%!important;
+    max-width:none!important;
+    height:250px!important;
+    min-height:250px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:100%!important;
+    max-width:100%!important;
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front,
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+  body.layout-hybrid #featuredWordCard .word-card {
+    height:250px!important;
+    min-height:250px!important;
+    max-height:250px!important;
+  }
+  body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card {
+    padding:18px!important;
+  }
+}

@@ -164,3 +164,5 @@ def main():
     },indent=2,ensure_ascii=False))
 
 if __name__=="__main__": main()
+
+# Trigger the isolated Light 2025/2026 comparison workflow.

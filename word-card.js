@@ -23,6 +23,7 @@
   var posTabStyles = document.createElement('style');
   posTabStyles.textContent = [
     '.word-meta .word-pos-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}',
+    '.word-meta .word-pos-tab{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:650;line-height:1.2;}',
     '.word-card .word-meta{position:relative;z-index:20;isolation:isolate;pointer-events:auto!important;}',
     '.word-card .word-meta .word-pos-tab{appearance:none;cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:21;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;}',
     '.word-meta .word-pos-tab.is-active{color:var(--accent);border-color:var(--accent);background:var(--panel2);}',

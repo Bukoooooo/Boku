@@ -133,3 +133,5 @@ out.mkdir(exist_ok=True)
 (out / "light-oewn-2025-senses.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
 summary = {k:report[k] for k in ("source","lemma","sense_count","counts_by_pos","unresolved_synset_references","senses_without_glosses","production_import","review_status")}
 print(json.dumps(summary, indent=2, ensure_ascii=False))
+
+# Run through the isolated Light OEWN audit workflow.

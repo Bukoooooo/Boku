@@ -1,0 +1,45 @@
+name: Boku Webster Light Column Extraction
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/extract_webster_light_by_columns.py"
+
+permissions:
+  contents: read
+
+jobs:
+  extract-light:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Tesseract
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+
+      - name: Install PDF, OCR and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24" "pytesseract>=0.3.10" "Pillow>=10"
+
+      - name: Extract Light entry candidates by column
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/extract_webster_light_by_columns.py
+
+      - name: Upload Light column extraction report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-webster-light-column-extraction
+          path: webster-light-column-extraction/webster-light-column-extraction.json
+          if-no-files-found: error
+          retention-days: 30

@@ -87,27 +87,11 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
- <div class="settings-modal-heading"><div><strong>Control Panel</strong><small class="control-panel-intro">Adjust Boku while keeping your workspace in view.</small></div><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
- <div class="control-section-title">General</div>
+ <div class="settings-modal-heading"><div><strong>Settings</strong><small class="control-panel-intro">Personalise your Boku experience.</small></div><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
+ <div class="control-section-title">Preferences</div>
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout" aria-label="Workspace layout"><option value="hybrid">Hybrid workspace</option></select></div>
  <div class="field"><label for="theme">Theme</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
-
- <div class="layout-editor" id="temporaryLayoutEditor" aria-label="Temporary layout adjustments">
-  <div class="layout-editor-heading"><strong>Layout adjustments</strong><small>Live adjustments</small></div>
-  <div class="layout-editor-control"><label for="layoutLeftWidth">Left panel <output id="layoutLeftWidthValue">340 px</output></label><input id="layoutLeftWidth" type="range" min="200" max="460" step="5" value="340"></div>
-  <div class="layout-editor-control"><label for="layoutRightWidth">Right panel <output id="layoutRightWidthValue">340 px</output></label><input id="layoutRightWidth" type="range" min="200" max="460" step="5" value="340"></div>
-  <div class="layout-editor-control"><label for="layoutWordCardWidth">WordCard area <output id="layoutWordCardWidthValue">920 px</output></label><input id="layoutWordCardWidth" type="range" min="560" max="1500" step="10" value="920"></div>
-  <div class="layout-editor-control"><label for="layoutCardWidth">WordCard width <output id="layoutCardWidthValue">100%</output></label><input id="layoutCardWidth" type="range" min="55" max="100" step="1" value="100"></div>
-  <div class="layout-editor-control"><label for="layoutCardHeight">WordCard height <output id="layoutCardHeightValue">330 px</output></label><input id="layoutCardHeight" type="range" min="180" max="650" step="10" value="330"></div>
-  <div class="layout-editor-control"><label for="layoutSidePanelHeight">Side panel height <output id="layoutSidePanelHeightValue">100%</output></label><input id="layoutSidePanelHeight" type="range" min="50" max="100" step="5" value="100"></div>
-  <div class="layout-editor-control"><label for="layoutWordFontSize">WordCard word size <output id="layoutWordFontSizeValue">26 px</output></label><input id="layoutWordFontSize" type="range" min="18" max="36" step="1" value="26"></div>
-  <div class="layout-editor-control"><label for="layoutChunkFontSize">WordCard chunk size <output id="layoutChunkFontSizeValue">19 px</output></label><input id="layoutChunkFontSize" type="range" min="14" max="28" step="1" value="19"></div>
-  <div class="layout-editor-control"><label for="layoutCardPadding">WordCard inner spacing <output id="layoutCardPaddingValue">18 px</output></label><input id="layoutCardPadding" type="range" min="10" max="30" step="1" value="18"></div>
-  <button type="button" id="layoutEditorReset">Reset layout adjustments</button>
-  <small>Changes apply immediately and are saved on this device.</small>
- </div>
  <div class="control-section-title">WordCard</div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabCollectionsHeader" type="button">My Collections</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
@@ -3107,7 +3091,7 @@ function renderProgressPanel(){
  }
 }
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}
-function applyLayout(){document.body.classList.remove('layout-hybrid');if(!mobileLayoutQuery.matches)document.body.classList.add('layout-hybrid');$('layout').value='hybrid';updateDashboardStats();return 'hybrid';}
+function applyLayout(){document.body.classList.remove('layout-hybrid');if(!mobileLayoutQuery.matches)document.body.classList.add('layout-hybrid');updateDashboardStats();return 'hybrid';}
 const mobileLayoutQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600,addEventListener:null,addListener:null};
 function syncShellPlacement(isMobile){
  const body=document.body;
@@ -3135,10 +3119,9 @@ function syncShellPlacement(isMobile){
   shell.remove();
  }
 }
-function syncLayoutForViewport(){const isMobile=!!mobileLayoutQuery.matches;document.body.classList.toggle('mobile-layout-101-active',isMobile);syncShellPlacement(isMobile);$('layout').disabled=isMobile;$('layout').value=applyLayout();}
+function syncLayoutForViewport(){const isMobile=!!mobileLayoutQuery.matches;document.body.classList.toggle('mobile-layout-101-active',isMobile);syncShellPlacement(isMobile);applyLayout();}
 syncLayoutForViewport();
 if(mobileLayoutQuery.addEventListener)mobileLayoutQuery.addEventListener('change',syncLayoutForViewport);else if(mobileLayoutQuery.addListener)mobileLayoutQuery.addListener(syncLayoutForViewport);
-$('layout').onchange=()=>{applyLayout();persist();};
 
 document.querySelectorAll('[data-layout-target]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.layoutTarget)?.click()));
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};
@@ -3446,7 +3429,7 @@ $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear')
 
 $('theme').value=['dark','blue-graphite','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
-$('layout').value=applyLayout();if(saved.layout!=='hybrid'){saved.layout='hybrid';persist();}
+applyLayout();if(saved.layout!=='hybrid'){saved.layout='hybrid';persist();}
 if(saved.theme==='floating-teal'){saved.theme='dark';persist();}
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{

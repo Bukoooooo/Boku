@@ -67,7 +67,7 @@ class CandidateExportTests(unittest.TestCase):
     def test_corroborated_undirected_pair_is_labelled(self):
         pair = ("known", "newword")
         links = collect_candidate_links(
-            {"newword": {}}, {pair}, set(), set(), {pair}, set(), set()
+            {"newword": {}}, {pair}, set(), set(), set(), {pair}, set()
         )
         self.assertTrue(any(
             link["related_boku_word"] == "known"

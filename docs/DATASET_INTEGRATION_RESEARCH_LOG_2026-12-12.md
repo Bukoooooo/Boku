@@ -1323,3 +1323,11 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Suggested first senses within POS groups: noun physical light/radiation; adjective low weight; verb provide illumination; adverb travel light. Keep ignite close to the top as a modern core verb sense despite its lower historical tag count.
 - Historical/specialist Webster-only senses should remain lower-priority and labelled. The 15-item fixture is a UI prototype, not a complete final entry.
 - Added `research/datasets/LIGHT_PROTOTYPE_PRIMARY_ORDER_RECOMMENDATION_2026-12-18.md`. No display order or production default changed.
+
+
+## 2026-12-18 — Sense schema frequency evidence refined
+
+- Updated `research/datasets/SENSE_LEVEL_VOCABULARY_SCHEMA_PROPOSAL_2026-12-18.md` to separate sense-frequency evidence from headword-frequency evidence.
+- Frequency evidence now preserves source, file/version, metric, count/unit, corpus date, zero/absent status, interpretation, limitations, and rights.
+- Historical WordNet 3.0 tag counts are represented as a dated supporting signal, not a current frequency rank or automatic primary-sense rule.
+- No production schema or website code changed.

@@ -165,3 +165,5 @@ print(json.dumps({
     },
     "report": "light-webster-entries/light-webster-entries.json",
 }, indent=2))
+
+# Triggered through the isolated Webster Light audit workflow.

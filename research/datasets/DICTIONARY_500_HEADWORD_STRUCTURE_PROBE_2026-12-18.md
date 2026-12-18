@@ -67,3 +67,12 @@ Only after this validation should a parser be used to generate candidate sense r
 - Precision of candidate headword boundaries: not yet validated.
 - Full extraction/import: not authorised and not performed.
 - No production vocabulary or website files changed.
+
+
+## Follow-up validation outcome
+
+A 21-headword context packet was generated and manually spot-checked: `research/datasets/DICTIONARY_21_HEADWORD_CONTEXT_VALIDATION_2026-12-18.md`.
+
+The majority of first-ranked contexts were false positives or could not be reliably interpreted because the PDF's multi-column layout was interleaved. The `light` candidate illustrates the problem: the Complete dictionary's top line-start candidate was PDF p. 592, while the actual Light entry is on pp. 850–852.
+
+Decision: the simple line-start method is **not suitable for bulk extraction**. The aggregate counts above remain structural signals only, not confirmed headword coverage. A column-aware parser using PDF block coordinates is required before the next validation.

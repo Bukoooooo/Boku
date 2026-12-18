@@ -27,7 +27,7 @@
     '.word-card .word-meta{position:relative;z-index:20;isolation:isolate;pointer-events:auto!important;}',
     '.word-card .word-meta .word-pos-tab{appearance:none;cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:21;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;}',
     '.word-meta .word-pos-tab.is-active{color:var(--accent);border-color:var(--accent);background:var(--panel2);}',
-    '.word-card .word-meaning[hidden]{display:none!important;}'
+    '.word-card .word-meaning-group[hidden],.word-card .word-meaning[hidden]{display:none!important;}'
   ].join('');
   document.head.appendChild(posTabStyles);
   }

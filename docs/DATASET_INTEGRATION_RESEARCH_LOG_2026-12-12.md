@@ -1314,3 +1314,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Reliable 1911's block geometry collapses near the left margin and does not expose useful columns; use word-level coordinates or OCR layout analysis there.
 - Added `research/datasets/WEBSTER_LIGHT_COLUMN_LAYOUT_FINDINGS_2026-12-18.md`.
 - Next: implement and test column-aware extraction on the known Light pages before attempting broader dictionary parsing.
+
+
+## 2026-12-18 — Light prototype primary-order recommendation
+
+- Combined the stable 47-sense OEWN inventory, WordNet 3.0 historical tag counts, Webster candidates, modern learner-dictionary evidence, and the existing 15-item fixture.
+- Recommended preserving Boku's current low-weight adjective as the default for continuity; it is also the highest-tagged adjective sense in the historical WordNet data.
+- Suggested first senses within POS groups: noun physical light/radiation; adjective low weight; verb provide illumination; adverb travel light. Keep ignite close to the top as a modern core verb sense despite its lower historical tag count.
+- Historical/specialist Webster-only senses should remain lower-priority and labelled. The 15-item fixture is a UI prototype, not a complete final entry.
+- Added `research/datasets/LIGHT_PROTOTYPE_PRIMARY_ORDER_RECOMMENDATION_2026-12-18.md`. No display order or production default changed.

@@ -177,3 +177,5 @@ print(json.dumps({
 }, indent=2))
 
 # Triggered after the workflow registered this probe path.
+
+# Run this probe in the dedicated entry-structure workflow job.

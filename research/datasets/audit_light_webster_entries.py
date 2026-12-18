@@ -103,3 +103,5 @@ print(json.dumps({"revision":REVISION,"dictionaries":{
     "text_layer_light_match_pages":[x["page"] for x in v["text_layer_light_matches"]],
     "ocr_light_match_pages":[x["page"] for x in v["ocr_light_matches"]]}
  for k,v in results.items()}},indent=2))
+
+# Re-run with OCR enabled for image-only pages.

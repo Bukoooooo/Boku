@@ -16,9 +16,9 @@ from pathlib import Path
 
 from huggingface_hub import HfApi, hf_hub_download
 try:
-    from .reconcile_opengloss import DERIVATION_KEYS, collect_relation_words, load_morphynet_pairs, pair_key
+    from .reconcile_opengloss import DERIVATION_KEYS, collect_relation_words, load_morphynet_pairs, pair_key, is_nonlemma_form
 except ImportError:
-    from reconcile_opengloss import DERIVATION_KEYS, collect_relation_words, load_morphynet_pairs, pair_key
+    from reconcile_opengloss import DERIVATION_KEYS, collect_relation_words, load_morphynet_pairs, pair_key, is_nonlemma_form
 
 OPEN_REPO = "mjbommar/opengloss-v1.3-dictionary"
 OPEN_REVISION = "23e762f81d82e860e6fac1421b377d1688dda9c1"
@@ -109,8 +109,7 @@ def collect_opengloss_candidates():
                 kind = norm(record.get("kind") or record.get("lexeme_type"))
                 if kind in {"proper_noun", "abbreviation", "affix", "idiom", "phrasal_verb", "compound"}:
                     continue
-                base = norm(record.get("base_form") or record.get("lemma"))
-                if base and base != word:
+                if is_nonlemma_form(record):
                     continue
                 raw_pos = record.get("parts_of_speech", [])
                 if isinstance(raw_pos, str):

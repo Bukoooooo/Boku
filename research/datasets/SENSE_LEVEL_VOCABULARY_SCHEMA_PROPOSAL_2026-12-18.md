@@ -156,6 +156,43 @@ OEWN sense order and dictionary entry order are not sufficient by themselves to 
 
 
 
+
+
+### PDF source location and extraction quality
+
+For PDF-derived senses, the provenance record must preserve the exact physical source location and how the text was obtained. This is necessary because a PDF text layer can be misordered, interleave columns, or fail to match the scanned page image.
+
+Suggested fields:
+
+```json
+{
+  "source_location": {
+    "document_title": null,
+    "edition": null,
+    "pdf_path": null,
+    "pdf_sha256": null,
+    "pdf_page": null,
+    "printed_page": null,
+    "column": null,
+    "block_id": null,
+    "line_range": null,
+    "page_image_sha256": null
+  },
+  "extraction_quality": {
+    "method": "pdf_text_or_ocr_or_manual",
+    "ocr_engine": null,
+    "ocr_version": null,
+    "page_segmentation_mode": null,
+    "mean_confidence": null,
+    "layout_profile": null,
+    "visual_page_checked": false,
+    "human_verified": false
+  }
+}
+```
+
+Do not promote a PDF-derived candidate to verified status solely because a word appears in extracted text. Require a stable column/entry boundary and a check against the page image or a validated OCR transcription. Preserve zero/unknown OCR confidence as unknown rather than fabricating a value.
+
 ### Frequency evidence records
 
 Do not store one unqualified frequency number or confuse headword frequency with sense frequency. Preserve each evidence source as a separate record.

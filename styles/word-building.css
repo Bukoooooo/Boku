@@ -29,3 +29,46 @@
     width:100%;
   }
 }
+
+
+/* Keep all four learning and spelling pages in one centered content column. */
+#buildSection,
+#partPracticeSection,
+#transformSection,
+#cheatSection{
+  box-sizing:border-box;
+  display:block;
+  width:min(100%, 1040px);
+  max-width:1040px;
+  margin-inline:auto;
+  justify-self:center;
+}
+#buildSection > .lesson-panel,
+#partPracticeSection > .lesson-panel,
+#transformSection > .lesson-panel,
+#cheatSection > .lesson-panel{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  margin-inline:auto;
+}
+#buildSection .lesson-tools,
+#partPracticeSection .lesson-tools,
+#transformSection .lesson-tools,
+#cheatSection .lesson-tools,
+#buildSection .morph-grid,
+#partPracticeSection .morph-grid,
+#transformSection .rule-list,
+#cheatSection .rule-list{
+  min-width:0;
+  width:100%;
+}
+@media(max-width:950px){
+  #buildSection,
+  #partPracticeSection,
+  #transformSection,
+  #cheatSection{
+    width:100%;
+    max-width:100%;
+  }
+}

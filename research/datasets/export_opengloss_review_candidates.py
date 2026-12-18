@@ -271,10 +271,12 @@ def main():
             definition_screen = classify_overlap(best)
         evidence = links.get(word, [])
         definition_quality = definition_quality_flags(item["definitions"])
+        lexical_quality = lexical_quality_flags(word, item["pos"])
         record = {
             "word": word,
             "definitions": sorted(item["definitions"]),
             "definition_quality": definition_quality,
+            "lexical_quality": lexical_quality,
             "parts_of_speech": sorted(item["pos"]),
             "oewn_comparison_applicable": oewn_scope_applicable,
             "oewn_exact_pos": bool(matched_pos),
@@ -306,6 +308,8 @@ def main():
     tier_counts = {}
     definition_flag_counts = {}
     flagged_definition_records = 0
+    lexical_flag_counts = {}
+    flagged_lexical_records = 0
     for record in selected:
         key = str(record["priority_tier"])
         tier_counts[key] = tier_counts.get(key, 0) + 1
@@ -314,12 +318,22 @@ def main():
             flagged_definition_records += 1
         for flag in quality["flags"]:
             definition_flag_counts[flag] = definition_flag_counts.get(flag, 0) + 1
+        lexical = record["lexical_quality"]
+        if lexical["flags"]:
+            flagged_lexical_records += 1
+        for flag in lexical["flags"]:
+            lexical_flag_counts[flag] = lexical_flag_counts.get(flag, 0) + 1
     manifest = {
         "status": "research_only_unreviewed_not_for_production_import",
         "generated_records": len(selected),
         "available_candidate_pool": len(records),
         "batch_size_requested": BATCH_SIZE,
         "priority_tier_counts": tier_counts,
+        "lexical_quality_screen": {
+            "records_with_any_lexical_pattern_flag": flagged_lexical_records,
+            "flag_counts_record_level": lexical_flag_counts,
+            "method": "Conservative review flags only. Short headwords and unusually broad POS sets are retained, not automatically excluded.",
+        },
         "definition_quality_screen": {
             "records_with_any_text_pattern_flag": flagged_definition_records,
             "flag_counts_record_level": definition_flag_counts,

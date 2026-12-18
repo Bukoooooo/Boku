@@ -332,3 +332,32 @@ test('secondary WordCard definition previews end with three dots and preserve th
   assert.ok(complete.includes(full));
   assert.doesNotMatch(complete, /data-definition-truncated="true"/);
 });
+
+
+test('renders separate POS meaning groups with only the first group visible', () => {
+  const pos = ['adjective', 'adverb', 'noun', 'verb'];
+  const meanings = pos.map((partOfSpeech) => ({
+    id: 'light-' + partOfSpeech,
+    partOfSpeech,
+    definition: partOfSpeech + ' meaning'
+  }));
+  const record = WordCard.createRecord('light', {}, {
+    id: 'light-pos-test',
+    word: 'light',
+    definition: 'of comparatively little physical weight or density',
+    meanings
+  });
+  const html = WordCard.render(record);
+  assert.equal((html.match(/data-pos-select=/g) || []).length, 4);
+  assert.equal((html.match(/data-pos-group=/g) || []).length, 4);
+  const activeGroup = html.match(/<section[^>]*data-pos-group="adjective"[^>]*>/);
+  assert.ok(activeGroup, 'expected an adjective meaning group');
+  assert.match(activeGroup[0], /class="word-meaning-group is-selected"/);
+  for (const partOfSpeech of pos.slice(1)) {
+    const group = html.match(new RegExp('<section[^>]*data-pos-group="' + partOfSpeech + '"[^>]*>'));
+    assert.ok(group, 'expected a ' + partOfSpeech + ' meaning group');
+    assert.match(group[0], /\shidden(?:\s|>)/, partOfSpeech + ' group should start hidden');
+  }
+  assert.match(html, /data-pos-select="adverb"/);
+  assert.match(html, /of comparatively little physical weight or density/);
+});

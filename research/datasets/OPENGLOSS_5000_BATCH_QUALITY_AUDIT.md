@@ -185,3 +185,13 @@ Quality flags are retained separately for the two files. The linked batch has 28
 The manifest records the available source pools, file partition, requested batch size, source revisions, licences, and attribution. It reports 16,988 available relationship-evidence candidates and 101,695 standalone candidates in the broader filtered pool; only the 8,012 standalone records needed to complete the 25,000-record requested export were included in this artifact.
 
 This split corrects the earlier run #58 presentation, where 8,012 records without relationship evidence were mixed into the same candidate file as evidence-backed records. Do not describe all 25,000 as family-linked: the evidence-backed set is 16,988, while 8,012 are standalone. The workflow and artifact remain research-only. Relationship evidence is not approval of a Boku family link, and no production vocabulary or family data was changed.
+
+### Evidence-strength breakdown of the run #61 linked file
+
+A further local inspection grouped the 16,988 linked candidate records by their strongest available relationship evidence. This is a record-level count, not an edge count:
+
+- 3,695 have at least one direction- and endpoint-POS-matched MorphyNet relation (exact or reverse direction).
+- 1,053 have an OpenGloss/MorphyNet undirected pair overlap but no direction- and endpoint-POS-matched relation.
+- 12,240 have OpenGloss typed-edge evidence only, with no matching MorphyNet pair or typed relation.
+
+These categories are mutually exclusive under the strongest-evidence grouping above and sum to 16,988. The 3,695 strict typed records still require human review; exact and reverse directions remain different, and neither is an automatically approved family link. The 1,053 undirected overlaps corroborate a lexical pair but do not establish direction or endpoint POS. The 12,240 OpenGloss-only records rely on a single synthetic dataset's typed relationship assertions and should be treated as lower-confidence candidates. Do not describe the entire 16,988 as independently corroborated by MorphyNet.

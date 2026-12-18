@@ -54,14 +54,18 @@ def definition_quality_flags(definitions):
         r"no definition available|definition unavailable)[.! ]*$",
         re.IGNORECASE,
     )
+    placeholder_phrase = re.compile(
+        r"\b(?:generic )?placeholder(?: (?:name|term|text|definition))?\b",
+        re.IGNORECASE,
+    )
     pos_disclaimer = re.compile(
-        r"\\b(?:this|the) (?:word|term|entry) (?:is|functions? as|can be) "
-        r"(?:not|a|an)\\b|\\bpart[s]? of speech\\b|\\bnot a "
-        r"(?:noun|verb|adjective|adverb)\\b",
+        r"\b(?:this|the) (?:word|term|entry) (?:is|functions? as|can be) "
+        r"(?:not|a|an)\b|\bpart[s]? of speech\b|\bnot a "
+        r"(?:noun|verb|adjective|adverb)\b",
         re.IGNORECASE,
     )
     etymology_lead = re.compile(
-        r"^(?:etymology\\s*:|from (?:the )?(?:old|middle|early|late) "
+        r"^(?:etymology\s*:|from (?:the )?(?:old|middle|early|late) "
         r"[a-z]+|derived from |borrowed from |formed from )",
         re.IGNORECASE,
     )
@@ -72,6 +76,8 @@ def definition_quality_flags(definitions):
         reasons = []
         if placeholder.fullmatch(definition.strip()):
             reasons.append("placeholder_or_missing_definition")
+        if placeholder_phrase.search(definition):
+            reasons.append("placeholder_phrase_in_definition")
         if pos_disclaimer.search(definition):
             reasons.append("part_of_speech_disclaimer_text")
         if etymology_lead.search(definition.strip()):

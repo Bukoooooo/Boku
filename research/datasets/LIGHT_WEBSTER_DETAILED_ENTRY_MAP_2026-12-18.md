@@ -13,7 +13,7 @@ https://github.com/Bukoooooo/Boku/actions/runs/50310435870
 
 ## 1. Webster's Complete (1886)
 
-### Noun: 12 numbered senses (text-layer candidate; image confirmation pending)
+### Noun: 12 numbered senses (visually confirmed on PDF p. 850)
 
 1. The physical agent or force by which objects are made visible; the historical theories of light are discussed.
 2. A source of illumination, such as the sun, a star, a candle, or a lighthouse.
@@ -30,7 +30,7 @@ https://github.com/Bukoooooo/Boku/actions/runs/50310435870
 
 The entry also includes figurative phrases and compounds. These should be stored as expressions or usage notes rather than automatically split into independent noun senses.
 
-### Adjective: 17 numbered senses (OCR-confirmed on PDF p. 851)
+### Adjective: 17 numbered senses (visually confirmed on PDF p. 851)
 
 1. Not dark, obscure, or unclear; bright.
 2. White or whitish; moderately coloured or pale.
@@ -65,7 +65,7 @@ Some numbered senses may be combined or split differently in a modern learner di
 2. Descend from flight; settle or rest, as a bird or insect.
 3. Descend from a horse or carriage; alight, including with down, off, or from.
 
-The 1886 OCR page 851 confirms the transitive entry (set fire to, give light to, attend with a light). The text layer also suggests intransitive senses, but the page-image OCR has not yet confirmed those lines; keep them provisional until the relevant column is visually checked. The noun list above is also text-layer-derived pending image review. The explicit "become light or bright" sense is confirmed in Webster Reliable 1911.
+The 1886 page 851 image confirms the transitive entry (set fire to, give light to, attend with a light), the archaic transitive burden-relief use, and three intransitive senses (come upon by chance; settle/perch after flight; descend/alight). The noun entry on page 850 is also visually confirmed. The explicit "become light or bright" intransitive sense is confirmed separately in Webster Reliable 1911.
 
 ## 2. Webster's International (1907)
 
@@ -103,14 +103,14 @@ The 1907 text layer indicates the main groups in the 1886 Complete dictionary:
 
 ### Adverb
 
-The 1907 International entry explicitly includes `Light, adv.`, glossed as lightly and cheaply.
+The 1907 International entry explicitly includes `Light, adv.`, glossed as lightly and cheaply. The 1886 Complete dictionary also has this separate adverb entry on PDF p. 851 (printed p. 773), so the historical adverb is supported by both editions.
 
 - The "lightly / with little burden" use aligns with the OEWN and modern `travel light` expression.
 - The "cheaply / at low cost" use has not been corroborated by the modern learner dictionaries inspected. Treat it as historical/rare pending further evidence.
 
 ### Verb
 
-The 1907 OCR on PDF p. 958 confirms these uses:
+The 1907 page 958 image confirms these uses:
 - Intransitive: dismount or descend from a horse/carriage; an obsolete use meaning to feel light or be made happy; descend from flight and settle/perch; fall on/upon; come by chance.
 - Transitive, marked obsolete: lighten or ease a burden; take something off.
 
@@ -162,9 +162,8 @@ Some are historical or specialist. The list is a review queue, not an import lis
 ## Status
 
 - Complete 1886 adjective and transitive verb: OCR-confirmed on p. 851.
-- Complete 1886 noun and intransitive verb: text-layer candidates; page-image confirmation pending.
-- International 1907 adverb and intransitive/archaic verb: OCR-confirmed on p. 958.
-- International 1907 noun and adjective: text-layer candidates; page-image confirmation pending.
+- Complete 1886 noun, adjective, adverb, and transitive/intransitive verb: visually confirmed on pp. 850–851.
+- International 1907 noun/adjective: visually confirmed on p. 957; adverb and intransitive/archaic verb: visually confirmed on p. 958.
 - Reliable 1911 noun, adjective, and verb: OCR-confirmed on p. 286.
 - Exact automated entry parser: pending.
 - Human sense consolidation and current-usage review: pending.

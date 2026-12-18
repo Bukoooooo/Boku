@@ -117,3 +117,5 @@ print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"
 # Trigger OCR comparison for every known Webster Light page.
 
 # Trigger focused OCR comparison after reducing page-segmentation modes.
+
+# Render source page previews for visual verification.

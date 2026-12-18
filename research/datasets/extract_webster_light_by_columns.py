@@ -52,8 +52,8 @@ def ocr_page(page,psm):
  pix=page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
  image=Image.frombytes("RGB",[pix.width,pix.height],pix.samples)
  config=f"--psm {psm}"
- text=pytesseract.image_to_string(image,config=config)
- data=pytesseract.image_to_data(image,config=config,output_type=pytesseract.Output.DICT)
+ text=pytesseract.image_to_string(image,config=config,timeout=180)
+ data=pytesseract.image_to_data(image,config=config,output_type=pytesseract.Output.DICT,timeout=180)
  conf=[]
  for raw,word in zip(data.get("conf",[]),data.get("text",[])):
   try:
@@ -76,7 +76,8 @@ for name,meta in SOURCES.items():
         "fixed_columns":extract_fixed_columns(page,meta["columns"])}
   item["text_layer_text"]=page.get_text("text")
   item["ocr_versions"]={}
-  for psm in [1,3,4,6]:
+  psm_list=[4,6] if name=="websters_reliable_1911" else [3]
+  for psm in psm_list:
    text,conf=ocr_page(page,psm)
    lines=text.splitlines()
    matches=[]

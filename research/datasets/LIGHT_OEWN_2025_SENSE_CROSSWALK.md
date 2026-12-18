@@ -153,3 +153,8 @@ The following index preserves the exact source IDs and gives a short non-verbati
 - Review the 15 prototype paraphrases and produce corrected, one-sense-per-record paraphrases with exact source mappings.
 - Continue the 500-headword dictionary coverage probe.
 - No production import or website change is authorised by this research report.
+
+
+## Frequency evidence limitation
+
+The extracted OEWN 2025 Light sense records include sense keys, synset IDs, POS, glosses, examples, members, and source attributes, but no sense-frequency or tag-count field. Therefore the source's sense ordering must not be treated as a frequency ranking. Primary-sense decisions need independent corpus/learner evidence and editorial review.

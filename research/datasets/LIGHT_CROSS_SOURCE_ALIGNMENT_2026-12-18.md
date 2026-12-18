@@ -80,12 +80,12 @@ Modern learner dictionaries clearly support the common transitive senses (illumi
 | Webster candidate cluster | OEWN 2025 alignment | Status / note |
 |---|---|---|
 | Travel with few burdens / lightly | `light%4:02:00::` / `00392845-r` | Direct; modern learner-source support |
-| Cheaply/at low cost | None found | Webster International 1907 only in current review; historical/rare candidate, not a core sense |
+| Cheaply/at low cost | None found | Webster Complete 1886 and International 1907; historical/rare candidate, not a core sense |
 
 ## Editorial conclusions
 
 1. The 47 OEWN senses provide a strong stable source baseline, unchanged in the 2026 release.
-2. Webster confirms several OEWN senses and adds candidates not represented in OEWN, especially day/dawn, vision, window architecture, life/existence, prosperity/joy, and the adverb "cheaply".
+2. Webster confirms several OEWN senses and adds candidates not represented in OEWN, especially day/dawn, vision, window architecture, life/existence, prosperity/joy, and the adverb "cheaply" (recorded in both the 1886 Complete and 1907 International editions).
 3. Webster Reliable provides separate support for the prototype's intransitive "become light or bright" verb. This should be stored as a Webster source mapping, not falsely linked to an OEWN synset.
 4. Modern learner sources support a narrower core set of current everyday meanings. Historical and specialist Webster senses should be labelled and lower priority.
 5. The 15-item prototype should be revised only after a source-aware editorial review; no source alignment should be guessed from similar wording.

@@ -1,7 +1,8 @@
 import unittest
 
 from research.datasets.export_opengloss_review_candidates import (
-    classify_overlap, collect_candidate_links, definition_quality_flags, lexical_quality_flags, priority,
+    classify_overlap, collect_candidate_links, definition_quality_flags, lexical_quality_flags,
+    partition_candidates_by_relationship_evidence, priority,
 )
 
 
@@ -56,6 +57,17 @@ class CandidateExportTests(unittest.TestCase):
     def test_ordinary_headword_and_pos_set_has_no_lexical_flag(self):
         result = lexical_quality_flags("writer", ["noun"])
         self.assertEqual(result["flags"], [])
+
+    def test_partition_keeps_unlinked_candidates_out_of_family_evidence_batch(self):
+        linked = {"word": "writer", "relationship_evidence": [{"related_boku_word": "write"}]}
+        standalone = {"word": "cloud", "relationship_evidence": []}
+        linked_batch, standalone_batch = partition_candidates_by_relationship_evidence(
+            [linked, standalone]
+        )
+        self.assertEqual(linked_batch, [linked])
+        self.assertEqual(standalone_batch, [standalone])
+        self.assertTrue(all(item["relationship_evidence"] for item in linked_batch))
+        self.assertTrue(all(not item["relationship_evidence"] for item in standalone_batch))
 
     def test_exact_family_evidence_has_highest_priority(self):
         record = {

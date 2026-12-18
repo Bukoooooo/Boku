@@ -1197,3 +1197,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Added `research/datasets/LIGHT_OEWN_2025_SENSE_CROSSWALK.md` with exact sense IDs, synset IDs, POS, crosswalk statuses, and editorial cautions. The source-attributed JSON packet is available as workflow artifact `boku-light-oewn-2025-senses`.
 - This confirms that the 15-item PR #219 fixture is a UI prototype, not a complete or fully source-aligned Light entry. Do not represent all 15 as exact OEWN senses.
 - Next: compare Light against the Webster entries and finish the 500-headword dictionary structure/coverage probe. No production import or live-site changes.
+
+
+## 2026-12-18 — Sense-level vocabulary schema proposal
+
+- Added `research/datasets/SENSE_LEVEL_VOCABULARY_SCHEMA_PROPOSAL_2026-12-18.md`.
+- The proposal separates word records, sense records, source assertions, and source-to-Boku mappings. It preserves one WordCard per spelling, multiple POS groups, distinct senses, legacy data, source IDs, licensing, and human-review states.
+- It distinguishes direct, partial, combined, unsupported, and unresolved source alignments, using the Light fixture audit as the worked example.
+- Primary meaning selection is explicitly separated from POS ordering and display ordering; source order alone is not treated as frequency evidence.
+- Research-only proposal; no schema migration, production file changes, or website edits were made.

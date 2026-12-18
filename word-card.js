@@ -234,7 +234,8 @@
     var pos = meaningPos.length
       ? '<div class="word-pos-tabs" role="group" aria-label="Highlight meanings by part of speech">' + availablePos.map(function (item, index) {
           var label = String(item).charAt(0).toUpperCase() + String(item).slice(1);
-          return '<button class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" type="button" data-pos-select="' + esc(item) + '" aria-pressed="' + String(index === 0) + '">' + esc(label) + '</button>';
+          var groupId = record.id + '-meanings-' + item;
+          return '<button class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" type="button" data-pos-select="' + esc(item) + '" aria-controls="' + esc(groupId) + '" aria-pressed="' + String(index === 0) + '">' + esc(label) + '</button>';
         }).join('') + '</div>'
       : availablePos.map(function (item) {
           return '<span class="pos" aria-label="Part of speech">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
@@ -267,7 +268,7 @@
       var legacyHtml = posValue === 'adjective' && legacyDefinition
         ? '<div class="legacy-definition-preserved"><span class="legacy-definition-label">Original Boku definition (preserved)</span><p class="definition">' + esc(legacyDefinition) + '</p></div>'
         : '';
-      return '<section class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"><h3 class="word-meaning-group-title">' + esc(label) + '</h3>' + legacyHtml + '<div class="word-meaning-list">' + groupHtml + '</div></section>';
+      return '<section id="' + esc(record.id + '-meanings-' + posValue) + '" class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"' + (posValue === activePos ? '' : ' hidden') + '><h3 class="word-meaning-group-title">' + esc(label) + '</h3>' + legacyHtml + '<div class="word-meaning-list">' + groupHtml + '</div></section>';
     }).join('');
     var unclassifiedMeanings = record.meanings.filter(function (meaning) {
       return !String(meaning.partOfSpeech || '').trim();
@@ -323,7 +324,9 @@
         button.setAttribute('aria-pressed', String(active));
       });
       card.querySelectorAll('[data-pos-group]').forEach(function (group) {
-        group.classList.toggle('is-selected', String(group.getAttribute('data-pos-group') || '').toLowerCase() === selected);
+        var active = String(group.getAttribute('data-pos-group') || '').toLowerCase() === selected;
+        group.classList.toggle('is-selected', active);
+        group.hidden = !active;
       });
     }, true);
   }

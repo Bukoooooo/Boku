@@ -133,3 +133,21 @@ A narrow compatibility adjustment will likely be required in `word-card.js` so e
 | Stage | 1: structural audit complete; Light source-level audit in progress |
 
 **Important:** The structural scan is complete. This is not yet a claim that all 10,927 definitions have been lexically verified. No enrichment has been imported.
+
+
+## Required WordCard interaction: clickable POS selector
+
+The user explicitly confirmed that the POS labels (Noun, Verb, Adjective, Adverb, etc.) must be clickable selectors within the **same existing WordCard**.
+
+- Selecting a POS changes the meanings and definitions displayed for the same headword.
+- The selected POS is visibly highlighted.
+- The card does not navigate away, open a second card, or replace the headword.
+- Only POS categories that have senses for the current word are selectable.
+- The first available POS is selected by default.
+- Switching POS preserves the current word and unrelated WordCard functionality.
+
+For example, selecting Noun on *Light* displays only its noun senses; selecting Verb displays only its verb senses. This is a required interaction for the enrichment compatibility work, not a request for a new card design.
+
+## Light source extraction status
+
+The official OEWN 2025 release page confirms that the core edition contains common nouns, verbs, adjectives, and adverbs and provides a JSON archive. The exact archive is pinned as the primary source. However, the web-indexed lemma lookup did not expose the complete `light` record or its synset identifiers in this audit pass, and Library search did not locate a mounted copy of the JSON archive. Therefore, no exact Light sense count or synset IDs are claimed yet. Extraction must be completed from the actual pinned archive or official data/API before the fixture is marked source-verified.

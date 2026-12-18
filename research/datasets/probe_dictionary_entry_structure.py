@@ -181,3 +181,5 @@ print(json.dumps({
 # Run this probe in the dedicated entry-structure workflow job.
 
 # Retry after routing the dedicated entry-structure job via head_commit paths.
+
+# Dedicated entry-structure audit trigger.

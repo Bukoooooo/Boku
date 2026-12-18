@@ -71,15 +71,18 @@ def main():
   row=counts.get(record["sense_key"])
   record["tag_count"]=row["tag_count"] if row else None
   record["wordnet_sense_number"]=row["sense_number"] if row else None
-  record["count_status"]="tagged_in_semantic_concordance" if row else "not_in_cntlist"
+  record["count_status"]=("positive_semantic_concordance_tag_count" if row and row["tag_count"]>0
+                          else "zero_semantic_concordance_tag_count" if row
+                          else "absent_from_wordnet30_index_sense")
  senses.sort(key=lambda x:(x["pos"],-(x["tag_count"] or 0),x["sense_key"]))
  by_pos={}
  for pos in sorted(set(x["pos"] for x in senses)):
   group=[x for x in senses if x["pos"]==pos]
   by_pos[pos]={
    "sense_count":len(group),
-   "tagged_sense_count":sum(x["tag_count"] is not None for x in group),
-   "untagged_or_absent_count":sum(x["tag_count"] is None for x in group),
+   "positive_tag_count_sense_count":sum(x["tag_count"] is not None and x["tag_count"]>0 for x in group),
+   "zero_tag_count_sense_count":sum(x["tag_count"]==0 for x in group),
+   "absent_from_index_sense_count":sum(x["tag_count"] is None for x in group),
    "ranked_senses":group,
   }
  report={
@@ -88,13 +91,14 @@ def main():
   "oewn_source":{"edition":"2025","commit":"dc343f2683279ecbb13fab4e2fd778d7b162d287",
                  "private_mirror_revision":HF_REVISION,"license":"CC BY 4.0 plus underlying Princeton WordNet terms"},
   "wordnet_count_source":{**archive,
-   "meaning":"Historical WordNet 3.0 cntlist.rev tag counts from semantic concordances, with underlying tagged data last updated in 2001.",
+   "meaning":"The tag_cnt field in WordNet 3.0 dict/index.sense, derived from historical semantic-concordance annotations; the underlying tagged data were last updated in 2001.",
    "limitations":["Only senses with at least one semantic tag occur in cntlist.rev; absent senses are not proven unused.",
                  "Counts are not contemporary corpus frequencies and should not determine primary meanings alone.",
                  "Princeton's documentation warns that sense ordering is not an accurate indicator of current frequency."]},
   "sense_count":len(senses),
-  "tagged_sense_count":sum(x["tag_count"] is not None for x in senses),
-  "untagged_or_absent_count":sum(x["tag_count"] is None for x in senses),
+  "positive_tag_count_sense_count":sum(x["tag_count"] is not None and x["tag_count"]>0 for x in senses),
+  "zero_tag_count_sense_count":sum(x["tag_count"]==0 for x in senses),
+  "absent_from_index_sense_count":sum(x["tag_count"] is None for x in senses),
   "counts_by_pos":by_pos,
   "all_senses":senses,
   "interpretation":"Use these counts only as one historical supporting signal alongside current learner-dictionary evidence, contemporary corpora, usage labels, and editorial review.",
@@ -103,7 +107,8 @@ def main():
  out=Path("light-wordnet-tag-counts");out.mkdir(exist_ok=True)
  (out/"light-wordnet30-tag-counts.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print(json.dumps({"sense_count":len(senses),"tagged_sense_count":report["tagged_sense_count"],
-                   "untagged_or_absent_count":report["untagged_or_absent_count"],
+                   "zero_tag_count_sense_count":report["zero_tag_count_sense_count"],
+                   "absent_from_index_sense_count":report["absent_from_index_sense_count"],
                    "counts_by_pos":{p:{k:v for k,v in x.items() if k!="ranked_senses"} for p,x in by_pos.items()},
                    "archive":archive,
                    "top_senses":[{"pos":x["pos"],"sense_key":x["sense_key"],"tag_count":x["tag_count"]} for x in sorted(senses,key=lambda x:-(x["tag_count"] or 0))[:15]]},indent=2))

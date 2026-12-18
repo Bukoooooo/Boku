@@ -40,14 +40,15 @@ assert.equal((html.match(/data-pos-select=/g) || []).length, 4, 'all four POS co
 assert.equal((html.match(/<article class="word-card"/g) || []).length, 1, 'render exactly one WordCard');
 assert.ok(html.includes(originalDefinition), 'preserve the exact original Boku definition');
 assert.ok(html.includes('Original Boku definition (preserved)'));
-assert.ok(!/data-meaning-id="[^"]+"[^>]*\shidden/.test(html), 'meanings must not be hidden by POS');
-assert.ok(!/data-meaning-pos="[^"]+"[^>]*\shidden/.test(html), 'other POS meanings must remain accessible');
+assert.ok(!/data-meaning-id="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must not be hidden by POS');
+assert.ok(!/data-meaning-pos="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must remain accessible within their group');
 
 const expectedCounts = { adjective: 6, adverb: 1, noun: 5, verb: 3 };
 for (const [pos, count] of Object.entries(expectedCounts)) {
-  const group = html.match(new RegExp('<section class="word-meaning-group[^"]*" data-pos-group="' + pos + '">([\\s\\S]*?)</section>'));
+  const group = html.match(new RegExp('<section[^>]*data-pos-group="' + pos + '"[^>]*>([\\s\\S]*?)</section>'));
   assert.ok(group, 'missing ' + pos + ' group');
   assert.equal((group[1].match(/data-meaning-id=/g) || []).length, count, pos + ' meaning count mismatch');
+  assert.equal(/\\shidden(?:\\s|>)/.test(group[0]), pos !== 'adjective', pos + ' initial visibility mismatch');
 }
 
 assert.ok(clickHandler, 'POS click handler must be registered');
@@ -68,6 +69,7 @@ const buttons = positions.map(pos => ({
 const groups = positions.map(pos => ({
   pos,
   selected: pos === 'adjective',
+  hidden: pos !== 'adjective',
   attributes: { 'data-pos-group': pos },
   getAttribute(name) { return this.attributes[name] || null; },
   classList: { toggle(name, value) { if (name === 'is-selected') groups.find(group => group.pos === pos).selected = Boolean(value); } }
@@ -86,6 +88,8 @@ for (const pos of [...positions, ...positions, 'noun', 'adjective']) {
   assert.equal(button.active, true, pos + ' button should be active');
   assert.equal(button.attributes['aria-pressed'], 'true', pos + ' button should expose pressed state');
   assert.equal(groups.find(group => group.pos === pos).selected, true, pos + ' group should be highlighted');
+  assert.equal(groups.find(group => group.pos === pos).hidden, false, pos + ' group should be visible');
+  assert.equal(groups.filter(group => !group.hidden).length, 1, 'exactly one POS group should be visible');
   assert.equal(groups.filter(group => group.selected).length, 1, 'exactly one POS group should be highlighted');
   assert.equal(groups.length, 4, 'all POS groups must remain present after switching');
 }

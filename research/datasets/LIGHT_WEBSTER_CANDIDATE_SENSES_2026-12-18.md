@@ -6,7 +6,7 @@ This review examined the Light entry pages from three historical Webster diction
 
 | Source | PDF pages inspected | Printed page reference | Result |
 |---|---:|---:|---|
-| *Webster's Complete Dictionary of the English Language* (1886) | 850–852 | Printed pagination is not reliably extracted from the PDF text layer | Extensive noun, adjective, and verb material around the Light headword |
+| *Webster's Complete Dictionary of the English Language* (1886) | 850–851 | 772–773 | Noun, adjective, transitive/intransitive verb, and adverb material |
 | *Webster's International Dictionary of the English Language*, Vol. I (1907) | 957–958 | 851–852 | Extensive noun/adjective material; explicit adverb and verb entries |
 | *Webster's Reliable Dictionary for Home, School and Office* (1911) | 286 | 266 | Compact combined entry covering noun, adjective, transitive verb, and intransitive verb |
 
@@ -91,7 +91,7 @@ The dismount/settle/fall/come-upon uses also align with several OEWN verb senses
 
 ## Candidate adverb meaning
 
-The 1907 International entry includes `Light, adv.` with senses equivalent to:
+The 1886 Complete (PDF p. 851, printed p. 773) and 1907 International (PDF p. 958, printed p. 852) entries both include `Light, adv.` with senses equivalent to:
 
 - Lightly or with little weight/burden.
 - Cheaply or at low cost.

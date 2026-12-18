@@ -13,7 +13,7 @@ https://github.com/Bukoooooo/Boku/actions/runs/50310435870
 
 ## 1. Webster's Complete (1886)
 
-### Noun: 12 numbered senses
+### Noun: 12 numbered senses (text-layer candidate; image confirmation pending)
 
 1. The physical agent or force by which objects are made visible; the historical theories of light are discussed.
 2. A source of illumination, such as the sun, a star, a candle, or a lighthouse.
@@ -30,7 +30,7 @@ https://github.com/Bukoooooo/Boku/actions/runs/50310435870
 
 The entry also includes figurative phrases and compounds. These should be stored as expressions or usage notes rather than automatically split into independent noun senses.
 
-### Adjective: 17 numbered senses
+### Adjective: 17 numbered senses (OCR-confirmed on PDF p. 851)
 
 1. Not dark, obscure, or unclear; bright.
 2. White or whitish; moderately coloured or pale.
@@ -65,13 +65,13 @@ Some numbered senses may be combined or split differently in a modern learner di
 2. Descend from flight; settle or rest, as a bird or insect.
 3. Descend from a horse or carriage; alight, including with down, off, or from.
 
-The 1886 OCR page 851 confirms the transitive entry. The text layer also suggests intransitive senses, but the page-image OCR has not yet confirmed those lines; keep them provisional until the relevant column is visually checked. The explicit "become light or bright" sense is confirmed in Webster Reliable 1911.
+The 1886 OCR page 851 confirms the transitive entry (set fire to, give light to, attend with a light). The text layer also suggests intransitive senses, but the page-image OCR has not yet confirmed those lines; keep them provisional until the relevant column is visually checked. The noun list above is also text-layer-derived pending image review. The explicit "become light or bright" sense is confirmed in Webster Reliable 1911.
 
 ## 2. Webster's International (1907)
 
-### Noun distinctions
+### Noun distinctions (text-layer candidate; image confirmation pending)
 
-The 1907 text layer indicates many of the 1886 noun senses and further distinguishes (the noun column still awaits page-image confirmation):
+The 1907 text layer indicates many of the 1886 noun senses and further distinguishes:
 - the period during which sunlight is visible (day/dawn);
 - brightness or gleam of the eyes;
 - the power of perception by vision;
@@ -87,9 +87,9 @@ The 1907 text layer indicates many of the 1886 noun senses and further distingui
 
 These should not all be treated as separate modern everyday meanings. Some are technical, figurative, historical, or narrower examples.
 
-### Adjective distinctions
+### Adjective distinctions (text-layer candidate; image confirmation pending)
 
-The 1907 text layer indicates the main groups in the 1886 Complete dictionary (the adjective column still awaits page-image confirmation):
+The 1907 text layer indicates the main groups in the 1886 Complete dictionary:
 - brightness and pale colour;
 - low weight and easy carrying;
 - low effort or burden;
@@ -161,7 +161,11 @@ Some are historical or specialist. The list is a review queue, not an import lis
 
 ## Status
 
-- Detailed Webster sense map: complete at research/paraphrase level.
+- Complete 1886 adjective and transitive verb: OCR-confirmed on p. 851.
+- Complete 1886 noun and intransitive verb: text-layer candidates; page-image confirmation pending.
+- International 1907 adverb and intransitive/archaic verb: OCR-confirmed on p. 958.
+- International 1907 noun and adjective: text-layer candidates; page-image confirmation pending.
+- Reliable 1911 noun, adjective, and verb: OCR-confirmed on p. 286.
 - Exact automated entry parser: pending.
 - Human sense consolidation and current-usage review: pending.
 - No source definitions imported into production; no website changes.

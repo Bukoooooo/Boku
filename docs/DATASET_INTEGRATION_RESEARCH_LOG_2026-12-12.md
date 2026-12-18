@@ -1265,3 +1265,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - It may inform general accessible-writing principles (short sentences, everyday language, one idea at a time), but its wording must not be copied.
 - Easy Read Wales terms restrict content to personal, non-commercial use and prohibit changing or reproducing its text/resources without permission. No open reuse licence was identified.
 - Added `research/datasets/EASY_READ_DICTIONARY_SOURCE_REVIEW_2026-12-18.md`. No content imported.
+
+
+## 2026-12-18 — Large Dictionary identified
+
+- OCR front-matter audit completed successfully: https://github.com/Bukoooooo/Boku/actions/runs/50308198386.
+- The file named `largedictionary.pdf` is the first-edition *Oxford Collocations Dictionary for Students of English* (Oxford University Press, 2002), not a generic public-domain English dictionary.
+- Evidence includes the 2002 editorial team (Jonathan Crowther, Sheila Dignen, Diana Lea), the 100-million-word British National Corpus methodology, and Oxford University Press copyright notice. Bibliographic records confirm the 2002 first edition; the 2009 second edition has different editors.
+- It contains collocations, grammar patterns, usage labels, examples, and some definitions for polysemous headwords. This could inform a future collocations module, but it is not an open dataset.
+- No open reuse licence found. Do not import definitions, collocations, examples, or study-page text without written permission from Oxford University Press.
+- Added `research/datasets/LARGE_DICTIONARY_SOURCE_REVIEW_2026-12-18.md`. No content imported.

@@ -80,6 +80,7 @@
       spelling: spelling,
       displaySpelling: spelling ? spelling.charAt(0).toLocaleUpperCase('en-US') + spelling.slice(1) : '',
       meanings: meanings,
+      legacyDefinition: definition,
       grammar: {
         partsOfSpeech: pos,
         verification: meta.posVerification || 'source-unrecorded'
@@ -223,12 +224,17 @@
       var value = String(meaning.partOfSpeech || '').toLowerCase();
       if (value && meaningPos.indexOf(value) === -1) meaningPos.push(value);
     });
-    var availablePos = meaningPos.length ? meaningPos : (Array.isArray(record.grammar.partsOfSpeech) ? record.grammar.partsOfSpeech : []);
-    var activePos = availablePos.length ? String(availablePos[0]).toLowerCase() : '';
+    var preferredPosOrder = ['adjective', 'adverb', 'noun', 'verb'];
+    var availablePos = preferredPosOrder.filter(function (item) { return meaningPos.indexOf(item) !== -1; });
+    meaningPos.forEach(function (item) { if (availablePos.indexOf(item) === -1) availablePos.push(item); });
+    if (!availablePos.length && Array.isArray(record.grammar.partsOfSpeech)) {
+      availablePos = record.grammar.partsOfSpeech.map(function (item) { return String(item).toLowerCase(); });
+    }
+    var activePos = availablePos.length ? availablePos[0] : '';
     var pos = meaningPos.length
-      ? '<div class="word-pos-tabs" role="tablist" aria-label="Meanings by part of speech">' + meaningPos.map(function (item, index) {
+      ? '<div class="word-pos-tabs" role="group" aria-label="Highlight meanings by part of speech">' + availablePos.map(function (item, index) {
           var label = String(item).charAt(0).toUpperCase() + String(item).slice(1);
-          return '<button class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" type="button" role="tab" data-pos-select="' + esc(item) + '" aria-selected="' + String(index === 0) + '">' + esc(label) + '</button>';
+          return '<button class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" type="button" data-pos-select="' + esc(item) + '" aria-pressed="' + String(index === 0) + '">' + esc(label) + '</button>';
         }).join('') + '</div>'
       : availablePos.map(function (item) {
           return '<span class="pos" aria-label="Part of speech">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
@@ -237,20 +243,31 @@
       ? '<span class="syllable-count">' + (record.syllables.verification === 'estimated' ? '~' : '') + esc(record.syllables.count) + ' ' + (record.syllables.count === 1 ? 'syllable' : 'syllables') + '</span>'
       : '';
     var definitionPreviewLimit = Number(opts.definitionPreviewLimit) || 0;
-    var meanings = record.meanings.map(function (meaning) {
-      if (!meaning.definition) return '';
-      var fullDefinition = String(meaning.definition);
-      var definitionText = fullDefinition;
-      var truncated = definitionPreviewLimit > 0 && fullDefinition.length > definitionPreviewLimit;
-      if (truncated) {
-        var preview = fullDefinition.slice(0, definitionPreviewLimit);
-        var lastSpace = preview.lastIndexOf(' ');
-        if (lastSpace > Math.floor(definitionPreviewLimit * 0.65)) preview = preview.slice(0, lastSpace);
-        definitionText = preview.trimEnd() + '...';
-      }
-      var meaningPosValue = String(meaning.partOfSpeech || '').toLowerCase();
-      var hiddenByPos = Boolean(meaningPos.length && meaningPosValue !== activePos);
-      return '<div class="word-meaning" data-meaning-pos="' + esc(meaningPosValue) + '"' + (hiddenByPos ? ' hidden' : '') + '><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p></div>';
+    var legacyDefinition = String(record.legacyDefinition || '');
+    var meanings = availablePos.map(function (posValue) {
+      var group = record.meanings.filter(function (meaning) {
+        return String(meaning.partOfSpeech || '').toLowerCase() === posValue;
+      });
+      if (!group.length) return '';
+      var label = posValue.charAt(0).toUpperCase() + posValue.slice(1);
+      var groupHtml = group.map(function (meaning) {
+        if (!meaning.definition) return '';
+        var fullDefinition = String(meaning.definition);
+        var definitionText = fullDefinition;
+        var truncated = definitionPreviewLimit > 0 && fullDefinition.length > definitionPreviewLimit;
+        if (truncated) {
+          var preview = fullDefinition.slice(0, definitionPreviewLimit);
+          var lastSpace = preview.lastIndexOf(' ');
+          if (lastSpace > Math.floor(definitionPreviewLimit * 0.65)) preview = preview.slice(0, lastSpace);
+          definitionText = preview.trimEnd() + '...';
+        }
+        var meaningId = String(meaning.id || '');
+        return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaningId) + '"><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p></div>';
+      }).join('');
+      var legacyHtml = posValue === 'adjective' && legacyDefinition
+        ? '<div class="legacy-definition-preserved"><span class="legacy-definition-label">Original Boku definition (preserved)</span><p class="definition">' + esc(legacyDefinition) + '</p></div>'
+        : '';
+      return '<section class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"><h3 class="word-meaning-group-title">' + esc(label) + '</h3>' + legacyHtml + '<div class="word-meaning-list">' + groupHtml + '</div></section>';
     }).join('');
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml ? '<details class="family-tree-toggle"><summary><span class="family-tree-show">Show family tree</span><span class="family-tree-hide">Hide family tree</span></summary><div class="family-tree-content">' + opts.familyHtml + '</div></details>' : '';
@@ -284,10 +301,10 @@
       card.querySelectorAll('[data-pos-select]').forEach(function (button) {
         var active = String(button.getAttribute('data-pos-select') || '').toLowerCase() === selected;
         button.classList.toggle('is-active', active);
-        button.setAttribute('aria-selected', String(active));
+        button.setAttribute('aria-pressed', String(active));
       });
-      card.querySelectorAll('[data-meaning-pos]').forEach(function (meaning) {
-        meaning.hidden = String(meaning.getAttribute('data-meaning-pos') || '').toLowerCase() !== selected;
+      card.querySelectorAll('[data-pos-group]').forEach(function (group) {
+        group.classList.toggle('is-selected', String(group.getAttribute('data-pos-group') || '').toLowerCase() === selected);
       });
     }, true);
   }

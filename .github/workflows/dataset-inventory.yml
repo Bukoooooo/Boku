@@ -32,6 +32,7 @@ concurrency:
 
 jobs:
   audit:
+    if: ${{ github.event_name == 'workflow_dispatch' || (!contains(join(github.event.commits.*.modified, ','), 'research/datasets/audit_light_oewn_2025.py') && !contains(join(github.event.commits.*.added, ','), 'research/datasets/audit_light_oewn_2025.py') && !contains(join(github.event.commits.*.modified, ','), '.github/workflows/dataset-inventory.yml')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -123,5 +124,33 @@ jobs:
         with:
           name: boku-dataset-integration-audit
           path: dataset-audit/
+          if-no-files-found: error
+          retention-days: 30
+
+  light-oewn:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(join(github.event.commits.*.modified, ','), 'research/datasets/audit_light_oewn_2025.py') || contains(join(github.event.commits.*.added, ','), 'research/datasets/audit_light_oewn_2025.py') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugging Face client
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+
+      - name: Extract exact Light senses from pinned OEWN 2025
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_light_oewn_2025.py
+
+      - name: Upload source-attributed Light sense packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-light-oewn-2025-senses
+          path: light-oewn-2025/light-oewn-2025-senses.json
           if-no-files-found: error
           retention-days: 30

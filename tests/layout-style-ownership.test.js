@@ -287,3 +287,16 @@ test('Browse uses the Boku Library SecondaryWordCardViewer design with eight row
   assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
   assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });
+
+
+test('Home WordCard audio uses browser speech synthesis with an available English voice', () => {
+  assert.match(html, /function speak\(word\)/);
+  assert.match(html, /engine\.getVoices\(\)/);
+  assert.match(html, /engine\.resume\(\)/);
+  assert.match(html, /engine\.speak\(utterance\)/);
+});
+
+test('Home carousel does not draw a yellow outline around the whole WordCard area on button focus', () => {
+  const storefrontCss = fs.readFileSync(path.join(root, 'styles', 'lootbar-full-rebuild.css'), 'utf8');
+  assert.doesNotMatch(storefrontCss, /\.boku-hero-carousel:focus-within\s*\{\s*outline:\s*2px solid var\(--boku-gold\)/);
+});

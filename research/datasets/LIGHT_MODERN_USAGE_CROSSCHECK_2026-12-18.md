@@ -44,8 +44,9 @@ Contemporary learner sources distinguish these everyday clusters:
 10. Gentle or requiring little force/effort (touch, exercise, housework).
 11. Not severe or comparatively mild (for example an illness or sentence).
 12. Low-calorie/reduced-fat food use, especially in American English.
+13. Free from worry; cheerful, usually in expressions such as a light heart (Oxford lists this as a separate adjective sense).
 
-Some of these are best treated as distinct senses; others may be contextual sub-senses under a broader "small in amount/degree" or "not demanding" sense. The sense schema should retain source distinctions until human review decides whether to group them.
+Some of these are best treated as distinct senses; others may be contextual sub-senses under a broader "small in amount/degree" or "not demanding" sense. The cheerful/free-from-worry use should remain separate from "not serious" or "intended for entertainment". The sense schema should retain source distinctions until human review decides whether to group them.
 
 ### Verb
 
@@ -79,6 +80,7 @@ Oxford explicitly recognises `travel light`: taking very little with you. This s
 | Adjective a-04: small amount/degree/intensity | Strong, current support, but combines several contexts | Keep but split if distinct source senses are validated |
 | Adjective a-05: not difficult/serious/demanding | Strong support for easy/undemanding and non-serious/entertainment uses, but these are distinct | Split |
 | Adjective a-06: moving easily/gracefully | Supported by common collocations such as "light on one's feet" | Keep as a separate collocational sense or sub-sense |
+| Adjective: cheerful/free from worry | Oxford lists a separate sense for a light heart | Keep as a distinct figurative adjective sense; do not merge with frivolous/light entertainment |
 | Adverb r-01: travel with few burdens | Strong, current support | Keep |
 
 ## Editorial priority recommendation

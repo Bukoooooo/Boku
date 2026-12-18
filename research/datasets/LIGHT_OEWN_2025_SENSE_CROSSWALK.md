@@ -158,3 +158,19 @@ The following index preserves the exact source IDs and gives a short non-verbati
 ## Frequency evidence limitation
 
 The extracted OEWN 2025 Light sense records include sense keys, synset IDs, POS, glosses, examples, members, and source attributes, but no sense-frequency or tag-count field. Therefore the source's sense ordering must not be treated as a frequency ranking. Primary-sense decisions need independent corpus/learner evidence and editorial review.
+
+
+## Historical WordNet 3.0 tag-count evidence
+
+The 47 OEWN Light sense keys were matched against Princeton WordNet 3.0 `dict/index.sense`:
+- 28 senses have a positive historical semantic-concordance tag count.
+- 18 are present with tag count 0.
+- 1 OEWN sense is absent from the WordNet 3.0 sense index.
+
+Highest counts by POS:
+- Noun: physical light/radiation 46; source of illumination 23; perspective 13; brightness 10.
+- Adjective: low physical weight 14; pale colour 9; lightly armed/equipped 4.
+- Verb: introduce light into 12; begin to smoke / `light up` 10; settle/perch 3; ignite 2.
+- Adverb: travel light has 0 historical tags.
+
+These are 2001-era semantic-concordance counts, not modern usage frequencies. Princeton warns that WordNet sense ordering should not be treated as accurate frequency evidence. Full method and limitations: `research/datasets/LIGHT_WORDNET30_TAG_COUNT_EVIDENCE_2026-12-18.md`.

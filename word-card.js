@@ -269,6 +269,25 @@
         : '';
       return '<section class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"><h3 class="word-meaning-group-title">' + esc(label) + '</h3>' + legacyHtml + '<div class="word-meaning-list">' + groupHtml + '</div></section>';
     }).join('');
+    var unclassifiedMeanings = record.meanings.filter(function (meaning) {
+      return !String(meaning.partOfSpeech || '').trim();
+    });
+    var unclassifiedHtml = unclassifiedMeanings.map(function (meaning) {
+      if (!meaning.definition) return '';
+      var fullDefinition = String(meaning.definition);
+      var definitionText = fullDefinition;
+      var truncated = definitionPreviewLimit > 0 && fullDefinition.length > definitionPreviewLimit;
+      if (truncated) {
+        var preview = fullDefinition.slice(0, definitionPreviewLimit);
+        var lastSpace = preview.lastIndexOf(' ');
+        if (lastSpace > Math.floor(definitionPreviewLimit * 0.65)) preview = preview.slice(0, lastSpace);
+        definitionText = preview.trimEnd() + '...';
+      }
+      return '<div class="word-meaning" data-meaning-pos="" data-meaning-id="' + esc(meaning.id || '') + '"><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p></div>';
+    }).join('');
+    if (unclassifiedHtml) {
+      meanings += '<div class="word-meaning-list word-meaning-list-unclassified">' + unclassifiedHtml + '</div>';
+    }
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml ? '<details class="family-tree-toggle"><summary><span class="family-tree-show">Show family tree</span><span class="family-tree-hide">Hide family tree</span></summary><div class="family-tree-content">' + opts.familyHtml + '</div></details>' : '';
     var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle likely prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">P/S</span>';

@@ -1177,3 +1177,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The new probe is wired into `.github/workflows/dataset-inventory.yml`. Its first run is in progress; see https://github.com/Bukoooooo/Boku/actions/runs/50304148661.
 - Current data-model observation: the existing `vocabulary.json` contains 10,927 unique spellings in a four-field, one-definition-per-row format. `light` currently has one legacy record. This is insufficient to represent multiple POS groups and distinct senses without a separate sense-level structure; the new schema work remains pending.
 - Research-only. No vocabulary records were imported and no live/main-branch website changes were made.
+
+
+## 2026-12-18 — Light fixture provenance and current OEWN version check
+
+- Inspected merged PR #219 and its exact fixture. It contains 15 provisional paraphrases: 5 noun, 3 verb, 6 adjective, and 1 adverb. All 15 OEWN source records currently have `sourceSynsetId: null`; the PR explicitly leaves exact synset alignment pending. Treat these as UI test content, not verified OEWN sense records.
+- The official OEWN repository now lists a 2026 Edition released 11 December 2026, in addition to the pinned 2025 edition. The live `light` lemma page is current and must not be mistaken for the pinned 2025 source.
+- Exploratory count on the current live page: 14 noun, 7 verb, 25 adjective (including satellites), and 1 adverb sense entry (47 total). This is not yet the verified 2025 count.
+- Added `research/datasets/LIGHT_OEWN_VERSION_AUDIT_2026-12-18.md` with the provisional fixture assessment, current live sense categories, and exact next extraction steps.
+- Next: extract exact Light synsets from the pinned OEWN 2025 JSON archive in the private mirror, then separately compare the 2026 entry and Webster entries. No production changes or imports.

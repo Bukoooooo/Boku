@@ -77,6 +77,13 @@ def norm(value):
     return re.sub(r"\s+", " ", value.strip().lower().replace("’", "'"))
 
 
+def is_nonlemma_form(record):
+    """Return True when an explicit base_form/lemma differs from the headword."""
+    word = norm(record.get("word"))
+    base = norm(record.get("base_form") or record.get("lemma"))
+    return bool(word and base and base != word)
+
+
 def normalize_morphynet_pos(value):
     p = norm(value).replace("_", " ")
     return {
@@ -283,8 +290,7 @@ def main():
                 if kind == "compound" or " " in word or "-" in word:
                     counts["multiword_or_compound"] += 1
                     continue
-                base = norm(record.get("base_form") or record.get("lemma"))
-                if base and base != word:
+                if is_nonlemma_form(record):
                     counts["likely_inflection_or_nonlemma"] += 1
                     inflection_forms.add(word)
                     continue

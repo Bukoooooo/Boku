@@ -110,3 +110,5 @@ out=Path("webster-light-column-layout");out.mkdir(exist_ok=True)
 print(json.dumps({name:[{"page":p["pdf_page"],"blocks":p["block_count"],"columns":len(p["columns"]),
                          "headword_hits":[{"column":c["column"],"hits":c["headword_like_line_count"]} for c in p["columns"] if c["headword_like_line_count"]]}
                         for p in value["pages"]] for name,value in results.items()},indent=2))
+
+# Trigger the column-aware Light layout probe.

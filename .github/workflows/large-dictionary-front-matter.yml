@@ -1,0 +1,45 @@
+name: Boku Large Dictionary Front Matter Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_large_dictionary_front_matter.py"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-front-matter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Tesseract
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+
+      - name: Install PDF, OCR and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24" "pytesseract>=0.3.10" "Pillow>=10"
+
+      - name: OCR front and final pages of the Large Dictionary
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_large_dictionary_front_matter.py
+
+      - name: Upload Large Dictionary front-matter report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-large-dictionary-front-matter
+          path: large-dictionary-front-matter/large-dictionary-front-matter.json
+          if-no-files-found: error
+          retention-days: 30

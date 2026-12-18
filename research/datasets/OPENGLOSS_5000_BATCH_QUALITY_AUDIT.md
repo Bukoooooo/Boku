@@ -72,8 +72,6 @@ The research-branch exporter now adds a non-destructive `definition_quality` obj
 
 The manifest now reports record-level flag counts and explains that an unflagged record is not thereby validated. MorphyNet provenance now includes its upstream repository, CC BY-SA 3.0 licence, paper citation, and paper URL. Unit tests were added for these flags, and the regex patterns were checked against representative positive and negative examples.
 
-The code and tests are committed on the research branch. A new GitHub Actions run has not yet appeared for these commits, so the updated 5,000-record artifact and full workflow test suite are **not yet verified**. Do not treat the exporter changes as a regenerated batch until that workflow passes.
-
 
 ## Follow-up correction: pattern precision and verification status
 
@@ -127,3 +125,39 @@ The refreshed non-destructive definition flags matched 8 records:
 Evidence labels across the batch: OpenGloss typed-edge only = 5,605; OpenGloss/MorphyNet undirected pair overlap = 4,136; reverse-direction typed POS matches = 3,278; exact-direction typed POS matches = 606. These are relationship-evidence rows, not counts of unique words or approved links. Keep the evidence categories distinct.
 
 The prior “not yet verified” notes above describe the state at the time they were written. They are superseded for this batch by the successful run #54 and the local structural inspection documented here. The artifact remains a research-only candidate batch, not a production-ready vocabulary import.
+
+
+## Verified regenerated batch: workflow run #57, with lexical-quality screening
+
+Date: 2026-12-18  
+Workflow: https://github.com/Bukoooooo/Boku/actions/runs/50228429474  
+Artifact: `boku-opengloss-review-candidates-5000` (artifact ID `17196204086`)  
+Validated source commit: `bffd4605147534303e6ee6281307b5fe2d5357ce`
+
+The complete validated workflow passed all 18 steps, including extraction/filtering tests, OEWN schema inspection and cross-check, definition-quality tests and screen, candidate-export tests, export, and artifact uploads. The refreshed artifact was downloaded and inspected locally.
+
+Structural checks:
+- Exactly 5,000 records and 5,000 unique normalized headwords.
+- No missing definitions, supported POS, or relationship-evidence records.
+- All 5,000 records retain `unreviewed_candidate_not_approved`.
+- Manifest status is `research_only_unreviewed_not_for_production_import`.
+- Priority tiers remain: 0 = 43, 1 = 507, 2 = 69, 3 = 3,076, 4 = 240, 5 = 1,065.
+- Definition-screen labels: higher token overlap = 2,617; moderate = 1,150; no exact OEWN POS match = 796; weak/no token overlap = 437.
+
+New lexical-quality screening:
+- 41 of 5,000 records carry at least one non-destructive lexical review flag.
+- 37 short headwords (normalized length of three characters or fewer) carry `short_headword_review`.
+- 4 records with six or more distinct POS labels carry `unusually_broad_pos_set_review`.
+- These records are retained in the batch. The flags request review; they do not establish that a headword or POS is invalid.
+
+Definition-quality flags remain present and preserve source definitions:
+- 8 records have mixed flagged and unflagged definitions.
+- 4 records contain placeholder wording within a definition.
+- 2 contain POS-disclaimer wording.
+- 1 contains a placeholder-only or missing-definition pattern.
+- 1 has an etymology-led definition warning.
+These are overlapping warning categories, not confirmed error counts. The records are not silently removed or rewritten.
+
+The manifest includes separate OpenGloss, OEWN, and MorphyNet provenance. MorphyNet is identified with its CC BY-SA 3.0 licence and Batsuren et al. attribution. Relationship evidence remains evidence for human review, not an approved family link.
+
+This run supersedes the earlier “not yet verified” notes for the regenerated artifact and verifies the lexical-quality fields and manifest. It does not validate every word, definition, POS, or relationship, and it does not authorize production import.

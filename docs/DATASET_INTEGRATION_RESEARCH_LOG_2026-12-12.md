@@ -1206,3 +1206,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - It distinguishes direct, partial, combined, unsupported, and unresolved source alignments, using the Light fixture audit as the worked example.
 - Primary meaning selection is explicitly separated from POS ordering and display ordering; source order alone is not treated as frequency evidence.
 - Research-only proposal; no schema migration, production file changes, or website edits were made.
+
+
+## 2026-12-18 — OEWN 2025/2026 Light delta completed
+
+- Ran https://github.com/Bukoooooo/Boku/actions/runs/50306611489 successfully.
+- Extracted the exact Light entry from the byte-verified 2025 private mirror and the official 2026 archive, verifying the latter against its recorded SHA-256.
+- Both editions contain the same 47 Light senses: 14 noun, 7 verb, 25 adjective/satellite, 1 adverb.
+- Exact comparison found 47 shared sense keys, no new or removed keys, and no changes to synset links, POS, glosses, examples, or synset member lists.
+- Added `research/datasets/LIGHT_OEWN_2025_2026_DELTA.md`.
+- Decision: keep the pinned OEWN 2025 Light source as the stable baseline; no Light-specific reason to upgrade the source version. This does not imply the two releases are identical for other words or relations.

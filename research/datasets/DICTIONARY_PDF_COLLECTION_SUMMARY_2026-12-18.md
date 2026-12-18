@@ -69,6 +69,8 @@ Research documents:
 - `research/datasets/LIGHT_WEBSTER_CANDIDATE_SENSES_2026-12-18.md`
 - `research/datasets/LIGHT_MODERN_USAGE_CROSSCHECK_2026-12-18.md`
 - `research/datasets/LIGHT_CROSS_SOURCE_ALIGNMENT_2026-12-18.md`
+- `research/datasets/LIGHT_WEBSTER_DETAILED_ENTRY_MAP_2026-12-18.md`
+- `research/datasets/WEBSTER_LIGHT_COLUMN_LAYOUT_FINDINGS_2026-12-18.md`
 
 ## Rights position
 

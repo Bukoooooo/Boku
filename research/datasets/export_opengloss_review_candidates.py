@@ -67,7 +67,12 @@ def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
             "target_pos": target_pos,
         })
 
-    for pair in pairs_to_boku:
+    # Only label undirected pairs as corroborated when the pair is also present
+    # in MorphyNet. OpenGloss-only pairs remain represented by typed-edge evidence.
+    shared_boku_pairs = pairs_to_boku & morphynet_pairs
+    shared_family_pairs = pairs_to_family & morphynet_pairs
+
+    for pair in shared_boku_pairs:
         left, right = pair
         candidate = left if left in candidate_words else right if right in candidate_words else None
         known = right if candidate == left else left if candidate == right else None
@@ -75,7 +80,7 @@ def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
             add_link(candidate, known, "derivation_candidate",
                      "OpenGloss_and_MorphyNet_undirected_pair_overlap")
 
-    for pair in pairs_to_family:
+    for pair in shared_family_pairs:
         left, right = pair
         candidate = left if left in candidate_words else right if right in candidate_words else None
         known = right if candidate == left else left if candidate == right else None

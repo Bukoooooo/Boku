@@ -97,7 +97,7 @@ report={
  "production_import":False,
 }
 out=Path("light-webster-entries");out.mkdir(exist_ok=True)
-(out/"light-webster-entries.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+(out/"light-webster-entries.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({
  "revision":REVISION,
  "dictionaries":{

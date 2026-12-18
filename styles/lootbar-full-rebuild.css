@@ -67,7 +67,7 @@ body.layout-hybrid .boku-shelf-card .word{font-size:17px}body.layout-hybrid .bok
 @media(max-width:520px){body.layout-hybrid .boku-announcement{justify-content:flex-start;font-size:9px}body.layout-hybrid .boku-announcement a{display:none}body.layout-hybrid .boku-hero-carousel{height:230px}body.layout-hybrid .boku-hero-slide{padding:18px 34px}body.layout-hybrid .hero-art{position:absolute;right:0;width:42%;opacity:.55}body.layout-hybrid .hero-copy{max-width:75%}body.layout-hybrid .hero-copy h2{font-size:23px}body.layout-hybrid .boku-word-shelf-grid{grid-template-columns:1fr}}
 
 /* Accessible interaction polish for the rebuilt storefront-style home. */
-body.layout-hybrid .boku-hero-carousel:focus-within{outline:2px solid var(--boku-gold);outline-offset:3px}
+body.layout-hybrid .boku-hero-carousel:focus-within{outline:none}
 body.layout-hybrid .boku-hero-arrow,body.layout-hybrid .boku-hero-dots button{cursor:pointer}
 body.layout-hybrid .boku-hero-arrow:focus-visible,
 body.layout-hybrid .boku-hero-dots button:focus-visible,

@@ -36,21 +36,33 @@ def load_cntlist():
   tmp.flush();archive_path=tmp.name
  sha=digest.hexdigest()
  with tarfile.open(archive_path,"r:gz") as tar:
-  member=next((m for m in tar.getmembers() if m.name.endswith("/cntlist.rev") or m.name=="cntlist.rev"),None)
-  if member is None:raise RuntimeError("cntlist.rev not found in official WNdb archive")
+  members=tar.getmembers()
+  by_name={Path(m.name).name:m for m in members if m.isfile()}
+  member=by_name.get("cntlist.rev") or by_name.get("cntlist") or by_name.get("index.sense")
+  if member is None:
+   nearby=[m.name for m in members if any(token in Path(m.name).name.lower() for token in ("cnt","sense"))]
+   raise RuntimeError(f"No cntlist/cntlist.rev/index.sense in WNdb archive; nearby members={nearby[:30]}")
   extracted=tar.extractfile(member)
-  if extracted is None:raise RuntimeError("Unable to read cntlist.rev")
+  if extracted is None:raise RuntimeError(f"Unable to read {member.name}")
   raw=extracted.read()
  lines=raw.decode("utf-8",errors="replace").splitlines()
  counts={}
+ source_name=Path(member.name).name
  for line in lines:
   parts=line.split()
-  if len(parts)>=3:
-   try:
-    counts[parts[0]]={"sense_number":int(parts[1]),"tag_count":int(parts[2])}
-   except ValueError:continue
+  if len(parts)<3:continue
+  try:
+   if source_name=="cntlist":
+    tag_count,sense_key,sense_number=int(parts[0]),parts[1],int(parts[2])
+   elif source_name=="index.sense":
+    sense_key,sense_number,tag_count=parts[0],int(parts[2]),int(parts[3])
+   else:
+    sense_key,sense_number,tag_count=parts[0],int(parts[1]),int(parts[2])
+   counts[sense_key]={"sense_number":sense_number,"tag_count":tag_count}
+  except (ValueError,IndexError):
+   continue
  return counts,{"url":WN_URL,"archive_size_bytes":size,"archive_sha256":sha,
-                "cntlist_path":member.name,"cntlist_line_count":len(lines)}
+                "count_file_path":member.name,"count_file_line_count":len(lines)}
 
 def main():
  senses=load_light_senses()

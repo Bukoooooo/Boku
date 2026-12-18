@@ -1350,3 +1350,11 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The 1886 Complete, 1907 International, and 1911 Reliable editions are all far beyond the ordinary 50-year publication-based term. Together with their US/source-country public-domain evidence, they appear likely outside the ordinary term in Saudi Arabia too.
 - This remains a preliminary assessment, not final legal clearance. Confirm exact scans and any later editorial additions, and review other deployment territories before bulk republication.
 - Added `research/datasets/WEBSTER_SAUDI_RIGHTS_PRELIMINARY_REVIEW_2026-12-18.md` and updated the collection summary. The 2002 Oxford Collocations and 2019 Easy Read works remain restricted.
+
+
+## 2026-12-18 — PDF provenance schema strengthened
+
+- Extended the sense schema proposal with exact PDF source location fields: file hash, PDF and printed page, column, block/line location, and page-image hash.
+- Added extraction-quality fields for method, OCR engine/version, segmentation mode, confidence, layout profile, visual-page verification, and human verification.
+- This addresses the observed risk of PDF text layers being interleaved or mismatched with page images. PDF candidates must not be promoted based on text-layer matches alone.
+- No production schema or code changed.

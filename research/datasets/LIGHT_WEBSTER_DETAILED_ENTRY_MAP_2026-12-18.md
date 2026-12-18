@@ -160,8 +160,8 @@ Some are historical or specialist. The list is a review queue, not an import lis
 
 ## Extraction and rights
 
-- Complete and International: fixed-column word-coordinate extraction separates the three main columns sufficiently for manual review.
-- Reliable: OCR is currently more dependable for page 286 than block-coordinate ordering.
+- Complete and International: fixed-column word-coordinate extraction separates the three main columns sufficiently for manual review. A page-image OCR cross-check is still running; treat the paraphrased sense map as provisional until the scan and text layer agree.
+- Reliable: OCR is currently more dependable for page 286 than block-coordinate ordering; PSM 4/6 samples were approximately 90% confidence.
 - All source-to-Boku mappings must retain title, edition, PDF page, printed page where known, column, extraction method, and review status.
 - These Webster editions have public-domain evidence in the United States and/or source country. A jurisdiction-specific review for Boku's intended deployment territories remains open.
 

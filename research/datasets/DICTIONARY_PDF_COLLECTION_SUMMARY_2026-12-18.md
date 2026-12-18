@@ -78,7 +78,7 @@ Research documents:
 
 ## Current research status
 
-<badge>Research only</badge>
+**Research only.**
 
 - PDF inventory and duplicate detection: complete.
 - Text-layer and OCR feasibility probe: complete.

@@ -1284,3 +1284,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The file called `largedictionary.pdf` is the first-edition *Oxford Collocations Dictionary for Students of English* (2002), not a generic English dictionary. It is an Oxford University Press copyrighted work with no open reuse licence identified; do not import its collocations, examples, or definitions.
 - The three Webster dictionaries remain the strongest candidate sources for meaning enrichment. Exact file hashes, text-layer metrics, source identity, rights status, and next steps are consolidated in `research/datasets/DICTIONARY_PDF_COLLECTION_SUMMARY_2026-12-18.md`.
 - Rights review for the Webster books is still jurisdiction-limited; Saudi/deployment-territory review remains open. No restricted-source content imported.
+
+
+## 2026-12-18 — Historical WordNet tag-count evidence for Light
+
+- Successfully matched the 47 OEWN 2025 Light sense keys against Princeton WordNet 3.0 `dict/index.sense` from the official WNdb archive.
+- Result: 28 senses have positive semantic-concordance tag counts, 18 are present with zero tags, and one OEWN 2025 verb sense is absent from the WordNet 3.0 sense index.
+- Highest historical counts: noun physical light/radiation 46, source of illumination 23, perspective 13; adjective low physical weight 14, pale colour 9; verb introduce light 12, begin to smoke/light up 10.
+- The travel-light adverb has zero historical tags, but modern learner-dictionary evidence supports it.
+- These are historical semantic-concordance counts; Princeton says the underlying tagged data were last updated in 2001 and warns against treating WordNet sense ordering as accurate current frequency. They are only one supporting signal.
+- Added `research/datasets/LIGHT_WORDNET30_TAG_COUNT_EVIDENCE_2026-12-18.md` and linked the results from the Light crosswalk. No primary flags or production data changed.

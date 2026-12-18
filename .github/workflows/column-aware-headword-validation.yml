@@ -1,0 +1,40 @@
+name: Boku Column-Aware Headword Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/probe_column_aware_headwords.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-headwords:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24"
+
+      - name: Validate 21 headword candidates with column separation
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/probe_column_aware_headwords.py
+
+      - name: Upload column-aware validation packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-column-aware-headword-validation
+          path: column-aware-headword-validation/column-aware-headword-validation.json
+          if-no-files-found: error
+          retention-days: 30

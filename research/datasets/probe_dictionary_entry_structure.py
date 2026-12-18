@@ -213,3 +213,5 @@ print(json.dumps({
 # Dedicated entry-structure audit trigger.
 
 # Trigger dedicated 500-word entry probe after PDF extraction feasibility audit.
+
+# Trigger dedicated 500-word entry probe: typography follow-up.

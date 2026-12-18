@@ -67,3 +67,5 @@ print(json.dumps({
            "rights_metadata_hits":p["rights_metadata_hits"],
            "text_preview":p["ocr_text"][:500]} for p in pages]
 },indent=2,ensure_ascii=False))
+
+# Trigger the front-matter audit workflow.

@@ -30,7 +30,7 @@ By part of speech:
 | `light%1:06:00::` | `03670692-n` | 23 | A source/device of illumination |
 | `light%1:09:01::` | `06220526-n` | 13 | Point of view/perspective |
 | `light%1:07:01::` | `05025269-n` | 10 | Brightness/luminosity |
-| `light%1:15:00::` | `08663763-n` | 7 | A geographic/visible-light sense |
+| `light%1:15:00::` | `08663763-n` | 7 | An illuminated area |
 
 ### Adjective
 

@@ -1358,3 +1358,11 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Added extraction-quality fields for method, OCR engine/version, segmentation mode, confidence, layout profile, visual-page verification, and human verification.
 - This addresses the observed risk of PDF text layers being interleaved or mismatched with page images. PDF candidates must not be promoted based on text-layer matches alone.
 - No production schema or code changed.
+
+
+## 2026-12-18 — Prioritised the 26 OEWN Light senses missing from the prototype
+
+- Compared the 15-item fixture against all 47 OEWN 2025 Light senses; 26 source senses are not represented in the fixture.
+- Classified the 26 into 9 high-priority current learner candidates, 10 medium-priority figurative/specialist candidates, and 7 low-priority historical/rare/sensitive candidates.
+- High-priority examples include traffic-light signal, lighter/igniter, the phrasal verb `light up`, cheerful, light-headed, light sleeper, easily digested food, reduced-calorie food, and moderate consumption.
+- Added `research/datasets/LIGHT_26_MISSING_SENSES_PRIORITY_REVIEW_2026-12-18.md` and linked it from the collection summary. These are future candidates, not additions to the current 15-item prototype.

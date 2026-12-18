@@ -197,6 +197,33 @@ def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
     return links
 
 
+
+def partition_relationship_evidence(links):
+    """Expose four direction/type buckets while retaining every original evidence row."""
+    buckets = {
+        "exact_direction_boku_vocabulary": [],
+        "reverse_direction_boku_vocabulary": [],
+        "exact_direction_curated_family": [],
+        "reverse_direction_curated_family": [],
+        "undirected_or_opengloss_only": [],
+    }
+    for link in links:
+        relationship = link.get("relationship")
+        evidence = link.get("evidence")
+        if relationship == "derivation_candidate" and evidence == "exact_direction_and_endpoint_pos":
+            key = "exact_direction_boku_vocabulary"
+        elif relationship == "derivation_candidate" and evidence == "reverse_direction_and_endpoint_pos":
+            key = "reverse_direction_boku_vocabulary"
+        elif relationship == "curated_family_derivation_candidate" and evidence == "exact_direction_and_endpoint_pos":
+            key = "exact_direction_curated_family"
+        elif relationship == "curated_family_derivation_candidate" and evidence == "reverse_direction_and_endpoint_pos":
+            key = "reverse_direction_curated_family"
+        else:
+            key = "undirected_or_opengloss_only"
+        buckets[key].append(link)
+    return buckets
+
+
 def partition_candidates_by_relationship_evidence(records):
     """Keep evidence-backed candidates separate from standalone headwords."""
     linked = [record for record in records if record.get("relationship_evidence")]
@@ -331,6 +358,7 @@ def main():
             "best_definition_gloss_overlap": round(best, 4),
             "definition_screen": definition_screen,
             "relationship_evidence": evidence,
+            "relationship_evidence_by_direction": partition_relationship_evidence(evidence),
             "relationship_evidence_assessment": assess_relationship_evidence(evidence),
             "review_status": "unreviewed_candidate_not_approved",
             "source": {

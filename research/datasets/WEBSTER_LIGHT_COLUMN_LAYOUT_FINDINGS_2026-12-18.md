@@ -8,6 +8,9 @@ Workflow: https://github.com/Bukoooooo/Boku/actions/runs/50310077437
 Artifact: `boku-webster-light-column-layout`
 
 ## Observed layout
+Rendered page-image verification artifact: https://github.com/Bukoooooo/Boku/actions/runs/50314133878
+Focused OCR comparison: https://github.com/Bukoooooo/Boku/actions/runs/50313499087
+
 
 | Dictionary / PDF page | Page width | Main text-column x-starts (approx.) | Light locator |
 |---|---:|---|---|

@@ -822,3 +822,113 @@ body.layout-hybrid #featuredWordCard .word-card:has(.family-tree-toggle[open]) {
   max-height:none!important;
   overflow:visible!important;
 }
+
+
+/* Final geometry correction: the active Home WordCard must contain its
+   expanded family tree. The stack layer is absolute in the closed state,
+   so make it participate in normal flow while the details element is open. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only,
+body.layout-hybrid .boku-wordcard-carousel,
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide,
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage,
+body.layout-hybrid .boku-wordcard-carousel .featured-word-panel {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  width:100%!important;
+  max-width:880px!important;
+  margin:0 auto!important;
+  padding:0 18px!important;
+}
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  position:relative!important;
+  display:block!important;
+  width:min(var(--boku-wordcard-width-percent,100%),820px)!important;
+  max-width:100%!important;
+  height:var(--boku-wordcard-min-height,340px)!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front {
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card,
+body.layout-hybrid #featuredWordCard .word-card {
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+}
+
+/* Expanded state: every wrapper and the card itself grows to the content.
+   The front layer returns to normal flow so its height is measured by the
+   complete WordCard, including every family-tree row. */
+body.layout-hybrid .boku-wordcard-carousel #featuredWordCard:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  max-height:none!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front:has(.family-tree-toggle[open]) {
+  position:relative!important;
+  inset:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  transform:none!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .word-card:has(.family-tree-toggle[open]),
+body.layout-hybrid #featuredWordCard .word-card:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:var(--boku-wordcard-min-height,340px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-toggle[open],
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content,
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content .word-family {
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content .word-family {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-start!important;
+  white-space:normal!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage:has(.family-tree-toggle[open]) {
+  align-items:flex-start!important;
+}
+@media(max-width:950px) and (min-width:601px) {
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:min(var(--boku-wordcard-width-percent,100%),740px)!important;
+    height:var(--boku-wordcard-min-height,320px)!important;
+    min-height:var(--boku-wordcard-min-height,320px)!important;
+  }
+}
+@media(max-width:600px) {
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+    padding:0 12px!important;
+  }
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:100%!important;
+    height:var(--boku-wordcard-min-height,320px)!important;
+    min-height:var(--boku-wordcard-min-height,320px)!important;
+  }
+}

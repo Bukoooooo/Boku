@@ -58,7 +58,13 @@ function fill(){
   else shelf.textContent='Browse the dictionary to explore all words.';
   return;
  }
- shelf.innerHTML=words.slice(0,14).map(word=>{
+ // Shuffle a copy so the shelf shows a fresh, unbiased sample without changing dictionary order.
+  const randomWords=[...words];
+  for(let i=randomWords.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [randomWords[i],randomWords[j]]=[randomWords[j],randomWords[i]];
+  }
+  shelf.innerHTML=randomWords.slice(0,12).map(word=>{
   try{return '<div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+renderWordCard(word)+'</div>';}
   catch(error){return '';}
  }).join('');

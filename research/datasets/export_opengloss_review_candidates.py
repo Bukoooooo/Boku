@@ -101,6 +101,20 @@ def definition_quality_flags(definitions):
     }
 
 
+
+def lexical_quality_flags(word, parts_of_speech):
+    """Flag potentially abbreviated headwords and unusually broad POS sets for review."""
+    flags = []
+    if len(word) <= 3:
+        flags.append("short_headword_review")
+    if len(set(parts_of_speech)) >= 6:
+        flags.append("unusually_broad_pos_set_review")
+    return {
+        "status": "flagged_for_lexical_review" if flags else "no_obvious_lexical_pattern_flag",
+        "flags": flags,
+    }
+
+
 def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
                             typed_edges_to_boku, typed_edges_to_family,
                             morphynet_pairs, morphynet_relations):

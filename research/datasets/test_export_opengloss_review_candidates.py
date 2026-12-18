@@ -1,7 +1,7 @@
 import unittest
 
 from research.datasets.export_opengloss_review_candidates import (
-    classify_overlap, collect_candidate_links, definition_quality_flags, priority,
+    classify_overlap, collect_candidate_links, definition_quality_flags, lexical_quality_flags, priority,
 )
 
 
@@ -41,6 +41,21 @@ class CandidateExportTests(unittest.TestCase):
     def test_positive_pos_statement_is_not_mislabelled_as_disclaimer(self):
         result = definition_quality_flags(["This word is a noun."])
         self.assertNotIn("part_of_speech_disclaimer_text", result["flags"])
+
+    def test_short_headword_is_flagged_but_retained_for_review(self):
+        result = lexical_quality_flags("var", ["noun"])
+        self.assertIn("short_headword_review", result["flags"])
+
+    def test_unusually_broad_pos_set_is_flagged(self):
+        result = lexical_quality_flags(
+            "subscriber",
+            ["adjective", "adverb", "conjunction", "determiner", "interjection", "noun"],
+        )
+        self.assertIn("unusually_broad_pos_set_review", result["flags"])
+
+    def test_ordinary_headword_and_pos_set_has_no_lexical_flag(self):
+        result = lexical_quality_flags("writer", ["noun"])
+        self.assertEqual(result["flags"], [])
 
     def test_exact_family_evidence_has_highest_priority(self):
         record = {

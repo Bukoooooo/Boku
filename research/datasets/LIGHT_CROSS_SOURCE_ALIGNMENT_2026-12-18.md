@@ -21,6 +21,7 @@ Source page references:
 | Lighter or device used to produce a flame | `light%1:06:01::` / `03671917-n` | Direct/close |
 | Power or faculty of vision | None found in the 47 OEWN senses | Additional candidate; verify modern use |
 | Daylight, day, or dawn | None found | Additional historical/poetic candidate |
+| Illuminated area generally | `light%1:15:00::` / `08663763-n` | Direct/close; WordNet gloss is an illuminated area, which may be broader than a picture-specific example |
 | Illuminated portion/effect in a picture | `light%1:07:00::` / `04958550-n` | Direct |
 | Lighthouse or navigational light | `light%1:06:00::` / `03670692-n` | Narrow example of a light source; do not create a separate sense without usage evidence |
 | Mental understanding/enlightenment | `light%1:09:00::` / `05815941-n` | Direct/close |

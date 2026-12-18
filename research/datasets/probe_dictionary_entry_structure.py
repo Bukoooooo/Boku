@@ -179,3 +179,5 @@ print(json.dumps({
 # Triggered after the workflow registered this probe path.
 
 # Run this probe in the dedicated entry-structure workflow job.
+
+# Retry after routing the dedicated entry-structure job via head_commit paths.

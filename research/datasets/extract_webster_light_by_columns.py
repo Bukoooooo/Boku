@@ -82,7 +82,7 @@ for name,meta in SOURCES.items():
    lines=text.splitlines()
    matches=[]
    for i,line in enumerate(lines):
-    if re.search(r"(?i)\\blight\\b",line):
+    if re.search(r"(?i)\blight\b",line):
      matches.append({"line_index":i,"context_lines":lines[max(0,i-4):min(len(lines),i+20)]})
    item["ocr_versions"][str(psm)]={"mean_confidence":conf,"light_match_count":len(matches),
                                     "light_contexts":matches[:20],"text":text}

@@ -2946,8 +2946,8 @@ function bindWordCardActions(container){
   const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word]');
   if(!target||!container.contains(target))return;
   if(target.hasAttribute('data-audio')){
-   const word=resolveWordRecord(target.dataset.audio);
-   if(word)speak(word.word);
+   // WordCard sound controls carry the spelling itself, not a record ID.
+   speak(target.dataset.audio);
    return;
   }
   if(target.hasAttribute('data-part-audio')){speak(target.dataset.partAudio);return;}

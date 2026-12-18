@@ -9,7 +9,7 @@
 - PDF: `Dictionary-PDFs/Easy-Read-Definitions-Dictionary-1/Easy-Read-Definitions-Dictionary-1.pdf`
 - Size: 10,718,838 bytes
 - Pages: 94
-- Text layer: 52 pages with extractable text; 42 pages without meaningful text.
+- Text layer: 2 pages with meaningful extractable text; 92 pages without meaningful text, using the stricter PyMuPDF extraction probe. The initial pypdf inventory's 52/42 estimate was too permissive and counted weak page text as extractable content.
 - The PDF explains that it is a glossary to help writers explain difficult terms they cannot avoid in Easy Read information. It is not a general English dictionary.
 
 Public source: https://www.ldw.org.uk/wp-content/uploads/2019/06/Easy-Read-Definitions-Dictionary-1.pdf
@@ -45,7 +45,7 @@ The terms do not grant Boku permission to republish dictionary definitions. Trea
 
 - Source identity and publication date: identified.
 - Light headword: absent from the L section.
-- OCR/extraction: mixed text and image; OCR is feasible but unnecessary for Light because the L section was directly inspected.
+- OCR/extraction: almost entirely image-based (2/94 pages with meaningful text). OCR samples on pages 2, 5, 24, 48, 59, 71, and 94 achieved approximately 95-96% mean confidence on most content pages. OCR is feasible but unnecessary for Light because the L section was directly inspected.
 - Reuse rights: no open licence identified; permission required for reproduction or modification.
 - Research use: accessible-writing style reference only.
 - No production data or website changes.

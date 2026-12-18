@@ -1226,3 +1226,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The 1907 International entry also explicitly records `Light` as an adverb, including a low-cost/cheaply use; this may be an additional sense beyond OEWN's travelling-with-few-burdens sense.
 - Updated the OEWN crosswalk to distinguish "unsupported by OEWN" from "unsupported by all sources."
 - Page-level extraction is complete; full dictionary sense segmentation and source-to-source alignment remain pending. No production import or website changes.
+
+
+## 2026-12-18 — Modern learner-dictionary cross-check for Light
+
+- Compared the candidate Light inventory against Oxford Advanced Learner's Dictionary and Cambridge English Dictionary entries.
+- Current learner sources strongly corroborate the core noun, verb, adjective, and travel-light adverb senses. They also distinguish useful adjective contexts such as light meals, light sleepers, light eaters, light exercise, light scents, and mild/low-severity uses.
+- The 1907 Webster adverb meaning "cheaply" was not found in the modern learner entries inspected; treat it as historical/rare pending further evidence.
+- The "become bright" simple intransitive verb has historical Webster/Merriam-Webster support, but current learner sources chiefly show the brightening use under the phrasal verb `light up`. Keep it secondary and label appropriately.
+- Added `research/datasets/LIGHT_MODERN_USAGE_CROSSCHECK_2026-12-18.md` with the prototype cross-check and editorial priority recommendations.
+- Definitions/examples from copyrighted modern learner sources were not copied. No production import or website changes.

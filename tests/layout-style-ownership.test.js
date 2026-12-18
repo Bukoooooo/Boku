@@ -307,3 +307,10 @@ test('WordCard sound buttons pass the spelling directly to speech playback', () 
   assert.match(renderer, /data-audio="[^"]*esc\(spelling\)/);
   assert.match(html, /target\.hasAttribute\('data-audio'\)[\s\S]*?speak\(target\.dataset\.audio\)/);
 });
+
+
+test('Home Main WordCard binds its speaker directly to the active word', () => {
+  const homeRenderer = fs.readFileSync(path.join(root, 'boku-hero-wordcard.js'), 'utf8');
+  assert.match(homeRenderer, /layer\.querySelector\('\.word-listen\[data-audio\]'\)/);
+  assert.match(homeRenderer, /window\.speak\(word\.word\)/);
+});

@@ -49,9 +49,9 @@ The next extraction stage must reconstruct the page layout before matching headw
 - repeat a stratified sample after the column-aware parser is implemented.
 
 The known Light pages are useful test fixtures:
-- Complete 1886: PDF pp. 850–851.
-- International 1907: PDF pp. 957–958.
-- Reliable 1911: PDF p. 286.
+- Complete 1886: PDF pp. 850–851 (p. 851 adjective/transitive OCR-confirmed; p. 850 noun remains text-layer-only pending image review).
+- International 1907: PDF pp. 957–958 (p. 958 adverb/intransitive verb OCR-confirmed; p. 957 noun remains text-layer-only pending image review).
+- Reliable 1911: PDF p. 286 (OCR-confirmed).
 
 ## Status
 

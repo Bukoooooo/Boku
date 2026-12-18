@@ -78,13 +78,13 @@ jobs:
       - name: Export ranked review-candidate batch (research artifact only)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          BOKU_CANDIDATE_BATCH_SIZE: "5000"
+          BOKU_CANDIDATE_BATCH_SIZE: "25000"
         run: python research/datasets/export_opengloss_review_candidates.py
 
       - name: Upload ranked review-candidate batch (research artifact only)
         uses: actions/upload-artifact@v4
         with:
-          name: boku-opengloss-review-candidates-5000
+          name: boku-opengloss-review-candidates-25000
           path: opengloss-candidate-batch/
           if-no-files-found: error
           retention-days: 30

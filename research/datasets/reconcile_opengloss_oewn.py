@@ -35,7 +35,7 @@ OUT = Path("opengloss-audit")
 def norm(value):
     if not isinstance(value, str):
         return ""
-    return re.sub(r"\\s+", " ", value.strip().lower().replace("’", "'"))
+    return re.sub(r"\s+", " ", value.strip().lower().replace("’", "'"))
 
 
 def simple_headword(value):

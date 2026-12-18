@@ -1186,3 +1186,14 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Exploratory count on the current live page: 14 noun, 7 verb, 25 adjective (including satellites), and 1 adverb sense entry (47 total). This is not yet the verified 2025 count.
 - Added `research/datasets/LIGHT_OEWN_VERSION_AUDIT_2026-12-18.md` with the provisional fixture assessment, current live sense categories, and exact next extraction steps.
 - Next: extract exact Light synsets from the pinned OEWN 2025 JSON archive in the private mirror, then separately compare the 2026 entry and Webster entries. No production changes or imports.
+
+
+## 2026-12-18 — Exact Light extraction from pinned OEWN 2025 completed
+
+- Ran the isolated Light extraction workflow successfully: https://github.com/Bukoooooo/Boku/actions/runs/50304689552.
+- Downloaded all 73 JSON files from the byte-verified private OEWN 2025 mirror revision `7251b0194967b607fb8126efce2d09b7c068e7ca`.
+- Extracted the exact `light` lemma entry and resolved every linked synset: 47 senses total, 14 noun, 7 verb, 25 adjective (including satellite adjectives), 1 adverb. No unresolved synset references and no senses without glosses.
+- Compared the source senses with merged PR #219's 15 provisional test paraphrases. Nine fixture items map directly; five combine/blur multiple source senses; one verb item ("become bright or begin to shine") has no matching OEWN 2025 `light` verb sense. Expanded combined groups cover 21 source senses; 26 source senses are not represented in the fixture.
+- Added `research/datasets/LIGHT_OEWN_2025_SENSE_CROSSWALK.md` with exact sense IDs, synset IDs, POS, crosswalk statuses, and editorial cautions. The source-attributed JSON packet is available as workflow artifact `boku-light-oewn-2025-senses`.
+- This confirms that the 15-item PR #219 fixture is a UI prototype, not a complete or fully source-aligned Light entry. Do not represent all 15 as exact OEWN senses.
+- Next: compare Light against the Webster entries and finish the 500-headword dictionary structure/coverage probe. No production import or live-site changes.

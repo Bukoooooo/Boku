@@ -1304,3 +1304,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Decision: do not use the current line-start matcher for bulk extraction. The 500-word counts remain structural indicators only, not verified headword coverage.
 - Added `research/datasets/DICTIONARY_21_HEADWORD_CONTEXT_VALIDATION_2026-12-18.md` and updated the 500-word report.
 - Next: implement column-aware extraction using PDF block coordinates, test on the known Light pages, then repeat the sample validation. No production import.
+
+
+## 2026-12-18 — Webster Light column geometry identified
+
+- Ran the block-coordinate layout probe successfully: https://github.com/Bukoooooo/Boku/actions/runs/50310077437.
+- Complete 1886 and International 1907 have three main text columns with identifiable x-coordinate ranges. The Light noun/adjective/verb/adverb material can be located within those columns.
+- The first clustering heuristic over-segmented page headers and indented fragments, but the main column positions are clear enough for a fixed-column or word-coordinate parser.
+- Reliable 1911's block geometry collapses near the left margin and does not expose useful columns; use word-level coordinates or OCR layout analysis there.
+- Added `research/datasets/WEBSTER_LIGHT_COLUMN_LAYOUT_FINDINGS_2026-12-18.md`.
+- Next: implement and test column-aware extraction on the known Light pages before attempting broader dictionary parsing.

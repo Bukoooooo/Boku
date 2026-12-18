@@ -1,6 +1,9 @@
 # Light: Detailed Webster Entry Map — 2026-12-18
 
 ## Source locations
+Page-image verification workflow: https://github.com/Bukoooooo/Boku/actions/runs/50314133878
+OCR comparison workflow: https://github.com/Bukoooooo/Boku/actions/runs/50313499087
+
 
 | Dictionary | PDF page(s) | Printed page(s) | Extracted structure |
 |---|---:|---:|---|

@@ -195,3 +195,33 @@ A further local inspection grouped the 16,988 linked candidate records by their 
 - 12,240 have OpenGloss typed-edge evidence only, with no matching MorphyNet pair or typed relation.
 
 These categories are mutually exclusive under the strongest-evidence grouping above and sum to 16,988. The 3,695 strict typed records still require human review; exact and reverse directions remain different, and neither is an automatically approved family link. The 1,053 undirected overlaps corroborate a lexical pair but do not establish direction or endpoint POS. The 12,240 OpenGloss-only records rely on a single synthetic dataset's typed relationship assertions and should be treated as lower-confidence candidates. Do not describe the entire 16,988 as independently corroborated by MorphyNet.
+
+
+## Verified evidence-strength fields in exported records: workflow run #63
+
+Date: 2026-12-18  
+Workflow: https://github.com/Bukoooooo/Boku/actions/runs/50240033718  
+Artifact: `boku-opengloss-review-candidates-25000` (artifact ID `17200769218`)  
+Validated source commit: `68e5bb4a5c09c0738297394d9ff5913c2c4657cd`
+
+The full validated workflow passed all steps, including extraction/filtering, OEWN schema inspection and cross-check, definition-quality tests and screen, candidate-export tests, export, and artifact uploads. The ZIP was downloaded and inspected locally. It contains the two JSONL candidate files and the manifest.
+
+The new `relationship_evidence_assessment` object is present in every record and retains both a machine-readable `strength` label and an explanatory interpretation, alongside boolean indicators for the underlying evidence types.
+
+Local structural verification:
+- Linked file: 16,988 unique records; every record has non-empty relationship evidence and `review_status: unreviewed_candidate_not_approved`.
+- Standalone file: 8,012 unique records; every record has an empty relationship-evidence list and `review_status: unreviewed_candidate_not_approved`.
+- No normalized headwords overlap between the files.
+- All 25,000 records have definitions and supported POS.
+- The manifest's evidence-strength counts match the record-level labels exactly.
+
+Mutually exclusive strongest-evidence labels in the linked file:
+- `morphynet_direction_and_endpoint_pos_match`: 3,695 records.
+- `morphynet_undirected_pair_overlap_only`: 1,053 records.
+- `opengloss_typed_edge_only`: 12,240 records.
+
+All 8,012 standalone records carry `no_relationship_evidence`. The manifest records 16,988 relationship-evidence candidates and 101,695 standalone candidates in the broader filtered pool; 8,012 standalone records are exported separately to complete the requested 25,000-record batch.
+
+The underlying per-edge relationship evidence remains intact, including exact versus reverse direction. The new strongest-evidence label does not approve a relationship. The strict MorphyNet category is corroboration at the direction and endpoint-POS level, not a substitute for human lexical review. MorphyNet and UniMorph share upstream lineage, so this should not be overstated as wholly independent confirmation.
+
+The artifact remains research-only. No production vocabulary, family links, or live application data were changed.

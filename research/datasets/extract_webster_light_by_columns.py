@@ -104,3 +104,5 @@ print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"
                         for p in value["pages"]] for name,value in results.items()},indent=2))
 
 # Trigger the fixed-column Light extraction workflow.
+
+# Include the later Light adverb/verb page in the Complete 1886 extract.

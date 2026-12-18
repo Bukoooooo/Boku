@@ -1026,3 +1026,48 @@ body.layout-hybrid #featuredWordCard .family-tree-content .word-family {
     min-height:320px!important;
   }
 }
+
+
+/* Keep Home WordCard metadata directly beneath the word heading.
+   The expanded Family Tree must not affect the position of POS/syllable labels. */
+body.layout-hybrid #featuredWordCard > .word-card {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .word-head {
+  order:1!important;
+  flex:0 0 auto!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .word-meta {
+  order:2!important;
+  position:relative!important;
+  inset:auto!important;
+  align-self:flex-start!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-height:20px!important;
+  margin:4px 0 9px 2px!important;
+  padding:0!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .chunks-row {
+  order:3!important;
+  flex:0 0 auto!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .definition {
+  order:4!important;
+  flex:0 0 auto!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .answer-row {
+  order:5!important;
+  flex:0 0 auto!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .feedback {
+  order:6!important;
+  flex:0 0 auto!important;
+}
+body.layout-hybrid #featuredWordCard > .word-card > .family-tree-toggle {
+  order:7!important;
+  flex:0 0 auto!important;
+  margin-top:14px!important;
+}

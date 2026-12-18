@@ -60,9 +60,14 @@ The `sense_ids` list is only a reference list. It does not contain the definitio
   "usage_labels": [],
   "domain_labels": [],
   "frequency": {
-    "rank": null,
-    "evidence_source": null,
-    "confidence": "unknown"
+    "sense_frequency_evidence": [],
+    "headword_frequency_evidence": [],
+    "derived_ordering": {
+      "overall_rank": null,
+      "within_pos_rank": null,
+      "basis": [],
+      "confidence": "unknown"
+    }
   },
   "ordering": {
     "overall_primary": false,
@@ -148,6 +153,45 @@ Recommended evidence hierarchy:
 - Editorial review.
 
 OEWN sense order and dictionary entry order are not sufficient by themselves to assign primary status. Do not count sources with shared upstream lineage as independent corroboration.
+
+
+
+### Frequency evidence records
+
+Do not store one unqualified frequency number or confuse headword frequency with sense frequency. Preserve each evidence source as a separate record.
+
+Example historical sense-frequency evidence:
+
+```json
+{
+  "source": "Princeton WordNet 3.0",
+  "source_file": "dict/index.sense",
+  "source_version": "3.0",
+  "metric": "semantic_concordance_tag_count",
+  "count": 14,
+  "count_status": "positive_tag_count",
+  "underlying_corpus_updated_through": 2001,
+  "interpretation": "historical_sense_frequency_proxy",
+  "limitations": [
+    "not a contemporary corpus frequency",
+    "zero means not tagged in the represented semantic concordances",
+    "must not determine primary status by itself"
+  ]
+}
+```
+
+Recommended record fields:
+- source, source_file, and source_version;
+- metric (for example, semantic_concordance_tag_count, tokens_per_million, or learner_corpus_sense_count);
+- count or normalized value and unit;
+- corpus name and date range / last-updated date;
+- count_status distinguishing positive, zero, and absent/missing;
+- interpretation and limitations;
+- source licence and attribution where applicable.
+
+Keep sense_frequency_evidence separate from headword_frequency_evidence. A word can be frequent overall while a particular sense is rare. Derived ranks must identify their evidence basis and should not overwrite the underlying source measurements.
+
+The Light audit demonstrates this distinction: Princeton WordNet 3.0 has historical tag counts for 28 of the 47 OEWN Light senses, 18 zero-tag senses, and one OEWN sense absent from the older WordNet index. The tagged data were last updated in 2001. These counts can support historical sense comparison but cannot be treated as modern usage frequency.
 
 ## Review and rights workflow
 

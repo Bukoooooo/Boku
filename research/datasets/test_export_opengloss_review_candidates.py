@@ -2,7 +2,7 @@ import unittest
 
 from research.datasets.export_opengloss_review_candidates import (
     classify_overlap, collect_candidate_links, definition_quality_flags, lexical_quality_flags,
-    partition_candidates_by_relationship_evidence, priority,
+    partition_candidates_by_relationship_evidence, assess_relationship_evidence, priority,
 )
 
 
@@ -57,6 +57,34 @@ class CandidateExportTests(unittest.TestCase):
     def test_ordinary_headword_and_pos_set_has_no_lexical_flag(self):
         result = lexical_quality_flags("writer", ["noun"])
         self.assertEqual(result["flags"], [])
+
+    def test_relationship_strength_prefers_typed_morphynet_match_and_preserves_other_signals(self):
+        result = assess_relationship_evidence([
+            {"evidence": "exact_direction_and_endpoint_pos"},
+            {"evidence": "OpenGloss_and_MorphyNet_undirected_pair_overlap"},
+            {"evidence": "OpenGloss_typed_edge_only"},
+        ])
+        self.assertEqual(result["strength"], "morphynet_direction_and_endpoint_pos_match")
+        self.assertTrue(result["has_direction_and_endpoint_pos_morphynet_match"])
+        self.assertTrue(result["has_undirected_morphynet_pair_overlap"])
+        self.assertTrue(result["has_opengloss_typed_edge_only"])
+
+    def test_relationship_strength_identifies_undirected_only(self):
+        result = assess_relationship_evidence([
+            {"evidence": "OpenGloss_and_MorphyNet_undirected_pair_overlap"},
+        ])
+        self.assertEqual(result["strength"], "morphynet_undirected_pair_overlap_only")
+        self.assertFalse(result["has_direction_and_endpoint_pos_morphynet_match"])
+
+    def test_relationship_strength_identifies_opengloss_only(self):
+        result = assess_relationship_evidence([
+            {"evidence": "OpenGloss_typed_edge_only"},
+        ])
+        self.assertEqual(result["strength"], "opengloss_typed_edge_only")
+
+    def test_relationship_strength_identifies_no_evidence(self):
+        result = assess_relationship_evidence([])
+        self.assertEqual(result["strength"], "no_relationship_evidence")
 
     def test_partition_keeps_unlinked_candidates_out_of_family_evidence_batch(self):
         linked = {"word": "writer", "relationship_evidence": [{"related_boku_word": "write"}]}

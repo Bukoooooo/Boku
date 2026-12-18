@@ -48,7 +48,7 @@ for (const [pos, count] of Object.entries(expectedCounts)) {
   const group = html.match(new RegExp('<section[^>]*data-pos-group="' + pos + '"[^>]*>([\\s\\S]*?)</section>'));
   assert.ok(group, 'missing ' + pos + ' group');
   assert.equal((group[1].match(/data-meaning-id=/g) || []).length, count, pos + ' meaning count mismatch');
-  assert.equal(/\\shidden(?:\\s|>)/.test(group[0]), pos !== 'adjective', pos + ' initial visibility mismatch');
+  assert.equal(/\shidden(?:\s|>)/.test(group[0]), pos !== 'adjective', pos + ' initial visibility mismatch');
 }
 
 assert.ok(clickHandler, 'POS click handler must be registered');

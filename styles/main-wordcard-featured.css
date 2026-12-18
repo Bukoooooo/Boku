@@ -630,3 +630,21 @@ body.layout-hybrid .boku-wordcard-stack-layer.is-front .definition {
     padding:18px!important;
   }
 }
+
+
+
+/* Give the compact Home WordCard a slightly wider, more card-like proportion. */
+@media(min-width:951px) {
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {max-width:760px!important}
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:min(var(--boku-wordcard-width-percent,100%),700px)!important;
+    max-width:700px!important;
+  }
+}
+@media(max-width:950px) and (min-width:601px) {
+  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {max-width:700px!important}
+  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+    width:min(var(--boku-wordcard-width-percent,100%),640px)!important;
+    max-width:640px!important;
+  }
+}

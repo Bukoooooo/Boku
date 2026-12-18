@@ -16,7 +16,7 @@ from huggingface_hub import HfApi, hf_hub_download
 
 try:
     from .reconcile_opengloss import (
-        REPO, REVISION, SHARDS, WORD_RE, norm, collect_definitions, collect_pos,
+        REPO, REVISION, SHARDS, WORD_RE, norm, is_nonlemma_form, collect_definitions, collect_pos,
         collect_relation_words, DERIVATION_KEYS, pair_key, load_morphynet_pairs, load_morphynet_relations, collect_typed_derivation_edges, load_boku,
     )
 except ImportError:
@@ -103,8 +103,7 @@ def load_candidates(boku_words, family_words, oewn_scope_only=True):
                 kind = norm(record.get("kind") or record.get("lexeme_type"))
                 if kind in {"proper_noun", "abbreviation", "affix", "idiom", "phrasal_verb", "compound"}:
                     continue
-                base = norm(record.get("base_form") or record.get("lemma"))
-                if base and base != word:
+                if is_nonlemma_form(record):
                     continue
                 for target in collect_relation_words(record, DERIVATION_KEYS):
                     pair = pair_key(word, target)

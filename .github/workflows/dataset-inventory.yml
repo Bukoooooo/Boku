@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   audit:
-    if: ${{ github.event_name == 'workflow_dispatch' || (!contains(join(github.event.commits.*.modified, ','), 'research/datasets/probe_dictionary_entry_structure.py') && !contains(join(github.event.commits.*.added, ','), 'research/datasets/probe_dictionary_entry_structure.py') && !contains(join(github.event.commits.*.modified, ','), '.github/workflows/dataset-inventory.yml')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (!contains(join(github.event.head_commit.modified, ','), 'research/datasets/probe_dictionary_entry_structure.py') && !contains(join(github.event.head_commit.added, ','), 'research/datasets/probe_dictionary_entry_structure.py') && !contains(join(github.event.head_commit.modified, ','), '.github/workflows/dataset-inventory.yml')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -115,7 +115,7 @@ jobs:
 
 
   entry-structure:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(join(github.event.commits.*.modified, ','), 'research/datasets/probe_dictionary_entry_structure.py') || contains(join(github.event.commits.*.added, ','), 'research/datasets/probe_dictionary_entry_structure.py') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(join(github.event.head_commit.modified, ','), 'research/datasets/probe_dictionary_entry_structure.py') || contains(join(github.event.head_commit.added, ','), 'research/datasets/probe_dictionary_entry_structure.py') }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out Boku research branch

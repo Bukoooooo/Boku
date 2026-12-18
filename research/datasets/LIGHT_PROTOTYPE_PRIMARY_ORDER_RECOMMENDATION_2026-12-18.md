@@ -43,7 +43,7 @@ Keep these available for later enrichment, but do not place them ahead of the co
 - Historical/poetic noun uses: life/existence, day/dawn, prosperity/joy.
 - Specialist noun uses: faculty of vision, window aperture/pane, lighthouse, distinguished person.
 - Historical/figurative adverb: cheaply.
-- Historical/rare verb: become light or bright (supported by Webster International 1907 and Webster Reliable 1911, but absent from OEWN and not prominent in modern learner entries).
+- Historical/rare verb: become light or bright (supported by Webster Reliable 1911, but absent from OEWN and not prominent in modern learner entries).
 - Historical or sensitive adjective uses: unchaste, idle/worthless, giddy/delirious, etc. These need usage/register labels.
 
 ## What the 15-item prototype currently represents

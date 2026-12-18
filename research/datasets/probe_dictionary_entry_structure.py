@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure dictionary headword-entry structure against a stratified Boku sample.
+"""Measure dictionary headword-entry structure and typography against a stratified Boku sample.
 
 Dictionary text is processed in memory only. The artifact contains Boku headwords,
 page references, and aggregate structural counts, never source definitions or OCR text.
@@ -68,6 +68,12 @@ def inspect_pdf(path, words):
     pages_with_text = 0
     total_lines = 0
     bold_lines = 0
+    body_font_sizes = Counter()
+    body_fonts = Counter()
+    candidate_font_sizes = Counter()
+    candidate_fonts = Counter()
+    candidate_x_bins = Counter()
+    candidate_span_counts = Counter()
     for page_index in range(total_pages):
         page = doc.load_page(page_index)
         data = page.get_text("dict", sort=True)
@@ -79,13 +85,18 @@ def inspect_pdf(path, words):
                 if text:
                     first = next((x for x in spans if x.get("text", "").strip()), {})
                     is_bold = bool(int(first.get("flags", 0)) & 16) or "bold" in str(first.get("font", "")).lower()
-                    lines.append((text, is_bold))
+                    size = round(float(first.get("size", 0)), 1)
+                    font = str(first.get("font", "unknown"))
+                    x0 = round(float(first.get("bbox", [0])[0]) / 20) * 20
+                    body_font_sizes[str(size)] += 1
+                    body_fonts[font] += 1
+                    lines.append((text, is_bold, size, font, x0, len(spans)))
                     total_lines += 1
                     bold_lines += int(is_bold)
         if lines:
             pages_with_text += 1
         texts = [x[0] for x in lines]
-        for i, (line, is_bold) in enumerate(lines):
+        for i, (line, is_bold, size, font, x0, span_count) in enumerate(lines):
             # Inspect only the first token, avoiding a full 500-word regex scan per line.
             first_token = re.match(r"^([A-Za-z][A-Za-z'’-]*)", line)
             if not first_token:
@@ -97,6 +108,13 @@ def inspect_pdf(path, words):
             st["line_start_candidates"] += 1
             st["pages"].add(page_index + 1)
             st["bold_headword_candidates"] += int(is_bold)
+            candidate_font_sizes[str(size)] += 1
+            candidate_fonts[font] += 1
+            candidate_x_bins[str(x0)] += 1
+            candidate_span_counts[str(span_count)] += 1
+            st.setdefault("font_sizes", Counter())[str(size)] += 1
+            st.setdefault("fonts", Counter())[font] += 1
+            st.setdefault("x_bins", Counter())[str(x0)] += 1
             context = " ".join(texts[i:min(i + 12, len(texts))])
             st["pos_label_hits"] += len(re.findall(
                 r"\b(?:n|v|adj|adv|prep|pron|conj|interj|vt|vi)\.", context, re.I
@@ -114,6 +132,9 @@ def inspect_pdf(path, words):
             **{k: v for k, v in st.items() if k != "pages"},
             "pages": sorted(st["pages"])[:20],
             "page_count": len(st["pages"]),
+            "candidate_font_sizes": dict(st.get("font_sizes", {})),
+            "candidate_fonts": dict(st.get("fonts", {})),
+            "candidate_x_bins": dict(st.get("x_bins", {})),
         }
     matched = [v for v in result.values() if v["line_start_candidates"]]
     bold = [v for v in result.values() if v["bold_headword_candidates"]]
@@ -127,6 +148,11 @@ def inspect_pdf(path, words):
         "words_with_bold_entry_line_candidates": len(bold),
         "total_entry_line_candidates": sum(x["line_start_candidates"] for x in result.values()),
         "total_bold_headword_candidates": sum(x["bold_headword_candidates"] for x in result.values()),
+        "body_font_size_distribution": dict(body_font_sizes.most_common(20)),
+        "candidate_font_size_distribution": dict(candidate_font_sizes.most_common(20)),
+        "candidate_font_distribution": dict(candidate_fonts.most_common(20)),
+        "candidate_x_position_bins": dict(candidate_x_bins.most_common(20)),
+        "candidate_line_span_count_distribution": dict(candidate_span_counts.most_common(10)),
         "words_with_pos_labels_near_candidate": sum(x["pos_label_hits"] > 0 for x in result.values()),
         "words_with_numbered_sense_markers_near_candidate": sum(x["numbered_sense_marker_hits"] > 0 for x in result.values()),
         "words_with_etymology_markers_near_candidate": sum(x["etymology_marker_hits"] > 0 for x in result.values()),
@@ -148,19 +174,21 @@ for key, filename in PDFS.items():
     }
 
 report = {
-    "schema": "boku_dictionary_entry_structure_probe_v1",
+    "schema": "boku_dictionary_entry_structure_probe_v2_typography",
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "repository": REPO,
     "revision": revision,
     "boku_vocabulary_entries": len(rows),
     "boku_unique_headwords": len({str(x[0]).lower() for x in rows if isinstance(x, list) and x}),
     "sample_method": "100 evenly spaced alphabetic headwords from each of the five Boku second-field buckets, plus Light if absent; deterministic",
+    "added_measurements": "Aggregate font sizes, font families, x-position bins, and span counts for candidate lines versus all lines; no source text is retained.",
     "sample_word_count": len(words),
     "sample_headwords": words,
     "dictionaries": results,
     "limitations": [
         "A line beginning with a Boku headword is only an entry-line candidate, not a validated dictionary entry.",
-        "Bold styling, POS labels, and numbered-sense markers are structural signals and require manual validation.",
+        "Bold styling, POS labels, numbered-sense markers, and typography are structural signals and require manual validation.",
+        "The first probe found no bold spans; v2 records typography distributions to determine whether another layout signal distinguishes headwords.",
         "No dictionary page text, definitions, examples, or OCR text are stored in the report.",
         "This probe does not determine republication rights or approve any source content for import."
     ]

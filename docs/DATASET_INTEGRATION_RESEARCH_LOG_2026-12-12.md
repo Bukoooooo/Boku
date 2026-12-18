@@ -1331,3 +1331,14 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Frequency evidence now preserves source, file/version, metric, count/unit, corpus date, zero/absent status, interpretation, limitations, and rights.
 - Historical WordNet 3.0 tag counts are represented as a dated supporting signal, not a current frequency rank or automatic primary-sense rule.
 - No production schema or website code changed.
+
+
+## 2026-12-18 — Column-aware Light extraction succeeded
+
+- Fixed-column extraction workflow completed: https://github.com/Bukoooooo/Boku/actions/runs/50310435870.
+- Word-coordinate column bins separated the three main columns in Webster Complete 1886 and International 1907. The Light noun entry is visible in Complete PDF p. 850 (printed p. 772); adjective and verb material on PDF p. 851 (printed p. 773). International Light noun is on PDF p. 957 (printed p. 851), with adjective/adverb/verb material on p. 958 (printed p. 852).
+- Complete 1886 provides 12 numbered noun senses, 17 numbered adjective senses, and multiple transitive/intransitive verb uses.
+- International 1907 explicitly records `Light` as an adverb (lightly/cheaply) and has additional noun/adjective/verb distinctions.
+- Reliable 1911 OCR (PSM 4/6, approximately 90% confidence) confirms the intransitive verb "become light or bright" and the settle/descend uses.
+- Added `research/datasets/LIGHT_WEBSTER_DETAILED_ENTRY_MAP_2026-12-18.md` and corrected page references across the related reports.
+- This is a Light-specific extraction success, not yet a general parser. No production import or website changes.

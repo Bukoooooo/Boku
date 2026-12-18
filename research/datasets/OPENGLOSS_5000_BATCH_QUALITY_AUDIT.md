@@ -161,3 +161,27 @@ These are overlapping warning categories, not confirmed error counts. The record
 The manifest includes separate OpenGloss, OEWN, and MorphyNet provenance. MorphyNet is identified with its CC BY-SA 3.0 licence and Batsuren et al. attribution. Relationship evidence remains evidence for human review, not an approved family link.
 
 This run supersedes the earlier “not yet verified” notes for the regenerated artifact and verifies the lexical-quality fields and manifest. It does not validate every word, definition, POS, or relationship, and it does not authorize production import.
+
+## Verified 25,000-candidate export with relationship-evidence separation: workflow run #61
+
+Date: 2026-12-18  
+Workflow: https://github.com/Bukoooooo/Boku/actions/runs/50233681403  
+Artifact: `boku-opengloss-review-candidates-25000` (artifact ID `17198793709`)  
+Validated source commit: `1b39dcfb4c2bcf192c69e0476f4ec5d100223dac`
+
+The validated workflow completed successfully, including extraction/filtering tests, OEWN schema inspection and cross-check, definition-quality tests and screen, candidate-export tests, export, and artifact uploads. The artifact ZIP was downloaded and inspected locally. It contains two JSONL files and a manifest.
+
+The 25,000 requested records were partitioned by whether they have extracted relationship evidence:
+
+- `boku-opengloss-review-candidates.jsonl`: 16,988 unique records. Every record has non-empty relationship evidence to an existing Boku vocabulary word or curated family word.
+- `boku-opengloss-standalone-candidates.jsonl`: 8,012 unique records. Every record has an empty relationship-evidence list. These are standalone vocabulary candidates, not family-linked candidates.
+- No normalized headwords overlap between the two files; together they contain 25,000 unique records.
+- All 25,000 records have definitions, supported POS, and `review_status: unreviewed_candidate_not_approved`. No record is approved for production.
+
+The linked batch priority tiers are: 0 = 43, 1 = 507, 2 = 69, 3 = 3,076, 4 = 240, 5 = 13,053. The standalone file contains the 8,012 tier-6 records, which were selected through dictionary/gloss screening rather than extracted family or derivational evidence.
+
+Quality flags are retained separately for the two files. The linked batch has 287 records with lexical-quality flags (262 short-headword flags and 27 broad-POS flags; categories can overlap) and 31 records with definition-text warning flags. The standalone batch has 109 records with lexical-quality flags (108 short-headword flags and 2 broad-POS flags; categories can overlap) and 7 records with definition-text warning flags. These are non-destructive review flags, not confirmed errors; original source definitions are preserved.
+
+The manifest records the available source pools, file partition, requested batch size, source revisions, licences, and attribution. It reports 16,988 available relationship-evidence candidates and 101,695 standalone candidates in the broader filtered pool; only the 8,012 standalone records needed to complete the 25,000-record requested export were included in this artifact.
+
+This split corrects the earlier run #58 presentation, where 8,012 records without relationship evidence were mixed into the same candidate file as evidence-backed records. Do not describe all 25,000 as family-linked: the evidence-backed set is 16,988, while 8,012 are standalone. The workflow and artifact remain research-only. Relationship evidence is not approval of a Boku family link, and no production vocabulary or family data was changed.

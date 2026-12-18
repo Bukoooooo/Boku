@@ -752,3 +752,73 @@ body.layout-hybrid .boku-wordcard-stack-layer.is-front .family-tree-content .wor
   white-space:normal!important;
   overflow:visible!important;
 }
+
+
+/* Let the Home WordCard sit freely on the page, without the extra shaded panel around it. */
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  isolation:auto!important;
+}
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only::before,
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only::after {
+  content:none!important;
+  display:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.layout-hybrid .boku-wordcard-carousel,
+body.layout-hybrid .boku-wordcard-carousel .boku-hero-slide,
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  display:flex!important;
+  width:100%!important;
+  max-width:880px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+body.layout-hybrid #featuredWordPanel,
+body.layout-hybrid .featured-word-panel {
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body.layout-hybrid #featuredWordCard,
+body.layout-hybrid #featuredWordCard .word-card {
+  overflow:visible!important;
+}
+body.layout-hybrid .boku-promo-shell.boku-wordcard-only:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-carousel:has(.family-tree-toggle[open]),
+body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage:has(.family-tree-toggle[open]),
+body.layout-hybrid #featuredWordPanel:has(.family-tree-toggle[open]),
+body.layout-hybrid #featuredWordCard:has(.family-tree-toggle[open]),
+body.layout-hybrid #featuredWordCard .word-card:has(.family-tree-toggle[open]) {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}

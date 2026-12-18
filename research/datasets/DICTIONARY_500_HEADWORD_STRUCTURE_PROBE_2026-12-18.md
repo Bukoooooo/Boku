@@ -18,7 +18,7 @@ Test whether the two strongest text-based Webster PDFs can expose entry-like str
 | Metric | Webster Complete (1886) | Webster International (1907) |
 |---|---:|---:|
 | PDF pages | 1,938 | 1,070 |
-| Pages with extractable layout text | 1,929 (99.5%) | 1,066 (99.6%) |
+| Pages with any text signal (broader probe threshold) | 1,929 (99.5%) | 1,066 (99.6%) |
 | Extracted text lines | 611,194 | 365,182 |
 | Sample headwords | 501 | 501 |
 | Words with at least one line-start candidate | 423 (84.4%) | 393 (78.4%) |
@@ -29,7 +29,7 @@ Test whether the two strongest text-based Webster PDFs can expose entry-like str
 
 ## What the numbers mean
 
-- The PDFs have substantial searchable text and repeated dictionary-like signals across the sample.
+- The PDFs have substantial searchable text and repeated dictionary-like signals across the sample. The stricter extraction probe counted 1,919/1,938 meaningful text-layer pages for Complete and 1,063/1,070 for International; the broader 500-word probe also counted pages with weak or sparse text signals.
 - POS abbreviations, numbered-sense markers, and etymology labels appear near many candidate entry lines. This supports further extraction work.
 - The text-layer probe found no usable bold-font flags in either PDF. A parser cannot depend on PDF bold styling for headword boundaries.
 - The line-start candidate counts are **not confirmed headword coverage**. A normal definition sentence can also begin with a sampled word, especially for common words such as `a`, `light`, `come`, or `open`.

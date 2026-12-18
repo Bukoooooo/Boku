@@ -1,7 +1,7 @@
 import unittest
 
 from research.datasets.export_opengloss_review_candidates import (
-    classify_overlap, collect_candidate_links, priority,
+    classify_overlap, collect_candidate_links, definition_quality_flags, priority,
 )
 
 
@@ -10,6 +10,29 @@ class CandidateExportTests(unittest.TestCase):
         self.assertEqual(classify_overlap(0.25), "higher_token_overlap_triage")
         self.assertEqual(classify_overlap(0.10), "moderate_token_overlap_triage")
         self.assertEqual(classify_overlap(0.09), "weak_or_no_token_overlap")
+
+    def test_definition_quality_flags_obvious_placeholder(self):
+        result = definition_quality_flags(["Not applicable"])
+        self.assertIn("placeholder_or_missing_definition", result["flags"])
+        self.assertIn("all_definitions_flagged", result["flags"])
+        self.assertEqual(result["status"], "flagged_for_definition_review")
+
+    def test_definition_quality_flags_mixed_definitions_without_deleting_text(self):
+        definitions = ["A person who subscribes.", "This word is not a noun."]
+        result = definition_quality_flags(definitions)
+        self.assertIn("part_of_speech_disclaimer_text", result["flags"])
+        self.assertIn("mixed_flagged_and_unflagged_definitions", result["flags"])
+        self.assertEqual(result["definition_count"], 2)
+        self.assertEqual(len(result["per_definition"]), 2)
+
+    def test_definition_quality_flags_etymology_lead(self):
+        result = definition_quality_flags(["Derived from an older English form."])
+        self.assertIn("etymology_led_definition_review", result["flags"])
+
+    def test_normal_definition_has_no_obvious_text_pattern_flag(self):
+        result = definition_quality_flags(["A person who writes books."])
+        self.assertEqual(result["flags"], [])
+        self.assertEqual(result["status"], "no_obvious_text_pattern_flag")
 
     def test_exact_family_evidence_has_highest_priority(self):
         record = {

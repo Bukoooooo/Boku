@@ -73,3 +73,16 @@ The research-branch exporter now adds a non-destructive `definition_quality` obj
 The manifest now reports record-level flag counts and explains that an unflagged record is not thereby validated. MorphyNet provenance now includes its upstream repository, CC BY-SA 3.0 licence, paper citation, and paper URL. Unit tests were added for these flags, and the regex patterns were checked against representative positive and negative examples.
 
 The code and tests are committed on the research branch. A new GitHub Actions run has not yet appeared for these commits, so the updated 5,000-record artifact and full workflow test suite are **not yet verified**. Do not treat the exporter changes as a regenerated batch until that workflow passes.
+
+
+## Follow-up correction: pattern precision and verification status
+
+The first committed definition-flag implementation had two defects found during source inspection: regex word-boundary escapes were over-escaped, and the POS-disclaimer pattern could misclassify a positive statement such as “This word is a noun.” Both were corrected. The current pattern flags negative POS disclaimer wording without treating that positive POS statement as a disclaimer. A separate non-destructive phrase flag now catches embedded wording such as “generic placeholder name,” not only definitions consisting solely of “placeholder.”
+
+Regression tests were added for embedded placeholder wording and the positive POS statement. Representative regex cases were executed locally and produced the expected outcomes. This is a targeted pattern check, **not** a full Python test-suite or workflow pass.
+
+Commits:
+- Exporter pattern correction: `de0362c99d353c5f92e1fbf70129859d0e0490ac`
+- Regression tests: `630c36dd572fd74c2eae7ab0780438fbab0a2269`
+
+No GitHub Actions push run is currently associated with the latest test commit. The repository connector available in this session can inspect and rerun existing runs, but does not expose a workflow-dispatch action. The updated exporter must still be run through the validated GitHub Actions workflow before a new candidate artifact can be considered verified.

@@ -364,7 +364,6 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 </div>
 
 <script src="./word-card.js"></script>
-<script src="./research/vocabulary-enrichment/light-test-data.js"></script>
 <script>
 const starter = [
 ["Beautiful",1,"Very pleasing to look at or hear.","Bea|Uti|Ful"],["Different",1,"Not the same as another thing; unlike it.","Differ|Ent"],["Because",1,"For the reason that; used to explain why.","Be|Cause"],["Definitely",1,"Without doubt; certainly.","Def|i|nite|ly"],["Separate",1,"Not joined or connected; kept apart.","Sep|a|rate"],["Necessary",1,"Needed or required; essential.","Nec|es|sary"],["Enough",1,"As much or as many as needed.","E|nough"],["Thought",1,"An idea or opinion produced by thinking.","Thought"],["Through",1,"From one side or end to the other.","Through"],["Although",1,"In spite of the fact that.","Al|though"],["Believe",1,"To accept that something is true.","Be|lieve"],["Receive",1,"To get or be given something.","Re|ceive"],["Friend",1,"A person you know and like.","Friend"],["Weird",1,"Very strange or unusual.","Weird"],["Business",1,"The activity of buying, selling, or providing services.","Busi|ness"],["People",1,"Human beings in general or a group of persons.","Peo|ple"],["Always",1,"At all times; on every occasion.","Al|ways"],["Until",1,"Up to the time when something happens.","Un|til"],["Probably",1,"Very likely, but not completely certain.","Prob|a|bly"],["Really",1,"In fact; genuinely or truly.","Real|ly"],
@@ -2749,20 +2748,6 @@ async function loadVocabulary(){
    });
    added++;
   });
-  // Attach the isolated Light test fixture to the existing word record.
-  // This changes only the enrichment research branch and keeps the original
-  // vocabulary tuple and legacy definition intact.
-  if(window.BokuLightEnrichment){
-   let lightWord=words.find(item=>String(item.word||'').toLowerCase()==='light');
-   if(!lightWord){
-    lightWord={id:'light-enrichment-test',word:'light',group:1,definition:'of comparatively little physical weight or density',chunks:['Light'],root:'light',rootExample:'',custom:false};
-    words.push(lightWord);
-   }
-   lightWord.meanings=window.BokuLightEnrichment.meanings.map(meaning=>({...meaning,examples:(meaning.examples||[]).slice(),sources:(meaning.sources||[]).slice()}));
-   lightWord.pos=window.BokuLightEnrichment.partsOfSpeech.slice();
-   lightWord.definitionVerification='review-required';
-   lightWord.source='Open English WordNet 2025 test fixture; review required';
-  }
   // Re-run migration after the complete vocabulary is present. Legacy favourites
   // may reference v-index IDs that do not exist until this asynchronous load finishes.
   favorites=BokuWordCard.migrateFavorites([...favorites,...savedFavoriteValues],words);

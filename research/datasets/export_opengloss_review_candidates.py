@@ -197,6 +197,13 @@ def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
     return links
 
 
+def partition_candidates_by_relationship_evidence(records):
+    """Keep evidence-backed candidates separate from standalone headwords."""
+    linked = [record for record in records if record.get("relationship_evidence")]
+    standalone = [record for record in records if not record.get("relationship_evidence")]
+    return linked, standalone
+
+
 def priority(record):
     links = record["relationship_evidence"]
     exact_family = any(item["relationship"] == "curated_family_derivation_candidate"
@@ -298,8 +305,7 @@ def main():
         records.append(record)
 
     records.sort(key=priority)
-    linked_records = [record for record in records if record["relationship_evidence"]]
-    standalone_records = [record for record in records if not record["relationship_evidence"]]
+    linked_records, standalone_records = partition_candidates_by_relationship_evidence(records)
     selected = linked_records[:BATCH_SIZE]
     standalone_selected = standalone_records[:max(0, BATCH_SIZE - len(selected))]
 

@@ -34,6 +34,14 @@ class CandidateExportTests(unittest.TestCase):
         self.assertEqual(result["flags"], [])
         self.assertEqual(result["status"], "no_obvious_text_pattern_flag")
 
+    def test_placeholder_phrase_inside_definition_is_flagged(self):
+        result = definition_quality_flags(["A generic placeholder name used in examples."])
+        self.assertIn("placeholder_phrase_in_definition", result["flags"])
+
+    def test_positive_pos_statement_is_not_mislabelled_as_disclaimer(self):
+        result = definition_quality_flags(["This word is a noun."])
+        self.assertNotIn("part_of_speech_disclaimer_text", result["flags"])
+
     def test_exact_family_evidence_has_highest_priority(self):
         record = {
             "relationship_evidence": [{

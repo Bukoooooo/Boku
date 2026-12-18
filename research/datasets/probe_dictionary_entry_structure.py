@@ -183,3 +183,5 @@ print(json.dumps({
 # Retry after routing the dedicated entry-structure job via head_commit paths.
 
 # Dedicated entry-structure audit trigger.
+
+# Trigger dedicated 500-word entry probe after PDF extraction feasibility audit.

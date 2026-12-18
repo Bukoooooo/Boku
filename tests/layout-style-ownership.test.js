@@ -300,3 +300,10 @@ test('Home carousel does not draw a yellow outline around the whole WordCard are
   const storefrontCss = fs.readFileSync(path.join(root, 'styles', 'lootbar-full-rebuild.css'), 'utf8');
   assert.doesNotMatch(storefrontCss, /\.boku-hero-carousel:focus-within\s*\{\s*outline:\s*2px solid var\(--boku-gold\)/);
 });
+
+
+test('WordCard sound buttons pass the spelling directly to speech playback', () => {
+  const renderer = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
+  assert.match(renderer, /data-audio="[^"]*esc\(spelling\)/);
+  assert.match(html, /target\.hasAttribute\('data-audio'\)[\s\S]*?speak\(target\.dataset\.audio\)/);
+});

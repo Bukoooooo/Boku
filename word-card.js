@@ -235,7 +235,7 @@
 
     return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><button class="word-open" type="button" data-open-word="' + esc(record.spelling) + '" aria-label="Open ' + esc(spelling) + ' as the active WordCard"><span class="word">' + wordHtml + '</span></button>' +
-      '<button class="word-listen word-icon-button" type="button" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">' + icon('sound') + '</button>' +
+      '<button class="word-listen word-icon-button" type="button" data-audio="' + esc(spelling) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">' + icon('sound') + '</button>' +
       '<button class="collection-add word-icon-button" type="button" data-collection-add="' + esc(record.spelling) + '" title="Add to a study collection" aria-label="Add ' + esc(record.spelling) + ' to a study collection">' + icon('add') + '</button>' +
       '<button class="star word-icon-button ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-label="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + String(record.learning.favorite) + '">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
       '<div class="word-meta">' + pos + syllable + partControl + '</div>' +

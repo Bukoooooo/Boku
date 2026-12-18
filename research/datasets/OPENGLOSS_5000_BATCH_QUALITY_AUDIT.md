@@ -86,3 +86,16 @@ Commits:
 - Regression tests: `630c36dd572fd74c2eae7ab0780438fbab0a2269`
 
 No GitHub Actions push run is currently associated with the latest test commit. The repository connector available in this session can inspect and rerun existing runs, but does not expose a workflow-dispatch action. The updated exporter must still be run through the validated GitHub Actions workflow before a new candidate artifact can be considered verified.
+
+
+## Retrospective pattern scan of the existing 5,000-record artifact
+
+The previously generated artifact was scanned locally using the corrected pattern rules. This scan does **not** regenerate the artifact or verify the updated exporter workflow. It gives an estimate of how many records the new non-destructive flags would send to review:
+
+- 8 of 5,000 records matched at least one warning pattern.
+- 1 record had a placeholder-only definition (helpfully).
+- 4 records contained placeholder wording within a definition (jacking, tokenization, vars, lx).
+- 2 records contained POS-disclaimer wording (articulatory, interjection).
+- 1 record had an etymology-led definition (programmer).
+
+These are review flags, not confirmed errors. A legitimate technical definition may mention a placeholder, and an etymology-led definition may be useful as supplementary information. The flag is deliberately non-destructive and leaves source text intact. The old artifact itself does not contain the new definition_quality field; these counts are a retrospective scan only.

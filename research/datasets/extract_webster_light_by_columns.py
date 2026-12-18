@@ -98,6 +98,13 @@ report={
  "production_import":False,
 }
 out=Path("webster-light-column-extraction");out.mkdir(exist_ok=True)
+image_dir=out/"page-images";image_dir.mkdir(exist_ok=True)
+for source_name,source_data in results.items():
+ pdf_local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=source_data["source_path"],revision=REVISION,token=TOKEN)
+ with fitz.open(pdf_local) as image_doc:
+  for page_data in source_data["pages"]:
+   image_page=image_doc.load_page(page_data["pdf_page"]-1)
+   image_page.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(str(image_dir/f"{source_name}_p{page_data['pdf_page']}.png"))
 (out/"webster-light-column-extraction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"words":c["word_count"],"headword_hits":c["headword_candidate_count"]} for c in p["fixed_columns"]],
                          "ocr_matches":{psm:{"confidence":x["mean_confidence"],"matches":x["light_match_count"]} for psm,x in p.get("ocr_versions",{}).items()}}

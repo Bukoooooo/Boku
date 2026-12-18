@@ -25,7 +25,9 @@
   if(!words.length){deck.innerHTML='';return;}
   let active=words.findIndex(word=>keyOf(word)===activeWordKey);
   if(active<0)active=0;
-  const ordered=[words[active],...words.filter((_,i)=>i!==active)];
+  // Home has one Main WordCard only. History belongs in the history section,
+  // not as extra stacked cards beneath the featured card.
+  const ordered=[words[active]];
   deck.innerHTML='';
   ordered.forEach((word,stackIndex)=>{
    const layer=document.createElement('div');

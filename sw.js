@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boku-dictionary-v181';
+const CACHE_NAME = 'boku-dictionary-v182';
 const APP_FILES = [
   './',
   './index.html',

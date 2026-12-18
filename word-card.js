@@ -33,6 +33,26 @@
   }
 
 
+  var LIGHT_MEANINGS = [
+    ['noun','The natural or artificial energy that makes things visible and allows the eyes to see.','The morning light filled the room.'],
+    ['noun','The brightness or illumination that comes from a source such as the sun, a lamp, or a candle.','There was not enough light to read.'],
+    ['noun','A device that produces light, such as a lamp, bulb, or traffic signal.','Please turn off the kitchen light.'],
+    ['noun','A way of seeing, understanding, or explaining a person, event, or situation.','The new evidence put the problem in a different light.'],
+    ['noun','A source of understanding, knowledge, or guidance.','Education can bring light to difficult questions.'],
+    ['verb','To provide light to a place or object so that it can be seen.','The street lamps light the road at night.'],
+    ['verb','To cause something to start burning; to set something on fire.','She used a match to light the candle.'],
+    ['verb','To become bright or begin to shine.','The sky began to light as the sun rose.'],
+    ['adjective','Weighing comparatively little; not heavy.','This bag is light enough to carry easily.'],
+    ['adjective','Having a pale colour or a low degree of darkness.','She wore a light blue shirt.'],
+    ['adjective','Filled with or receiving a good amount of light; bright.','We chose a light room with large windows.'],
+    ['adjective','Small in amount, degree, or intensity.','There was a light rain during the afternoon.'],
+    ['adjective','Not difficult, serious, or demanding; requiring little effort.','They had a light day at work.'],
+    ['adjective','Moving easily and gracefully; not heavy or awkward in movement.','The dancer had a light step.'],
+    ['adverb','With little weight or baggage; carrying only a small amount.','For the short trip, we decided to travel light.']
+  ].map(function (item, index) {
+    return {id:'light-meaning-'+(index+1),partOfSpeech:item[0],definition:item[1],examples:[item[2]],verification:'review-required',sources:[]};
+  });
+
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
       return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]);
@@ -66,6 +86,12 @@
       verification: source.definitionVerification || 'unverified',
       sources: []
     }] : []);
+
+    if (!meanings.length && spelling.toLocaleLowerCase('en-US') === 'light') {
+      meanings = LIGHT_MEANINGS.map(function (meaning) {
+        return {id:meaning.id,partOfSpeech:meaning.partOfSpeech,definition:meaning.definition,examples:meaning.examples.slice(),usageNotes:[],synonyms:[],antonyms:[],verification:meaning.verification,sources:[]};
+      });
+    }
 
     var chunks = Array.isArray(source.chunks) ? source.chunks.slice() : [spelling];
     var posSource = Array.isArray(meta.pos) ? meta.pos : (Array.isArray(source.pos) ? source.pos : (Array.isArray(source.partsOfSpeech) ? source.partsOfSpeech : []));
@@ -263,7 +289,10 @@
           definitionText = preview.trimEnd() + '...';
         }
         var meaningId = String(meaning.id || '');
-        return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaningId) + '"><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p></div>';
+        var exampleHtml = (meaning.examples || []).map(function (example) {
+          return '<p class="word-meaning-example">' + esc(example) + '</p>';
+        }).join('');
+        return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaningId) + '"><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p>' + exampleHtml + '</div>';
       }).join('');
       var legacyHtml = posValue === 'adjective' && legacyDefinition
         ? '<div class="legacy-definition-preserved"><span class="legacy-definition-label">Original Boku definition (preserved)</span><p class="definition">' + esc(legacyDefinition) + '</p></div>'

@@ -1275,3 +1275,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - It contains collocations, grammar patterns, usage labels, examples, and some definitions for polysemous headwords. This could inform a future collocations module, but it is not an open dataset.
 - No open reuse licence found. Do not import definitions, collocations, examples, or study-page text without written permission from Oxford University Press.
 - Added `research/datasets/LARGE_DICTIONARY_SOURCE_REVIEW_2026-12-18.md`. No content imported.
+
+
+## 2026-12-18 — Consolidated uploaded PDF collection review
+
+- Reconciled the extraction probe's SHA-256 hashes: 6 PDF paths represent 5 unique files; the Easy Read PDF is duplicated exactly.
+- Corrected the Easy Read text-layer count to 2 meaningful text pages out of 94 (92 image-only), based on the stricter PyMuPDF probe. Its OCR sample is strong, but the L section contains no Light headword.
+- The file called `largedictionary.pdf` is the first-edition *Oxford Collocations Dictionary for Students of English* (2002), not a generic English dictionary. It is an Oxford University Press copyrighted work with no open reuse licence identified; do not import its collocations, examples, or definitions.
+- The three Webster dictionaries remain the strongest candidate sources for meaning enrichment. Exact file hashes, text-layer metrics, source identity, rights status, and next steps are consolidated in `research/datasets/DICTIONARY_PDF_COLLECTION_SUMMARY_2026-12-18.md`.
+- Rights review for the Webster books is still jurisdiction-limited; Saudi/deployment-territory review remains open. No restricted-source content imported.

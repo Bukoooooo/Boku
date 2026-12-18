@@ -2595,7 +2595,32 @@ function highlightWord(word){
 }
 function voices(){if(!('speechSynthesis'in window))return;const chosen=$('voice').value;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));$('voice').innerHTML='<option value="">Default English voice</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');if(vs.some(v=>v.name===chosen))$('voice').value=chosen}
 if('speechSynthesis'in window){voices();speechSynthesis.onvoiceschanged=voices}
-function speak(word){if(!('speechSynthesis'in window)){alert('Audio is not supported by this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v)u.voice=v;speechSynthesis.speak(u)}
+function speak(word){
+ const text=String(word||'').trim();
+ if(!text)return;
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  console.warn('Boku audio unavailable: this browser does not support speech synthesis.');
+  return;
+ }
+ try{
+  const engine=window.speechSynthesis;
+  const utterance=new SpeechSynthesisUtterance(text);
+  const voiceSelect=$('voice');
+  const available=engine.getVoices();
+  const requested=voiceSelect&&voiceSelect.value;
+  const selected=requested?available.find(voice=>voice.name===requested):null;
+  const english=available.find(voice=>/^en(-|_)?US$/i.test(voice.lang))||available.find(voice=>/^en/i.test(voice.lang));
+  utterance.lang=selected?.lang||english?.lang||'en-US';
+  utterance.rate=.9;
+  if(selected||english)utterance.voice=selected||english;
+  utterance.onerror=event=>console.warn('Boku word audio playback failed:',event.error||event);
+  engine.cancel();
+  engine.resume();
+  engine.speak(utterance);
+ }catch(error){
+  console.error('Boku word audio could not start:',error);
+ }
+}
 function autoVisualChunks(word){
  const {prefix,suffix}=wordParts(word);
  let stem=word.toLowerCase().slice(prefix.length,suffix?word.length-suffix.length:undefined);

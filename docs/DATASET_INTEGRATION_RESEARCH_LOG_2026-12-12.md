@@ -1256,3 +1256,12 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Identified Webster-only candidate senses (e.g. day/dawn, vision, window aperture/pane, life/existence, prosperity/joy, and cheaply as an adverb) and marked them for usage review rather than automatic import.
 - Confirmed that Webster Reliable's "become light or bright" verb is separately sourced and must not be assigned a fabricated OEWN synset.
 - No production import or website changes.
+
+
+## 2026-12-18 — Easy Read Definition Dictionary reviewed
+
+- Confirmed the 94-page July 2019 document is an Easy Read glossary for difficult terms used in accessible information, not a general English dictionary.
+- The L section (printed pp. 48–50) has no `light` headword. It does not add Light senses to Boku.
+- It may inform general accessible-writing principles (short sentences, everyday language, one idea at a time), but its wording must not be copied.
+- Easy Read Wales terms restrict content to personal, non-commercial use and prohibit changing or reproducing its text/resources without permission. No open reuse licence was identified.
+- Added `research/datasets/EASY_READ_DICTIONARY_SOURCE_REVIEW_2026-12-18.md`. No content imported.

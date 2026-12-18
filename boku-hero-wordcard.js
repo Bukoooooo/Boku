@@ -42,7 +42,7 @@
    if(homeSpeaker){
     homeSpeaker.addEventListener('click',event=>{
      event.preventDefault();
-     event.stopPropagation();
+     event.stopImmediatePropagation();
      if(typeof window.speak==='function')window.speak(word.word);
      else if(typeof speak==='function')speak(word.word);
     });

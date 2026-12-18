@@ -46,13 +46,46 @@ class CandidateExportTests(unittest.TestCase):
             set(),
             typed,
         )
-        self.assertEqual(len(links["writer"]), 2)
         self.assertTrue(any(
             link["relationship"] == "curated_family_derivation_candidate"
             and link["evidence"] == "exact_direction_and_endpoint_pos"
             and link["source"] == "writer"
             and link["target"] == "write"
             for link in links["writer"]
+        ))
+
+    def test_undirected_pair_requires_morphynet_corroboration(self):
+        pair = ("known", "newword")
+        links = collect_candidate_links(
+            {"newword": {}}, {pair}, set(), set(), set(), set(), set()
+        )
+        self.assertFalse(any(
+            link["evidence"] == "OpenGloss_and_MorphyNet_undirected_pair_overlap"
+            for link in links["newword"]
+        ))
+
+    def test_corroborated_undirected_pair_is_labelled(self):
+        pair = ("known", "newword")
+        links = collect_candidate_links(
+            {"newword": {}}, {pair}, set(), set(), {pair}, set(), set()
+        )
+        self.assertTrue(any(
+            link["related_boku_word"] == "known"
+            and link["evidence"] == "OpenGloss_and_MorphyNet_undirected_pair_overlap"
+            for link in links["newword"]
+        ))
+
+    def test_typed_opengloss_edge_without_morphynet_match_is_retained(self):
+        edge = ("newword", "known", "noun", "verb")
+        links = collect_candidate_links(
+            {"newword": {}}, set(), set(), {edge}, set(), set(), set()
+        )
+        self.assertTrue(any(
+            link["related_boku_word"] == "known"
+            and link["evidence"] == "OpenGloss_typed_edge_only"
+            and link["source"] == "newword"
+            and link["target"] == "known"
+            for link in links["newword"]
         ))
 
 

@@ -1216,3 +1216,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Exact comparison found 47 shared sense keys, no new or removed keys, and no changes to synset links, POS, glosses, examples, or synset member lists.
 - Added `research/datasets/LIGHT_OEWN_2025_2026_DELTA.md`.
 - Decision: keep the pinned OEWN 2025 Light source as the stable baseline; no Light-specific reason to upgrade the source version. This does not imply the two releases are identical for other words or relations.
+
+
+## 2026-12-18 — Webster Light entry evidence identified
+
+- OCR-assisted locator workflow found the Light entry in the three Webster PDFs. The relevant page-level extracts are from Complete 1886 PDF pp. 850–852, International 1907 PDF pp. 957–958 (printed pp. 851–852), and Reliable 1911 PDF p. 286 (printed p. 266).
+- Added `research/datasets/LIGHT_WEBSTER_CANDIDATE_SENSES_2026-12-18.md` with candidate noun, adjective, verb, and adverb sense clusters and their OEWN overlap.
+- Important correction: PR #219 verb v-03 ("become bright or begin to shine") has no OEWN 2025/2026 `light` verb synset, but Webster's Reliable 1911 explicitly supports an intransitive `light` meaning "become light or bright" (PDF p. 286 / printed p. 266). Keep this as a separately sourced candidate, not as an OEWN mapping.
+- The 1907 International entry also explicitly records `Light` as an adverb, including a low-cost/cheaply use; this may be an additional sense beyond OEWN's travelling-with-few-burdens sense.
+- Updated the OEWN crosswalk to distinguish "unsupported by OEWN" from "unsupported by all sources."
+- Page-level extraction is complete; full dictionary sense segmentation and source-to-source alignment remain pending. No production import or website changes.

@@ -12,7 +12,7 @@ REVISION="c45d802690ddd62a83dcc2abe3a25fe7432d18cd"
 TOKEN=os.environ.get("HF_TOKEN")
 if not TOKEN:raise SystemExit("HF_TOKEN is required")
 SOURCES={
- "websters_complete_1886":{"path":"Dictionary-PDFs/websterscomplete00webs/websterscomplete00webs.pdf","pages":[850,851,852],"columns":3},
+ "websters_complete_1886":{"path":"Dictionary-PDFs/websterscomplete00webs/websterscomplete00webs.pdf","pages":[850,851,852,958],"columns":3},
  "websters_international_1907":{"path":"Dictionary-PDFs/webstersinternat01webs/webstersinternat01webs.pdf","pages":[957,958],"columns":3},
  "websters_reliable_1911":{"path":"Dictionary-PDFs/webstersreliable00webs/webstersreliable00webs.pdf","pages":[286],"columns":2},
 }

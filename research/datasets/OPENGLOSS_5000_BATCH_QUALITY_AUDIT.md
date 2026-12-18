@@ -1,0 +1,60 @@
+# OpenGloss 5,000-candidate batch: quality and provenance audit
+
+Date: 2026-12-18  
+Research branch: `research/dataset-integration-2026-12-12`  
+Workflow run: [50205663445](https://github.com/Bukoooooo/Boku/actions/runs/50205663445)  
+Batch artifact: `boku-opengloss-review-candidates-5000`
+
+## Scope and result
+
+The workflow generated 5,000 unique single-word candidate headwords from the pinned OpenGloss v1.3 source. Every exported record has at least one extracted definition, at least one supported part of speech, at least one relationship-evidence record, and the status `unreviewed_candidate_not_approved`. The export is a research artifact only. No production vocabulary or family data was changed.
+
+The full available pool is 118,683 new single-word candidates with both an extractable definition and supported POS. The batch is not a list of 5,000 verified words or approved definitions.
+
+## Definition-screen results
+
+The latest aggregate screen compared OpenGloss definitions with OEWN glosses for exact headword and matching POS:
+
+- 44,215 candidates had an exact OEWN POS match.
+- 18,641 had best informative-token Jaccard overlap >= 0.25.
+- 18,162 had overlap from 0.10 to < 0.25.
+- 7,412 had overlap < 0.10 or no comparable gloss tokens.
+- 74,244 had no exact OEWN POS match.
+
+This is weak triage only. The highest score is selected across all available definitions and matching-POS glosses, so it does not establish sense alignment. OEWN absence is not evidence that a candidate is invalid.
+
+## Sample audit of the exported 5,000
+
+A local structural and text-pattern scan found:
+
+- 5,000 unique headwords, no missing definitions, no missing POS, no multiword headwords.
+- All 5,000 carry the required unapproved review status.
+- 23 records contain at least one phrase matched by a deliberately broad warning scan for terms such as “not applicable”, “unknown”, or “placeholder”. Most are legitimate definitions that happen to use those words, so this is not a count of errors.
+- Clear review examples include a bare `Not applicable` definition for `helpfully`, POS-disclaimer text embedded as a definition for `subscriber` and `penetrating`, and a “generic placeholder name” gloss for `jacking`.
+
+These examples confirm that the batch needs definition-level screening. A string being non-empty is not sufficient evidence of a usable dictionary definition. The next exporter revision should flag, not silently delete, placeholder-only definitions, POS-disclaimer text, etymology-only text, and mixed valid/invalid definition lists. It should preserve the original source text for reviewer inspection.
+
+## Morphology evidence interpretation
+
+The aggregate audit reports separate exact-direction and reverse-direction typed matches. In the current definition screen, 496 candidates had exact-direction POS-matched derivation evidence to a Boku vocabulary word and 42 to a curated family word; reverse-direction counts were 2,579 and 84 respectively among candidates with exact OEWN POS. The exporter also retains weaker OpenGloss-only typed edges and undirected pair overlap separately.
+
+MorphyNet's derivational schema is directional: source word -> target word, with source POS and target POS. The English derivation file is a per-language six-field TSV (source word, target word, source POS, target POS, morpheme, type/affix-position field); the implementation's use of the first four fields is consistent with the published schema. POS symbols include N, V, J, and R. Keep exact and reversed direction separate. MorphyNet is evidence, not automatic approval of a Boku learner-facing family link.
+
+## Provenance correction required
+
+The candidate manifest records the MorphyNet repository and pinned private mirror revision, but should also explicitly record MorphyNet's **CC BY-SA 3.0** licence and the resource citation/attribution. The OpenGloss and OEWN licence entries do not replace MorphyNet's separate terms. Keep the MorphyNet licence separate from the eight-dataset `source_license_register.json`, whose scope is intentionally limited to those eight mirrored collections.
+
+## Next quality gates
+
+1. Add auditable definition-quality flags to each candidate record and aggregate counts to the manifest.
+2. Review inflection/lemma exclusion and POS-specific edge cases before increasing batch size.
+3. Preserve exact-direction, reverse-direction, undirected corroboration, and OpenGloss-only evidence as distinct labels.
+4. Add complete MorphyNet attribution and CC BY-SA 3.0 to candidate artifact provenance.
+5. Keep all exports research-only until human review approves headwords, definitions, POS, and family links independently.
+
+## References
+
+- MorphyNet repository and data schema: https://github.com/kbatsuren/MorphyNet
+- MorphyNet paper: https://aclanthology.org/2021.sigmorphon-1.5/
+- OpenGloss v1.3 source: https://huggingface.co/datasets/mjbommar/opengloss-v1.3-dictionary
+- Open English WordNet: https://github.com/globalwordnet/english-wordnet

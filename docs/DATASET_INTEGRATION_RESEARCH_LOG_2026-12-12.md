@@ -1294,3 +1294,13 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The travel-light adverb has zero historical tags, but modern learner-dictionary evidence supports it.
 - These are historical semantic-concordance counts; Princeton says the underlying tagged data were last updated in 2001 and warns against treating WordNet sense ordering as accurate current frequency. They are only one supporting signal.
 - Added `research/datasets/LIGHT_WORDNET30_TAG_COUNT_EVIDENCE_2026-12-18.md` and linked the results from the Light crosswalk. No primary flags or production data changed.
+
+
+## 2026-12-18 — 21-headword context validation rejects naive matching
+
+- Completed the 21-word context packet workflow: https://github.com/Bukoooooo/Boku/actions/runs/50307781215.
+- The first-ranked contexts were manually spot-checked. Most were false positives or could not be read reliably because the PDF text layer interleaves columns; common words generated many irrelevant candidates.
+- The `light` example is decisive: the naive Complete 1886 matcher ranked PDF p. 592, while the actual entry is on pp. 850–852.
+- Decision: do not use the current line-start matcher for bulk extraction. The 500-word counts remain structural indicators only, not verified headword coverage.
+- Added `research/datasets/DICTIONARY_21_HEADWORD_CONTEXT_VALIDATION_2026-12-18.md` and updated the 500-word report.
+- Next: implement column-aware extraction using PDF block coordinates, test on the known Light pages, then repeat the sample validation. No production import.

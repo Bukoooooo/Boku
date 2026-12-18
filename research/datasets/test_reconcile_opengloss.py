@@ -4,6 +4,7 @@ import unittest
 from research.datasets.reconcile_opengloss import (
     WORD_RE, collect_definitions, collect_pos, collect_relation_words,
     collect_typed_derivation_edges, normalize_morphynet_pos, norm, pair_key,
+    is_nonlemma_form,
 )
 
 
@@ -103,6 +104,12 @@ class OpenGlossExtractionTests(unittest.TestCase):
             collect_typed_derivation_edges(record),
             {("run", "runner", "verb", "noun")},
         )
+
+    def test_explicit_base_form_or_lemma_excludes_nonlemma_record(self):
+        self.assertTrue(is_nonlemma_form({"word": "ran", "base_form": "run"}))
+        self.assertTrue(is_nonlemma_form({"word": "better", "lemma": "good"}))
+        self.assertFalse(is_nonlemma_form({"word": "run", "base_form": "run"}))
+        self.assertFalse(is_nonlemma_form({"word": "runner"}))
 
     def test_normalization(self):
         self.assertEqual(norm("  HELLO   World  "), "hello world")

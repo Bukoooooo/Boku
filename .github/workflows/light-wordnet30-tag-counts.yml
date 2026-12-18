@@ -1,0 +1,40 @@
+name: Boku Light WordNet 3.0 Tag Count Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_light_wordnet30_tag_counts.py"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-tag-counts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install data access libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "requests>=2.31"
+
+      - name: Compare Light sense keys with WordNet 3.0 cntlist.rev
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_light_wordnet30_tag_counts.py
+
+      - name: Upload historical Light tag-count report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-light-wordnet30-tag-counts
+          path: light-wordnet-tag-counts/light-wordnet30-tag-counts.json
+          if-no-files-found: error
+          retention-days: 30

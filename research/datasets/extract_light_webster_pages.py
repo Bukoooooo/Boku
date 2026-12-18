@@ -61,3 +61,5 @@ report={
 out=Path("light-webster-pages");out.mkdir(exist_ok=True)
 (out/"light-webster-pages.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({k:{"pages":[{"pdf_page":p["pdf_page"],"light_occurrences":p["light_occurrences"],"word_count":p["word_count"]} for p in v["pages"]]} for k,v in results.items()},indent=2))
+
+# Trigger the targeted page-extraction workflow.

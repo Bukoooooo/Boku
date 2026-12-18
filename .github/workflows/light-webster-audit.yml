@@ -1,0 +1,40 @@
+name: Boku Webster Light entry audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_light_webster_entries.py"
+
+permissions:
+  contents: read
+
+jobs:
+  extract-light:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24"
+
+      - name: Extract Light entries from Webster dictionaries
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_light_webster_entries.py
+
+      - name: Upload Light Webster entry packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-light-webster-entries
+          path: light-webster-entries/light-webster-entries.json
+          if-no-files-found: error
+          retention-days: 30

@@ -67,7 +67,7 @@ Modern learner sources additionally support contextual adjective uses such as li
 | Cause to ignite or set fire to | `light%2:43:00::` / `02765572-v` | Direct |
 | Start or maintain a fire in something | `light%2:30:01::` / `00589392-v` | Direct/close |
 | Attend/supply something with a light | `light%2:30:00::` | Partial; likely a contextual use |
-| Become light or bright | None in OEWN 2025/2026 | Supported separately by Webster International 1907, PDF p. 958 / printed p. 852 (become illuminated/brighten), and Webster Reliable 1911, PDF p. 286 / printed p. 266 (become light or bright); historical Merriam-Webster corroboration. Keep secondary/rare until modern usage is established |
+| Become light or bright | None in OEWN 2025/2026 | Supported by Webster Reliable 1911, PDF p. 286 / printed p. 266 (become light or bright). Webster International 1907 has other intransitive uses (dismount, settle/perch, fall, come by chance), not this sense. Keep secondary/rare until modern usage is established |
 | Dismount/descend from a horse or conveyance | `light%2:38:01::` / `01962311-v` | Direct/close |
 | Descend from flight; settle, perch, or rest | `light%2:38:00::` / `01982714-v` | Direct/close |
 | Fall upon something or come to someone by chance/assignment | `light%2:40:12::` / `02234610-v` | Direct/close; uncommon/idiomatic |

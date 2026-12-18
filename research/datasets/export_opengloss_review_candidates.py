@@ -45,6 +45,57 @@ def classify_overlap(score: float) -> str:
     return "weak_or_no_token_overlap"
 
 
+def definition_quality_flags(definitions):
+    """Flag obvious source-text defects without deleting or rewriting definitions."""
+    import re
+
+    placeholder = re.compile(
+        r"^(?:n/?a|not applicable|unknown|tbd|to be determined|placeholder|"
+        r"no definition available|definition unavailable)[.! ]*$",
+        re.IGNORECASE,
+    )
+    pos_disclaimer = re.compile(
+        r"\\b(?:this|the) (?:word|term|entry) (?:is|functions? as|can be) "
+        r"(?:not|a|an)\\b|\\bpart[s]? of speech\\b|\\bnot a "
+        r"(?:noun|verb|adjective|adverb)\\b",
+        re.IGNORECASE,
+    )
+    etymology_lead = re.compile(
+        r"^(?:etymology\\s*:|from (?:the )?(?:old|middle|early|late) "
+        r"[a-z]+|derived from |borrowed from |formed from )",
+        re.IGNORECASE,
+    )
+
+    flagged = []
+    per_definition = []
+    for definition in sorted(set(definitions)):
+        reasons = []
+        if placeholder.fullmatch(definition.strip()):
+            reasons.append("placeholder_or_missing_definition")
+        if pos_disclaimer.search(definition):
+            reasons.append("part_of_speech_disclaimer_text")
+        if etymology_lead.search(definition.strip()):
+            reasons.append("etymology_led_definition_review")
+        per_definition.append({"definition": definition, "flags": reasons})
+        if reasons:
+            flagged.append(definition)
+
+    flags = set()
+    for item in per_definition:
+        flags.update(item["flags"])
+    if flagged and len(flagged) < len(per_definition):
+        flags.add("mixed_flagged_and_unflagged_definitions")
+    if per_definition and len(flagged) == len(per_definition):
+        flags.add("all_definitions_flagged")
+    return {
+        "status": "flagged_for_definition_review" if flags else "no_obvious_text_pattern_flag",
+        "flags": sorted(flags),
+        "flagged_definition_count": len(flagged),
+        "definition_count": len(per_definition),
+        "per_definition": per_definition,
+    }
+
+
 def collect_candidate_links(candidates, pairs_to_boku, pairs_to_family,
                             typed_edges_to_boku, typed_edges_to_family,
                             morphynet_pairs, morphynet_relations):
@@ -200,9 +251,11 @@ def main():
         else:
             definition_screen = classify_overlap(best)
         evidence = links.get(word, [])
+        definition_quality = definition_quality_flags(item["definitions"])
         record = {
             "word": word,
             "definitions": sorted(item["definitions"]),
+            "definition_quality": definition_quality,
             "parts_of_speech": sorted(item["pos"]),
             "oewn_comparison_applicable": oewn_scope_applicable,
             "oewn_exact_pos": bool(matched_pos),
@@ -232,16 +285,28 @@ def main():
             handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
 
     tier_counts = {}
+    definition_flag_counts = {}
+    flagged_definition_records = 0
     for record in selected:
         key = str(record["priority_tier"])
         tier_counts[key] = tier_counts.get(key, 0) + 1
+        quality = record["definition_quality"]
+        if quality["flags"]:
+            flagged_definition_records += 1
+        for flag in quality["flags"]:
+            definition_flag_counts[flag] = definition_flag_counts.get(flag, 0) + 1
     manifest = {
         "status": "research_only_unreviewed_not_for_production_import",
         "generated_records": len(selected),
         "available_candidate_pool": len(records),
         "batch_size_requested": BATCH_SIZE,
         "priority_tier_counts": tier_counts,
-        "definition_fields": "OpenGloss synthetic definitions; retain source attribution and review before use.",
+        "definition_quality_screen": {
+            "records_with_any_text_pattern_flag": flagged_definition_records,
+            "flag_counts_record_level": definition_flag_counts,
+            "method": "Conservative pattern flags only. Original definitions are preserved. No flag means only that none of these obvious text patterns matched, not that a definition is correct.",
+        },
+        "definition_fields": "OpenGloss synthetic definitions; retain source attribution and review before use. Each record includes non-destructive definition_quality flags.",
         "relationship_fields": "Explicit OpenGloss derivation evidence with MorphyNet corroboration where available. Exact and reverse direction are separate. No link is approved.",
         "definition_screen": "Best informative-token Jaccard overlap against matching-POS OEWN glosses. Weak triage only, not semantic validation or sense alignment.",
         "sources": {
@@ -249,8 +314,15 @@ def main():
                           "author": "Michael J. Bommarito II"},
             "oewn": {"repository": PRIVATE_REPO, "revision": PRIVATE_REVISION,
                      "license": "CC BY 4.0; retain OEWN and Princeton WordNet attribution"},
-            "morphynet": {"repository": PRIVATE_REPO, "revision": PRIVATE_REVISION,
-                          "file": "MorphyNet/MorphyNet/eng.derivational.v1.tsv"},
+            "morphynet": {
+                "repository": PRIVATE_REPO,
+                "revision": PRIVATE_REVISION,
+                "file": "MorphyNet/MorphyNet/eng.derivational.v1.tsv",
+                "upstream_repository": "https://github.com/kbatsuren/MorphyNet",
+                "license": "CC BY-SA 3.0",
+                "attribution": "Batsuren et al., MorphyNet: a large multilingual database of derivational and inflectional morphology, SIGMORPHON 2021.",
+                "paper": "https://aclanthology.org/2021.sigmorphon-1.5/",
+            },
         },
         "output": data_path.name,
     }

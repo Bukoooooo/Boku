@@ -121,4 +121,5 @@ jobs:
             research.datasets.test_validate_private_oewn_review_packet \
             research.datasets.test_external_candidate_source_register \
             research.datasets.test_export_opengloss_review_candidates \
-            research.datasets.test_audit_esdb_pinned
+            research.datasets.test_audit_esdb_pinned \
+            research.datasets.test_light_entry_location_fixture

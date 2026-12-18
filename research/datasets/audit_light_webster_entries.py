@@ -55,9 +55,12 @@ def extract_light(pdf_path):
     page_text_count = 0
     for page_index in range(len(doc)):
         page = doc.load_page(page_index)
-        data = page.get_text("dict", sort=True)
-        if page.get_text("text").strip():
+        page_text = page.get_text("text")
+        if page_text.strip():
             page_text_count += 1
+        if not re.search(r"\\blight\\b", page_text, re.I):
+            continue
+        data = page.get_text("dict", sort=True)
         columns = {0: [], 1: []}
         midpoint = page.rect.width / 2
         for block in data.get("blocks", []):
@@ -82,6 +85,8 @@ def extract_light(pdf_path):
             lines.sort(key=lambda x:(x["y"],x["x"]))
             starts = [i for i,x in enumerate(lines)
                       if x["bold"] and token_at_start(x["text"]) == "light"]
+            if not starts:
+                starts = [i for i,x in enumerate(lines) if token_at_start(x["text"]) == "light"]
             for start in starts:
                 excerpt = []
                 for item in lines[start:]:

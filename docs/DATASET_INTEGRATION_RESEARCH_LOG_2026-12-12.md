@@ -1220,7 +1220,7 @@ The exact-line additions/removals were further grouped by the released TSV's own
 
 ## 2026-12-18 — Webster Light entry evidence identified
 
-- OCR-assisted locator workflow found the Light entry in the three Webster PDFs. The relevant page-level extracts are from Complete 1886 PDF pp. 850–852, International 1907 PDF pp. 957–958 (printed pp. 851–852), and Reliable 1911 PDF p. 286 (printed p. 266).
+- OCR-assisted locator workflow found the Light entry in the three Webster PDFs. The relevant page-level extracts are from Complete 1886 PDF pp. 850–851 (p. 852 checked as following context), International 1907 PDF pp. 957–958 (printed pp. 851–852), and Reliable 1911 PDF p. 286 (printed p. 266).
 - Added `research/datasets/LIGHT_WEBSTER_CANDIDATE_SENSES_2026-12-18.md` with candidate noun, adjective, verb, and adverb sense clusters and their OEWN overlap.
 - Important correction: PR #219 verb v-03 ("become bright or begin to shine") has no OEWN 2025/2026 `light` verb synset, but Webster's Reliable 1911 explicitly supports an intransitive `light` meaning "become light or bright" (PDF p. 286 / printed p. 266). Keep this as a separately sourced candidate, not as an OEWN mapping.
 - The 1907 International entry also explicitly records `Light` as an adverb, including a low-cost/cheaply use; this may be an additional sense beyond OEWN's travelling-with-few-burdens sense.

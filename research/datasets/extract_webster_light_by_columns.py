@@ -102,3 +102,5 @@ out=Path("webster-light-column-extraction");out.mkdir(exist_ok=True)
 print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"words":c["word_count"],"headword_hits":c["headword_candidate_count"]} for c in p["fixed_columns"]],
                          "ocr_matches":{psm:{"confidence":x["mean_confidence"],"matches":x["light_match_count"]} for psm,x in p.get("ocr_versions",{}).items()}}
                         for p in value["pages"]] for name,value in results.items()},indent=2))
+
+# Trigger the fixed-column Light extraction workflow.

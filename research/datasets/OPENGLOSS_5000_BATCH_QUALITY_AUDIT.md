@@ -99,3 +99,31 @@ The previously generated artifact was scanned locally using the corrected patter
 - 1 record had an etymology-led definition (programmer).
 
 These are review flags, not confirmed errors. A legitimate technical definition may mention a placeholder, and an etymology-led definition may be useful as supplementary information. The flag is deliberately non-destructive and leaves source text intact. The old artifact itself does not contain the new definition_quality field; these counts are a retrospective scan only.
+
+
+## Verified regenerated batch: workflow run #54
+
+Date: 2026-12-18  
+Workflow: https://github.com/Bukoooooo/Boku/actions/runs/50226659341  
+Artifact: `boku-opengloss-review-candidates-5000` (artifact ID `17196457008`)  
+Validated source commit: `c595596891d316a4702de2af60a74270c3081052`
+
+The validated workflow completed successfully, including all parser, reconciliation, definition-screen, and candidate-export tests. The refreshed artifact was downloaded and inspected locally.
+
+Structural checks:
+- Exactly 5,000 records and 5,000 unique normalized headwords.
+- No missing definitions or supported POS.
+- All 5,000 records retain `unreviewed_candidate_not_approved`.
+- Every record has relationship evidence; none is approved for production.
+- Priority tiers: 0 = 43, 1 = 507, 2 = 69, 3 = 3,076, 4 = 240, 5 = 1,065.
+- Definition-screen labels: higher token overlap = 2,617; moderate = 1,150; no exact OEWN POS match = 796; weak/no token overlap = 437.
+
+The refreshed non-destructive definition flags matched 8 records:
+- `helpfully`: one placeholder-only definition (“Not applicable”).
+- `articulatory` and `interjection`: POS-disclaimer wording.
+- `jacking`, `tokenization`, `vars`, and `lx`: embedded placeholder wording. These are warnings, not necessarily invalid definitions.
+- `programmer`: an etymology-led definition needing review.
+
+Evidence labels across the batch: OpenGloss typed-edge only = 5,605; OpenGloss/MorphyNet undirected pair overlap = 4,136; reverse-direction typed POS matches = 3,278; exact-direction typed POS matches = 606. These are relationship-evidence rows, not counts of unique words or approved links. Keep the evidence categories distinct.
+
+The prior “not yet verified” notes above describe the state at the time they were written. They are superseded for this batch by the successful run #54 and the local structural inspection documented here. The artifact remains a research-only candidate batch, not a production-ready vocabulary import.

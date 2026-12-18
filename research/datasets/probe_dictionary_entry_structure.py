@@ -86,24 +86,27 @@ def inspect_pdf(path, words):
             pages_with_text += 1
         texts = [x[0] for x in lines]
         for i, (line, is_bold) in enumerate(lines):
-            # Match an entry-like line beginning with a sampled Boku headword.
-            for word in words:
-                if not re.match(rf"^{re.escape(word)}(?:\b|[,;:])", line, re.I):
-                    continue
-                st = word_stats[word]
-                st["line_start_candidates"] += 1
-                st["pages"].add(page_index + 1)
-                st["bold_headword_candidates"] += int(is_bold)
-                context = " ".join(texts[i:min(i + 12, len(texts))])
-                st["pos_label_hits"] += len(re.findall(
-                    r"\b(?:n|v|adj|adv|prep|pron|conj|interj|vt|vi)\.", context, re.I
-                ))
-                st["numbered_sense_marker_hits"] += len(re.findall(
-                    r"(?:^|\s)(?:\(?\d{1,2}[.)]|[ivx]{1,5}[.)])\s", context, re.I
-                ))
-                st["etymology_marker_hits"] += len(re.findall(
-                    r"\b(?:etymology|origin|from the|<latin>|<greek>)\b", context, re.I
-                ))
+            # Inspect only the first token, avoiding a full 500-word regex scan per line.
+            first_token = re.match(r"^([A-Za-z][A-Za-z'’-]*)", line)
+            if not first_token:
+                continue
+            word = first_token.group(1).lower()
+            if word not in word_stats:
+                continue
+            st = word_stats[word]
+            st["line_start_candidates"] += 1
+            st["pages"].add(page_index + 1)
+            st["bold_headword_candidates"] += int(is_bold)
+            context = " ".join(texts[i:min(i + 12, len(texts))])
+            st["pos_label_hits"] += len(re.findall(
+                r"\b(?:n|v|adj|adv|prep|pron|conj|interj|vt|vi)\.", context, re.I
+            ))
+            st["numbered_sense_marker_hits"] += len(re.findall(
+                r"(?:^|\s)(?:\(?\d{1,2}[.)]|[ivx]{1,5}[.)])\s", context, re.I
+            ))
+            st["etymology_marker_hits"] += len(re.findall(
+                r"\b(?:etymology|origin|from the|<latin>|<greek>)\b", context, re.I
+            ))
     doc.close()
     result = {}
     for word, st in word_stats.items():

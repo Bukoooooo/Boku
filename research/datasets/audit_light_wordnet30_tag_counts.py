@@ -92,7 +92,7 @@ def main():
                  "private_mirror_revision":HF_REVISION,"license":"CC BY 4.0 plus underlying Princeton WordNet terms"},
   "wordnet_count_source":{**archive,
    "meaning":"The tag_cnt field in WordNet 3.0 dict/index.sense, derived from historical semantic-concordance annotations; the underlying tagged data were last updated in 2001.",
-   "limitations":["Only senses with at least one semantic tag occur in cntlist.rev; absent senses are not proven unused.",
+   "limitations":["The index.sense file includes zero-tag senses; an absent sense key is not proof that a meaning is unused.",
                  "Counts are not contemporary corpus frequencies and should not determine primary meanings alone.",
                  "Princeton's documentation warns that sense ordering is not an accurate indicator of current frequency."]},
   "sense_count":len(senses),
@@ -106,7 +106,7 @@ def main():
  }
  out=Path("light-wordnet-tag-counts");out.mkdir(exist_ok=True)
  (out/"light-wordnet30-tag-counts.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
- print(json.dumps({"sense_count":len(senses),"tagged_sense_count":report["tagged_sense_count"],
+ print(json.dumps({"sense_count":len(senses),"tagged_sense_count":report["positive_tag_count_sense_count"],
                    "zero_tag_count_sense_count":report["zero_tag_count_sense_count"],
                    "absent_from_index_sense_count":report["absent_from_index_sense_count"],
                    "counts_by_pos":{p:{k:v for k,v in x.items() if k!="ranked_senses"} for p,x in by_pos.items()},

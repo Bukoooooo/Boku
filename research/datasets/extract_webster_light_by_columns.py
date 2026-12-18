@@ -108,3 +108,5 @@ print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"
 # Include the later Light adverb/verb page in the Complete 1886 extract.
 
 # Trigger OCR comparison for every known Webster Light page.
+
+# Trigger focused OCR comparison after reducing page-segmentation modes.

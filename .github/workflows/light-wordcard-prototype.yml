@@ -1,0 +1,20 @@
+name: Light WordCard prototype checks
+
+on:
+  push:
+    branches:
+      - feature/light-meanings-wordcard-prototype-2026-12-18
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify Light meanings and POS selection
+        run: node research/vocabulary-enrichment/light-wordcard-prototype.test.js

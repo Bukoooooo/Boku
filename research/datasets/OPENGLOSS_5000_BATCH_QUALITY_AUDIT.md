@@ -58,3 +58,18 @@ The candidate manifest records the MorphyNet repository and pinned private mirro
 - MorphyNet paper: https://aclanthology.org/2021.sigmorphon-1.5/
 - OpenGloss v1.3 source: https://huggingface.co/datasets/mjbommar/opengloss-v1.3-dictionary
 - Open English WordNet: https://github.com/globalwordnet/english-wordnet
+
+
+## Exporter quality-control update
+
+The research-branch exporter now adds a non-destructive `definition_quality` object to every candidate. It preserves all source definitions and flags obvious patterns:
+
+- placeholder or missing-definition text;
+- part-of-speech disclaimer text;
+- etymology-led text that needs review;
+- mixed lists containing both flagged and unflagged definitions;
+- records where every definition is flagged.
+
+The manifest now reports record-level flag counts and explains that an unflagged record is not thereby validated. MorphyNet provenance now includes its upstream repository, CC BY-SA 3.0 licence, paper citation, and paper URL. Unit tests were added for these flags, and the regex patterns were checked against representative positive and negative examples.
+
+The code and tests are committed on the research branch. A new GitHub Actions run has not yet appeared for these commits, so the updated 5,000-record artifact and full workflow test suite are **not yet verified**. Do not treat the exporter changes as a regenerated batch until that workflow passes.

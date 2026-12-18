@@ -96,3 +96,5 @@ def main():
                    "archive":archive,
                    "top_senses":[{"pos":x["pos"],"sense_key":x["sense_key"],"tag_count":x["tag_count"]} for x in sorted(senses,key=lambda x:-(x["tag_count"] or 0))[:15]]},indent=2))
 if __name__=="__main__":main()
+
+# Trigger the WordNet 3.0 Light tag-count audit.

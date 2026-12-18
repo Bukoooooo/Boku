@@ -1236,3 +1236,14 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - The "become bright" simple intransitive verb has historical Webster/Merriam-Webster support, but current learner sources chiefly show the brightening use under the phrasal verb `light up`. Keep it secondary and label appropriately.
 - Added `research/datasets/LIGHT_MODERN_USAGE_CROSSCHECK_2026-12-18.md` with the prototype cross-check and editorial priority recommendations.
 - Definitions/examples from copyrighted modern learner sources were not copied. No production import or website changes.
+
+
+## 2026-12-18 — 500-headword entry-structure probe completed
+
+- Dedicated workflow succeeded: https://github.com/Bukoooooo/Boku/actions/runs/50305743472.
+- Used a deterministic sample of 501 existing Boku headwords from the pinned PDF revision `c45d802690ddd62a83dcc2abe3a25fe7432d18cd`.
+- Webster Complete: 1,929/1,938 pages with extractable layout text; 423/501 sample words had at least one line-start candidate; 376 had nearby POS-label signals; 382 had numbered-sense signals; 230 had etymology-label signals.
+- Webster International: 1,066/1,070 pages with extractable layout text; 393/501 sample words had line-start candidates; 356 had POS-label signals; 361 had numbered-sense signals; 204 had etymology-label signals.
+- No bold-font lines were detected in either PDF. The line-start candidate counts are not verified headword coverage because ordinary definition lines can also start with a sampled word.
+- Added `research/datasets/DICTIONARY_500_HEADWORD_STRUCTURE_PROBE_2026-12-18.md` with the metrics, caveats, and a recommended 50-headword manual precision validation.
+- Next: validate a stratified subset of candidate entries and improve column/entry-boundary detection before bulk extraction. No production import or website changes.

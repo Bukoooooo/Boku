@@ -175,3 +175,5 @@ print(json.dumps({
     },
     "report": str(OUT / "entry-structure-report.json")
 }, indent=2))
+
+# Triggered after the workflow registered this probe path.

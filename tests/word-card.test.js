@@ -154,6 +154,28 @@ test('supports multiple meanings without requiring them for legacy words', () =>
   assert.match(html, /Not heavy/);
 });
 
+test('includes all 15 Light meanings and examples directly in the WordCard', () => {
+  const record = WordCard.createRecord('light', {}, {
+    id: 'light-direct', word: 'light',
+    definition: 'of comparatively little physical weight or density',
+    chunks: ['Light']
+  });
+  assert.equal(record.meanings.length, 15);
+  assert.deepEqual(
+    Array.from(new Set(record.meanings.map(meaning => meaning.partOfSpeech))),
+    ['noun', 'verb', 'adjective', 'adverb']
+  );
+  const html = WordCard.render(record);
+  assert.match(html, /The morning light filled the room\./);
+  assert.match(html, /For the short trip, we decided to travel light\./);
+  assert.match(html, /of comparatively little physical weight or density/);
+  assert.match(html, /data-pos-select="noun"/);
+  assert.match(html, /data-pos-select="verb"/);
+  assert.match(html, /data-pos-select="adjective"/);
+  assert.match(html, /data-pos-select="adverb"/);
+  assert.equal((html.match(/class="word-meaning"/g) || []).length, 15);
+});
+
 test('escapes word and definition content before rendering', () => {
   const record = WordCard.createRecord('<script>', {}, {
     id: 'v6', word: '<script>', definition: '<img src=x onerror=alert(1)>',

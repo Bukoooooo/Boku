@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Locate the Light headword in three Webster PDFs using flexible text-layer matching."""
+"""Locate Light in Webster PDFs; OCR image-only pages when text extraction is absent."""
 from __future__ import annotations
 import hashlib, json, os, re, unicodedata
 from pathlib import Path
 import fitz
+import pytesseract
+from PIL import Image
 from huggingface_hub import HfApi, hf_hub_download
 
 REPO="Gwizdo/Boku-Datasets"
@@ -17,49 +19,65 @@ PDFS={
 }
 FLEX_LIGHT=re.compile(r"(?<![A-Za-z])l[\W_]*i[\W_]*g[\W_]*h[\W_]*t(?![A-Za-z])",re.I)
 
+def context_snippets(text):
+    lines=unicodedata.normalize("NFKC",text or "").splitlines()
+    out=[]
+    for i,line in enumerate(lines):
+        if FLEX_LIGHT.search(line):
+            snippet="\n".join(lines[max(0,i-3):min(len(lines),i+8)]).strip()
+            if snippet and snippet not in out: out.append(snippet)
+    return out
+
+def ocr_page(page):
+    pix=page.get_pixmap(matrix=fitz.Matrix(2.0,2.0),alpha=False)
+    image=Image.frombytes("RGB",[pix.width,pix.height],pix.samples)
+    text=pytesseract.image_to_string(image,config="--psm 6")
+    data=pytesseract.image_to_data(image,config="--psm 6",output_type=pytesseract.Output.DICT)
+    conf=[]
+    for raw,word in zip(data.get("conf",[]),data.get("text",[])):
+        try:
+            value=float(raw)
+            if word.strip() and value>=0: conf.append(value)
+        except (TypeError,ValueError):
+            pass
+    return text,(sum(conf)/len(conf) if conf else None)
+
 def inspect_pdf(path):
     doc=fitz.open(path)
     page_count=len(doc)
     pages_with_text=0
-    headword_pages=[]
-    contexts=[]
+    no_text_pages=[]
+    text_matches=[]
+    ocr_matches=[]
     top_pages=[]
     for index in range(page_count):
         page=doc.load_page(index)
         text=unicodedata.normalize("NFKC",page.get_text("text") or "")
-        if not text.strip(): continue
-        pages_with_text+=1
-        matches=list(FLEX_LIGHT.finditer(text))
-        if not matches: continue
-        lines=text.splitlines()
-        page_snippets=[]
-        for match in matches:
-            line_index=text[:match.start()].count("\n")
-            context=lines[max(0,line_index-3):min(len(lines),line_index+8)]
-            snippet="\n".join(context).strip()
-            if snippet and snippet not in page_snippets:
-                page_snippets.append(snippet)
-        top_pages.append({"page":index+1,"occurrence_count":len(matches),"snippets":page_snippets[:20]})
-        # A candidate headword line must begin with Light, allowing spaces/punctuation between letters.
-        line_hits=[]
-        for line_index,line in enumerate(lines):
-            if FLEX_LIGHT.match(line.strip()):
-                line_hits.append({"line_index":line_index,"line":line.strip(),
-                                  "context_lines":lines[max(0,line_index-2):min(len(lines),line_index+100)]})
-        if line_hits:
-            headword_pages.append(index+1)
-            for hit in line_hits:
-                contexts.append({"page":index+1,**hit})
+        if text.strip():
+            pages_with_text+=1
+            matches=list(FLEX_LIGHT.finditer(text))
+            if matches:
+                snippets=context_snippets(text)
+                text_matches.append({"page":index+1,"occurrence_count":len(matches),"snippets":snippets[:20]})
+                top_pages.append({"page":index+1,"occurrence_count":len(matches)})
+        else:
+            no_text_pages.append(index+1)
+            ocr_text,mean_conf=ocr_page(page)
+            matches=list(FLEX_LIGHT.finditer(ocr_text))
+            if matches:
+                ocr_matches.append({"page":index+1,"occurrence_count":len(matches),
+                                    "mean_ocr_confidence":mean_conf,
+                                    "snippets":context_snippets(ocr_text)[:20]})
     doc.close()
     top_pages.sort(key=lambda x:(-x["occurrence_count"],x["page"]))
     return {
       "page_count":page_count,
       "pages_with_extractable_text":pages_with_text,
-      "pages_containing_light_token":len(top_pages),
-      "headword_line_match_count":len(contexts),
-      "headword_pages":sorted(set(headword_pages)),
-      "headword_contexts":contexts,
-      "top_occurrence_pages":top_pages[:12],
+      "no_text_page_count":len(no_text_pages),
+      "no_text_pages":no_text_pages,
+      "text_layer_light_matches":text_matches,
+      "ocr_light_matches":ocr_matches,
+      "top_text_occurrence_pages":top_pages[:12],
     }
 
 api=HfApi(token=TOKEN)
@@ -71,18 +89,17 @@ for key,meta in PDFS.items():
     raw=Path(local).read_bytes()
     results[key]={**meta,"source_path":meta["path"],"sha256":hashlib.sha256(raw).hexdigest(),**inspect_pdf(local)}
 report={
- "schema":"boku_webster_light_entry_context_v3",
+ "schema":"boku_webster_light_entry_context_v4",
  "repository":REPO,"private_mirror_revision":REVISION,"dictionaries":results,
  "rights_note":"Historical Webster editions; see docs/DICTIONARY_PDF_SOURCE_REVIEW_2026-12-18.md for public-domain evidence and source citations.",
- "limitations":["Flexible character matching is a locator, not a validated headword parser.","Top occurrence pages may include ordinary body-text mentions; inspect contexts before treating them as entries.","Only pages with Light-token matches are retained; whole-book text is not exported."],
+ "limitations":["OCR was run only on pages with no extractable text layer.","OCR matches are candidate locators and require human verification against the page layout.","Only Light-matching contexts and the page numbers of image-only pages are retained; whole-book text is not exported."],
  "production_import":False,
 }
 out=Path("light-webster-entries");out.mkdir(exist_ok=True)
 (out/"light-webster-entries.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({"revision":REVISION,"dictionaries":{
  k:{"pages":v["page_count"],"pages_with_text":v["pages_with_extractable_text"],
-    "pages_containing_light_token":v["pages_containing_light_token"],
-    "headword_line_match_count":v["headword_line_match_count"],
-    "headword_pages":v["headword_pages"],
-    "top_occurrence_pages":[x["page"] for x in v["top_occurrence_pages"][:5]]}
+    "no_text_page_count":v["no_text_page_count"],
+    "text_layer_light_match_pages":[x["page"] for x in v["text_layer_light_matches"]],
+    "ocr_light_match_pages":[x["page"] for x in v["ocr_light_matches"]]}
  for k,v in results.items()}},indent=2))

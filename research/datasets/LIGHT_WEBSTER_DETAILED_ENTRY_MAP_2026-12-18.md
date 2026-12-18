@@ -4,7 +4,7 @@
 
 | Dictionary | PDF page(s) | Printed page(s) | Extracted structure |
 |---|---:|---:|---|
-| Webster's Complete Dictionary (1886) | 850–851 | 773–774 | Noun entry on p. 850; adjective and verb material on p. 851 |
+| Webster's Complete Dictionary (1886) | 850–851 | 772–773 | Noun entry on p. 850; adjective and verb material on p. 851 |
 | Webster's International Dictionary (1907) | 957–958 | 851–852 | Noun entry on p. 957; adjective, adverb, and verb material continues on p. 958 |
 | Webster's Reliable Dictionary (1911) | 286 | 266 | Compact entry containing noun, adjective, transitive verb, and intransitive verb |
 

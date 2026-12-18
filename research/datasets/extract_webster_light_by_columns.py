@@ -93,7 +93,7 @@ report={
  "repository":REPO,"revision":REVISION,"dictionaries":results,
  "limitations":["Fixed-width column bins are a first-pass heuristic and must be visually checked.",
                 "Some PDF text layers may merge columns or provide unreliable word coordinates.",
-                "The Reliable 1911 OCR variants are alternatives, not validated transcription."],
+                "OCR variants are alternatives, not validated transcription; compare them with the page images and text layer."],
  "production_import":False,
 }
 out=Path("webster-light-column-extraction");out.mkdir(exist_ok=True)
@@ -105,3 +105,5 @@ print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"
 # Trigger the fixed-column Light extraction workflow.
 
 # Include the later Light adverb/verb page in the Complete 1886 extract.
+
+# Trigger OCR comparison for every known Webster Light page.

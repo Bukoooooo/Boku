@@ -74,18 +74,17 @@ for name,meta in SOURCES.items():
   page=doc.load_page(number-1)
   item={"pdf_page":number,"page_size":[round(page.rect.width,1),round(page.rect.height,1)],
         "fixed_columns":extract_fixed_columns(page,meta["columns"])}
-  if name=="websters_reliable_1911":
-   item["text_layer_text"]=page.get_text("text")
-   item["ocr_versions"]={}
-   for psm in [1,3,4,6]:
-    text,conf=ocr_page(page,psm)
-    lines=text.splitlines()
-    matches=[]
-    for i,line in enumerate(lines):
-     if re.search(r"(?i)\blight\b",line):
-      matches.append({"line_index":i,"context_lines":lines[max(0,i-4):min(len(lines),i+20)]})
-    item["ocr_versions"][str(psm)]={"mean_confidence":conf,"light_match_count":len(matches),
-                                     "light_contexts":matches[:20],"text":text}
+  item["text_layer_text"]=page.get_text("text")
+  item["ocr_versions"]={}
+  for psm in [1,3,4,6]:
+   text,conf=ocr_page(page,psm)
+   lines=text.splitlines()
+   matches=[]
+   for i,line in enumerate(lines):
+    if re.search(r"(?i)\\blight\\b",line):
+     matches.append({"line_index":i,"context_lines":lines[max(0,i-4):min(len(lines),i+20)]})
+   item["ocr_versions"][str(psm)]={"mean_confidence":conf,"light_match_count":len(matches),
+                                    "light_contexts":matches[:20],"text":text}
   pages.append(item)
  doc.close()
  results[name]={"source_path":path,"sha256":hashlib.sha256(Path(local).read_bytes()).hexdigest(),"pages":pages}

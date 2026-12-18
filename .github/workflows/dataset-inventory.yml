@@ -9,6 +9,7 @@ on:
       - "research/datasets/audit_private_datasets.py"
       - "research/datasets/audit_dictionary_pdfs.py"
       - "research/datasets/probe_dictionary_pdf_extraction.py"
+      - "research/datasets/probe_dictionary_entry_structure.py"
       - "research/datasets/upstream_file_integrity.py"
       - "research/datasets/test_upstream_file_integrity.py"
       - "research/datasets/compare_dataset_coverage.py"
@@ -75,6 +76,20 @@ jobs:
         with:
           name: boku-dictionary-pdf-extraction-probe
           path: dictionary-pdf-extraction-probe/extraction-probe-report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Probe dictionary entry structure against 500 Boku headwords (no text export)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/probe_dictionary_entry_structure.py
+
+      - name: Upload aggregate dictionary entry structure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-dictionary-entry-structure
+          path: dictionary-entry-structure/entry-structure-report.json
           if-no-files-found: warn
           retention-days: 30
 

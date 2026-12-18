@@ -1,0 +1,40 @@
+name: Boku Webster Light Column Layout Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/probe_webster_light_column_layout.py"
+
+permissions:
+  contents: read
+
+jobs:
+  probe-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Boku research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF and Hugging Face libraries
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pymupdf>=1.24"
+
+      - name: Probe column geometry on known Light pages
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/probe_webster_light_column_layout.py
+
+      - name: Upload column layout report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-webster-light-column-layout
+          path: webster-light-column-layout/webster-light-column-layout.json
+          if-no-files-found: error
+          retention-days: 30

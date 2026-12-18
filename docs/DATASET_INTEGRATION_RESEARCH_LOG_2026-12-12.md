@@ -1342,3 +1342,11 @@ The exact-line additions/removals were further grouped by the released TSV's own
 - Reliable 1911 OCR (PSM 4/6, approximately 90% confidence) confirms the intransitive verb "become light or bright" and the settle/descend uses.
 - Added `research/datasets/LIGHT_WEBSTER_DETAILED_ENTRY_MAP_2026-12-18.md` and corrected page references across the related reports.
 - This is a Light-specific extraction success, not yet a general parser. No production import or website changes.
+
+
+## 2026-12-18 — Preliminary Saudi rights review for Webster editions
+
+- Reviewed Saudi Copyright Law Article 19 (life + 50 years for individual authors; 50 years from first publication for corporate/anonymous works) and Article 20's transitional rule.
+- The 1886 Complete, 1907 International, and 1911 Reliable editions are all far beyond the ordinary 50-year publication-based term. Together with their US/source-country public-domain evidence, they appear likely outside the ordinary term in Saudi Arabia too.
+- This remains a preliminary assessment, not final legal clearance. Confirm exact scans and any later editorial additions, and review other deployment territories before bulk republication.
+- Added `research/datasets/WEBSTER_SAUDI_RIGHTS_PRELIMINARY_REVIEW_2026-12-18.md` and updated the collection summary. The 2002 Oxford Collocations and 2019 Easy Read works remain restricted.

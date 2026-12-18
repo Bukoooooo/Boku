@@ -4,8 +4,8 @@
 
 | Dictionary | PDF page(s) | Printed page(s) | Extracted structure |
 |---|---:|---:|---|
-| Webster's Complete Dictionary (1886) | 850–851 | 772–773 | Noun entry on p. 850; adjective and verb material on p. 851 |
-| Webster's International Dictionary (1907) | 957–958 | 851–852 | Noun entry on p. 957; adjective, adverb, and verb material continues on p. 958 |
+| Webster's Complete Dictionary (1886) | 850–851 | 772–773 | Text layer locates noun on p. 850; OCR confirms adjective and transitive verb on p. 851; noun column still needs image review |
+| Webster's International Dictionary (1907) | 957–958 | 851–852 | OCR confirms adverb and intransitive/archaic verb material on p. 958; noun/adjective columns still need image review |
 | Webster's Reliable Dictionary (1911) | 286 | 266 | Compact entry containing noun, adjective, transitive verb, and intransitive verb |
 
 The column-aware extraction workflow is:
@@ -65,13 +65,13 @@ Some numbered senses may be combined or split differently in a modern learner di
 2. Descend from flight; settle or rest, as a bird or insect.
 3. Descend from a horse or carriage; alight, including with down, off, or from.
 
-The 1886 entry does not provide the same explicit "become light or bright" intransitive sense found in Webster Reliable 1911.
+The 1886 OCR page 851 confirms the transitive entry. The text layer also suggests intransitive senses, but the page-image OCR has not yet confirmed those lines; keep them provisional until the relevant column is visually checked. The explicit "become light or bright" sense is confirmed in Webster Reliable 1911.
 
 ## 2. Webster's International (1907)
 
 ### Noun distinctions
 
-The 1907 entry confirms many of the 1886 noun senses and further distinguishes:
+The 1907 text layer indicates many of the 1886 noun senses and further distinguishes (the noun column still awaits page-image confirmation):
 - the period during which sunlight is visible (day/dawn);
 - brightness or gleam of the eyes;
 - the power of perception by vision;
@@ -89,7 +89,7 @@ These should not all be treated as separate modern everyday meanings. Some are t
 
 ### Adjective distinctions
 
-The 1907 entry confirms the main groups in the 1886 Complete dictionary:
+The 1907 text layer indicates the main groups in the 1886 Complete dictionary (the adjective column still awaits page-image confirmation):
 - brightness and pale colour;
 - low weight and easy carrying;
 - low effort or burden;
@@ -110,17 +110,11 @@ The 1907 International entry explicitly includes `Light, adv.`, glossed as light
 
 ### Verb
 
-The 1907 entry distinguishes:
-- setting fire to or igniting;
-- providing illumination;
-- attending/conducting with a light;
-- becoming ignited or taking fire;
-- becoming illuminated or brightening;
-- dismounting or descending;
-- settling or resting after flight;
-- coming upon something by chance.
+The 1907 OCR on PDF p. 958 confirms these uses:
+- Intransitive: dismount or descend from a horse/carriage; an obsolete use meaning to feel light or be made happy; descend from flight and settle/perch; fall on/upon; come by chance.
+- Transitive, marked obsolete: lighten or ease a burden; take something off.
 
-The exact wording and boundaries should be checked against the page image before creating final sense records.
+The separate headword Lighten contains the senses for becoming brighter, illuminating, and making a burden lighter. Do not merge Lighten meanings into the lemma Light. The 1907 scan's noun/adjective columns on pp. 957–958 still need page-image confirmation; the OCR pass read only some columns.
 
 ## 3. Webster's Reliable (1911)
 
@@ -153,8 +147,8 @@ Some are historical or specialist. The list is a review queue, not an import lis
 
 ### Sense support and priority
 
-- The 1886 and 1907 Webster entries provide broad historical coverage and many distinct numbered senses.
-- The 1911 Reliable entry independently confirms the intransitive "become light or bright" verb.
+- The 1886 and 1907 Webster entries provide broad historical coverage and many distinct senses, but some noun/adjective columns are still supported only by text-layer extraction pending visual confirmation.
+- The 1911 Reliable entry independently confirms the intransitive "become light or bright" verb; do not attribute this sense to the 1907 International entry.
 - Modern learner sources confirm the common everyday meanings but do not promote every historical Webster sense to a current core meaning.
 - The 15-item prototype should remain a controlled UI test. It does not represent the full Webster or OEWN inventory.
 

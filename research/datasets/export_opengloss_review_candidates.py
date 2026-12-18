@@ -204,6 +204,45 @@ def partition_candidates_by_relationship_evidence(records):
     return linked, standalone
 
 
+def assess_relationship_evidence(links):
+    """Summarize the strongest evidence per candidate without hiding weaker signals."""
+    evidence_types = {item.get("evidence") for item in links}
+    strict = bool(evidence_types & {
+        "exact_direction_and_endpoint_pos",
+        "reverse_direction_and_endpoint_pos",
+    })
+    undirected = "OpenGloss_and_MorphyNet_undirected_pair_overlap" in evidence_types
+    opengloss_only = "OpenGloss_typed_edge_only" in evidence_types
+    if strict:
+        strength = "morphynet_direction_and_endpoint_pos_match"
+        interpretation = (
+            "At least one typed relation matches MorphyNet direction and endpoint POS. "
+            "Exact and reverse directions remain distinct in relationship_evidence."
+        )
+    elif undirected:
+        strength = "morphynet_undirected_pair_overlap_only"
+        interpretation = (
+            "The lexical pair occurs in both sources, but this evidence does not establish "
+            "direction or endpoint POS."
+        )
+    elif opengloss_only:
+        strength = "opengloss_typed_edge_only"
+        interpretation = (
+            "Typed relationship evidence is present in OpenGloss only; no matching MorphyNet "
+            "pair or typed relation was found."
+        )
+    else:
+        strength = "no_relationship_evidence"
+        interpretation = "No relationship evidence to existing Boku vocabulary or curated family words."
+    return {
+        "strength": strength,
+        "has_direction_and_endpoint_pos_morphynet_match": strict,
+        "has_undirected_morphynet_pair_overlap": undirected,
+        "has_opengloss_typed_edge_only": opengloss_only,
+        "interpretation": interpretation,
+    }
+
+
 def priority(record):
     links = record["relationship_evidence"]
     exact_family = any(item["relationship"] == "curated_family_derivation_candidate"
@@ -292,6 +331,7 @@ def main():
             "best_definition_gloss_overlap": round(best, 4),
             "definition_screen": definition_screen,
             "relationship_evidence": evidence,
+            "relationship_evidence_assessment": assess_relationship_evidence(evidence),
             "review_status": "unreviewed_candidate_not_approved",
             "source": {
                 "name": "OpenGloss v1.3",
@@ -354,6 +394,11 @@ def main():
         for flag in lexical["flags"]:
             standalone_lexical_flag_counts[flag] = standalone_lexical_flag_counts.get(flag, 0) + 1
 
+    evidence_strength_counts = {}
+    for record in selected:
+        strength = record["relationship_evidence_assessment"]["strength"]
+        evidence_strength_counts[strength] = evidence_strength_counts.get(strength, 0) + 1
+
     manifest = {
         "status": "research_only_unreviewed_not_for_production_import",
         "generated_records": len(selected),
@@ -363,6 +408,13 @@ def main():
         "batch_size_requested": BATCH_SIZE,
         "standalone_records_exported_separately": len(standalone_selected),
         "priority_tier_counts": tier_counts,
+        "relationship_evidence_strength_counts": evidence_strength_counts,
+        "relationship_evidence_strength_method": (
+            "One mutually exclusive strongest-evidence class per candidate: "
+            "direction plus endpoint-POS MorphyNet match; else undirected OpenGloss/MorphyNet "
+            "pair overlap; else OpenGloss typed edge only. Full per-edge evidence and exact/"
+            "reverse direction are preserved in each record."
+        ),
         "candidate_files": {
             "relationship_evidence_required": data_path.name,
             "standalone_no_relationship_evidence": standalone_path.name,

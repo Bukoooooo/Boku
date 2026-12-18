@@ -151,3 +151,27 @@ For example, selecting Noun on *Light* displays only its noun senses; selecting 
 ## Light source extraction status
 
 The official OEWN 2025 release page confirms that the core edition contains common nouns, verbs, adjectives, and adverbs and provides a JSON archive. The exact archive is pinned as the primary source. However, the web-indexed lemma lookup did not expose the complete `light` record or its synset identifiers in this audit pass, and Library search did not locate a mounted copy of the JSON archive. Therefore, no exact Light sense count or synset IDs are claimed yet. Extraction must be completed from the actual pinned archive or official data/API before the fixture is marked source-verified.
+
+
+## Light WordCard interaction test: implemented on the isolated branch
+
+**Implementation branch:** `research/vocabulary-enrichment-2026-12-18`
+
+Files changed:
+- `word-card.js`: each meaning now retains its own `partOfSpeech`; when sense-level POS data exists, the existing POS line renders as clickable tabs. A tab click filters meanings inside the nearest same WordCard and updates the active tab. It does not navigate or open another card.
+- `index.html`: loads the isolated Light test fixture and attaches its meanings to the existing Light vocabulary record after the vocabulary file loads.
+- `research/vocabulary-enrichment/light-test-data.js`: 15 test meanings across noun, verb, adjective, and adverb categories.
+
+Function-level checks run against the updated WordCard module:
+- JavaScript syntax: pass.
+- Test fixture syntax: pass.
+- Meanings passed to renderer: 15.
+- POS selector tabs rendered: 4.
+- Definitions rendered: 15.
+- Meanings hidden on initial render for the inactive POS categories: 10.
+- Fixture script is loaded before the main application script: confirmed.
+- Loader attaches the fixture after vocabulary loading: confirmed.
+
+**Important limitation:** This is an interaction test fixture, not a completed lexical approval. The learner-friendly definitions are provisional paraphrases, each marked for review; exact OEWN 2025 synset IDs and sense-by-sense alignment have not yet been confirmed. The original Boku Light definition remains preserved in the vocabulary source and as a test adjective sense. Do not import this fixture into production as verified dictionary content.
+
+**Browser interaction status:** The renderer and generated markup have passed function-level checks. A real browser click test and visual check still need to be performed in a deployed preview. The live site has not been changed.

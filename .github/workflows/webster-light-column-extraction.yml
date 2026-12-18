@@ -40,6 +40,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boku-webster-light-column-extraction
-          path: webster-light-column-extraction/webster-light-column-extraction.json
+          path: webster-light-column-extraction/
           if-no-files-found: error
           retention-days: 30

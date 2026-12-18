@@ -135,3 +135,5 @@ summary = {k:report[k] for k in ("source","lemma","sense_count","counts_by_pos",
 print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 # Run through the isolated Light OEWN audit workflow.
+
+# Light-only job is enabled in dataset-inventory.yml.

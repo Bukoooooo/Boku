@@ -59,9 +59,8 @@ def definition_quality_flags(definitions):
         re.IGNORECASE,
     )
     pos_disclaimer = re.compile(
-        r"\b(?:this|the) (?:word|term|entry) (?:is|functions? as|can be) "
-        r"(?:not|a|an)\b|\bpart[s]? of speech\b|\bnot a "
-        r"(?:noun|verb|adjective|adverb)\b",
+        r"\b(?:this|the) (?:word|term|entry) (?:is|functions? as|can be) not\b|"
+        r"\bpart[s]? of speech\b|\bnot a (?:noun|verb|adjective|adverb)\b",
         re.IGNORECASE,
     )
     etymology_lead = re.compile(

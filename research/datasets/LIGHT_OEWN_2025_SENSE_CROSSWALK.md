@@ -46,7 +46,7 @@ The following crosswalk distinguishes a direct sense match from a paraphrase tha
 | Noun n-05: source of understanding, knowledge, or guidance | `light%1:09:00::` / `05815941-n`; `light%1:26:01::` / `14587365-n` | Combined/loose; distinguish mental understanding from spiritual awareness |
 | Verb v-01: provide light | `light%2:30:00::` / `00292635-v` | Direct |
 | Verb v-02: cause something to start burning | `light%2:43:00::` / `02765572-v`; `light%2:30:01::` / `00589392-v` | Combined; distinguish causing ignition from starting/maintaining a fire |
-| Verb v-03: become bright or begin to shine | No matching OEWN 2025 `light` verb sense | Unsupported by this source; do not claim OEWN provenance |
+| Verb v-03: become bright or begin to shine | No matching OEWN 2025 `light` verb sense | Unsupported by OEWN; separately supported by Webster's Reliable (1911), PDF p. 286 / printed p. 266 |
 | Adjective a-01: low physical weight | `light%3:00:01::` / `01189951-a` | Direct; preserves the existing Boku legacy meaning |
 | Adjective a-02: pale colour | `light%3:00:05::` / `00409737-a` | Direct |
 | Adjective a-03: illuminated/bright | `light%3:00:06::` / `00270855-a` | Direct |

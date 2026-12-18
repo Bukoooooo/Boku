@@ -2,7 +2,7 @@ import unittest
 
 from research.datasets.export_opengloss_review_candidates import (
     classify_overlap, collect_candidate_links, definition_quality_flags, lexical_quality_flags,
-    partition_candidates_by_relationship_evidence, assess_relationship_evidence, priority,
+    partition_candidates_by_relationship_evidence, partition_relationship_evidence, assess_relationship_evidence, priority,
 )
 
 
@@ -85,6 +85,24 @@ class CandidateExportTests(unittest.TestCase):
     def test_relationship_strength_identifies_no_evidence(self):
         result = assess_relationship_evidence([])
         self.assertEqual(result["strength"], "no_relationship_evidence")
+
+    def test_relationship_evidence_is_split_by_direction_and_target_class_without_loss(self):
+        links = [
+            {"relationship": "derivation_candidate", "evidence": "exact_direction_and_endpoint_pos", "related_boku_word": "write"},
+            {"relationship": "derivation_candidate", "evidence": "reverse_direction_and_endpoint_pos", "related_boku_word": "writer"},
+            {"relationship": "curated_family_derivation_candidate", "evidence": "exact_direction_and_endpoint_pos", "related_boku_word": "rewrite"},
+            {"relationship": "curated_family_derivation_candidate", "evidence": "reverse_direction_and_endpoint_pos", "related_boku_word": "writing"},
+            {"relationship": "derivation_candidate", "evidence": "OpenGloss_and_MorphyNet_undirected_pair_overlap", "related_boku_word": "written"},
+            {"relationship": "derivation_candidate", "evidence": "OpenGloss_typed_edge_only", "related_boku_word": "writerly"},
+        ]
+        grouped = partition_relationship_evidence(links)
+        self.assertEqual(len(grouped["exact_direction_boku_vocabulary"]), 1)
+        self.assertEqual(len(grouped["reverse_direction_boku_vocabulary"]), 1)
+        self.assertEqual(len(grouped["exact_direction_curated_family"]), 1)
+        self.assertEqual(len(grouped["reverse_direction_curated_family"]), 1)
+        self.assertEqual(len(grouped["undirected_or_opengloss_only"]), 2)
+        flattened = [item for bucket in grouped.values() for item in bucket]
+        self.assertCountEqual(flattened, links)
 
     def test_partition_keeps_unlinked_candidates_out_of_family_evidence_batch(self):
         linked = {"word": "writer", "relationship_evidence": [{"related_boku_word": "write"}]}

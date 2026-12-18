@@ -113,3 +113,5 @@ report={
 print(json.dumps({"sample_word_count":len(words),"sample_words":words,
  "candidate_words":{name:sum(v["candidate_count"]>0 for v in result["sample"].values()) for name,result in results.items()},
  "report":str(OUT/"entry-context-validation.json")},indent=2))
+
+# Trigger the 20-word context validation workflow.

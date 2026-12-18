@@ -1,0 +1,42 @@
+name: Boku Light OEWN sense audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_light_oewn_2025.py"
+
+permissions:
+  contents: read
+
+jobs:
+  extract-light:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Hugging Face client
+        run: python -m pip install --upgrade huggingface_hub
+
+      - name: Extract exact Light senses from pinned OEWN 2025
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_light_oewn_2025.py
+
+      - name: Upload source-attributed Light sense packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-light-oewn-2025-senses
+          path: light-oewn-2025/light-oewn-2025-senses.json
+          if-no-files-found: error
+          retention-days: 30

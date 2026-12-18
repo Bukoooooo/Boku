@@ -350,7 +350,9 @@ test('renders separate POS meaning groups with only the first group visible', ()
   const html = WordCard.render(record);
   assert.equal((html.match(/data-pos-select=/g) || []).length, 4);
   assert.equal((html.match(/data-pos-group=/g) || []).length, 4);
-  assert.match(html, /data-pos-group="noun"[^>]*class="word-meaning-group is-selected"/);
+  const nounGroup = html.match(/<section[^>]*data-pos-group="noun"[^>]*>/);
+  assert.ok(nounGroup, 'expected a noun meaning group');
+  assert.match(nounGroup[0], /class="word-meaning-group is-selected"/);
   for (const partOfSpeech of pos.slice(1)) {
     const group = html.match(new RegExp('<section[^>]*data-pos-group="' + partOfSpeech + '"[^>]*>'));
     assert.ok(group, 'expected a ' + partOfSpeech + ' meaning group');

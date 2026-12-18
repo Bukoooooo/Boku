@@ -87,3 +87,5 @@ report={
 out=Path("column-aware-headword-validation");out.mkdir(exist_ok=True)
 (out/"column-aware-headword-validation.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({name:{w:{"candidate_count":v["candidate_count"],"top":v["top_candidates"][0] if v["top_candidates"] else None} for w,v in result["sample"].items()} for name,result in results.items()},indent=2))
+
+# Trigger the column-aware headword validation workflow.

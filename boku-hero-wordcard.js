@@ -37,6 +37,16 @@
    layer.setAttribute('data-stack-word',keyOf(word));
    layer.setAttribute('aria-label',stackIndex===0?'Front WordCard: '+word.word:'Bring '+word.word+' to the front');
    layer.innerHTML=typeof renderWordCard==='function'?renderWordCard(word):'';
+   // Bind Home Main WordCard audio directly, bypassing delegated clicks.
+   const homeSpeaker=layer.querySelector('.word-listen[data-audio]');
+   if(homeSpeaker){
+    homeSpeaker.addEventListener('click',event=>{
+     event.preventDefault();
+     event.stopPropagation();
+     if(typeof window.speak==='function')window.speak(word.word);
+     else if(typeof speak==='function')speak(word.word);
+    });
+   }
    if(typeof bindWordCardActions==='function')bindWordCardActions(layer);
    if(stackIndex>0){
     layer.setAttribute('role','button');

@@ -1165,3 +1165,15 @@ This is the first precise, reproducible change inventory across the two public E
 ## English TSV revision delta: prefix/suffix breakdown (2026-12-14)
 
 The exact-line additions/removals were further grouped by the released TSV's own final type column, using unique complete rows only. Of 50,286 added rows, 35,893 are labelled suffix and 14,393 prefix. Of 11,244 removed rows, 7,099 are labelled suffix and 4,145 prefix. These are descriptive counts of the file's existing type field only. They do not explain why a row changed, validate its morphology, or identify CogNet-derived entries. No lexical payload was included in the report. LIC-07 remains open; do not attribute these changes to any upstream source or enrichment stage without reproducible provenance.
+
+
+## 2026-12-18 — Dictionary PDF audit and entry-structure probe
+
+- Inventoried six PDF paths in the private Hugging Face mirror; SHA-256 confirmed five unique PDFs, with the Easy Read PDF duplicated.
+- Completed metadata, text-layer, and OCR feasibility probes. The aggregate reports are stored as GitHub Actions artifacts; no dictionary definitions or OCR text were retained.
+- Identified the three Webster books and the 2019 Easy Read Wales Definitions Dictionary using public bibliographic records. The 926-page Large Dictionary remains unidentified.
+- Added `docs/DICTIONARY_PDF_SOURCE_REVIEW_2026-12-18.md` with bibliographic findings, public-domain evidence where located, limitations, and source-specific research priorities.
+- Added `research/datasets/probe_dictionary_entry_structure.py` to test entry-line, bold-headword, POS-label, numbered-sense, and etymology signals across a deterministic, stratified sample of 500 Boku headwords. It emits no source definitions.
+- The new probe is wired into `.github/workflows/dataset-inventory.yml`. Its first run is in progress; see https://github.com/Bukoooooo/Boku/actions/runs/50304148661.
+- Current data-model observation: the existing `vocabulary.json` contains 10,927 unique spellings in a four-field, one-definition-per-row format. `light` currently has one legacy record. This is insufficient to represent multiple POS groups and distinct senses without a separate sense-level structure; the new schema work remains pending.
+- Research-only. No vocabulary records were imported and no live/main-branch website changes were made.

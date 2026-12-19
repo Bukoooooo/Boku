@@ -11,6 +11,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') +
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
 const mobileBrowseStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');
+const mobileBrowseRefinements = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse-refinements.css'), 'utf8');
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -119,6 +120,21 @@ test('mobile Browse and the full page keep the active theme background while scr
 
 
 // Both Browse renderers use secondary cards, with compact two-column mobile layout.
+
+test('mobile Browse refinements cannot affect desktop or non-mobile layouts', () => {
+  const cleanCss = mobileBrowseRefinements.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');
+  assert.match(cleanCss, /^\\s*@media\\s*\\(max-width\\s*:\\s*600px\\)\\s*\\{/);
+  const selectors = [...cleanCss.matchAll(/([^{}]+)\\{/g)]
+    .map(match => match[1].trim())
+    .filter(selector => !selector.startsWith('@media'));
+  assert.ok(selectors.length > 0, 'mobile Browse refinement selectors are present');
+  for (const group of selectors) {
+    for (const selector of group.split(',')) {
+      assert.match(selector.trim(), /^body\\.mobile-layout-101-active(?:[.#\\s:]|$)/, selector.trim());
+    }
+  }
+});
+
 test('Mobile and desktop Browse use SecondaryWordCardViewer cards at their responsive column counts', () => {
   assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
   assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);

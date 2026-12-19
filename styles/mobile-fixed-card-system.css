@@ -327,3 +327,12 @@
     padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* The featured Main WordCard must disappear completely outside Home. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.hidden,
+  body.mobile-layout-101-active .boku-wordcard-only.hidden {
+    display: none !important;
+  }
+}

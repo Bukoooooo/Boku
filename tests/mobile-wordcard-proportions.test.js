@@ -22,7 +22,7 @@ test('mobile WordCard proportions are limited to the phone breakpoint', () => {
     .filter(selector => !selector.startsWith('@media'));
   assert.ok(selectors.length > 0);
   for (const selector of selectors) {
-    assert.match(selector, /^body\.layout-hybrid\s/, selector);
+    assert.match(selector, /^body\.mobile-layout-101-active\s/, selector);
   }
 });
 

@@ -42,7 +42,7 @@ def detect_column_bands(
     *,
     page_height=None,
     region_height=32.0,
-    split_gap=16.0,
+    split_gap=8.0,
     bin_width=2.0,
     min_gutter=5.0,
     min_band_width=55.0,

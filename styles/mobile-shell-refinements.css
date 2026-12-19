@@ -61,3 +61,6 @@
   transform:translateY(-50%)!important;
  }
 }
+
+/* The mobile search row must respect the Home/Browse visibility state. */
+@media(max-width:600px){body.mobile-layout-101-active #mobileAppShell>main .header-search-row.hidden{display:none!important}}

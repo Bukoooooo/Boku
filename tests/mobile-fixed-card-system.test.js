@@ -34,3 +34,18 @@ test('SecondaryWordCardViewer uses a separate fixed frame and shared two-column 
   assert.match(css, /min-height: var\(--mobile-secondary-card-height\)/);
   assert.match(css, /max-height: var\(--mobile-secondary-card-height\)/);
 });
+
+test('mobile hero stage reserves space for its heading above the fixed Main WordCard', () => {
+  assert.match(css, /hero-wordcard-stage\s*\{[\s\S]*?height: calc\(var\(--mobile-main-card-height\) \+ 40px\)/);
+  assert.match(css, /#featuredWordCard[\s\S]*?height: var\(--mobile-main-card-height\)/);
+});
+
+test('mobile History restores WordCard metadata and definitions without restoring audio controls', () => {
+  assert.match(css, /#wordHistoryPanel[\s\S]*?\.word-meta[\s\S]*?display: flex !important/);
+  assert.match(css, /#wordHistoryPanel[\s\S]*?\.chunks-row[\s\S]*?display: flex !important/);
+  assert.match(css, /#wordHistoryPanel[\s\S]*?\.definition[\s\S]*?display: -webkit-box !important/);
+});
+
+test('mobile Browse reserves space below pagination for the fixed bottom navigation', () => {
+  assert.match(css, /#wordBrowsePanel\s*\{[^}]*padding-bottom: calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
+});

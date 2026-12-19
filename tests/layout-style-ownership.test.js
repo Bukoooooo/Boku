@@ -274,7 +274,7 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
 });
 
 
-test('Browse uses the Boku Library SecondaryWordCardViewer design with eight rows', () => {
+test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses a compact list', () => {
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   const mobileBrowse = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');

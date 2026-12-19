@@ -220,7 +220,7 @@
       "word": "want",
       "number": 1,
       "original_definition": "have need of",
-      "rewritten_definition": "Need or wish to have something.",
+      "rewritten_definition": "Have a need for something.",
       "sound_key": "want",
       "existing_parts_of_speech": [
         "noun",
@@ -453,7 +453,7 @@
         "adjective",
         "adverb"
       ],
-      "definition_pos_candidate": "determiner",
+      "definition_pos_candidate": "adjective",
       "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
       "source_lineage_status": "legacy_source_chain_requires_reconciliation",
       "status": "draft_rewritten",
@@ -463,7 +463,7 @@
         "source_text_similarity": "not yet machine-tested",
         "human_review": "pending"
       },
-      "notes": "The legacy metadata does not list determiner separately; confirm the intended POS mapping before importing."
+      "notes": "The source uses the traditional WordNet adjective/quantifier classification. The modern UI may choose to display this as a determiner, but preserve the source POS mapping separately."
     }
   ]
 }

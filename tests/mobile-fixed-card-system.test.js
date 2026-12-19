@@ -28,7 +28,7 @@ test('Main WordCard uses one fixed mobile frame', () => {
 });
 
 test('SecondaryWordCardViewer uses a separate fixed frame and shared two-column grid', () => {
-  assert.match(css, /--mobile-secondary-card-height: 218px/);
+  assert.match(css, /--mobile-secondary-card-height: 230px/);
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /height: var\(--mobile-secondary-card-height\)/);
   assert.match(css, /min-height: var\(--mobile-secondary-card-height\)/);

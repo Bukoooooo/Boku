@@ -22,11 +22,17 @@
   document.head.appendChild(familyTreeStyles);
   var posTabStyles = document.createElement('style');
   posTabStyles.textContent = [
-    '.word-meta .word-pos-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}',
-    '.word-meta .word-pos-tab{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:650;line-height:1.2;}',
+    '.word-meta .word-pos-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}',
+    '.word-meta .word-pos-tab{appearance:none;border:0;padding:0;background:transparent;color:var(--text);font:inherit;font-size:12px;font-weight:600;line-height:1.4;cursor:pointer;text-decoration:none;}',
     '.word-card .word-meta{position:relative;z-index:20;isolation:isolate;pointer-events:auto!important;}',
-    '.word-card .word-meta .word-pos-tab{appearance:none;cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:21;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;}',
-    '.word-meta .word-pos-tab.is-active{color:var(--accent);border-color:var(--accent);background:var(--panel2);}',
+    '.word-card .word-meta .word-pos-tab{pointer-events:auto!important;position:relative;z-index:21;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}',
+    '.word-meta .word-pos-tab:hover,.word-meta .word-pos-tab:focus-visible{text-decoration:underline;text-underline-offset:3px;}',
+    '.word-meta .word-pos-tab.is-active{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:3px;}',
+    '.word-card .word-meanings-more{margin-top:7px;}',
+    '.word-card .word-meanings-more>summary{display:inline;color:var(--muted);font-size:12px;cursor:pointer;list-style:none;}',
+    '.word-card .word-meanings-more>summary::-webkit-details-marker{display:none;}',
+    '.word-card .word-meanings-more>summary:hover{text-decoration:underline;text-underline-offset:3px;}',
+    '.word-card .word-meanings-more .word-meaning{margin-top:9px;}',
     '.word-card .word-meaning-group[hidden],.word-card .word-meaning[hidden]{display:none!important;}'
   ].join('');
   document.head.appendChild(posTabStyles);
@@ -261,7 +267,7 @@
       ? '<div class="word-pos-tabs" role="group" aria-label="Highlight meanings by part of speech">' + availablePos.map(function (item, index) {
           var label = String(item).charAt(0).toUpperCase() + String(item).slice(1);
           var groupId = record.id + '-meanings-' + item;
-          return '<button class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" type="button" data-pos-select="' + esc(item) + '" aria-controls="' + esc(groupId) + '" aria-pressed="' + String(index === 0) + '">' + esc(label) + '</button>';
+          return '<span class="pos word-pos-tab' + (index === 0 ? ' is-active' : '') + '" role="button" tabindex="0" data-pos-select="' + esc(item) + '" aria-controls="' + esc(groupId) + '" aria-pressed="' + String(index === 0) + '">' + esc(label) + '</span>';
         }).join('') + '</div>'
       : availablePos.map(function (item) {
           return '<span class="pos" aria-label="Part of speech">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
@@ -277,7 +283,7 @@
       });
       if (!group.length) return '';
       var label = posValue.charAt(0).toUpperCase() + posValue.slice(1);
-      var groupHtml = group.map(function (meaning) {
+      var renderedGroup = group.map(function (meaning) {
         if (!meaning.definition) return '';
         var fullDefinition = String(meaning.definition);
         var definitionText = fullDefinition;
@@ -294,6 +300,25 @@
         }).join('');
         return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaningId) + '"><p class="definition"' + (truncated ? ' data-definition-truncated="true" title="' + esc(fullDefinition) + '"' : '') + '>' + esc(definitionText) + '</p>' + exampleHtml + '</div>';
       }).join('');
+      var visibleMeaningCount = 2;
+      var groupHtml = renderedGroup;
+      if (group.length > visibleMeaningCount) {
+        var firstMeanings = group.slice(0, visibleMeaningCount);
+        var firstHtml = firstMeanings.map(function (meaning) {
+          var fullDefinition = String(meaning.definition || '');
+          var exampleHtml = (meaning.examples || []).map(function (example) {
+            return '<p class="word-meaning-example">' + esc(example) + '</p>';
+          }).join('');
+          return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaning.id || '') + '"><p class="definition">' + esc(fullDefinition) + '</p>' + exampleHtml + '</div>';
+        }).join('');
+        var moreHtml = group.slice(visibleMeaningCount).map(function (meaning) {
+          var exampleHtml = (meaning.examples || []).map(function (example) {
+            return '<p class="word-meaning-example">' + esc(example) + '</p>';
+          }).join('');
+          return '<div class="word-meaning" data-meaning-pos="' + esc(posValue) + '" data-meaning-id="' + esc(meaning.id || '') + '"><p class="definition">' + esc(meaning.definition || '') + '</p>' + exampleHtml + '</div>';
+        }).join('');
+        groupHtml = firstHtml + '<details class="word-meanings-more"><summary>Show ' + (group.length - visibleMeaningCount) + ' more meanings</summary>' + moreHtml + '</details>';
+      }
       var legacyHtml = posValue === 'adjective' && legacyDefinition
         ? '<div class="legacy-definition-preserved"><span class="legacy-definition-label">Original Boku definition (preserved)</span><p class="definition">' + esc(legacyDefinition) + '</p></div>'
         : '';
@@ -341,6 +366,12 @@
   }
 
   if (typeof document !== 'undefined') {
+    document.addEventListener('keydown', function (event) {
+      var tab = event.target && event.target.closest ? event.target.closest('[data-pos-select]') : null;
+      if (!tab || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      tab.click();
+    });
     document.addEventListener('click', function (event) {
       var tab = event.target && event.target.closest ? event.target.closest('[data-pos-select]') : null;
       if (!tab) return;

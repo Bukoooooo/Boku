@@ -1,11 +1,11 @@
-const CACHE_NAME = 'boku-dictionary-v197';
+const CACHE_NAME = 'boku-dictionary-v198';
 const APP_FILES = [
   './',
   './index.html',
   './Bokupng.png',
   './browse-topics.js',
   './desktop-browse.js',
-  './styles/mobile-browse.css',
+  './styles/mobile-browse.css',\n  './styles/mobile-fixed-card-system.css',
   './styles/themes-late.css',
   './styles/themes-blue-graphite.css',
   './styles/desktop-shell-refinements.css',

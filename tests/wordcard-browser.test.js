@@ -183,7 +183,9 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
-  assert.ok(document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0, 'mobile Browse should render SecondaryWordCardViewer cards');
+  assert.ok(document.querySelectorAll('#wordList .browse-word-entry button.browse-word-tile[data-open-word]').length > 0, 'mobile Browse should render compact word-only entries');
+  assert.equal(document.querySelectorAll('#wordList .secondary-card-view .word-card').length, 0, 'mobile Browse should not render full SecondaryWordCards');
+  assert.ok(document.querySelectorAll('#wordList .browse-word-entry [data-collection-select]').length > 0, 'mobile Browse keeps collection selection controls');
   dom.window.close();
 });
 

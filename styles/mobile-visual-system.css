@@ -224,9 +224,9 @@
   body.mobile-layout-101-active .market-shortcuts {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 7px !important;
+    gap: 6px !important;
     width: 100% !important;
-    margin: 18px 0 22px !important;
+    margin: 16px 0 18px !important;
   }
   body.mobile-layout-101-active .market-shortcuts .market-shortcut {
     display: flex !important;
@@ -235,8 +235,8 @@
     gap: 8px !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 52px !important;
-    padding: 7px 8px !important;
+    min-height: 46px !important;
+    padding: 5px 7px !important;
     text-align: left !important;
     white-space: normal !important;
     border: 1px solid var(--boku-mobile-edge) !important;
@@ -246,10 +246,10 @@
   }
   body.mobile-layout-101-active .market-shortcuts .market-shortcut-icon {
     display: grid !important;
-    flex: 0 0 30px !important;
+    flex: 0 0 28px !important;
     place-items: center !important;
-    width: 30px !important;
-    height: 30px !important;
+    width: 28px !important;
+    height: 28px !important;
     border-radius: 9px !important;
     background: color-mix(in srgb, var(--accent) 13%, var(--panel2)) !important;
   }

@@ -60,7 +60,7 @@ test('Create list controls appear before the Browse results and pagination', () 
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared controls', () => {
+test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses word-only entries', () => {
   assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
   assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
   assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
@@ -72,7 +72,8 @@ test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.match(desktopBrowse, /data-collection-select=/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
-  assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(browse, /class="browse-word-tile" data-open-word=/);
+  assert.doesNotMatch(browse, /BokuBrowseBridge\.renderCard\(word\)/);
   assert.match(browse, /closest\('\[data-open-word\]'\)/);
 });
 test('Mobile Browse retains its independent compact renderer and interactions', () => {

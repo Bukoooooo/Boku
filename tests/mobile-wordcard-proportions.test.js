@@ -34,7 +34,7 @@ test('main mobile WordCard uses natural content height and a balanced minimum fr
 
 test('mobile SecondaryWordCardViewer cards use readable full-width natural sizing', () => {
   assert.match(css, /#wordHistoryList[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
-  assert.match(css, /secondary-card-view[\\s\\S]*?>\\s*\\.word-card[\\s\\S]*?height:\\s*auto\\s*!important/);
+  assert.match(css, /secondary-card-view[\s\S]*?>\\s*\\.word-card[\s\S]*?height:\\s*auto\\s*!important/);
   assert.match(css, /min-height:\s*172px\s*!important/);
   assert.doesNotMatch(css, /height:\s*230px\s*!important|height:\s*250px\s*!important/);
 });

@@ -1,0 +1,455 @@
+{
+  "project": "Boku Definition Renewal",
+  "project_id": "BDR-001",
+  "batch_id": "BDR-001-0016",
+  "branch": "research/dataset-integration-2026-12-12",
+  "created_at": "2026-12-19",
+  "source_file": "vocabulary.json",
+  "source_file_sha": "fdefe32d350867e4e5b087e33d9d4ece509940ec",
+  "metadata_file": "word-metadata.json",
+  "metadata_file_sha": "e81eab01d0dd5ba106d930a83ea929957392fc04",
+  "scope": "Vocabulary records 301–320 in current vocabulary order; pilot rewrite only, not production-ready.",
+  "policy": "Original Boku wording drafted from the semantic content of the existing gloss. No source definition is copied verbatim. Legacy source lineage remains unresolved; no rights clearance is implied.",
+  "entries": [
+    {
+      "word": "past",
+      "number": 1,
+      "original_definition": "earlier than the present time; no longer current",
+      "rewritten_definition": "Belonging to an earlier time and no longer current.",
+      "sound_key": "past",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "earth",
+      "number": 1,
+      "original_definition": "hide in the earth like a hunted animal",
+      "rewritten_definition": "To hide or shelter in the ground, as an animal might.",
+      "sound_key": "earth",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "shoot",
+      "number": 1,
+      "original_definition": "hit with a missile from a weapon",
+      "rewritten_definition": "To hit or try to hit something by firing a projectile from a weapon.",
+      "sound_key": "shoot",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "touch",
+      "number": 1,
+      "original_definition": "make physical contact with, come in contact with",
+      "rewritten_definition": "To make physical contact with something or someone.",
+      "sound_key": "touch",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "sound",
+      "number": 1,
+      "original_definition": "financially secure and safe",
+      "rewritten_definition": "In good condition and dependable, especially in financial or practical matters.",
+      "sound_key": "sound",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "glad",
+      "number": 1,
+      "original_definition": "showing or causing joy and pleasure; especially made happy",
+      "rewritten_definition": "Feeling pleased or happy.",
+      "sound_key": "glad",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "control",
+      "number": 1,
+      "original_definition": "exercise authoritative control or power over",
+      "rewritten_definition": "To direct or manage someone or something, often by exercising authority.",
+      "sound_key": "control",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "human",
+      "number": 1,
+      "original_definition": "characteristic of humanity",
+      "rewritten_definition": "Typical of people or relating to the human species.",
+      "sound_key": "human",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "drive",
+      "number": 1,
+      "original_definition": "operate or control a vehicle",
+      "rewritten_definition": "To operate and control a motor vehicle.",
+      "sound_key": "drive",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hair",
+      "number": 1,
+      "original_definition": "a covering for the body (or parts of it) consisting of a dense growth of threadlike structures (as on the human head); helps to prevent heat loss",
+      "rewritten_definition": "The fine, threadlike growth that covers the skin of people and many animals.",
+      "sound_key": "hair",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "jack",
+      "number": 1,
+      "original_definition": "lift with a special device",
+      "rewritten_definition": "To raise something using a mechanical lifting device.",
+      "sound_key": "jack",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "bitch",
+      "number": 1,
+      "original_definition": "an unpleasant difficulty",
+      "rewritten_definition": "An unpleasant or difficult situation or problem.",
+      "sound_key": "bitch",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "luck",
+      "number": 1,
+      "original_definition": "an unknown and unpredictable phenomenon that causes an event to result one way rather than another",
+      "rewritten_definition": "The chance events that seem to bring good or bad results.",
+      "sound_key": "luck",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "murder",
+      "number": 1,
+      "original_definition": "kill intentionally and with premeditation",
+      "rewritten_definition": "To deliberately kill another person unlawfully.",
+      "sound_key": "murder",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "fast",
+      "number": 1,
+      "original_definition": "quickly or rapidly (often used as a combining form)",
+      "rewritten_definition": "At a high speed; quickly.",
+      "sound_key": "fast",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "cold",
+      "number": 1,
+      "original_definition": "having a low or inadequate temperature or feeling a sensation of coldness or having been made cold by e.g. ice or refrigeration",
+      "rewritten_definition": "Having a low temperature or causing a sensation of cold.",
+      "sound_key": "cold",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "seem",
+      "number": 1,
+      "original_definition": "appear to exist",
+      "rewritten_definition": "To appear to be or give the impression of existing in a particular way.",
+      "sound_key": "seem",
+      "existing_parts_of_speech": [
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "laughing",
+      "number": 1,
+      "original_definition": "showing or feeling mirth or pleasure or happiness",
+      "rewritten_definition": "Expressing or showing amusement, pleasure, or happiness.",
+      "sound_key": "laughing",
+      "existing_parts_of_speech": [
+        "adjective",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "words",
+      "number": 1,
+      "original_definition": "the words that are spoken",
+      "rewritten_definition": "Things that are said aloud; spoken language.",
+      "sound_key": "words",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hospital",
+      "number": 1,
+      "original_definition": "a health facility where patients receive treatment",
+      "rewritten_definition": "A place where people who are ill or injured receive medical care and treatment.",
+      "sound_key": "hospi|tal",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    }
+  ]
+}

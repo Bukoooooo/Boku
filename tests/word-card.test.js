@@ -385,5 +385,6 @@ test('renders separate POS meaning groups with only the first group visible', ()
     assert.match(group[0], /\shidden(?:\s|>)/, partOfSpeech + ' group should start hidden');
   }
   assert.match(html, /data-pos-select="adverb"/);
-  assert.match(html, /of comparatively little physical weight or density/);
+  assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
+  assert.doesNotMatch(html, /of comparatively little physical weight or density/);
 });

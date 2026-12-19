@@ -43,6 +43,7 @@ def detect_column_bands(
     page_height=None,
     region_height=32.0,
     split_gap=16.0,
+    bin_width=2.0,
     min_gutter=5.0,
     min_band_width=55.0,
     edge_margin=12.0,
@@ -55,8 +56,8 @@ def detect_column_bands(
     must recur in a configurable share of text-bearing regions. This remains
     a heuristic and must be visually validated before any extraction use.
     """
-    if page_width <= 0 or region_height <= 0 or min_gutter <= 0:
-        raise ValueError("page_width, region_height and min_gutter must be positive")
+    if page_width <= 0 or region_height <= 0 or min_gutter <= 0 or bin_width <= 0:
+        raise ValueError("page_width, region_height, min_gutter and bin_width must be positive")
     geometry = [_word_geometry(word) for word in words]
     if not geometry:
         return []
@@ -92,7 +93,6 @@ def detect_column_bands(
 
     # Vote on fixed x-bins. A bin is a gutter when enough independent
     # text-bearing regions show it as part of an inter-cluster gap.
-    bin_width = 2.0
     bins = max(1, int(page_width / bin_width) + 1)
     votes = [0] * bins
     for start, end in candidates:

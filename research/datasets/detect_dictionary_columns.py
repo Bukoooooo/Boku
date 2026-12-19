@@ -65,18 +65,37 @@ def _line_gutters(words, min_gutter, y_bucket=10.0, min_overlap=2.0):
         return None
     by_y = {}
     for i, left in enumerate(lines):
-        for right in lines[i + 1:]:
+        for j in range(i + 1, len(lines)):
+            right = lines[j]
             overlap = min(left[3], right[3]) - max(left[1], right[1])
             if overlap < min_overlap:
                 continue
             if left[2] <= right[0]:
                 gap = (left[2], right[0])
+                left_center = (left[0] + left[2]) / 2
+                right_center = (right[0] + right[2]) / 2
             elif right[2] <= left[0]:
                 gap = (right[2], left[0])
+                left_center = (right[0] + right[2]) / 2
+                right_center = (left[0] + left[2]) / 2
             else:
                 continue
             if gap[1] - gap[0] < min_gutter:
                 continue
+
+            # Only adjacent columns should vote. Pairing the first and third
+            # lines on a three-column row creates one giant false gutter that
+            # bridges the two real gutters and erases the middle column.
+            has_intervening_line = any(
+                k not in (i, j)
+                and min(lines[k][3], left[3], right[3])
+                    - max(lines[k][1], left[1], right[1]) >= min_overlap
+                and left_center < (lines[k][0] + lines[k][2]) / 2 < right_center
+                for k in range(len(lines))
+            )
+            if has_intervening_line:
+                continue
+
             center_y = (max(left[1], right[1]) + min(left[3], right[3])) / 2
             bucket = int(center_y / y_bucket)
             by_y.setdefault(bucket, []).append(gap)

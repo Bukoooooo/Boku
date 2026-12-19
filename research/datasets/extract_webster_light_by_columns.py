@@ -6,7 +6,7 @@ from pathlib import Path
 import fitz,pytesseract
 from PIL import Image
 from huggingface_hub import HfApi,hf_hub_download
-from research.datasets.detect_dictionary_columns import detect_column_bands
+from detect_dictionary_columns import detect_column_bands
 
 REPO="Gwizdo/Boku-Datasets"
 REVISION="c45d802690ddd62a83dcc2abe3a25fe7432d18cd"

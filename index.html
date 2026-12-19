@@ -2601,7 +2601,7 @@ function speak(word){
   if(selected||english)utterance.voice=selected||english;
   utterance.onerror=event=>console.warn('Boku word audio playback failed:',event.error||event);
   engine.cancel();
-  engine.resume();
+  if(typeof engine.resume==='function')engine.resume();
   engine.speak(utterance);
  }catch(error){
   console.error('Boku word audio could not start:',error);

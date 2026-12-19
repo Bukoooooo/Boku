@@ -256,7 +256,7 @@ test('Browse renderer switches correctly when resizing across the mobile breakpo
   }
 });
 
-test('Browse renders Boku Library SecondaryWordCardViewer cards in responsive columns', async () => {
+test('Browse uses a mobile word-only list and desktop SecondaryWordCards', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });

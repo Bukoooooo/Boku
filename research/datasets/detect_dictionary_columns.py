@@ -89,7 +89,9 @@ def detect_column_bands(
                 candidates.append((gap_start, gap_end))
 
     if not candidates:
-        return []
+        # With text present but no qualifying inter-column gutter, treat the
+        # page as one continuous content band rather than dropping it.
+        return [(round(edge_margin, 2), round(page_width - edge_margin, 2))]
 
     # Vote on fixed x-bins. A bin is a gutter when enough independent
     # text-bearing regions show it as part of an inter-cluster gap.
@@ -111,7 +113,10 @@ def detect_column_bands(
         start = i
         while i < stop and votes[i] >= threshold:
             i += 1
-        a, b = start * bin_width, min(page_width, i * bin_width)
+        # Keep a small safety inset from each detected gutter edge. The vote
+        # bins represent occupied gutter area, not the exact text boundary.
+        a = min(page_width, start * bin_width + bin_width)
+        b = max(0.0, min(page_width, i * bin_width) - bin_width)
         if b - a >= min_gutter:
             gaps.append((a, b))
 

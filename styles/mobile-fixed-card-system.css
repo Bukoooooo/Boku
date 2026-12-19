@@ -338,3 +338,12 @@
 }
 
 @media(max-width:600px){body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-carousel{overflow:visible!important}}
+
+/* Global page-end clearance: History and long Browse lists live in the
+   mobile main shell, not always inside the individual padded panels. */
+@media(max-width:600px){
+  body.mobile-layout-101-active #MobileLayOut101{
+    padding-bottom:calc(190px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+  }
+}

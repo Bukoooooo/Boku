@@ -3,7 +3,7 @@
 **Project:** BDR-001  
 **Date:** 2026-12-19  
 **Branch:** `research/dataset-integration-2026-12-12`  
-**Status:** Source investigation in progress; first 80 definition drafts created.
+**Status:** Source investigation in progress; first 120 definition drafts created.
 
 ## 1. Existing vocabulary source investigation
 
@@ -37,7 +37,7 @@ Four separate research-only JSON batches have been committed:
 | BDR-001-0002 | 21–40 | 20 | None |
 | BDR-001-0003 | 41–60 | 20 | None |
 | BDR-001-0004 | 61–80 | 20 | `made`: malformed source tail |
-| **Total** | **1–80** | **80** | **1 flagged** |
+| **Total** | **1–120** | **120** | **1 flagged** |
 
 Each record preserves:
 - the exact original headword, number, definition, and sound key;
@@ -51,13 +51,13 @@ No existing vocabulary or metadata record was changed.
 
 ## 4. Automated structural validation
 
-The 80 draft records were checked against the current baseline:
+The 120 draft records were checked against the current baseline:
 
 | Check | Result |
 |---|---:|
-| Draft records | 80 |
-| Exact original record matches | 80 / 80 |
-| Candidate POS exists in the word's existing POS metadata | 80 / 80 |
+| Draft records | 120 |
+| Exact original record matches | 120 / 120 |
+| Candidate POS exists in the word's existing POS metadata | 120 / 120 |
 | Empty rewritten definitions | 0 |
 | Duplicate headwords within pilot batches | 0 |
 | Structural validation failures | 0 |
@@ -96,11 +96,20 @@ This validates record integrity and metadata consistency only. It does **not** p
 | Drafts flagged for source inspection | 1 |
 | Independently source-validated definitions | 0 |
 | Human-approved definitions | 0 |
-| Remaining definitions without a draft | 10,847 |
+| Remaining definitions without a draft | 10,807 |
 
-**Draft coverage:** 80 / 10,927 = 0.73%.  
+**Draft coverage:** 120 / 10,927 = 1.10%.  
 **Verified renewal completion:** 0%. The drafts are not yet independently source-validated or approved.
 
 ## 8. Branch and production boundary
 
 All files are committed only to `research/dataset-integration-2026-12-12`. The original `vocabulary.json`, `word-metadata.json`, `main`, and the live website remain unchanged. No merge, deployment, or production import has been performed.
+
+
+## Batch 5–6 continuation
+
+Two additional 20-record batches have been added after the initial source-lineage report:
+- `BDR-001-0005`: vocabulary positions 81–100.
+- `BDR-001-0006`: vocabulary positions 101–120.
+
+A fresh six-batch integrity check confirms all 120 original word/number/definition/sound-key tuples match the unchanged legacy file, all 120 candidate POS labels exist in the corresponding metadata arrays, and no batch record has an empty rewrite. One source-text anomaly remains flagged: `made` has a malformed trailing fragment in the legacy definition.

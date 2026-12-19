@@ -119,7 +119,7 @@ test('mobile navigation stylesheet is loaded independently', () => {
 });
 
 test('mobile stylesheets are included in the offline app cache', () => {
-  assert.match(serviceWorker, /boku-dictionary-v183/);
+  assert.match(serviceWorker, /boku-dictionary-v197/);
   assert.ok(serviceWorker.includes("'./Bokupng.png'"));
   assert.match(serviceWorker, /'\.\/styles\/mobile-browse\.css'/);
   assert.match(serviceWorker, /'\.\/styles\/mobile-navigation\.css'/);
@@ -225,7 +225,7 @@ test('SecondaryCardView styling is linked and cached for offline use', () => {
   assert.match(html, /data-secondary-card-view="true"/);
   assert.match(html, /\[data-market-target\],\[data-boku-target\]/);
   assert.ok(serviceWorker.includes("'./styles/secondary-card-view.css'"));
-  assert.match(serviceWorker, /boku-dictionary-v183/);
+  assert.match(serviceWorker, /boku-dictionary-v197/);
 });
 
 test('every linked stylesheet exists and is included in the offline cache', () => {
@@ -270,11 +270,11 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view\s*\{[^}]*height:250px!important/);
   assert.match(secondaryCss, /#wordHistoryList>\.secondary-card-view>\.word-card\s*\{[^}]*max-height:250px!important/);
   assert.match(secondaryCss, /@media\(max-width:600px\)[\s\S]*#wordHistoryList[\s\S]*grid-auto-rows:230px!important/);
-  assert.match(serviceWorker, /boku-dictionary-v183/);
+  assert.match(serviceWorker, /boku-dictionary-v197/);
 });
 
 
-test('Browse uses the Boku Library SecondaryWordCardViewer design with eight rows', () => {
+test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses a compact list', () => {
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   const mobileBrowse = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
@@ -282,9 +282,10 @@ test('Browse uses the Boku Library SecondaryWordCardViewer design with eight row
   assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(mobileBrowse, /const pageSize=16/);
-  assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
+  assert.match(mobileBrowse, /class="browse-word-tile" data-open-word=/);
+  assert.doesNotMatch(mobileBrowse, /BokuBrowseBridge\.renderCard\(word\)/);
+  assert.match(mobileCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
-  assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
   assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });
 

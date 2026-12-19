@@ -179,11 +179,30 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   window.matchMedia = query => ({ matches: query.includes('max-width:600px'), media: query, addListener() {}, removeListener() {} });
   const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   window.eval(browseSource);
+  for (const id of ['morphAnswer', 'changeAnswer', 'newWord']) {
+    const input = document.getElementById(id);
+    assert.ok(input, id + ' spelling input exists');
+    assert.equal(input.getAttribute('autocorrect'), 'off', id + ' disables mobile autocorrect');
+    assert.equal(input.getAttribute('autocapitalize'), 'off', id + ' disables mobile autocapitalization');
+    assert.equal(input.getAttribute('autocomplete'), 'off', id + ' disables autocomplete');
+    assert.equal(input.getAttribute('spellcheck'), 'false', id + ' disables spellcheck');
+  }
   document.querySelector('#tabBrowse').click();
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
-  assert.ok(document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0, 'mobile Browse should render SecondaryWordCardViewer cards');
+  assert.ok(document.querySelectorAll('#wordList .browse-word-entry button.browse-word-tile[data-open-word]').length > 0, 'mobile Browse should render compact word-only entries');
+  assert.equal(document.querySelectorAll('#wordList .secondary-card-view .word-card').length, 0, 'mobile Browse should not render full SecondaryWordCards');
+  const selector = document.querySelector('#wordList .browse-word-entry [data-collection-select]');
+  assert.ok(selector, 'mobile Browse keeps collection selection controls');
+  const selectedKey = selector.dataset.collectionSelect;
+  selector.click();
+  assert.ok(window.BokuBrowseBridge.collectionSelection.has(selectedKey), 'mobile selection updates the shared collection Set');
+  assert.equal(document.querySelector('#collectionSelectionCount').textContent, '1', 'mobile selection updates its visible count');
+  const wordButton = document.querySelector('#wordList .browse-word-tile[data-open-word]');
+  const selectedWord = wordButton.dataset.openWord;
+  wordButton.click();
+  assert.equal(document.querySelector('#featuredWordCard .word-open')?.dataset.openWord?.toLowerCase(), selectedWord.toLowerCase(), 'tapping a mobile word opens its full active WordCard');
   dom.window.close();
 });
 

@@ -60,7 +60,7 @@ test('Create list controls appear before the Browse results and pagination', () 
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared controls', () => {
+test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses word-only entries', () => {
   assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
   assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
   assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
@@ -72,7 +72,8 @@ test('Desktop and mobile Browse render SecondaryWordCardViewer cards with shared
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
   assert.match(desktopBrowse, /data-collection-select=/);
   assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
-  assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
+  assert.match(browse, /class="browse-word-tile" data-open-word=/);
+  assert.doesNotMatch(browse, /BokuBrowseBridge\.renderCard\(word\)/);
   assert.match(browse, /closest\('\[data-open-word\]'\)/);
 });
 test('Mobile Browse retains its independent compact renderer and interactions', () => {
@@ -135,11 +136,12 @@ test('mobile Browse refinements cannot affect desktop or non-mobile layouts', ()
   }
 });
 
-test('Mobile and desktop Browse use SecondaryWordCardViewer cards at their responsive column counts', () => {
-  assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
-  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.boku-shelf-card \.word-open\{[\s\S]*?font-size\s*:\s*17px!important/);
+test('Mobile Browse uses a compact three-column word list while desktop keeps secondary cards', () => {
+  assert.ok(mobileBrowseStyles, 'the mobile Browse stylesheet remains present');
+  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-tile\{[\s\S]*?font-size\s*:\s*12px!important/);
+  assert.match(browse, /class="browse-word-tile" data-open-word=/);
+  assert.doesNotMatch(browse, /BokuBrowseBridge\.renderCard\(word\)/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
-  assert.match(browse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
 });

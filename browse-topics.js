@@ -46,8 +46,18 @@
 
 
  const mobileBrowseQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600};
+ function disableMobileSpellingCorrections(){
+  if(!mobileBrowseQuery.matches)return;
+  document.querySelectorAll('#morphAnswer,#changeAnswer,#newWord,[data-answer],[data-practice-answer]').forEach(input=>{
+   input.setAttribute('autocorrect','off');
+   input.setAttribute('autocapitalize','off');
+   input.setAttribute('autocomplete','off');
+   input.setAttribute('spellcheck','false');
+  });
+ }
  function initializeMobileBrowse(){
  if(!mobileBrowseQuery.matches)return;
+ disableMobileSpellingCorrections();
  if(window.__bokuMobileBrowseInitialized){
   const browsePanel=document.getElementById('wordBrowsePanel');
   if(browsePanel&&!browsePanel.classList.contains('hidden')){
@@ -120,10 +130,9 @@
    const checked=selected.has(key);
    return '<article class="browse-word-entry '+(checked?'is-selected':'')+'">'+
     '<input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
-    '<div class="boku-shelf-card secondary-card-view" data-secondary-card-view="true">'+window.BokuBrowseBridge.renderCard(word)+'</div></article>';
+    '<button type="button" class="browse-word-tile" data-open-word="'+esc(word.word)+'">'+esc(word.word)+'</button></article>';
   }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
   document.getElementById('wireframeCategory').value=category.value;
-  window.BokuBrowseBridge.bindCardActions(listRoot);
   updateCollectionSelection();
   renderPageNavigation(pageCount);
  }

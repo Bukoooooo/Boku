@@ -36,6 +36,53 @@ def _clusters(words, split_gap):
     return groups
 
 
+def _line_boxes(words):
+    """Build bounding boxes for individual PDF text lines when IDs exist."""
+    grouped = {}
+    for word in words:
+        if isinstance(word, Mapping):
+            if "block" not in word or "line" not in word:
+                return None
+            key = (word["block"], word["line"])
+            x0, y0, x1, y1 = _word_geometry(word)
+        elif len(word) >= 7:
+            key = (word[5], word[6])
+            x0, y0, x1, y1 = _word_geometry(word)
+        else:
+            return None
+        box = grouped.setdefault(key, [x0, y0, x1, y1])
+        box[0] = min(box[0], x0)
+        box[1] = min(box[1], y0)
+        box[2] = max(box[2], x1)
+        box[3] = max(box[3], y1)
+    return list(grouped.values())
+
+
+def _line_gutters(words, min_gutter, y_bucket=10.0, min_overlap=2.0):
+    """Find recurring horizontal gaps between vertically overlapping lines."""
+    lines = _line_boxes(words)
+    if lines is None:
+        return None
+    by_y = {}
+    for i, left in enumerate(lines):
+        for right in lines[i + 1:]:
+            overlap = min(left[3], right[3]) - max(left[1], right[1])
+            if overlap < min_overlap:
+                continue
+            if left[2] <= right[0]:
+                gap = (left[2], right[0])
+            elif right[2] <= left[0]:
+                gap = (right[2], left[0])
+            else:
+                continue
+            if gap[1] - gap[0] < min_gutter:
+                continue
+            center_y = (max(left[1], right[1]) + min(left[3], right[3])) / 2
+            bucket = int(center_y / y_bucket)
+            by_y.setdefault(bucket, []).append(gap)
+    return by_y
+
+
 def detect_column_bands(
     words,
     page_width,
@@ -65,6 +112,49 @@ def detect_column_bands(
         page_height = max(item[3] for item in geometry)
     if page_height <= 0:
         raise ValueError("page_height must be positive")
+
+    line_gutters = _line_gutters(words, min_gutter)
+    if line_gutters:
+        # Count each x-bin at most once per vertical band, so long text lines
+        # or multiple line pairs cannot dominate the gutter vote.
+        active_regions = len(line_gutters)
+        bins = max(1, int(page_width / bin_width) + 1)
+        votes = [0] * bins
+        for gaps_in_band in line_gutters.values():
+            band_votes = set()
+            for start, end in gaps_in_band:
+                lo = max(0, int(start / bin_width))
+                hi = min(bins - 1, int(end / bin_width))
+                band_votes.update(range(lo, hi + 1))
+            for index in band_votes:
+                votes[index] += 1
+        threshold = max(2, int(active_regions * min_support + 0.999999))
+        gaps = []
+        i = max(0, int(edge_margin / bin_width))
+        stop = min(bins, int((page_width - edge_margin) / bin_width))
+        while i < stop:
+            if votes[i] < threshold:
+                i += 1
+                continue
+            start = i
+            while i < stop and votes[i] >= threshold:
+                i += 1
+            a = min(page_width, start * bin_width + bin_width)
+            b = max(0.0, min(page_width, i * bin_width) - bin_width)
+            if b - a >= min_gutter:
+                gaps.append((a, b))
+        bands = []
+        cursor = edge_margin
+        for start, end in gaps:
+            if start - cursor >= min_band_width:
+                bands.append((round(cursor, 2), round(start, 2)))
+            cursor = max(cursor, end)
+        if page_width - edge_margin - cursor >= min_band_width:
+            bands.append((round(cursor, 2), round(page_width - edge_margin, 2)))
+        centers = [(x0 + x1) / 2 for x0, _, x1, _ in geometry]
+        return [band for band in bands if any(
+            band[0] <= center <= band[1] for center in centers
+        )]
 
     region_count = max(1, int(page_height / region_height) + 1)
     region_words = [[] for _ in range(region_count)]

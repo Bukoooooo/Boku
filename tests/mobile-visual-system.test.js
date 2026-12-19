@@ -40,3 +40,8 @@ test('mobile home shortcuts use consistent inline SVG icons', () => {
   assert.doesNotMatch(shortcuts, /market-shortcut-icon[^>]*>[^<]+<\/span>/);
   assert.match(css, /\.market-shortcut-icon svg/);
 });
+
+test('mobile Home shortcuts use stacked title and subtitle copy beside SVG icons', () => {
+  assert.match(css, /\.market-shortcuts \.market-shortcut-copy\s*\{[\s\S]*?flex-direction: column/);
+  assert.match(css, /\.market-shortcuts \.market-shortcut\s*\{[\s\S]*?width: 100%/);
+});

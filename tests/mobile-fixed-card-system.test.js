@@ -49,3 +49,13 @@ test('mobile History restores WordCard metadata and definitions without restorin
 test('mobile Browse reserves space below pagination for the fixed bottom navigation', () => {
   assert.match(css, /#wordBrowsePanel\s*\{[^}]*padding-bottom: calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
 });
+
+test('mobile Home WordCard is separated from the header and following Home content', () => {
+  assert.match(css, /\.boku-promo-shell\.boku-wordcard-only\s*\{[\s\S]*?margin: 30px 0 22px/);
+  assert.match(css, /#wordSection\s*\{[\s\S]*?clear: both/);
+});
+
+test('mobile Browse pagination has clear space above the fixed navigation', () => {
+  assert.match(css, /#wordBrowsePanel\s*\{[\s\S]*?padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /#wordBrowsePanel \.browse-pagination\s*\{[\s\S]*?margin-bottom: 22px/);
+});

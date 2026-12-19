@@ -46,8 +46,18 @@
 
 
  const mobileBrowseQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600};
+ function disableMobileSpellingCorrections(){
+  if(!mobileBrowseQuery.matches)return;
+  document.querySelectorAll('#morphAnswer,#changeAnswer,#newWord,[data-answer],[data-practice-answer]').forEach(input=>{
+   input.setAttribute('autocorrect','off');
+   input.setAttribute('autocapitalize','off');
+   input.setAttribute('autocomplete','off');
+   input.setAttribute('spellcheck','false');
+  });
+ }
  function initializeMobileBrowse(){
  if(!mobileBrowseQuery.matches)return;
+ disableMobileSpellingCorrections();
  if(window.__bokuMobileBrowseInitialized){
   const browsePanel=document.getElementById('wordBrowsePanel');
   if(browsePanel&&!browsePanel.classList.contains('hidden')){

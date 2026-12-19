@@ -1,0 +1,464 @@
+{
+  "project": "Boku Definition Renewal",
+  "project_id": "BDR-001",
+  "batch_id": "BDR-001-0013",
+  "branch": "research/dataset-integration-2026-12-12",
+  "created_at": "2026-12-19",
+  "source_file": "vocabulary.json",
+  "source_file_sha": "fdefe32d350867e4e5b087e33d9d4ece509940ec",
+  "metadata_file": "word-metadata.json",
+  "metadata_file_sha": "e81eab01d0dd5ba106d930a83ea929957392fc04",
+  "scope": "Vocabulary records 241–260 in current vocabulary order; pilot rewrite only, not production-ready.",
+  "policy": "Original Boku wording drafted from the semantic content of the existing gloss. No source definition is copied verbatim. Legacy source lineage remains unresolved; no rights clearance is implied.",
+  "entries": [
+    {
+      "word": "question",
+      "number": 1,
+      "original_definition": "challenge the accuracy, probity, or propriety of",
+      "rewritten_definition": "To challenge whether something is accurate, honest, or proper.",
+      "sound_key": "question",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "welcome",
+      "number": 1,
+      "original_definition": "giving pleasure or satisfaction or received with pleasure or freely granted",
+      "rewritten_definition": "Giving pleasure or satisfaction, or being gladly received or accepted.",
+      "sound_key": "welcome",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "high",
+      "number": 1,
+      "original_definition": "at a great altitude",
+      "rewritten_definition": "At a considerable height or distance above the ground or another point.",
+      "sound_key": "high",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "couple",
+      "number": 1,
+      "original_definition": "a pair who associate with one another",
+      "rewritten_definition": "Two people who are joined in a romantic relationship or partnership.",
+      "sound_key": "couple",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "half",
+      "number": 1,
+      "original_definition": "partially or to the extent of a half",
+      "rewritten_definition": "To the extent of one of two equal parts; partly.",
+      "sound_key": "half",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "cool",
+      "number": 1,
+      "original_definition": "neither warm nor very cold; giving relief from heat",
+      "rewritten_definition": "Neither warm nor cold, often pleasantly refreshing in warm weather.",
+      "sound_key": "cool",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "free",
+      "number": 1,
+      "original_definition": "able to act at will; not hampered; not under compulsion or restraint",
+      "rewritten_definition": "Able to act or make choices without being controlled, forced, or restricted.",
+      "sound_key": "free",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "either",
+      "number": 1,
+      "original_definition": "after a negative statement used as an intensive meaning something like `likewise' or `also'",
+      "rewritten_definition": "Used after a negative statement to add that the same thing is also true.",
+      "sound_key": "either",
+      "existing_parts_of_speech": [
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "power",
+      "number": 1,
+      "original_definition": "supply the force or power for the functioning of",
+      "rewritten_definition": "To provide the energy or force needed to operate something.",
+      "sound_key": "power",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "telling",
+      "number": 1,
+      "original_definition": "informing by words",
+      "rewritten_definition": "The act of communicating information or giving an account in words.",
+      "sound_key": "telling",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "honey",
+      "number": 1,
+      "original_definition": "of something having the color of honey",
+      "rewritten_definition": "Having a yellowish-brown colour like honey.",
+      "sound_key": "honey",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "front",
+      "number": 1,
+      "original_definition": "relating to or located in the front",
+      "rewritten_definition": "Located at or relating to the forward or leading part of something.",
+      "sound_key": "front",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "team",
+      "number": 1,
+      "original_definition": "form a team",
+      "rewritten_definition": "To join with others to work together as a group.",
+      "sound_key": "team",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "line",
+      "number": 1,
+      "original_definition": "be in line with; form a line along",
+      "rewritten_definition": "To arrange people or things in a row or along a straight path.",
+      "sound_key": "line",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "send",
+      "number": 1,
+      "original_definition": "cause to go somewhere",
+      "rewritten_definition": "To cause a person or thing to go to a particular place.",
+      "sound_key": "send",
+      "existing_parts_of_speech": [
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "news",
+      "number": 1,
+      "original_definition": "information about recent and important events",
+      "rewritten_definition": "Reports or information about recent events, especially important ones.",
+      "sound_key": "news",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "stupid",
+      "number": 1,
+      "original_definition": "lacking or marked by lack of intellectual acuity",
+      "rewritten_definition": "Showing very little good sense or ability to think clearly.",
+      "sound_key": "stupid",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hurry",
+      "number": 1,
+      "original_definition": "a condition of urgency making it necessary to hurry",
+      "rewritten_definition": "A situation in which someone feels they must act or move quickly.",
+      "sound_key": "hurry",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "full",
+      "number": 1,
+      "original_definition": "containing as much or as many as is possible or normal",
+      "rewritten_definition": "Containing all that can normally fit inside; having no space left.",
+      "sound_key": "full",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "save",
+      "number": 1,
+      "original_definition": "(sports) the act of preventing the opposition from scoring",
+      "rewritten_definition": "In sport, an action that prevents an opponent from scoring.",
+      "sound_key": "save",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    }
+  ]
+}

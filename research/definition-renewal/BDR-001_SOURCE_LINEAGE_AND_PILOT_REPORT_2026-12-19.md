@@ -119,3 +119,22 @@ A fresh six-batch integrity check confirms all 240 original word/number/definiti
 ## Batch 8–12 continuation
 
 Five additional 20-record batches were added, covering vocabulary positions 141–240. Automated checks on these 100 entries: original tuple matches 100/100; candidate POS labels present in metadata 100/100; empty rewrites 0. 22 entries are explicitly flagged for source/sense review. These are draft integrity checks only, not independent semantic validation or approval.
+
+
+## Latest progress (2026-12-19, after batches 0013–0017)
+
+- Existing vocabulary records: 10,927.
+- Structurally audited records: 10,927.
+- Draft definitions created: 340 (3.11% coverage).
+- Original-record integrity checks passed: 340/340.
+- Candidate POS labels present in metadata: 340/340.
+- Empty rewrites: 0.
+- Drafts flagged for source/sense inspection: 60.
+- Independently source-validated definitions: 0.
+- Human-approved definitions: 0.
+- Remaining records without a draft: 10,587.
+- Verified renewal completion: 0%.
+
+The newest 100 drafts cover vocabulary positions 241–340 and are stored in batches 0013–0017. These are editorial drafts, not approved replacements. The 24 newly flagged entries require sense/source inspection. Legacy source lineage remains unresolved, so no rights clearance is implied.
+
+All work remains on `research/dataset-integration-2026-12-12`. The original `vocabulary.json`, `word-metadata.json`, `main`, and the live website remain unchanged. No production import, merge, or deployment has occurred.

@@ -176,7 +176,7 @@ test('theme presentation is extracted without changing its cascade position', ()
     audio: ['audio-controls.css', '.word-listen'],
     wordcard: ['wordcard-controls.css', '.word-icon-button'],
     mobileShell: ['mobile-shell-refinements.css', '.header-search-row'],
-    mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-browse-active'],
+    mobileBrowse: ['mobile-browse-refinements.css', 'body.mobile-layout-101-active.mobile-browse-active'],
     browse: ['browse-refinements.css', '#wordBrowsePanel .browse-heading'],
     wordBuilding: ['word-building.css', '.morph-grid'],
     responsiveFoundation: ['responsive-foundation.css', 'env(safe-area-inset-bottom)'],

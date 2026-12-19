@@ -31,9 +31,9 @@
     position: relative !important;
     width: min(100%, 440px) !important;
     max-width: 440px !important;
-    height: var(--mobile-main-card-height) !important;
-    min-height: var(--mobile-main-card-height) !important;
-    max-height: var(--mobile-main-card-height) !important;
+    height: calc(var(--mobile-main-card-height) + 40px) !important;
+    min-height: calc(var(--mobile-main-card-height) + 40px) !important;
+    max-height: calc(var(--mobile-main-card-height) + 40px) !important;
     margin: 0 auto !important;
     padding: 0 8px 12px !important;
     box-sizing: border-box !important;
@@ -231,5 +231,27 @@
       grid-template-columns: minmax(0, 1fr) !important;
       grid-auto-rows: var(--mobile-secondary-card-height) !important;
     }
+  }
+}
+
+
+/* Restore the information that makes History cards useful.
+   The older compact-history layer hid metadata and definitions entirely. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .word-meta,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .chunks-row,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .definition {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .definition {
+    display: -webkit-box !important;
+  }
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .word-pending-note {
+    display: none !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
   }
 }

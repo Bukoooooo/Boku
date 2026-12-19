@@ -255,3 +255,41 @@
     padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Keep the Home WordCard below the header search, never layered over it. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 30px 0 22px !important;
+    padding: 0 10px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    position: relative !important;
+    margin: 0 auto !important;
+  }
+  body.mobile-layout-101-active #wordSection {
+    position: relative !important;
+    clear: both !important;
+    padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+    margin-bottom: 0 !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel .browse-pagination {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-bottom: 22px !important;
+  }
+}

@@ -57,11 +57,11 @@ test('Blue Graphite uses the Multiverse dark slate background and header with bl
 test('Browse uses a swipeable alphabet and compact three-column word list on mobile', () => {
   const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
   const mobileBrowseCss = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');
-  assert.match(html, /#wordBrowsePanel \.browse-alphabet\\{[^}]*flex-wrap:nowrap[^}]*overflow-x:auto/);
-  assert.match(mobileBrowseCss, /grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)!important/);
-  assert.match(mobileBrowseCss, /\\.browse-word-tile\\{[\\s\\S]*?font-size:12px!important/);
-  assert.match(browse, /renderLetterNav\\(base\\)/);
-  assert.match(browse, /activeLetter=button\\.dataset\\.letter/);
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[^}]*flex-wrap:nowrap[^}]*overflow-x:auto/);
+  assert.match(mobileBrowseCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(mobileBrowseCss, /\.browse-word-tile\{[\s\S]*?font-size:12px!important/);
+  assert.match(browse, /renderLetterNav\(base\)/);
+  assert.match(browse, /activeLetter=button\.dataset\.letter/);
   assert.match(browse, /class="browse-word-entry /);
   assert.match(browse, /class="browse-word-tile" data-open-word=/);
 });

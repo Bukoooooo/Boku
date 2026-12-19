@@ -3,7 +3,7 @@
    Desktop styles and desktop breakpoints are intentionally untouched. */
 
 @media (max-width: 600px) {
-  body.layout-hybrid .boku-wordcard-carousel .hero-wordcard-stage {
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
     width: 100% !important;
     max-width: 560px !important;
     padding: 0 14px !important;
@@ -11,11 +11,11 @@
     box-sizing: border-box !important;
   }
 
-  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard,
-  body.layout-hybrid #featuredWordCard .boku-wordcard-stack-layer,
-  body.layout-hybrid #featuredWordCard .boku-wordcard-stack-layer.is-front,
-  body.layout-hybrid #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
-  body.layout-hybrid #featuredWordCard .word-card {
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
+  body.mobile-layout-101-active #featuredWordCard .word-card {
     position: relative !important;
     inset: auto !important;
     width: 100% !important;
@@ -27,12 +27,12 @@
     box-sizing: border-box !important;
   }
 
-  body.layout-hybrid .boku-wordcard-carousel #featuredWordCard {
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard {
     min-height: clamp(248px, 66vw, 280px) !important;
   }
 
-  body.layout-hybrid #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
-  body.layout-hybrid #featuredWordCard .word-card {
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
+  body.mobile-layout-101-active #featuredWordCard .word-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -46,36 +46,36 @@
     box-shadow: 0 10px 26px rgba(0, 0, 0, .24) !important;
   }
 
-  body.layout-hybrid #featuredWordCard .word {
+  body.mobile-layout-101-active #featuredWordCard .word {
     font-size: clamp(27px, 7.2vw, 32px) !important;
     line-height: 1.12 !important;
     overflow-wrap: anywhere;
   }
 
-  body.layout-hybrid #featuredWordCard .chunks {
+  body.mobile-layout-101-active #featuredWordCard .chunks {
     font-size: clamp(17px, 4.8vw, 20px) !important;
     line-height: 1.25 !important;
   }
 
-  body.layout-hybrid #featuredWordCard .definition {
+  body.mobile-layout-101-active #featuredWordCard .definition {
     font-size: 14px !important;
     line-height: 1.5 !important;
   }
 
-  body.layout-hybrid #featuredWordCard .answer-input-wrap {
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap {
     min-width: 0 !important;
     width: 100% !important;
   }
 
-  body.layout-hybrid #featuredWordCard .answer-input-wrap input {
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap input {
     min-width: 0 !important;
   }
 
   /* Secondary cards become readable horizontal panels instead of narrow,
      fixed-height portrait tiles on phone screens. */
-  body.layout-hybrid .word-history-list,
-  body.layout-hybrid #wordHistoryList,
-  body.layout-hybrid .collection-study-cards {
+  body.mobile-layout-101-active .word-history-list,
+  body.mobile-layout-101-active #wordHistoryList,
+  body.mobile-layout-101-active .collection-study-cards {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     grid-auto-flow: row !important;
@@ -84,11 +84,11 @@
     gap: 10px !important;
   }
 
-  body.layout-hybrid .word-history-list > .secondary-card-view,
-  body.layout-hybrid #wordHistoryList > .secondary-card-view,
-  body.layout-hybrid .collection-study-cards > .collection-study-card,
-  body.layout-hybrid .collection-study-card > .secondary-card-view,
-  body.layout-hybrid .secondary-card-view {
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view,
+  body.mobile-layout-101-active #wordHistoryList > .secondary-card-view,
+  body.mobile-layout-101-active .collection-study-cards > .collection-study-card,
+  body.mobile-layout-101-active .collection-study-card > .secondary-card-view,
+  body.mobile-layout-101-active .secondary-card-view {
     width: 100% !important;
     min-width: 0 !important;
     height: auto !important;
@@ -98,10 +98,10 @@
     box-sizing: border-box !important;
   }
 
-  body.layout-hybrid .word-history-list > .secondary-card-view > .word-card,
-  body.layout-hybrid #wordHistoryList > .secondary-card-view > .word-card,
-  body.layout-hybrid .collection-study-card > .secondary-card-view > .word-card,
-  body.layout-hybrid .secondary-card-view > .word-card {
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active #wordHistoryList > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active .collection-study-card > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active .secondary-card-view > .word-card {
     width: 100% !important;
     height: auto !important;
     min-height: 172px !important;
@@ -118,17 +118,17 @@
     box-shadow: 0 6px 18px rgba(0, 0, 0, .16) !important;
   }
 
-  body.layout-hybrid .secondary-card-view > .word-card .word {
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word {
     font-size: 22px !important;
     line-height: 1.18 !important;
   }
 
-  body.layout-hybrid .secondary-card-view > .word-card .chunks {
+  body.mobile-layout-101-active .secondary-card-view > .word-card .chunks {
     font-size: 15px !important;
     line-height: 1.3 !important;
   }
 
-  body.layout-hybrid .secondary-card-view > .word-card .definition {
+  body.mobile-layout-101-active .secondary-card-view > .word-card .definition {
     display: -webkit-box !important;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -138,7 +138,7 @@
     max-height: 5.6em !important;
   }
 
-  body.layout-hybrid .secondary-card-view > .word-card .actions button {
+  body.mobile-layout-101-active .secondary-card-view > .word-card .actions button {
     min-height: 36px !important;
   }
 }

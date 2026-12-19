@@ -19,14 +19,15 @@ SOURCES={
 }
 HEAD=re.compile(r"(?i)^\s*light(?:\s*\(lit\))?(?:\s*[,.;:]|\s+(?:n|a|v|adv)\b|$)")
 
-def extract_fixed_columns(page,column_count):
- width=page.rect.width
- bins=[[] for _ in range(column_count)]
+def extract_columns_by_bands(page,bands):
+ bins=[[] for _ in bands]
  for w in page.get_text("words",sort=False):
   x0,y0,x1,y1,word,block_no,line_no,word_no=w
   center=(x0+x1)/2
-  col=min(column_count-1,max(0,int(center/(width/column_count))))
-  bins[col].append({"x0":x0,"y0":y0,"x1":x1,"text":word,"block":block_no,"line":line_no,"word":word_no})
+  for idx,(left,right) in enumerate(bands):
+   if left <= center <= right:
+    bins[idx].append({"x0":x0,"y0":y0,"x1":x1,"text":word,"block":block_no,"line":line_no,"word":word_no})
+    break
  result=[]
  for idx,words in enumerate(bins,1):
   grouped={}
@@ -44,10 +45,18 @@ def extract_fixed_columns(page,column_count):
    if HEAD.match(line.strip()):
     contexts.append({"line_index":i,"headword_line":line,
                      "context_lines":text_lines[max(0,i-2):min(len(text_lines),i+100)]})
-  result.append({"column":idx,"word_count":len(words),"line_count":len(lines),
+  result.append({"column":idx,"bounds":[round(bands[idx-1][0],2),round(bands[idx-1][1],2)],
+                 "word_count":len(words),"line_count":len(lines),
                  "headword_candidate_count":len(contexts),"headword_contexts":contexts,
-                 "column_text":"\n".join(text_lines)})
+                 "column_text":"\\n".join(text_lines)})
  return result
+
+
+def extract_fixed_columns(page,column_count):
+ width=page.rect.width
+ step=width/column_count
+ bands=[(idx*step,(idx+1)*step) for idx in range(column_count)]
+ return extract_columns_by_bands(page,bands)
 
 def ocr_page(page,psm):
  pix=page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
@@ -80,6 +89,7 @@ for name,meta in SOURCES.items():
         "experimental_geometry_bands":[[round(a,2),round(b,2)] for a,b in proposed_bands],
         "experimental_geometry_word_counts":[sum(1 for w in pdf_words if a <= (w[0]+w[2])/2 <= b)
                                              for a,b in proposed_bands],
+        "experimental_geometry_columns":extract_columns_by_bands(page,proposed_bands),
         "experimental_geometry_only":True}
   item["text_layer_text"]=page.get_text("text")
   item["ocr_versions"]={}
@@ -100,7 +110,7 @@ report={
  "schema":"boku_webster_light_column_extraction_v1",
  "repository":REPO,"revision":REVISION,"dictionaries":results,
  "limitations":["Fixed-width column bins are a first-pass heuristic and must be visually checked.",
-                "Experimental geometry bands are diagnostic only; they do not drive extraction and must be compared with page images.",
+                "Experimental geometry columns are diagnostic only; compare their extracted text and boundaries with page images before treating any candidate as verified.",
                 "Some PDF text layers may merge columns or provide unreliable word coordinates.",
                 "OCR variants are alternatives, not validated transcription; compare them with the page images and text layer."],
  "production_import":False,

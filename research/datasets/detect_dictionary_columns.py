@@ -1,76 +1,128 @@
-"""Experimental page-column detection from PDF word-box geometry.
+"""Experimental dictionary-column detection using recurring local gutters.
 
-This module proposes horizontal column bands from page-wide whitespace gutters.
-It does not extract or approve dictionary entries. It accepts PyMuPDF word tuples
-and simple synthetic coordinate pairs so the geometry can be tested independently.
+Unlike page-wide whitespace detection, this method examines small vertical
+regions independently. It proposes column bands only where the same gutter
+recurs across multiple text-bearing regions. Output remains diagnostic.
 """
 from __future__ import annotations
 
 from collections.abc import Mapping
 
 
-def _horizontal_bounds(word):
-    """Normalize a mapping, PyMuPDF word tuple, or (x0, x1) pair."""
+def _word_geometry(word):
+    """Return x0, y0, x1, y1 for a mapping, PyMuPDF tuple, or x-pair."""
     if isinstance(word, Mapping):
-        return float(word["x0"]), float(word["x1"])
+        x0, x1 = float(word["x0"]), float(word["x1"])
+        y0, y1 = float(word.get("y0", 0.0)), float(word.get("y1", 1.0))
+        return x0, y0, x1, y1
     if len(word) >= 4:
-        # PyMuPDF words are (x0, y0, x1, y1, text, block, line, word_no).
-        return float(word[0]), float(word[2])
+        return float(word[0]), float(word[1]), float(word[2]), float(word[3])
     if len(word) == 2:
-        return float(word[0]), float(word[1])
+        return float(word[0]), 0.0, float(word[1]), 1.0
     raise ValueError("word must be an x0/x1 mapping, 2-item pair, or PDF word tuple")
 
 
-def detect_column_bands(words, page_width, *, bin_width=2.0, min_gutter=14.0,
-                        min_band_width=55.0, edge_margin=12.0):
-    """Return left-to-right content bands separated by persistent empty x-gutters.
+def _clusters(words, split_gap):
+    """Group words into horizontal text clusters for one local y-region."""
+    ordered = sorted(words, key=lambda item: item[0])
+    if not ordered:
+        return []
+    groups = [[ordered[0]]]
+    for word in ordered[1:]:
+        if word[0] - max(item[2] for item in groups[-1]) > split_gap:
+            groups.append([word])
+        else:
+            groups[-1].append(word)
+    return groups
 
-    Gaps are measured across the whole page. This is an exploratory heuristic:
-    spanning headings and irregular layouts may still bridge or split columns.
+
+def detect_column_bands(
+    words,
+    page_width,
+    *,
+    page_height=None,
+    region_height=32.0,
+    split_gap=16.0,
+    min_gutter=5.0,
+    min_band_width=55.0,
+    edge_margin=12.0,
+    min_support=0.55,
+):
+    """Propose content bands from gutters recurring across local y-regions.
+
+    Each vertical region is analysed independently, so a spanning heading or
+    illustration cannot erase gutters throughout the page. A candidate gutter
+    must recur in a configurable share of text-bearing regions. This remains
+    a heuristic and must be visually validated before any extraction use.
     """
-    if page_width <= 0 or bin_width <= 0:
-        raise ValueError("page_width and bin_width must be positive")
-    words = list(words)
-    bounds = [_horizontal_bounds(word) for word in words]
-    bins = max(1, int(page_width / bin_width) + 1)
-    occupied = [False] * bins
-    for x0, x1 in bounds:
-        lo = max(0, min(bins - 1, int(max(0.0, x0) / bin_width)))
-        hi = max(lo, min(bins - 1, int(min(page_width, x1) / bin_width)))
-        for index in range(lo, hi + 1):
-            occupied[index] = True
+    if page_width <= 0 or region_height <= 0 or min_gutter <= 0:
+        raise ValueError("page_width, region_height and min_gutter must be positive")
+    geometry = [_word_geometry(word) for word in words]
+    if not geometry:
+        return []
+    if page_height is None:
+        page_height = max(item[3] for item in geometry)
+    if page_height <= 0:
+        raise ValueError("page_height must be positive")
 
-    left_edge = max(0, int(edge_margin / bin_width))
-    right_edge = min(bins, int((page_width - edge_margin) / bin_width))
+    region_count = max(1, int(page_height / region_height) + 1)
+    region_words = [[] for _ in range(region_count)]
+    for x0, y0, x1, y1 in geometry:
+        index = max(0, min(region_count - 1, int(((y0 + y1) / 2) / region_height)))
+        region_words[index].append((max(0.0, x0), y0, min(page_width, x1), y1))
+
+    # A gutter is counted only in regions containing at least two distinct
+    # horizontal text clusters. This avoids treating an empty neighbouring
+    # column as a gutter when a region contains text in just one column.
+    candidates = []
+    for region in region_words:
+        groups = _clusters(region, split_gap)
+        if len(groups) < 2:
+            continue
+        for left, right in zip(groups, groups[1:]):
+            gap_start = max(item[2] for item in left)
+            gap_end = min(item[0] for item in right)
+            if gap_end - gap_start >= min_gutter:
+                candidates.append((gap_start, gap_end))
+
+    if not candidates:
+        return []
+
+    # Vote on fixed x-bins. A bin is a gutter when enough independent
+    # text-bearing regions show it as part of an inter-cluster gap.
+    bin_width = 2.0
+    bins = max(1, int(page_width / bin_width) + 1)
+    votes = [0] * bins
+    for start, end in candidates:
+        lo = max(0, int(start / bin_width))
+        hi = min(bins - 1, int(end / bin_width))
+        for index in range(lo, hi + 1):
+            votes[index] += 1
+    threshold = max(1, int(len(candidates) * min_support))
     gaps = []
-    i = left_edge
-    while i < right_edge:
-        if occupied[i]:
+    i = max(0, int(edge_margin / bin_width))
+    stop = min(bins, int((page_width - edge_margin) / bin_width))
+    while i < stop:
+        if votes[i] < threshold:
             i += 1
             continue
         start = i
-        while i < right_edge and not occupied[i]:
+        while i < stop and votes[i] >= threshold:
             i += 1
-        gap_start = start * bin_width
-        gap_end = min(page_width, i * bin_width)
-        # Page margins are not inter-column gutters.
-        if (
-            (i - start) * bin_width >= min_gutter
-            and gap_start > edge_margin + min_gutter
-            and gap_end < page_width - edge_margin - min_gutter
-        ):
-            gaps.append((gap_start, gap_end))
+        a, b = start * bin_width, min(page_width, i * bin_width)
+        if b - a >= min_gutter:
+            gaps.append((a, b))
 
     bands = []
     cursor = edge_margin
-    for gap_start, gap_end in gaps:
-        if gap_start - cursor >= min_band_width:
-            bands.append((round(cursor, 2), round(gap_start, 2)))
-        cursor = max(cursor, gap_end)
+    for start, end in gaps:
+        if start - cursor >= min_band_width:
+            bands.append((round(cursor, 2), round(start, 2)))
+        cursor = max(cursor, end)
     if page_width - edge_margin - cursor >= min_band_width:
         bands.append((round(cursor, 2), round(page_width - edge_margin, 2)))
 
-    centers = [(x0 + x1) / 2 for x0, x1 in bounds]
+    centers = [(x0 + x1) / 2 for x0, _, x1, _ in geometry]
     return [
         band for band in bands
         if any(band[0] <= center <= band[1] for center in centers)

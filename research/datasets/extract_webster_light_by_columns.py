@@ -22,13 +22,13 @@ SOURCES={
 # Deliberately reject lowercase prose such as "light, and anchored..." and
 # fragments such as "light." which were false positives in earlier runs.
 EXPLICIT_ENTRY = re.compile(
-    r"^Light(?:\\s*\\(lit\\))?\\s*,\\s*"
-    r"(?:n\\.?|a\\.?|adj\\.?|adv\\.?|"
-    r"v\\.?\\s*(?:t\\.?|i\\.?|t\\.?\\s*i\\.?|i\\.?\\s*t\\.?)?)"
-    r"(?:\\s|$)",
+    r"^Light(?:\s*\(lit\))?\s*,\s*"
+    r"(?:n\.?|a\.?|adj\.?|adv\.?|"
+    r"v\.?\s*(?:t\.?|i\.?|t\.?\s*i\.?|i\.?\s*t\.?)?)"
+    r"(?:\s|$)",
     re.IGNORECASE,
 )
-ISOLATED_TITLE = re.compile(r"^Light(?:\\s*\\(lit\\))?$")
+ISOLATED_TITLE = re.compile(r"^Light(?:\s*\(lit\))?$")
 ISOLATED_SMALLCAPS = re.compile(r"^LIGHT$")
 
 def classify_headword_line(line):
@@ -108,7 +108,7 @@ def extract_columns_by_bands(page,bands):
                  "assignment_bounds":[round(assignment_bands[idx-1][0],2),round(assignment_bands[idx-1][1],2)],
                  "word_count":len(words),"line_count":len(lines),
                  "headword_candidate_count":len(contexts),"headword_contexts":contexts,
-                 "column_text":"\\n".join(text_lines)})
+                 "column_text":"\n".join(text_lines)})
  return result
 
 
@@ -159,7 +159,7 @@ for name,meta in SOURCES.items():
    lines=text.splitlines()
    matches=[]
    for i,line in enumerate(lines):
-    if re.search(r"(?i)\\blight\\b",line):
+    if re.search(r"(?i)\blight\b",line):
      matches.append({"line_index":i,"context_lines":lines[max(0,i-4):min(len(lines),i+20)]})
    item["ocr_versions"][str(psm)]={"mean_confidence":conf,"light_match_count":len(matches),
                                     "light_contexts":matches[:20],"text":text}
@@ -184,7 +184,7 @@ for source_name,source_data in results.items():
   for page_data in source_data["pages"]:
    image_page=image_doc.load_page(page_data["pdf_page"]-1)
    image_page.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(str(image_dir/f"{source_name}_p{page_data['pdf_page']}.png"))
-(out/"webster-light-column-extraction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+(out/"webster-light-column-extraction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"words":c["word_count"],"headword_hits":c["headword_candidate_count"]} for c in p["fixed_columns"]],
                          "ocr_matches":{psm:{"confidence":x["mean_confidence"],"matches":x["light_match_count"]} for psm,x in p.get("ocr_versions",{}).items()}}
                         for p in value["pages"]] for name,value in results.items()},indent=2))

@@ -59,3 +59,11 @@ test('mobile Browse pagination has clear space above the fixed navigation', () =
   assert.match(css, /#wordBrowsePanel\s*\{[\s\S]*?padding-bottom: calc\(132px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /#wordBrowsePanel \.browse-pagination\s*\{[\s\S]*?margin-bottom: 22px/);
 });
+
+
+test('mobile featured card clears the header and fixed navigation has full scroll clearance', () => {
+  assert.match(css, /margin-top: 76px !important/);
+  assert.match(css, /#wordSection,[\s\S]*?padding-bottom: calc\(176px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /#bokuWordShelf\s*\{[^}]*padding-bottom: calc\(176px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /\.boku-hero-slide::before[\s\S]*?display: none !important/);
+});

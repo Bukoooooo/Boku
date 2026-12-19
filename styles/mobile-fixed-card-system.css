@@ -293,3 +293,37 @@
     margin-bottom: 22px !important;
   }
 }
+
+
+/* Final mobile flow pass: separate the featured card from the header and
+   keep every scrollable section clear of the fixed bottom dock. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    margin-top: 76px !important;
+    margin-bottom: 26px !important;
+    padding-top: 0 !important;
+    z-index: 1 !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage,
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide::before,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide::after,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage::before,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage::after {
+    content: none !important;
+    display: none !important;
+  }
+  body.mobile-layout-101-active #wordSection,
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-layout-101-active #bokuWordShelf {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
+  }
+}

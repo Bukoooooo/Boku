@@ -75,10 +75,12 @@ def detect_column_bands(
     # horizontal text clusters. This avoids treating an empty neighbouring
     # column as a gutter when a region contains text in just one column.
     candidates = []
+    active_regions = 0
     for region in region_words:
         groups = _clusters(region, split_gap)
         if len(groups) < 2:
             continue
+        active_regions += 1
         for left, right in zip(groups, groups[1:]):
             gap_start = max(item[2] for item in left)
             gap_end = min(item[0] for item in right)
@@ -98,7 +100,7 @@ def detect_column_bands(
         hi = min(bins - 1, int(end / bin_width))
         for index in range(lo, hi + 1):
             votes[index] += 1
-    threshold = max(1, int(len(candidates) * min_support))
+    threshold = max(1, int(active_regions * min_support + 0.999999))
     gaps = []
     i = max(0, int(edge_margin / bin_width))
     stop = min(bins, int((page_width - edge_margin) / bin_width))

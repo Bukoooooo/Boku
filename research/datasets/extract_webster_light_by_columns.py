@@ -6,6 +6,7 @@ from pathlib import Path
 import fitz,pytesseract
 from PIL import Image
 from huggingface_hub import HfApi,hf_hub_download
+from research.datasets.detect_dictionary_columns import detect_column_bands
 
 REPO="Gwizdo/Boku-Datasets"
 REVISION="c45d802690ddd62a83dcc2abe3a25fe7432d18cd"
@@ -72,8 +73,14 @@ for name,meta in SOURCES.items():
  doc=fitz.open(local);pages=[]
  for number in meta["pages"]:
   page=doc.load_page(number-1)
+  pdf_words=page.get_text("words",sort=False)
+  proposed_bands=detect_column_bands(pdf_words,page.rect.width)
   item={"pdf_page":number,"page_size":[round(page.rect.width,1),round(page.rect.height,1)],
-        "fixed_columns":extract_fixed_columns(page,meta["columns"])}
+        "fixed_columns":extract_fixed_columns(page,meta["columns"]),
+        "experimental_geometry_bands":[[round(a,2),round(b,2)] for a,b in proposed_bands],
+        "experimental_geometry_word_counts":[sum(1 for w in pdf_words if a <= (w[0]+w[2])/2 <= b)
+                                             for a,b in proposed_bands],
+        "experimental_geometry_only":True}
   item["text_layer_text"]=page.get_text("text")
   item["ocr_versions"]={}
   psm_list=[4,6] if name=="websters_reliable_1911" else [3]
@@ -93,6 +100,7 @@ report={
  "schema":"boku_webster_light_column_extraction_v1",
  "repository":REPO,"revision":REVISION,"dictionaries":results,
  "limitations":["Fixed-width column bins are a first-pass heuristic and must be visually checked.",
+                "Experimental geometry bands are diagnostic only; they do not drive extraction and must be compared with page images.",
                 "Some PDF text layers may merge columns or provide unreliable word coordinates.",
                 "OCR variants are alternatives, not validated transcription; compare them with the page images and text layer."],
  "production_import":False,

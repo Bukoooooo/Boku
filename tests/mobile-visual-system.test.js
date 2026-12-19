@@ -31,3 +31,12 @@ test('mobile visual layer includes layered surfaces, focus states and reduced-mo
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
 });
+
+test('mobile home shortcuts use consistent inline SVG icons', () => {
+  const start = html.indexOf('<nav class="market-shortcuts"');
+  const end = html.indexOf('</nav>', start) + 6;
+  const shortcuts = html.slice(start, end);
+  assert.equal((shortcuts.match(/<svg\b/g) || []).length, 5);
+  assert.doesNotMatch(shortcuts, /market-shortcut-icon[^>]*>[^<]+<\/span>/);
+  assert.match(css, /\.market-shortcut-icon svg/);
+});

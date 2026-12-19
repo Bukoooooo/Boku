@@ -2894,8 +2894,8 @@ function setHomeOnlySectionsVisible(visible){
  promo?.classList.toggle('hidden',!visible);
  library?.classList.toggle('hidden',!visible);
 }
-function showWordHome(){wordView='home';$('cryptoDashboardHome').classList.remove('hidden');setHomeOnlySectionsVisible(true);$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.dispatchEvent(new Event('boku:word-home'));window.scrollTo({top:0,behavior:'smooth'});}
-function showWordBrowse(){showMainTab('words');wordView='browse';$('cryptoDashboardHome').classList.add('hidden');setHomeOnlySectionsVisible(false);$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.dispatchEvent(new Event('boku:desktop-browse-open'));window.scrollTo({top:0,behavior:'smooth'});}
+function showWordHome(){wordView='home';document.querySelector('.header-search-row')?.classList.remove('hidden');$('cryptoDashboardHome').classList.remove('hidden');setHomeOnlySectionsVisible(true);$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.dispatchEvent(new Event('boku:word-home'));window.scrollTo({top:0,behavior:'smooth'});}
+function showWordBrowse(){showMainTab('words');wordView='browse';document.querySelector('.header-search-row')?.classList.add('hidden');$('cryptoDashboardHome').classList.add('hidden');setHomeOnlySectionsVisible(false);$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.dispatchEvent(new Event('boku:desktop-browse-open'));window.scrollTo({top:0,behavior:'smooth'});}
 function render(){renderSelectedWord();renderWordHistory();$('summary').textContent=words.length?words.length.toLocaleString()+' total dictionary words':'Loading dictionary words…';window.dispatchEvent(new Event('boku:app-render'));}
 
 function bindWordCardActions(container){
@@ -3117,6 +3117,8 @@ function applyLayout(){document.body.classList.remove('layout-hybrid');if(!mobil
 const mobileLayoutQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600,addEventListener:null,addListener:null};
 function syncShellPlacement(isMobile){
  const body=document.body;
+ const searchRow=body.querySelector('.header-search-row');
+ if(searchRow&&!searchRow.__bokuHeaderAnchor){const anchor=document.createComment('Boku search row desktop position');searchRow.parentNode.insertBefore(anchor,searchRow);searchRow.__bokuHeaderAnchor=anchor;}
  let shell=document.getElementById('mobileAppShell');
  const direct=selector=>body.querySelector(':scope > '+selector);
  if(isMobile){
@@ -3130,6 +3132,8 @@ function syncShellPlacement(isMobile){
    body.insertBefore(shell,header||main||collection||null);
   }
   [header,main,collection].filter(Boolean).forEach(node=>{if(node.parentElement!==shell)shell.appendChild(node);});
+  const promo=main&&main.querySelector('.boku-promo-shell.boku-wordcard-only');
+  if(searchRow&&promo&&searchRow.parentElement!==main)promo.insertAdjacentElement('afterend',searchRow);
  }else if(shell){
   const header=shell.querySelector(':scope > header');
   const main=shell.querySelector(':scope > main');
@@ -3138,6 +3142,8 @@ function syncShellPlacement(isMobile){
   if(header)body.insertBefore(header,anchor);
   if(main)body.insertBefore(main,anchor);
   if(collection)body.insertBefore(collection,anchor);
+  const searchAnchor=searchRow&&searchRow.__bokuHeaderAnchor;
+  if(searchRow&&searchAnchor&&searchAnchor.parentNode)searchAnchor.parentNode.insertBefore(searchRow,searchAnchor.nextSibling);
   shell.remove();
  }
 }

@@ -1,0 +1,106 @@
+# Boku Definition Renewal — Source Lineage and Pilot Batch Report
+
+**Project:** BDR-001  
+**Date:** 2026-12-19  
+**Branch:** `research/dataset-integration-2026-12-12`  
+**Status:** Source investigation in progress; first 80 definition drafts created.
+
+## 1. Existing vocabulary source investigation
+
+The current `vocabulary.json` contains 10,927 four-field records. Git history shows:
+
+- The initial 5,000-entry vocabulary was added on 2026-12-09 in commit `d48f123830574f67161e3146422888d4c340c242`.
+- Subsequent commits expanded the vocabulary in A–G, H–N, O–U, and V–Z batches, each described as adding "sourced definitions".
+- The initial 5,000 records are present in the original import commit with the same definition wording now found in the current file.
+- `word-metadata.json` records that its POS metadata comes from Princeton WordNet 3.1 lexical index files. It does not explicitly identify the source of every definition in `vocabulary.json`.
+
+**Important provenance distinction:** several existing glosses have the familiar style and wording of WordNet definitions, but the current Git history does not identify a complete, pinned source file or generation log for all 10,927 definition strings. The separate Simple English Dictionary/Tushar audit proves that source chain is WordNet-derived, but does not prove that the current Boku vocabulary was imported from that exact archive. Do not conflate these two lineages.
+
+## 2. POS metadata coverage
+
+The vocabulary contains 10,927 headwords. The current metadata file contains POS arrays for 10,926 of them.
+
+- POS metadata is available for 10,926 headwords.
+- `Samhain` is the one current vocabulary headword without a matching `word-metadata.json` record.
+- The POS arrays can include multiple parts of speech for a single spelling.
+- The legacy definition record itself still contains only `[word, number, definition, sound_key]`; it does not store a definition-specific POS or stable sense ID.
+
+For renewal, each draft therefore retains the complete existing POS array and separately records a candidate POS for the specific legacy gloss. Candidate POS is not treated as verified until mapped to a pinned source sense.
+
+## 3. Pilot batches created
+
+Four separate research-only JSON batches have been committed:
+
+| Batch | Vocabulary positions | Drafts | Special review flags |
+|---|---:|---:|---|
+| BDR-001-0001 | 1–20 | 20 | None |
+| BDR-001-0002 | 21–40 | 20 | None |
+| BDR-001-0003 | 41–60 | 20 | None |
+| BDR-001-0004 | 61–80 | 20 | `made`: malformed source tail |
+| **Total** | **1–80** | **80** | **1 flagged** |
+
+Each record preserves:
+- the exact original headword, number, definition, and sound key;
+- the complete current POS list from `word-metadata.json`;
+- a newly written Boku definition draft;
+- a candidate POS for that specific gloss;
+- source-lineage and validation status;
+- review notes where the source text is unclear.
+
+No existing vocabulary or metadata record was changed.
+
+## 4. Automated structural validation
+
+The 80 draft records were checked against the current baseline:
+
+| Check | Result |
+|---|---:|
+| Draft records | 80 |
+| Exact original record matches | 80 / 80 |
+| Candidate POS exists in the word's existing POS metadata | 80 / 80 |
+| Empty rewritten definitions | 0 |
+| Duplicate headwords within pilot batches | 0 |
+| Structural validation failures | 0 |
+| Records requiring source inspection | 1 (`made`) |
+
+This validates record integrity and metadata consistency only. It does **not** prove semantic equivalence, source clearance, or human approval.
+
+## 5. Quality and rights controls
+
+- The drafts are original Boku wording, not verbatim copies of the current glosses.
+- No mechanical synonym-substitution process is used.
+- The source meaning is retained as a separate field for comparison and recovery.
+- The legacy source chain remains under investigation; paraphrasing does not itself resolve licence or database-right questions.
+- The existing Simple English Dictionary/Tushar/WordNet chain remains gated until exact corpus version, archive identity, and notice obligations are reconciled.
+- Open English WordNet is a promising corroboration and sense-mapping source, but shared WordNet ancestry must not be counted as independent corroboration.
+- Copyrighted Oxford and Easy Read PDFs remain excluded from bulk extraction.
+- Public-domain Webster PDFs remain candidate reference sources, subject to the column-aware extraction and jurisdiction review already documented.
+
+## 6. Next processing steps
+
+1. Continue drafting the existing vocabulary in 20–50-record batches, preserving every legacy record.
+2. Map definition-specific POS and sense IDs against the pinned WordNet/OEWN evidence where available.
+3. Run meaning-preservation review and source-text similarity checks on each batch.
+4. Investigate malformed or ambiguous original records rather than silently guessing.
+5. Build the final sense-aware renewal export only after the one-definition-per-word legacy limitation is understood and no distinct meanings are collapsed.
+
+## 7. Progress snapshot
+
+| Metric | Count |
+|---|---:|
+| Existing vocabulary records | 10,927 |
+| Structurally audited | 10,927 |
+| Draft definitions created | 80 |
+| Drafts with original-record integrity checks passed | 80 |
+| Drafts with candidate POS present in metadata | 80 |
+| Drafts flagged for source inspection | 1 |
+| Independently source-validated definitions | 0 |
+| Human-approved definitions | 0 |
+| Remaining definitions without a draft | 10,847 |
+
+**Draft coverage:** 80 / 10,927 = 0.73%.  
+**Verified renewal completion:** 0%. The drafts are not yet independently source-validated or approved.
+
+## 8. Branch and production boundary
+
+All files are committed only to `research/dataset-integration-2026-12-12`. The original `vocabulary.json`, `word-metadata.json`, `main`, and the live website remain unchanged. No merge, deployment, or production import has been performed.

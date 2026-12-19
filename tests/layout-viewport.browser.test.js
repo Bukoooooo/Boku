@@ -201,7 +201,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       return {
         searchInMain: search?.parentElement?.tagName === 'MAIN',
         searchAfterCard: promo?.nextElementSibling === search && search.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
-        shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\\s+/).length,
+        shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
         shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
       };
     });

@@ -87,7 +87,7 @@
       sources: []
     }] : []);
 
-    if (!meanings.length && spelling.toLocaleLowerCase('en-US') === 'light') {
+    if ((!Array.isArray(source.meanings) || source.meanings.length === 0) && spelling.toLocaleLowerCase('en-US') === 'light') {
       meanings = LIGHT_MEANINGS.map(function (meaning) {
         return {id:meaning.id,partOfSpeech:meaning.partOfSpeech,definition:meaning.definition,examples:meaning.examples.slice(),usageNotes:[],synonyms:[],antonyms:[],verification:meaning.verification,sources:[]};
       });

@@ -83,7 +83,8 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 }
 </style><link rel="stylesheet" href="./styles/secondary-card-view.css">
 <link rel="stylesheet" href="./styles/browse-selection-mode.css">
-<link rel="stylesheet" href="./styles/mobile-fixed-card-system.css">\n</head>
+<link rel="stylesheet" href="./styles/mobile-fixed-card-system.css">
+</head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
@@ -2991,7 +2992,8 @@ function check(id,card){
  else{fb.textContent='Not quite. Make sure the complete word appears with the correct spelling.';fb.className='feedback incorrect';progress[id]='';}
  persist()
 }
-function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
+function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\
+Example: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
 $('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';showWordBrowse()});
 function setSettingsOpen(opening){

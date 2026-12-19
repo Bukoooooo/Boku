@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'styles', 'mobile-visual-system.css'), 'utf8');
+const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+
+test('mobile visual system is linked after the fixed-card layer and cached offline', () => {
+  assert.ok(html.indexOf('mobile-visual-system.css') > html.indexOf('mobile-fixed-card-system.css'));
+  assert.ok(worker.includes("'./styles/mobile-visual-system.css'"));
+});
+
+test('mobile visual styling is scoped and leaves desktop layout untouched', () => {
+  assert.match(css, /@media\s*\(max-width:\s*600px\)/);
+  assert.match(css, /body\.mobile-layout-101-active/);
+  assert.doesNotMatch(css, /body\.layout-hybrid/);
+});
+
+test('mobile navigation uses consistent inline SVG icons, not text-symbol placeholders', () => {
+  const nav = html.slice(html.indexOf('<nav id="mobileBottomNav"'), html.indexOf('</nav>', html.indexOf('<nav id="mobileBottomNav"')) + 6);
+  assert.equal((nav.match(/<svg\b/g) || []).length, 5);
+  assert.doesNotMatch(nav, /<span class="nav-icon" aria-hidden="true">[^<]+<\/span>/);
+});
+
+test('mobile visual layer includes layered surfaces, focus states and reduced-motion support', () => {
+  assert.match(css, /radial-gradient/);
+  assert.match(css, /backdrop-filter/);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion/);
+});

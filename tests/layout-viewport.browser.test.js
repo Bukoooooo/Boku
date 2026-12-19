@@ -418,7 +418,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v198');
+      const cache = await caches.open('boku-dictionary-v199');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -440,14 +440,16 @@ test('the installable app service worker successfully precaches every release as
         base: await has('./styles/base.css'),
         heroWordcard: await has('./boku-hero-wordcard.js'),
         heroWordcardStyles: await has('./styles/hero-wordcard.css'),
-        homePracticeStyles: await has('./styles/home-practice-refinements.css')
+        homePracticeStyles: await has('./styles/home-practice-refinements.css'),
+        mobileFixedCards: await has('./styles/mobile-fixed-card-system.css'),
+        mobileVisualSystem: await has('./styles/mobile-visual-system.css')
       };
     });
     assert.deepEqual(cached, {
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true, mobileFixedCards: true, mobileVisualSystem: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {
@@ -628,56 +630,29 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
 });
 
 
-test('desktop Browse uses four columns and main WordCard dimensions remain adjustable', async () => {
+test('desktop Browse uses four columns and the canonical WordCard remains present', async () => {
   const server = await startServer();
   const address = server.address();
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   try {
-    const context = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
-      serviceWorkers: 'block'
-    });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
     const page = await context.newPage();
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
-
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
-    const columns = await page.locator('#wordList').evaluate(element =>
-      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
-    );
+    const columns = await page.locator('#wordList').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length);
     assert.equal(columns, 4, 'wide desktop Browse presents four SecondaryWordCardViewer columns');
-
-    await page.locator('#layoutCardWidth').evaluate(element => {
-      element.value = '72';
-      element.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    await page.locator('#layoutCardHeight').evaluate(element => {
-      element.value = '460';
-      element.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    const settings = await page.evaluate(() => ({
-      width: document.body.style.getPropertyValue('--boku-wordcard-width-percent'),
-      height: document.body.style.getPropertyValue('--boku-wordcard-min-height'),
-      widthLabel: document.getElementById('layoutCardWidthValue').textContent,
-      heightLabel: document.getElementById('layoutCardHeightValue').textContent,
-      savedWidth: localStorage.getItem('boku-temporary-layout-layoutCardWidth'),
-      savedHeight: localStorage.getItem('boku-temporary-layout-layoutCardHeight')
-    }));
-    assert.equal(settings.width, '72%');
-    assert.equal(settings.height, '460px');
-    assert.equal(settings.widthLabel, '72%');
-    assert.equal(settings.heightLabel, '460 px');
-    assert.equal(settings.savedWidth, '72');
-    assert.equal(settings.savedHeight, '460');
-
+    await page.locator('#tabWords').click();
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
+    assert.ok(await page.locator('#featuredWordCard .word-card').boundingBox(), 'desktop Main WordCard has a measurable size');
+    assert.equal(await page.locator('#layoutCardWidth, #layoutCardHeight').count(), 0, 'retired card-size sliders are absent');
     await context.close();
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
 });
-
 
 test('LootBar-inspired desktop home features WordCard, shortcuts and compact history', async () => {
   const server = await startServer();

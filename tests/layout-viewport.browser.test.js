@@ -664,7 +664,7 @@ test('desktop Browse uses four columns and the canonical WordCard remains presen
     await page.waitForFunction(() => window.BokuBrowseBridge && window.BokuBrowseBridge.words.length > 0);
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
-    const columns = await page.locator('#wordList').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length);
+    const columns = await page.locator('#wordList').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(columns, 4, 'wide desktop Browse presents four SecondaryWordCardViewer columns');
     await page.locator('#tabWords').click();
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));

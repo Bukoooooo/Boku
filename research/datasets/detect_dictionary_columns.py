@@ -17,7 +17,7 @@ def detect_column_bands(words, page_width, *, bin_width=2.0, min_gutter=14.0,
     """
     if page_width <= 0 or bin_width <= 0:
         raise ValueError("page_width and bin_width must be positive")
-    bins = max(1, int(page_width / bin_width) + 1)
+    words = list(words)\n    bins = max(1, int(page_width / bin_width) + 1)
     occupied = [False] * bins
     for word in words:
         if isinstance(word, dict):

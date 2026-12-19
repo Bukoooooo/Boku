@@ -92,10 +92,12 @@ body.add-word-open{overflow:hidden}
 
 /* Multi-sense WordCard groups stay integrated into the card without a nested highlight box. */
 .word-meta .word-pos-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.word-meta .word-pos-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.word-meta .word-pos-tab:hover{border-color:var(--accent)}
-.word-meta .word-pos-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.word-meta .word-pos-tab.is-active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+.word-meta .word-pos-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:3px 6px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.word-meta .word-pos-tab:hover{color:#f2c94c}
+.word-meta .word-pos-tab:focus-visible{outline:2px solid #f2c94c;outline-offset:2px}
+.word-meta .word-pos-tab.is-active{color:#f2c94c;border:0;border-bottom:2px solid #f2c94c;background:transparent}
+.secondary-card-view .word-meta .word-pos-tabs{gap:4px}
+.secondary-card-view .word-meta .word-pos-tab{min-height:21px;padding:2px 4px;font-size:10px;line-height:1.1}
 .word-card .word-meaning-group{margin:10px 0 0;padding:0;border:0;border-radius:0;background:transparent}
 .word-card .word-meaning-group-title{margin:0 0 7px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .word-card .word-meaning-group.is-selected{border:0;background:transparent}
@@ -104,6 +106,7 @@ body.add-word-open{overflow:hidden}
 .word-card .word-meaning{margin:0;padding:0}
 .word-card .word-meaning .definition{margin:5px 0 9px}
 @media(max-width:600px){
- .word-meta .word-pos-tab{min-height:34px;padding:6px 10px}
+ .word-meta .word-pos-tab{min-height:26px;padding:3px 6px}
+ .secondary-card-view .word-meta .word-pos-tab{min-height:21px;padding:2px 4px}
  .word-card .word-meaning-group{margin-top:8px;padding:0}
 }

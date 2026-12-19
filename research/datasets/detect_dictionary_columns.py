@@ -128,7 +128,7 @@ def detect_column_bands(
                 band_votes.update(range(lo, hi + 1))
             for index in band_votes:
                 votes[index] += 1
-        threshold = max(2, int(active_regions * min_support + 0.999999))
+        threshold = max(1, int(active_regions * min_support + 0.999999))
         gaps = []
         i = max(0, int(edge_margin / bin_width))
         stop = min(bins, int((page_width - edge_margin) / bin_width))

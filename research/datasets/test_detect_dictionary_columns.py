@@ -28,6 +28,18 @@ class DetectColumnBandsTests(unittest.TestCase):
             [(12.0, 191.0), (255.0, 538.0)]
         )
 
+    def test_accepts_pymupdf_word_tuples(self):
+        # PyMuPDF order: x0, y0, x1, y1, text, block, line, word number.
+        words = [
+            (30, 40, 170, 50, "left", 0, 0, 0),
+            (220, 40, 390, 50, "middle", 1, 0, 0),
+            (440, 40, 610, 50, "right", 2, 0, 0),
+        ]
+        self.assertEqual(
+            detect_column_bands(words, 640, bin_width=2, min_gutter=20),
+            [(12.0, 172.0), (220.0, 392.0), (440.0, 628.0)]
+        )
+
     def test_empty_input_returns_no_bands(self):
         self.assertEqual(detect_column_bands([], 600), [])
 

@@ -1,0 +1,463 @@
+{
+  "project": "Boku Definition Renewal",
+  "project_id": "BDR-001",
+  "batch_id": "BDR-001-0003",
+  "branch": "research/dataset-integration-2026-12-12",
+  "created_at": "2026-12-19",
+  "source_file": "vocabulary.json",
+  "source_file_sha": "fdefe32d350867e4e5b087e33d9d4ece509940ec",
+  "metadata_file": "word-metadata.json",
+  "metadata_file_sha": "e81eab01d0dd5ba106d930a83ea929957392fc04",
+  "scope": "Vocabulary records 41–60 in current vocabulary order; pilot rewrite only, not production-ready.",
+  "policy": "Original Boku wording drafted from the semantic content of the existing gloss. No source definition is copied verbatim. Legacy source lineage remains unresolved; no rights clearance is implied.",
+  "entries": [
+    {
+      "word": "still",
+      "number": 1,
+      "original_definition": "with reference to action or condition; without change, interruption, or cessation",
+      "rewritten_definition": "Without any change, interruption, or stopping in an action or condition.",
+      "sound_key": "still",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "find",
+      "number": 1,
+      "original_definition": "come upon, as if by accident; meet with",
+      "rewritten_definition": "Encounter or discover something, sometimes unexpectedly.",
+      "sound_key": "find",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "life",
+      "number": 1,
+      "original_definition": "a characteristic state or mode of living",
+      "rewritten_definition": "A particular state or way of living.",
+      "sound_key": "life",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "nothing",
+      "number": 1,
+      "original_definition": "in no respect; to no degree",
+      "rewritten_definition": "Not at all; to no degree or extent.",
+      "sound_key": "nothing",
+      "existing_parts_of_speech": [
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "work",
+      "number": 1,
+      "original_definition": "exert oneself by doing mental or physical work for a purpose or out of necessity",
+      "rewritten_definition": "Use mental or physical effort to achieve something or because it is necessary.",
+      "sound_key": "work",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "must",
+      "number": 1,
+      "original_definition": "highly recommended",
+      "rewritten_definition": "So strongly recommended that it is considered essential or necessary.",
+      "sound_key": "must",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb",
+        "auxiliary verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "This is the adjective use in expressions such as 'a must-see', not the auxiliary verb expressing obligation."
+    },
+    {
+      "word": "other",
+      "number": 1,
+      "original_definition": "not the same one or ones already mentioned or implied",
+      "rewritten_definition": "Different from the one or ones already mentioned or understood.",
+      "sound_key": "other",
+      "existing_parts_of_speech": [
+        "adjective"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "wait",
+      "number": 1,
+      "original_definition": "wait before acting",
+      "rewritten_definition": "Delay acting until a later time.",
+      "sound_key": "wait",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "stop",
+      "number": 1,
+      "original_definition": "come to a halt, stop moving",
+      "rewritten_definition": "Come to a halt or cease moving.",
+      "sound_key": "stop",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "call",
+      "number": 1,
+      "original_definition": "a telephone connection",
+      "rewritten_definition": "A connection made by telephone.",
+      "sound_key": "call",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "after",
+      "number": 1,
+      "original_definition": "located farther aft",
+      "rewritten_definition": "Situated farther toward the rear of a ship or aircraft.",
+      "sound_key": "after",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "preposition"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "This is the nautical/aviation adjective meaning farther aft, not the common preposition or conjunction."
+    },
+    {
+      "word": "talk",
+      "number": 1,
+      "original_definition": "exchange thoughts; talk with",
+      "rewritten_definition": "Exchange ideas or thoughts with another person through speech.",
+      "sound_key": "talk",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "away",
+      "number": 1,
+      "original_definition": "from a particular thing or place or position (`forth' is obsolete)",
+      "rewritten_definition": "At a distance from a particular place, object, or position; in a direction that leads from it.",
+      "sound_key": "away",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "home",
+      "number": 1,
+      "original_definition": "at or to or in the direction of one's home or family",
+      "rewritten_definition": "At, toward, or in the direction of one's home or family.",
+      "sound_key": "home",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "This gloss is the directional/adverbial use, not the noun meaning a place of residence."
+    },
+    {
+      "word": "night",
+      "number": 1,
+      "original_definition": "the time after sunset and before sunrise while it is dark outside",
+      "rewritten_definition": "The dark period between sunset and sunrise.",
+      "sound_key": "night",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "great",
+      "number": 1,
+      "original_definition": "relatively large in size or number or extent; larger than others of its kind",
+      "rewritten_definition": "Larger than others of the same kind in size, number, or extent.",
+      "sound_key": "great",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "last",
+      "number": 1,
+      "original_definition": "the item at the end",
+      "rewritten_definition": "The final item in a series or sequence.",
+      "sound_key": "last",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "better",
+      "number": 1,
+      "original_definition": "comparative of `well'; in a better or more excellent manner or more advantageously or attractively or to a greater degree etc.",
+      "rewritten_definition": "In a more satisfactory, effective, advantageous, or attractive way; the comparative form of 'well'.",
+      "sound_key": "better",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "things",
+      "number": 1,
+      "original_definition": "any movable possession (especially articles of clothing)",
+      "rewritten_definition": "Movable personal belongings, especially items of clothing.",
+      "sound_key": "things",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "keep",
+      "number": 1,
+      "original_definition": "the main tower within the walls of a medieval castle or fortress",
+      "rewritten_definition": "The main fortified tower inside the walls of a medieval castle or fortress.",
+      "sound_key": "keep",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "This is the historical architectural noun, not the common verb meaning retain or continue to have."
+    }
+  ]
+}

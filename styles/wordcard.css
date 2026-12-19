@@ -90,16 +90,16 @@ body.add-word-open{overflow:hidden}
 @media(max-width:620px){.add-word-window{padding:0}.add-word-dialog{width:100%;height:100%;max-height:100%;border-radius:0;padding:18px 14px}.add-word-card{padding:16px}.add-card-grid{grid-template-columns:1fr;gap:0}.add-word-footer{align-items:stretch;flex-direction:column}.add-word-footer>div{justify-content:flex-end}.add-word-top h2{font-size:21px}}
 
 
-/* Multi-sense WordCard groups: all meanings stay visible; POS controls highlight a group. */
+/* Multi-sense WordCard groups stay integrated into the card without a nested highlight box. */
 .word-meta .word-pos-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .word-meta .word-pos-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .word-meta .word-pos-tab:hover{border-color:var(--accent)}
 .word-meta .word-pos-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .word-meta .word-pos-tab.is-active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
-.word-card .word-meaning-group{margin:12px 0 0;padding:10px 12px;border:1px solid transparent;border-radius:10px;transition:background-color .16s,border-color .16s}
+.word-card .word-meaning-group{margin:10px 0 0;padding:0;border:0;border-radius:0;background:transparent}
 .word-card .word-meaning-group-title{margin:0 0 7px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.word-card .word-meaning-group.is-selected{border-color:color-mix(in srgb,var(--accent) 65%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--panel2))}
-.word-card .word-meaning-group.is-selected .word-meaning-group-title{color:var(--accent)}
+.word-card .word-meaning-group.is-selected{border:0;background:transparent}
+.word-card .word-meaning-group.is-selected .word-meaning-group-title{color:var(--muted)}
 .word-card .word-meaning-list{display:grid;gap:4px}
 .word-card .word-meaning{margin:0;padding:0}
 .word-card .word-meaning .definition{margin:5px 0 9px}
@@ -108,5 +108,5 @@ body.add-word-open{overflow:hidden}
 .word-card .legacy-definition-preserved .definition{margin:0;font-size:12px;color:var(--muted)}
 @media(max-width:600px){
  .word-meta .word-pos-tab{min-height:34px;padding:6px 10px}
- .word-card .word-meaning-group{margin-top:9px;padding:9px 8px}
+ .word-card .word-meaning-group{margin-top:8px;padding:0}
 }

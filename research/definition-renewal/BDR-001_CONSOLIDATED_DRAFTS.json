@@ -11925,6 +11925,453 @@
         "human_review": "pending"
       },
       "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "dress",
+      "number": 1,
+      "original_definition": "put on clothes",
+      "rewritten_definition": "To put clothes on your body.",
+      "sound_key": "dress",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "mary",
+      "number": 1,
+      "original_definition": "the mother of Jesus; Christians refer to her as the Virgin Mary; she is especially honored by Roman Catholics",
+      "rewritten_definition": "In Christian belief, the mother of Jesus, also known as the Virgin Mary.",
+      "sound_key": "mary",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "scene",
+      "number": 1,
+      "original_definition": "the place where some action occurs",
+      "rewritten_definition": "The place or setting where an event or action happens.",
+      "sound_key": "scene",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "killing",
+      "number": 1,
+      "original_definition": "the act of terminating a life",
+      "rewritten_definition": "The act of causing a person or animal to die.",
+      "sound_key": "killing",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "standing",
+      "number": 1,
+      "original_definition": "having a supporting base",
+      "rewritten_definition": "Resting on or supported by a base or support.",
+      "sound_key": "standing",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "saved",
+      "number": 1,
+      "original_definition": "rescued; especially from the power and consequences of sin",
+      "rewritten_definition": "Rescued from danger, harm, or loss; in Christian belief, delivered from sin.",
+      "sound_key": "saved",
+      "existing_parts_of_speech": [
+        "adjective",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "respect",
+      "number": 1,
+      "original_definition": "regard highly; think much of",
+      "rewritten_definition": "To admire someone or treat them with high regard.",
+      "sound_key": "respect",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "killer",
+      "number": 1,
+      "original_definition": "someone who causes the death of a person or animal",
+      "rewritten_definition": "A person or animal that causes another living being to die.",
+      "sound_key": "killer",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "mess",
+      "number": 1,
+      "original_definition": "eat in a mess hall",
+      "rewritten_definition": "To eat in a communal dining room, especially in a military setting.",
+      "sound_key": "mess",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "tough",
+      "number": 1,
+      "original_definition": "not given to gentleness or sentimentality",
+      "rewritten_definition": "Strong and not easily hurt, damaged, or affected; emotionally unsentimental.",
+      "sound_key": "tough",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "church",
+      "number": 1,
+      "original_definition": "perform a special church rite or service for",
+      "rewritten_definition": "To perform a special religious ceremony or service for someone.",
+      "sound_key": "church",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "cell",
+      "number": 1,
+      "original_definition": "any small compartment",
+      "rewritten_definition": "A small separate space or section within a larger structure or object.",
+      "sound_key": "cell",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "drunk",
+      "number": 1,
+      "original_definition": "someone who is intoxicated",
+      "rewritten_definition": "A person whose judgment or behaviour is affected by alcohol.",
+      "sound_key": "drunk",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "share",
+      "number": 1,
+      "original_definition": "have in common",
+      "rewritten_definition": "To possess or experience something together with another person or group.",
+      "sound_key": "share",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "camera",
+      "number": 1,
+      "original_definition": "equipment for taking photographs (usually consisting of a lightproof box with a lens at one end and light-sensitive film at the other)",
+      "rewritten_definition": "A device that records photographs, using a lens to focus light onto film or a digital sensor.",
+      "sound_key": "camera",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "card",
+      "number": 1,
+      "original_definition": "one of a set of small pieces of stiff paper marked in various ways and used for playing games or for telling fortunes",
+      "rewritten_definition": "One of a set of small, usually rectangular pieces used in games, or for conveying information or greetings.",
+      "sound_key": "card",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Specific, historical, specialist, or context-dependent sense; confirm the intended lexical sense against a pinned source before approval."
+    },
+    {
+      "word": "girlfriend",
+      "number": 1,
+      "original_definition": "any female friend",
+      "rewritten_definition": "A female friend; in some contexts, a woman's romantic partner.",
+      "sound_key": "girlfriend",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "laugh",
+      "number": 1,
+      "original_definition": "produce laughter",
+      "rewritten_definition": "To make sounds or movements that show amusement.",
+      "sound_key": "laugh",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "smell",
+      "number": 1,
+      "original_definition": "inhale the odor of; perceive by the olfactory sense",
+      "rewritten_definition": "To detect an odour by using the nose.",
+      "sound_key": "smell",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "broken",
+      "number": 1,
+      "original_definition": "physically and forcibly separated into pieces or cracked or split",
+      "rewritten_definition": "Damaged by being split, cracked, or separated into pieces.",
+      "sound_key": "broken",
+      "existing_parts_of_speech": [
+        "adjective",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
     }
-  ]
+  ],
+  "progress": {
+    "total_vocabulary_records": 10927,
+    "drafts_completed": 560,
+    "coverage_percent": 5.12,
+    "remaining_without_draft": 10367,
+    "source_validated": 0,
+    "human_approved": 0,
+    "verified_renewal_completion_percent": 0
+  }
 }

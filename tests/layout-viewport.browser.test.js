@@ -199,7 +199,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const shortcuts = document.querySelector('.market-shortcuts');
       const dock = document.getElementById('mobileBottomNav');
       return {
-        searchInMain: search?.parentElement?.tagName === 'MAIN',
+        searchInMain: search?.parentElement?.id === 'MobileLayOut101',
         searchAfterCard: promo?.nextElementSibling === search && search.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
         shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
@@ -567,10 +567,11 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
     await page.waitForFunction(() => document.body.classList.contains('mobile-layout-101-active') && window.BokuBrowseBridge);
     const layout = await page.evaluate(() => {
       const header = document.querySelector('#mobileAppShell > header');
-      const row = header?.querySelector('.header-search-row');
-      const searchWrap = header?.querySelector('#headerWordSearchWrap');
-      const input = header?.querySelector('#headerWordSearch');
-      const add = header?.querySelector('#addWordAction');
+      const main = document.querySelector('#mobileAppShell > main');
+      const row = main?.querySelector('.header-search-row');
+      const searchWrap = row?.querySelector('#headerWordSearchWrap');
+      const input = row?.querySelector('#headerWordSearch');
+      const add = row?.querySelector('#addWordAction');
       const rect = element => {
         const box = element.getBoundingClientRect();
         const style = getComputedStyle(element);

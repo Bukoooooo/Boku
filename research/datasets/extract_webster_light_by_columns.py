@@ -17,7 +17,56 @@ SOURCES={
  "websters_international_1907":{"path":"Dictionary-PDFs/webstersinternat01webs/webstersinternat01webs.pdf","pages":[957,958],"columns":3},
  "websters_reliable_1911":{"path":"Dictionary-PDFs/webstersreliable00webs/webstersreliable00webs.pdf","pages":[286],"columns":2},
 }
-HEAD=re.compile(r"(?i)^\s*light(?:\s*\(lit\))?(?:\s*[,.;:]|\s+(?:n|a|v|adv)\b|$)")
+
+# Accept explicit dictionary POS labels, or a clean standalone heading.
+# Deliberately reject lowercase prose such as "light, and anchored..." and
+# fragments such as "light." which were false positives in earlier runs.
+EXPLICIT_ENTRY = re.compile(
+    r"^Light(?:\\s*\\(lit\\))?\\s*,\\s*"
+    r"(?:n\\.?|a\\.?|adj\\.?|adv\\.?|"
+    r"v\\.?\\s*(?:t\\.?|i\\.?|t\\.?\\s*i\\.?|i\\.?\\s*t\\.?)?)"
+    r"(?:\\s|$)",
+    re.IGNORECASE,
+)
+ISOLATED_TITLE = re.compile(r"^Light(?:\\s*\\(lit\\))?$")
+ISOLATED_SMALLCAPS = re.compile(r"^LIGHT$")
+
+def classify_headword_line(line):
+    """Return a reviewable candidate class, never an approval decision."""
+    value=" ".join(line.strip().split())
+    if EXPLICIT_ENTRY.match(value):
+        return "explicit_pos_entry"
+    if ISOLATED_SMALLCAPS.match(value):
+        return "standalone_small_caps_heading"
+    if ISOLATED_TITLE.match(value):
+        return "standalone_title_case_heading"
+    return None
+
+def _test_headword_classifier():
+    positives={
+        "LIGHT":"standalone_small_caps_heading",
+        "Light":"standalone_title_case_heading",
+        "Light (lit)":"standalone_title_case_heading",
+        "Light (lit), n. [A S. leoht":"explicit_pos_entry",
+        "Light, a. not heavy":"explicit_pos_entry",
+        "Light, adv. lightly":"explicit_pos_entry",
+        "Light, v. t. to set fire":"explicit_pos_entry",
+        "Light, v. i. to descend":"explicit_pos_entry",
+    }
+    negatives=[
+        "light, and anchored off shore, to guide seamen; —",
+        "light.",
+        "light a fire, to kindle the material of a fire.",
+        "Light-hearted",
+        "Light-handed",
+        "Light, and the surrounding text",
+    ]
+    for line,expected in positives.items():
+        assert classify_headword_line(line)==expected,(line,classify_headword_line(line))
+    for line in negatives:
+        assert classify_headword_line(line) is None,(line,classify_headword_line(line))
+
+_test_headword_classifier()
 
 def extract_columns_by_bands(page,bands):
  # Detector bands describe dense text regions, but the gaps between them can
@@ -51,8 +100,9 @@ def extract_columns_by_bands(page,bands):
   text_lines=[x["text"] for x in lines]
   contexts=[]
   for i,line in enumerate(text_lines):
-   if HEAD.match(line.strip()):
-    contexts.append({"line_index":i,"headword_line":line,
+   candidate_type=classify_headword_line(line)
+   if candidate_type:
+    contexts.append({"line_index":i,"headword_line":line,"candidate_type":candidate_type,
                      "context_lines":text_lines[max(0,i-2):min(len(text_lines),i+100)]})
   result.append({"column":idx,"bounds":[round(bands[idx-1][0],2),round(bands[idx-1][1],2)],
                  "assignment_bounds":[round(assignment_bands[idx-1][0],2),round(assignment_bands[idx-1][1],2)],
@@ -109,7 +159,7 @@ for name,meta in SOURCES.items():
    lines=text.splitlines()
    matches=[]
    for i,line in enumerate(lines):
-    if re.search(r"(?i)\blight\b",line):
+    if re.search(r"(?i)\\blight\\b",line):
      matches.append({"line_index":i,"context_lines":lines[max(0,i-4):min(len(lines),i+20)]})
    item["ocr_versions"][str(psm)]={"mean_confidence":conf,"light_match_count":len(matches),
                                     "light_contexts":matches[:20],"text":text}
@@ -122,7 +172,8 @@ report={
  "limitations":["Fixed-width column bins are a first-pass heuristic and must be visually checked.",
                 "Experimental geometry columns are diagnostic only; compare their extracted text and boundaries with page images before treating any candidate as verified.",
                 "Some PDF text layers may merge columns or provide unreliable word coordinates.",
-                "OCR variants are alternatives, not validated transcription; compare them with the page images and text layer."],
+                "OCR variants are alternatives, not validated transcription; compare them with the page images and text layer.",
+                "Candidate classes identify likely headword lines only; they do not validate entry boundaries, senses, or transcription."],
  "production_import":False,
 }
 out=Path("webster-light-column-extraction");out.mkdir(exist_ok=True)
@@ -133,17 +184,7 @@ for source_name,source_data in results.items():
   for page_data in source_data["pages"]:
    image_page=image_doc.load_page(page_data["pdf_page"]-1)
    image_page.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).save(str(image_dir/f"{source_name}_p{page_data['pdf_page']}.png"))
-(out/"webster-light-column-extraction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+(out/"webster-light-column-extraction.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
 print(json.dumps({name:[{"page":p["pdf_page"],"columns":[{"column":c["column"],"words":c["word_count"],"headword_hits":c["headword_candidate_count"]} for c in p["fixed_columns"]],
                          "ocr_matches":{psm:{"confidence":x["mean_confidence"],"matches":x["light_match_count"]} for psm,x in p.get("ocr_versions",{}).items()}}
                         for p in value["pages"]] for name,value in results.items()},indent=2))
-
-# Trigger the fixed-column Light extraction workflow.
-
-# Include the later Light adverb/verb page in the Complete 1886 extract.
-
-# Trigger OCR comparison for every known Webster Light page.
-
-# Trigger focused OCR comparison after reducing page-segmentation modes.
-
-# Render source page previews for visual verification.

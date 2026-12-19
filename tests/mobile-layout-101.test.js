@@ -122,15 +122,15 @@ test('mobile Browse and the full page keep the active theme background while scr
 // Both Browse renderers use secondary cards, with compact two-column mobile layout.
 
 test('mobile Browse refinements cannot affect desktop or non-mobile layouts', () => {
-  const cleanCss = mobileBrowseRefinements.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');
-  assert.match(cleanCss, /^\\s*@media\\s*\\(max-width\\s*:\\s*600px\\)\\s*\\{/);
-  const selectors = [...cleanCss.matchAll(/([^{}]+)\\{/g)]
+  const cleanCss = mobileBrowseRefinements.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(cleanCss, /^\s*@media\s*\(max-width\s*:\s*600px\)\s*\{/);
+  const selectors = [...cleanCss.matchAll(/([^{}]+)\{/g)]
     .map(match => match[1].trim())
     .filter(selector => !selector.startsWith('@media'));
   assert.ok(selectors.length > 0, 'mobile Browse refinement selectors are present');
   for (const group of selectors) {
     for (const selector of group.split(',')) {
-      assert.match(selector.trim(), /^body\\.mobile-layout-101-active(?:[.#\\s:]|$)/, selector.trim());
+      assert.match(selector.trim(), /^body\.mobile-layout-101-active(?:[.#\s:]|$)/, selector.trim());
     }
   }
 });

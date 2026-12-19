@@ -179,6 +179,14 @@ test('mobile Browse renders words and keeps the alphabet inside the search field
   window.matchMedia = query => ({ matches: query.includes('max-width:600px'), media: query, addListener() {}, removeListener() {} });
   const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   window.eval(browseSource);
+  for (const id of ['morphAnswer', 'changeAnswer', 'newWord']) {
+    const input = document.getElementById(id);
+    assert.ok(input, id + ' spelling input exists');
+    assert.equal(input.getAttribute('autocorrect'), 'off', id + ' disables mobile autocorrect');
+    assert.equal(input.getAttribute('autocapitalize'), 'off', id + ' disables mobile autocapitalization');
+    assert.equal(input.getAttribute('autocomplete'), 'off', id + ' disables autocomplete');
+    assert.equal(input.getAttribute('spellcheck'), 'false', id + ' disables spellcheck');
+  }
   document.querySelector('#tabBrowse').click();
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
   assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');

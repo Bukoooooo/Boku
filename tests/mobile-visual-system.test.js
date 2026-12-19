@@ -48,7 +48,7 @@ test('mobile Home shortcuts use stacked title and subtitle copy beside SVG icons
 
 test('mobile Home shortcuts fit above the fixed bottom dock in two compact columns', () => {
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /min-height: 52px !important/);
+  assert.match(css, /min-height: 46px !important/);
 });
 
 test('mobile global search moves below the Main WordCard and hides in Browse', () => {

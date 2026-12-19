@@ -154,26 +154,30 @@ test('supports multiple meanings without requiring them for legacy words', () =>
   assert.match(html, /Not heavy/);
 });
 
-test('includes all 15 Light meanings and examples directly in the WordCard', () => {
+test('shows 14 Light meanings without generated examples or an extra legacy-definition label', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'light-direct', word: 'light',
     definition: 'of comparatively little physical weight or density',
     chunks: ['Light']
   });
-  assert.equal(record.meanings.length, 15);
+  assert.equal(record.meanings.length, 14);
   assert.deepEqual(
     Array.from(new Set(record.meanings.map(meaning => meaning.partOfSpeech))),
     ['noun', 'verb', 'adjective', 'adverb']
   );
+  assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
+  assert.ok(record.meanings.every(meaning => meaning.examples.length === 0));
+  assert.equal(record.meanings.some(meaning => /start burning|set something on fire/i.test(meaning.definition)), false);
   const html = WordCard.render(record);
-  assert.match(html, /The morning light filled the room\./);
-  assert.match(html, /For the short trip, we decided to travel light\./);
-  assert.match(html, /of comparatively little physical weight or density/);
+  assert.doesNotMatch(html, /Original Boku definition/);
+  assert.doesNotMatch(html, /of comparatively little physical weight or density/);
+  assert.doesNotMatch(html, /The morning light filled the room/);
+  assert.doesNotMatch(html, /For the short trip, we decided to travel light/);
   assert.match(html, /data-pos-select="noun"/);
   assert.match(html, /data-pos-select="verb"/);
   assert.match(html, /data-pos-select="adjective"/);
   assert.match(html, /data-pos-select="adverb"/);
-  assert.equal((html.match(/class="word-meaning"/g) || []).length, 15);
+  assert.equal((html.match(/class="word-meaning"/g) || []).length, 14);
 });
 
 test('escapes word and definition content before rendering', () => {

@@ -22,10 +22,10 @@ SOURCES={
 # Title-case fragments are deliberately rejected: PDF text extraction often
 # isolates ordinary prose words and makes them look like standalone headings.
 EXPLICIT_ENTRY = re.compile(
-    r"^Light(?:\\s*\\(lit\\))?\\s*,\\s*"
-    r"(?:n\\.?|a\\.?|adj\\.?|adv\\.?|"
-    r"v\\.?\\s*(?:t\\.?|i\\.?|t\\.?\\s*i\\.?|i\\.?\\s*t\\.?)?)"
-    r"(?:\\s|$)"
+    r"^Light(?:\s*\(lit\))?\s*,\s*"
+    r"(?:n\.?|a\.?|adj\.?|adv\.?|"
+    r"v\.?\s*(?:t\.?|i\.?|t\.?\s*i\.?|i\.?\s*t\.?)?)"
+    r"(?:\s|$)"
 )
 ISOLATED_SMALLCAPS = re.compile(r"^LIGHT$")
 

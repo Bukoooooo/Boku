@@ -336,3 +336,5 @@
     display: none !important;
   }
 }
+
+@media(max-width:600px){body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-carousel{overflow:visible!important}}

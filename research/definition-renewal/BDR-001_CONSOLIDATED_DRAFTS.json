@@ -13014,6 +13014,664 @@
         "human_review": "pending"
       },
       "notes": null
+    },
+    {
+      "word": "sake",
+      "number": 1,
+      "original_definition": "a reason for wanting something done",
+      "rewritten_definition": "a reason or purpose for doing something",
+      "sound_key": "sake",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "carry",
+      "number": 1,
+      "original_definition": "the act of carrying something",
+      "rewritten_definition": "the act of taking or holding something while moving it from one place to another",
+      "sound_key": "carry",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "teach",
+      "number": 1,
+      "original_definition": "impart skills or knowledge to",
+      "rewritten_definition": "to give someone knowledge or skills",
+      "sound_key": "teach",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "upset",
+      "number": 1,
+      "original_definition": "cause to lose one's composure",
+      "rewritten_definition": "to make someone lose their calm or self-control",
+      "sound_key": "upset",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "green",
+      "number": 1,
+      "original_definition": "of the color between blue and yellow in the color spectrum; similar to the color of fresh grass",
+      "rewritten_definition": "having the colour of fresh grass, between blue and yellow",
+      "sound_key": "green",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "liked",
+      "number": 1,
+      "original_definition": "found pleasant or attractive; often used as a combining form",
+      "rewritten_definition": "regarded as pleasant or attractive; also used in forming some compound words",
+      "sound_key": "liked",
+      "existing_parts_of_speech": [
+        "adjective",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Sense is context-dependent, technical, historical, or potentially ambiguous; verify against a pinned sense-level source before approval."
+    },
+    {
+      "word": "cute",
+      "number": 1,
+      "original_definition": "obviously contrived to charm",
+      "rewritten_definition": "deliberately made or presented in a way that is meant to charm",
+      "sound_key": "cute",
+      "existing_parts_of_speech": [
+        "adjective"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "evil",
+      "number": 1,
+      "original_definition": "morally bad or wrong",
+      "rewritten_definition": "morally wrong or deeply harmful",
+      "sound_key": "evil",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "professor",
+      "number": 1,
+      "original_definition": "someone who is a member of the faculty at a college or university",
+      "rewritten_definition": "a university or college teacher, especially one with a senior academic position",
+      "sound_key": "pro|fessor",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "contact",
+      "number": 1,
+      "original_definition": "close interaction",
+      "rewritten_definition": "close communication or interaction with someone or something",
+      "sound_key": "contact",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "joke",
+      "number": 1,
+      "original_definition": "tell a joke; speak humorously",
+      "rewritten_definition": "to speak or act in a humorous way",
+      "sound_key": "joke",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "huge",
+      "number": 1,
+      "original_definition": "unusually great in size or amount or degree or especially extent or scope",
+      "rewritten_definition": "extremely large in size, amount, extent, or importance",
+      "sound_key": "huge",
+      "existing_parts_of_speech": [
+        "adjective"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "holy",
+      "number": 1,
+      "original_definition": "belonging to or derived from or associated with a divine power",
+      "rewritten_definition": "connected with or belonging to a god or other divine power",
+      "sound_key": "holy",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "store",
+      "number": 1,
+      "original_definition": "find a place for and put away for storage",
+      "rewritten_definition": "to put something away in a place where it can be kept for later use",
+      "sound_key": "store",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "jail",
+      "number": 1,
+      "original_definition": "a correctional institution used to detain persons who are in the lawful custody of the government (either accused persons awaiting trial or convicted persons serving a sentence)",
+      "rewritten_definition": "a place where people held by the government are kept, often while awaiting trial or serving a sentence",
+      "sound_key": "jail",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Sense is context-dependent, technical, historical, or potentially ambiguous; verify against a pinned sense-level source before approval."
+    },
+    {
+      "word": "lawyer",
+      "number": 1,
+      "original_definition": "a professional person authorized to practice law; conducts lawsuits or gives legal advice",
+      "rewritten_definition": "a person qualified and authorised to practise law and advise or represent others in legal matters",
+      "sound_key": "lawyer",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "doubt",
+      "number": 1,
+      "original_definition": "consider unlikely or have doubts about",
+      "rewritten_definition": "to think that something may not be true or likely",
+      "sound_key": "doubt",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "shop",
+      "number": 1,
+      "original_definition": "do one's shopping",
+      "rewritten_definition": "to look for and buy things in stores",
+      "sound_key": "shop",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "driving",
+      "number": 1,
+      "original_definition": "acting with vigor",
+      "rewritten_definition": "showing strong energy, force, or determination",
+      "sound_key": "dri|ving",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Sense is context-dependent, technical, historical, or potentially ambiguous; verify against a pinned sense-level source before approval."
+    },
+    {
+      "word": "village",
+      "number": 1,
+      "original_definition": "a community of people smaller than a town",
+      "rewritten_definition": "a small community of people, usually smaller than a town",
+      "sound_key": "village",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "field",
+      "number": 1,
+      "original_definition": "catch or pick up (balls) in baseball or cricket",
+      "rewritten_definition": "to catch or pick up a ball during a game of baseball or cricket",
+      "sound_key": "field",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Sense is context-dependent, technical, historical, or potentially ambiguous; verify against a pinned sense-level source before approval."
+    },
+    {
+      "word": "james",
+      "number": 1,
+      "original_definition": "a Stuart king of Scotland who married a daughter of Henry VII; when England and France went to war in 1513 he invaded England and died in defeat at Flodden (1473-1513)",
+      "rewritten_definition": "a Scottish king of the Stuart dynasty who invaded England during the 1513 war with France and was defeated at Flodden",
+      "sound_key": "james",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Sense is context-dependent, technical, historical, or potentially ambiguous; verify against a pinned sense-level source before approval."
+    },
+    {
+      "word": "wine",
+      "number": 1,
+      "original_definition": "treat to wine",
+      "rewritten_definition": "to provide someone with wine",
+      "sound_key": "wine",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "decision",
+      "number": 1,
+      "original_definition": "the act of making up your mind about something",
+      "rewritten_definition": "the act of choosing what to do or what to believe",
+      "sound_key": "de|ci|sion",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "south",
+      "number": 1,
+      "original_definition": "in a southern direction",
+      "rewritten_definition": "toward the south",
+      "sound_key": "south",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "sleeping",
+      "number": 1,
+      "original_definition": "the state of being asleep",
+      "rewritten_definition": "the condition or activity of being asleep",
+      "sound_key": "slee|ping",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "slow",
+      "number": 1,
+      "original_definition": "at a slow tempo",
+      "rewritten_definition": "at a low speed or at a relaxed pace",
+      "sound_key": "slow",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "verb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "laughter",
+      "number": 1,
+      "original_definition": "the activity of laughing; the manifestation of joy or mirth or scorn",
+      "rewritten_definition": "the sound or act of laughing, often expressing happiness, amusement, or scorn",
+      "sound_key": "laughter",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "glass",
+      "number": 1,
+      "original_definition": "furnish with glass",
+      "rewritten_definition": "to fit or cover something with glass",
+      "sound_key": "glass",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "cash",
+      "number": 1,
+      "original_definition": "exchange for cash",
+      "rewritten_definition": "to exchange something, such as a cheque, for money",
+      "sound_key": "cash",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
     }
   ],
   "progress": {

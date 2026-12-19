@@ -20,11 +20,20 @@ SOURCES={
 HEAD=re.compile(r"(?i)^\s*light(?:\s*\(lit\))?(?:\s*[,.;:]|\s+(?:n|a|v|adv)\b|$)")
 
 def extract_columns_by_bands(page,bands):
+ # Detector bands describe dense text regions, but the gaps between them can
+ # contain the first/last glyphs of a headword. Split each gap at its midpoint
+ # so every word centre is assigned to its nearest detected column instead of
+ # silently dropping words in the gutter.
+ assignment_bands=[]
+ for idx,(left,right) in enumerate(bands):
+  assign_left=left if idx==0 else (bands[idx-1][1]+left)/2
+  assign_right=right if idx==len(bands)-1 else (right+bands[idx+1][0])/2
+  assignment_bands.append((assign_left,assign_right))
  bins=[[] for _ in bands]
  for w in page.get_text("words",sort=False):
   x0,y0,x1,y1,word,block_no,line_no,word_no=w
   center=(x0+x1)/2
-  for idx,(left,right) in enumerate(bands):
+  for idx,(left,right) in enumerate(assignment_bands):
    if left <= center <= right:
     bins[idx].append({"x0":x0,"y0":y0,"x1":x1,"text":word,"block":block_no,"line":line_no,"word":word_no})
     break
@@ -46,6 +55,7 @@ def extract_columns_by_bands(page,bands):
     contexts.append({"line_index":i,"headword_line":line,
                      "context_lines":text_lines[max(0,i-2):min(len(text_lines),i+100)]})
   result.append({"column":idx,"bounds":[round(bands[idx-1][0],2),round(bands[idx-1][1],2)],
+                 "assignment_bounds":[round(assignment_bands[idx-1][0],2),round(assignment_bands[idx-1][1],2)],
                  "word_count":len(words),"line_count":len(lines),
                  "headword_candidate_count":len(contexts),"headword_contexts":contexts,
                  "column_text":"\\n".join(text_lines)})

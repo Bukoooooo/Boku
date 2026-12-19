@@ -42,7 +42,7 @@
   body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard,
   body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer,
   body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front,
-  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
   body.mobile-layout-101-active #featuredWordCard > .word-card {
     box-sizing: border-box !important;
     width: 100% !important;
@@ -68,7 +68,7 @@
   body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-behind {
     transform: translate(calc(var(--stack-side, 1) * 13px), 8px) scale(.965) !important;
   }
-  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
   body.mobile-layout-101-active #featuredWordCard > .word-card {
     display: flex !important;
     flex-direction: column !important;

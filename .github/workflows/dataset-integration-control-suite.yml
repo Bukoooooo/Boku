@@ -122,4 +122,5 @@ jobs:
             research.datasets.test_external_candidate_source_register \
             research.datasets.test_export_opengloss_review_candidates \
             research.datasets.test_audit_esdb_pinned \
-            research.datasets.test_light_entry_location_fixture \\\n            research.datasets.test_detect_dictionary_columns
+            research.datasets.test_light_entry_location_fixture \
+            research.datasets.test_detect_dictionary_columns

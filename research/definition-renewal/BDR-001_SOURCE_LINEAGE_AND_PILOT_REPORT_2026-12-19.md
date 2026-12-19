@@ -90,15 +90,15 @@ This validates record integrity and metadata consistency only. It does **not** p
 |---|---:|
 | Existing vocabulary records | 10,927 |
 | Structurally audited | 10,927 |
-| Draft definitions created | 140 |
-| Drafts with original-record integrity checks passed | 140 |
-| Drafts with candidate POS present in metadata | 140 |
-| Drafts flagged for source inspection | 14 |
+| Draft definitions created | 240 |
+| Drafts with original-record integrity checks passed | 240 |
+| Drafts with candidate POS present in metadata | 240 |
+| Drafts flagged for source inspection | 36 |
 | Independently source-validated definitions | 0 |
 | Human-approved definitions | 0 |
-| Remaining definitions without a draft | 10,787 |
+| Remaining definitions without a draft | 10,687 |
 
-**Draft coverage:** 140 / 10,927 = 1.28%.  
+**Draft coverage:** 240 / 10,927 = 2.20%.  
 **Verified renewal completion:** 0%. The drafts are not yet independently source-validated or approved.
 
 ## 8. Branch and production boundary
@@ -106,11 +106,16 @@ This validates record integrity and metadata consistency only. It does **not** p
 All files are committed only to `research/dataset-integration-2026-12-12`. The original `vocabulary.json`, `word-metadata.json`, `main`, and the live website remain unchanged. No merge, deployment, or production import has been performed.
 
 
-## Batch 5–7 continuation
+## Batch 5–12 continuation
 
 Two additional 20-record batches have been added after the initial source-lineage report:
 - `BDR-001-0005`: vocabulary positions 81–100.
 - `BDR-001-0006`: vocabulary positions 101–120.
 - `BDR-001-0007`: vocabulary positions 121–140. This batch contains 13 entries flagged for sense/source inspection because the original glosses are unusually narrow, vague, or potentially ambiguous.
 
-A fresh six-batch integrity check confirms all 140 original word/number/definition/sound-key tuples match the unchanged legacy file, all 140 candidate POS labels exist in the corresponding metadata arrays, and no batch record has an empty rewrite. Source-inspection flags now include the malformed `made` definition and 13 sense-level ambiguities in batch 7.
+A fresh six-batch integrity check confirms all 240 original word/number/definition/sound-key tuples match the unchanged legacy file, all 240 candidate POS labels exist in the corresponding metadata arrays, and no batch record has an empty rewrite. Source-inspection flags include the malformed `made` definition, sense-level ambiguities in batch 7, and flagged entries in batches 8–12.
+
+
+## Batch 8–12 continuation
+
+Five additional 20-record batches were added, covering vocabulary positions 141–240. Automated checks on these 100 entries: original tuple matches 100/100; candidate POS labels present in metadata 100/100; empty rewrites 0. 22 entries are explicitly flagged for source/sense review. These are draft integrity checks only, not independent semantic validation or approval.

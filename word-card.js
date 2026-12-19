@@ -98,7 +98,7 @@
       });
     }
 
-    var chunks = Array.isArray(source.chunks) ? source.chunks.slice() : [spelling];
+    var chunks = Array.isArray(source.chunks) && source.chunks.length ? source.chunks.slice() : [spelling];
     var posSource = Array.isArray(meta.pos) ? meta.pos : (Array.isArray(source.pos) ? source.pos : (Array.isArray(source.partsOfSpeech) ? source.partsOfSpeech : []));
     var pos = posSource.map(function (item) { return String(item); }).filter(Boolean);
     var syllableCount = Number(meta.syllables) || null;

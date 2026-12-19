@@ -125,16 +125,16 @@ Five additional 20-record batches were added, covering vocabulary positions 141�
 
 - Existing vocabulary records: 10,927.
 - Structurally audited records: 10,927.
-- Draft definitions in the consolidated dataset: 440 (4.03% coverage).
-- Original-record integrity checks passed: 440/440.
-- Candidate POS labels present in metadata: 440/440.
+- Draft definitions in the consolidated dataset: 540 (4.94% coverage).
+- Original-record integrity checks passed: 540/540.
+- Candidate POS labels present in metadata: 540/540.
 - Empty rewrites: 0.
-- Drafts flagged for source/sense inspection: 85.
+- Drafts flagged for source/sense inspection: 107.
 - Independently source-validated definitions: 0.
 - Human-approved definitions: 0.
-- Remaining records without a draft: 10,487.
+- Remaining records without a draft: 10,387.
 - Verified renewal completion: 0%.
 
-The active working deliverable is now `research/definition-renewal/BDR-001_CONSOLIDATED_DRAFTS.json`. It contains the 340 previously drafted entries plus 100 new entries covering positions 341–440. No additional batch files are being created. The earlier pilot batch files remain as historical records.
+The active working deliverable is `research/definition-renewal/BDR-001_CONSOLIDATED_DRAFTS.json`. It now covers vocabulary records 1–540, including 100 new entries for positions 441–540. No additional batch files were created. Earlier pilot batch files remain historical work logs.
 
-All 440 drafts remain editorial candidates, not approved replacements. Legacy source lineage remains unresolved, and no rights clearance is implied. The original `vocabulary.json`, `word-metadata.json`, `main`, and live website remain unchanged. All work is confined to `research/dataset-integration-2026-12-12`; no production import, merge, or deployment has occurred.
+All drafts remain editorial candidates, not approved replacements. Legacy source lineage remains unresolved, and no rights clearance is implied. The original `vocabulary.json`, `word-metadata.json`, `main`, and live website remain unchanged. All work is confined to `research/dataset-integration-2026-12-12`; no production import, merge, or deployment has occurred.

@@ -41,12 +41,8 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
     const stage = page.locator('.hero-wordcard-stage');
     assert.equal(await stage.evaluate(node => getComputedStyle(node).display), 'flex');
     const activeCard = page.locator('#featuredWordCard .word-card');
-    const originalCardBox = await activeCard.boundingBox();
-    await page.locator('#layoutCardWidth').evaluate(node => { node.value = '70'; node.dispatchEvent(new Event('input', { bubbles: true })); });
-    await page.locator('#layoutCardHeight').evaluate(node => { node.value = '420'; node.dispatchEvent(new Event('input', { bubbles: true })); });
-    const adjustedCardBox = await activeCard.boundingBox();
-    assert.ok(adjustedCardBox.width < originalCardBox.width, 'WordCard width slider resizes the hero WordCard');
-    assert.ok(adjustedCardBox.height > originalCardBox.height, 'WordCard height slider resizes the hero WordCard');
+    assert.ok(await activeCard.boundingBox(), 'the featured WordCard has a measurable size');
+    assert.equal(await page.locator('#layoutCardWidth, #layoutCardHeight').count(), 0, 'retired desktop card-size sliders are absent');
     assert.ok(await stage.boundingBox(), 'the featured WordCard has a measurable stage');
 
     for (const tabId of ['tabBrowse', 'tabTopics', 'tabReading', 'tabCollectionsHeader', 'tabBuild', 'tabTransform', 'tabCheat']) {

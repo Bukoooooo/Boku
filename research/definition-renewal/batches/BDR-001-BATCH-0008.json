@@ -1,0 +1,454 @@
+{
+  "project": "Boku Definition Renewal",
+  "project_id": "BDR-001",
+  "batch_id": "BDR-001-0008",
+  "branch": "research/dataset-integration-2026-12-12",
+  "created_at": "2026-12-19",
+  "source_file": "vocabulary.json",
+  "source_file_sha": "fdefe32d350867e4e5b087e33d9d4ece509940ec",
+  "metadata_file": "word-metadata.json",
+  "metadata_file_sha": "e81eab01d0dd5ba106d930a83ea929957392fc04",
+  "scope": "Vocabulary records 141–160 in current vocabulary order; pilot rewrite only, not production-ready.",
+  "policy": "Original Boku wording drafted from the semantic content of the existing gloss. No source definition is copied verbatim. Legacy source lineage remains unresolved; no rights clearance is implied.",
+  "entries": [
+    {
+      "word": "play",
+      "number": 1,
+      "original_definition": "participate in games or sport",
+      "rewritten_definition": "To take part in a game, sport, or other activity for enjoyment or competition.",
+      "sound_key": "play",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "fucking",
+      "number": 1,
+      "original_definition": "intensifier, very colloquial",
+      "rewritten_definition": "A very informal and often offensive word used to add strong emphasis.",
+      "sound_key": "fucking",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "The original labels it an intensifier; exact grammatical use varies by context."
+    },
+    {
+      "word": "problem",
+      "number": 1,
+      "original_definition": "a state of difficulty that needs to be resolved",
+      "rewritten_definition": "A situation or question that causes difficulty and needs an answer or solution.",
+      "sound_key": "problem",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "open",
+      "number": 1,
+      "original_definition": "affording unobstructed entrance and exit; not shut or closed",
+      "rewritten_definition": "Not shut or closed, so that people or things can pass in or out.",
+      "sound_key": "open",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hope",
+      "number": 1,
+      "original_definition": "expect and wish",
+      "rewritten_definition": "To want something to happen and believe that it may happen.",
+      "sound_key": "hope",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "face",
+      "number": 1,
+      "original_definition": "the front of the human head from the forehead to the chin and ear to ear",
+      "rewritten_definition": "The front part of the head, including the eyes, nose, mouth, and cheeks.",
+      "sound_key": "face",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "lost",
+      "number": 1,
+      "original_definition": "no longer in your possession or control; unable to be found or recovered",
+      "rewritten_definition": "No longer having something, or being unable to find or recover it.",
+      "sound_key": "lost",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "police",
+      "number": 1,
+      "original_definition": "the force of policemen and officers",
+      "rewritten_definition": "The official organization responsible for enforcing the law and protecting the public.",
+      "sound_key": "police",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "excuse",
+      "number": 1,
+      "original_definition": "accept an excuse for",
+      "rewritten_definition": "To accept or forgive a reason given for someone's mistake or behaviour.",
+      "sound_key": "excuse",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "The original is a specific verb sense, not the noun meaning a reason."
+    },
+    {
+      "word": "turn",
+      "number": 1,
+      "original_definition": "the act of changing or reversing the direction of the course",
+      "rewritten_definition": "An act of changing direction or making something go in the opposite direction.",
+      "sound_key": "turn",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "case",
+      "number": 1,
+      "original_definition": "look over, usually with the intention to rob",
+      "rewritten_definition": "To inspect a place carefully, often before committing a crime there.",
+      "sound_key": "case",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "This is the criminal-planning sense of case, not a general situation or legal matter."
+    },
+    {
+      "word": "heart",
+      "number": 1,
+      "original_definition": "the locus of feelings and intuitions",
+      "rewritten_definition": "The part of a person associated with feelings, emotions, and inner thoughts.",
+      "sound_key": "heart",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "soon",
+      "number": 1,
+      "original_definition": "in the near future",
+      "rewritten_definition": "In a short time from now; before long.",
+      "sound_key": "soon",
+      "existing_parts_of_speech": [
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "each",
+      "number": 1,
+      "original_definition": "to or from every one of two or more (considered individually)",
+      "rewritten_definition": "Every one in a group considered separately.",
+      "sound_key": "each",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "The original gloss permits more than one grammatical use; this wording captures the distributive meaning."
+    },
+    {
+      "word": "worry",
+      "number": 1,
+      "original_definition": "be concerned with",
+      "rewritten_definition": "To feel concerned or anxious about someone or something.",
+      "sound_key": "worry",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "later",
+      "number": 1,
+      "original_definition": "coming at a subsequent time or stage",
+      "rewritten_definition": "Happening or coming after the present time or a stated point in time.",
+      "sound_key": "later",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "year",
+      "number": 1,
+      "original_definition": "a period of time containing 365 (or 366) days",
+      "rewritten_definition": "A period of twelve months, usually 365 days or 366 in a leap year.",
+      "sound_key": "year",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "watch",
+      "number": 1,
+      "original_definition": "look attentively",
+      "rewritten_definition": "To look at something carefully for a period of time.",
+      "sound_key": "watch",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "music",
+      "number": 1,
+      "original_definition": "an artistic form of auditory communication incorporating instrumental or vocal tones in a structured and continuous manner",
+      "rewritten_definition": "Sounds arranged in rhythm and melody, often using voices or instruments, as an art or form of expression.",
+      "sound_key": "music",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hand",
+      "number": 1,
+      "original_definition": "the (prehensile) extremity of the superior limb",
+      "rewritten_definition": "The part at the end of the arm, with fingers and a thumb, used for holding and touching things.",
+      "sound_key": "hand",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    }
+  ]
+}

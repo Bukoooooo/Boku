@@ -7,6 +7,7 @@ const APP_FILES = [
   './desktop-browse.js',
   './styles/mobile-browse.css',
   './styles/mobile-fixed-card-system.css',
+  './styles/mobile-visual-system.css',
   './styles/themes-late.css',
   './styles/themes-blue-graphite.css',
   './styles/desktop-shell-refinements.css',

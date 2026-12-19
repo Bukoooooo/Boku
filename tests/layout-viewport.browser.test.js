@@ -183,6 +183,48 @@ test('resizing switches shell ownership without leaving stale layout classes or 
 });
 
 
+test('mobile search sits below the Main WordCard and Home shortcuts clear the bottom dock', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
+    const home = await page.evaluate(() => {
+      const promo = document.querySelector('.boku-promo-shell.boku-wordcard-only');
+      const search = document.querySelector('.header-search-row');
+      const card = document.querySelector('#featuredWordCard .word-card');
+      const shortcuts = document.querySelector('.market-shortcuts');
+      const dock = document.getElementById('mobileBottomNav');
+      return {
+        searchInMain: search?.parentElement?.tagName === 'MAIN',
+        searchAfterCard: promo?.nextElementSibling === search && search.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
+        shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\\s+/).length,
+        shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
+      };
+    });
+    assert.equal(home.searchInMain, true, 'mobile global search is moved out of the header and into main');
+    assert.equal(home.searchAfterCard, true, 'mobile global search follows the featured Main WordCard');
+    assert.equal(home.shortcutColumns, 2, 'Home shortcuts use two compact columns');
+    assert.equal(home.shortcutsClearDock, true, 'Home shortcuts do not sit underneath the fixed bottom dock');
+
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
+    assert.equal(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
+      'Browse uses its own search controls without a duplicate global search row');
+    await page.locator('#tabWords').click();
+    await page.waitForFunction(() => !document.getElementById('wordHomeView').classList.contains('hidden'));
+    assert.notEqual(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
+      'returning Home restores the global search row');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
 test('Browse, Reading Library, practice, Collections, and Home remain reachable in both shells', async () => {
   const server = await startServer();
   const address = server.address();

@@ -282,9 +282,10 @@ test('Browse uses the Boku Library SecondaryWordCardViewer design with eight row
   assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(mobileBrowse, /const pageSize=16/);
-  assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
+  assert.match(mobileBrowse, /class="browse-word-tile" data-open-word=/);
+  assert.doesNotMatch(mobileBrowse, /BokuBrowseBridge\.renderCard\(word\)/);
+  assert.match(mobileCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
-  assert.match(mobileCss, /\.boku-shelf-card>\.word-card/);
   assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });
 

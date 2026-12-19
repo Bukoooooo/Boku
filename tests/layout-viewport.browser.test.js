@@ -418,7 +418,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v199');
+      const cache = await caches.open('boku-dictionary-v200');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -484,6 +484,29 @@ test('mobile WordCard-only feature area stays compact and contains no promotiona
     assert.ok(state.stageWidth > 0 && state.stageInsideFeature, 'the WordCard stage stays inside the feature area');
     assert.equal(state.marketingElements, 0, 'no promotional copy, art, dots, or category shortcuts remain');
     assert.equal(state.cardVisible, true, 'the active WordCard is visible on mobile');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('mobile featured WordCard is hidden outside Home views', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.BokuBrowseBridge && document.querySelector('#featuredWordCard .word-card'));
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => document.getElementById('wordBrowsePanel') && !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
+    const feature = page.locator('.boku-promo-shell.boku-wordcard-only');
+    assert.equal(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard is not displayed in Browse');
+    await page.locator('#tabWords').click();
+    await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
+    assert.notEqual(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard returns on Home');
     await context.close();
   } finally {
     await browser.close();

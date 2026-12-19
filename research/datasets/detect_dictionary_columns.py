@@ -51,8 +51,15 @@ def detect_column_bands(words, page_width, *, bin_width=2.0, min_gutter=14.0,
         start = i
         while i < right_edge and not occupied[i]:
             i += 1
-        if (i - start) * bin_width >= min_gutter:
-            gaps.append((start * bin_width, min(page_width, i * bin_width)))
+        gap_start = start * bin_width
+        gap_end = min(page_width, i * bin_width)
+        # Page margins are not inter-column gutters.
+        if (
+            (i - start) * bin_width >= min_gutter
+            and gap_start > edge_margin + min_gutter
+            and gap_end < page_width - edge_margin - min_gutter
+        ):
+            gaps.append((gap_start, gap_end))
 
     bands = []
     cursor = edge_margin

@@ -25,10 +25,8 @@ EXPLICIT_ENTRY = re.compile(
     r"^Light(?:\s*\(lit\))?\s*,\s*"
     r"(?:n\.?|a\.?|adj\.?|adv\.?|"
     r"v\.?\s*(?:t\.?|i\.?|t\.?\s*i\.?|i\.?\s*t\.?)?)"
-    r"(?:\s|$)",
-    re.IGNORECASE,
+    r"(?:\s|$)"
 )
-ISOLATED_TITLE = re.compile(r"^Light(?:\s*\(lit\))?$")
 ISOLATED_SMALLCAPS = re.compile(r"^LIGHT$")
 
 def classify_headword_line(line):

@@ -9,28 +9,28 @@ const css = fs.readFileSync(path.join(root, 'styles', 'mobile-fixed-card-system.
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 test('fixed-frame mobile card system is loaded and cached', () => {
-  assert.match(html, /mobile-fixed-card-system\\.css/);
-  assert.match(worker, /mobile-fixed-card-system\\.css/);
+  assert.ok(html.includes('mobile-fixed-card-system.css'));
+  assert.ok(worker.includes('mobile-fixed-card-system.css'));
 });
 
 test('mobile card sizing is isolated from desktop layout', () => {
-  const clean = css.replace(/\\/\\*[\\s\\S]*?\\*\\//g, '');
-  assert.match(clean, /@media \\(max-width: 600px\\)/);
-  assert.match(clean, /body\\.mobile-layout-101-active/);
-  assert.doesNotMatch(clean, /body\\.layout-hybrid/);
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(clean, /@media \(max-width: 600px\)/);
+  assert.match(clean, /body\.mobile-layout-101-active/);
+  assert.doesNotMatch(clean, /body\.layout-hybrid/);
 });
 
 test('Main WordCard uses one fixed mobile frame', () => {
   assert.match(css, /--mobile-main-card-height: 320px/);
-  assert.match(css, /#featuredWordCard[\\s\\S]*?height: var\\(--mobile-main-card-height\\)/);
-  assert.match(css, /min-height: var\\(--mobile-main-card-height\\)/);
-  assert.match(css, /max-height: var\\(--mobile-main-card-height\\)/);
+  assert.match(css, /#featuredWordCard[\s\S]*?height: var\(--mobile-main-card-height\)/);
+  assert.match(css, /min-height: var\(--mobile-main-card-height\)/);
+  assert.match(css, /max-height: var\(--mobile-main-card-height\)/);
 });
 
 test('SecondaryWordCardViewer uses a separate fixed frame and shared two-column grid', () => {
   assert.match(css, /--mobile-secondary-card-height: 218px/);
-  assert.match(css, /grid-template-columns: repeat\\(2, minmax\\(0, 1fr\\)\\)/);
-  assert.match(css, /height: var\\(--mobile-secondary-card-height\\)/);
-  assert.match(css, /min-height: var\\(--mobile-secondary-card-height\\)/);
-  assert.match(css, /max-height: var\\(--mobile-secondary-card-height\\)/);
+  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /height: var\(--mobile-secondary-card-height\)/);
+  assert.match(css, /min-height: var\(--mobile-secondary-card-height\)/);
+  assert.match(css, /max-height: var\(--mobile-secondary-card-height\)/);
 });

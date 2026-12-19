@@ -1,0 +1,457 @@
+{
+  "project": "Boku Definition Renewal",
+  "project_id": "BDR-001",
+  "batch_id": "BDR-001-0014",
+  "branch": "research/dataset-integration-2026-12-12",
+  "created_at": "2026-12-19",
+  "source_file": "vocabulary.json",
+  "source_file_sha": "fdefe32d350867e4e5b087e33d9d4ece509940ec",
+  "metadata_file": "word-metadata.json",
+  "metadata_file_sha": "e81eab01d0dd5ba106d930a83ea929957392fc04",
+  "scope": "Vocabulary records 261–280 in current vocabulary order; pilot rewrite only, not production-ready.",
+  "policy": "Original Boku wording drafted from the semantic content of the existing gloss. No source definition is copied verbatim. Legacy source lineage remains unresolved; no rights clearance is implied.",
+  "entries": [
+    {
+      "word": "become",
+      "number": 1,
+      "original_definition": "enter or assume a certain state or condition",
+      "rewritten_definition": "To begin to be or to enter a particular state or condition.",
+      "sound_key": "become",
+      "existing_parts_of_speech": [
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "along",
+      "number": 1,
+      "original_definition": "with a forward motion",
+      "rewritten_definition": "Moving forward or onward in a particular direction.",
+      "sound_key": "along",
+      "existing_parts_of_speech": [
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "hate",
+      "number": 1,
+      "original_definition": "dislike intensely; feel antipathy or aversion towards",
+      "rewritten_definition": "To feel very strong dislike or hostility toward someone or something.",
+      "sound_key": "hate",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "food",
+      "number": 1,
+      "original_definition": "any substance that can be metabolized by an animal to give energy and build tissue",
+      "rewritten_definition": "Something people or animals eat or drink to obtain nourishment and energy.",
+      "sound_key": "food",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "outside",
+      "number": 1,
+      "original_definition": "outside a building",
+      "rewritten_definition": "The area or space that is beyond or not inside a building.",
+      "sound_key": "outside",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "light",
+      "number": 1,
+      "original_definition": "of comparatively little physical weight or density",
+      "rewritten_definition": "Having relatively little weight compared with something of similar size.",
+      "sound_key": "light",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "clear",
+      "number": 1,
+      "original_definition": "free from confusion or doubt",
+      "rewritten_definition": "Easy to understand, with no confusion or uncertainty.",
+      "sound_key": "clear",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "order",
+      "number": 1,
+      "original_definition": "give instructions to or direct somebody to do something with authority",
+      "rewritten_definition": "To tell someone with authority that they must do something.",
+      "sound_key": "order",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "fact",
+      "number": 1,
+      "original_definition": "a piece of information about circumstances that exist or events that have occurred",
+      "rewritten_definition": "A piece of information that is known or shown to be true.",
+      "sound_key": "fact",
+      "existing_parts_of_speech": [
+        "noun"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "lord",
+      "number": 1,
+      "original_definition": "a titled peer of the realm",
+      "rewritten_definition": "A man who holds a noble title, especially in the British system.",
+      "sound_key": "lord",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "captain",
+      "number": 1,
+      "original_definition": "be the captain of a sports team",
+      "rewritten_definition": "To lead or serve as the captain of a sports team.",
+      "sound_key": "captain",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "funny",
+      "number": 1,
+      "original_definition": "experiencing odd bodily sensations",
+      "rewritten_definition": "Feeling an unusual or strange physical sensation.",
+      "sound_key": "funny",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten_needs_source_review",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": "Gloss is narrow, unusual, context-dependent, or potentially mismatched to the headword; verify exact source sense before approval."
+    },
+    {
+      "word": "black",
+      "number": 1,
+      "original_definition": "being of the achromatic color of maximum darkness; having little or no hue owing to absorption of almost all incident light",
+      "rewritten_definition": "Having the darkest colour, with little or no visible light reflected.",
+      "sound_key": "black",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "alive",
+      "number": 1,
+      "original_definition": "possessing life",
+      "rewritten_definition": "Living and not dead.",
+      "sound_key": "alive",
+      "existing_parts_of_speech": [
+        "adjective"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "pick",
+      "number": 1,
+      "original_definition": "remove in small bits",
+      "rewritten_definition": "To remove small pieces from something, often one at a time.",
+      "sound_key": "pick",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "feeling",
+      "number": 1,
+      "original_definition": "the experiencing of affective and emotional states",
+      "rewritten_definition": "The experience of an emotion or other inner state.",
+      "sound_key": "fee|ling",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "noun",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "living",
+      "number": 1,
+      "original_definition": "true to life; lifelike",
+      "rewritten_definition": "Resembling real life rather than appearing artificial or imaginary.",
+      "sound_key": "living",
+      "existing_parts_of_speech": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "adjective",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "cause",
+      "number": 1,
+      "original_definition": "give rise to; cause to happen or occur, not always intentionally",
+      "rewritten_definition": "To make something happen or bring about a particular result.",
+      "sound_key": "cause",
+      "existing_parts_of_speech": [
+        "noun",
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "ahead",
+      "number": 1,
+      "original_definition": "at or in the front",
+      "rewritten_definition": "In or toward a position in front of someone or something.",
+      "sound_key": "ahead",
+      "existing_parts_of_speech": [
+        "adjective",
+        "adverb"
+      ],
+      "definition_pos_candidate": "adverb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    },
+    {
+      "word": "lose",
+      "number": 1,
+      "original_definition": "fail to keep or to maintain; cease to have, either physically or in an abstract sense",
+      "rewritten_definition": "To no longer have or keep something, or fail to retain it.",
+      "sound_key": "lose",
+      "existing_parts_of_speech": [
+        "verb"
+      ],
+      "definition_pos_candidate": "verb",
+      "pos_alignment_status": "inferred_from_gloss_not_yet_source-mapped",
+      "source_lineage_status": "legacy_source_chain_requires_reconciliation",
+      "status": "draft_rewritten",
+      "validation": {
+        "meaning_preservation": "AI editorial pass completed; independent source validation pending",
+        "part_of_speech": "candidate only; confirm against pinned sense-level source",
+        "source_text_similarity": "not yet machine-tested",
+        "human_review": "pending"
+      },
+      "notes": null
+    }
+  ]
+}

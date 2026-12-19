@@ -67,3 +67,7 @@ test('mobile featured card clears the header and fixed navigation has full scrol
   assert.match(css, /#bokuWordShelf\s*\{[^}]*padding-bottom: calc\(176px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /\.boku-hero-slide::before[\s\S]*?display: none !important/);
 });
+
+test('mobile main shell reserves page-end space for History and Browse behind the dock', () => {
+  assert.match(css, /#MobileLayOut101\s*\{[^}]*padding-bottom:calc\(190px \+ env\(safe-area-inset-bottom\)\)/);
+});

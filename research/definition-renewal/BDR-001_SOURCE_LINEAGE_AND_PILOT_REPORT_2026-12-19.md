@@ -121,20 +121,20 @@ A fresh six-batch integrity check confirms all 240 original word/number/definiti
 Five additional 20-record batches were added, covering vocabulary positions 141–240. Automated checks on these 100 entries: original tuple matches 100/100; candidate POS labels present in metadata 100/100; empty rewrites 0. 22 entries are explicitly flagged for source/sense review. These are draft integrity checks only, not independent semantic validation or approval.
 
 
-## Latest progress (2026-12-19, after batches 0013–0017)
+## Latest progress (2026-12-19, consolidated workflow)
 
 - Existing vocabulary records: 10,927.
 - Structurally audited records: 10,927.
-- Draft definitions created: 340 (3.11% coverage).
-- Original-record integrity checks passed: 340/340.
-- Candidate POS labels present in metadata: 340/340.
+- Draft definitions in the consolidated dataset: 440 (4.03% coverage).
+- Original-record integrity checks passed: 440/440.
+- Candidate POS labels present in metadata: 440/440.
 - Empty rewrites: 0.
-- Drafts flagged for source/sense inspection: 60.
+- Drafts flagged for source/sense inspection: 85.
 - Independently source-validated definitions: 0.
 - Human-approved definitions: 0.
-- Remaining records without a draft: 10,587.
+- Remaining records without a draft: 10,487.
 - Verified renewal completion: 0%.
 
-The newest 100 drafts cover vocabulary positions 241–340 and are stored in batches 0013–0017. These are editorial drafts, not approved replacements. The 24 newly flagged entries require sense/source inspection. Legacy source lineage remains unresolved, so no rights clearance is implied.
+The active working deliverable is now `research/definition-renewal/BDR-001_CONSOLIDATED_DRAFTS.json`. It contains the 340 previously drafted entries plus 100 new entries covering positions 341–440. No additional batch files are being created. The earlier pilot batch files remain as historical records.
 
-All work remains on `research/dataset-integration-2026-12-12`. The original `vocabulary.json`, `word-metadata.json`, `main`, and the live website remain unchanged. No production import, merge, or deployment has occurred.
+All 440 drafts remain editorial candidates, not approved replacements. Legacy source lineage remains unresolved, and no rights clearance is implied. The original `vocabulary.json`, `word-metadata.json`, `main`, and live website remain unchanged. All work is confined to `research/dataset-integration-2026-12-12`; no production import, merge, or deployment has occurred.

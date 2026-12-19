@@ -45,3 +45,15 @@ test('mobile Home shortcuts use stacked title and subtitle copy beside SVG icons
   assert.match(css, /\.market-shortcuts \.market-shortcut-copy\s*\{[\s\S]*?flex-direction: column/);
   assert.match(css, /\.market-shortcuts \.market-shortcut\s*\{[\s\S]*?width: 100%/);
 });
+
+test('mobile Home shortcuts fit above the fixed bottom dock in two compact columns', () => {
+  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /min-height: 52px !important/);
+});
+
+test('mobile global search moves below the Main WordCard and hides in Browse', () => {
+  assert.match(html, /const searchRow=body\.querySelector\('\.header-search-row'\)/);
+  assert.match(html, /promo\.insertAdjacentElement\('afterend',searchRow\)/);
+  assert.match(html, /function showWordBrowse\(\)[\s\S]*?header-search-row'\)\?\.classList\.add\('hidden'\)/);
+  assert.match(html, /function showWordHome\(\)[\s\S]*?header-search-row'\)\?\.classList\.remove\('hidden'\)/);
+});

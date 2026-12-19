@@ -2993,8 +2993,7 @@ function check(id,card){
  else{fb.textContent='Not quite. Make sure the complete word appears with the correct spelling.';fb.className='feedback incorrect';progress[id]='';}
  persist()
 }
-function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\
-Example: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
+function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
 $('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';showWordBrowse()});
 function setSettingsOpen(opening){

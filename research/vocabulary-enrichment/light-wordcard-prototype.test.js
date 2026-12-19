@@ -19,7 +19,7 @@ vm.runInThisContext(
 );
 
 const fixture = global.BokuLightEnrichment;
-assert.equal(fixture.meanings.length, 15, 'fixture must contain exactly 15 provisional meanings');
+assert.equal(fixture.meanings.length, 14, 'fixture must contain exactly 14 review-required meanings');
 assert.equal(fixture.status, 'test-only-review-required');
 assert.deepEqual(
   fixture.partsOfSpeech.slice().sort(),
@@ -35,15 +35,18 @@ const record = BokuWordCard.createRecord('light', {}, {
 });
 const html = BokuWordCard.render(record);
 
-assert.equal((html.match(/data-meaning-id=/g) || []).length, 15, 'all 15 meanings must render');
+assert.equal((html.match(/data-meaning-id=/g) || []).length, 14, 'all 14 meanings must render');
 assert.equal((html.match(/data-pos-select=/g) || []).length, 4, 'all four POS controls must render');
 assert.equal((html.match(/<article class="word-card"/g) || []).length, 1, 'render exactly one WordCard');
-assert.ok(html.includes(originalDefinition), 'preserve the exact original Boku definition');
-assert.ok(html.includes('Original Boku definition (preserved)'));
+assert.equal(record.legacyDefinition, originalDefinition, 'preserve the exact original Boku definition in the record');
+assert.ok(!html.includes(originalDefinition), 'do not add the original definition as a second display block');
+assert.ok(!html.includes('Original Boku definition (preserved)'));
+assert.ok(fixture.meanings.every(meaning => meaning.examples.length === 0), 'do not include generated examples');
+assert.ok(!fixture.meanings.some(meaning => /start burning|set something on fire/i.test(meaning.definition)));
 assert.ok(!/data-meaning-id="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must not be hidden by POS');
 assert.ok(!/data-meaning-pos="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must remain accessible within their group');
 
-const expectedCounts = { adjective: 6, adverb: 1, noun: 5, verb: 3 };
+const expectedCounts = { adjective: 6, adverb: 1, noun: 5, verb: 2 };
 for (const [pos, count] of Object.entries(expectedCounts)) {
   const group = html.match(new RegExp('<section[^>]*data-pos-group="' + pos + '"[^>]*>([\\s\\S]*?)</section>'));
   assert.ok(group, 'missing ' + pos + ' group');
@@ -94,4 +97,4 @@ for (const pos of [...positions, ...positions, 'noun', 'adjective']) {
   assert.equal(groups.length, 4, 'all POS groups must remain present after switching');
 }
 
-console.log('Light WordCard prototype checks passed: 15 meanings, 4 POS groups, original definition, one card, repeatable selection.');
+console.log('Light WordCard prototype checks passed: 14 meanings, 4 POS groups, original definition retained in record, one card, repeatable selection.');

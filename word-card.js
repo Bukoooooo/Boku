@@ -40,23 +40,22 @@
 
 
   var LIGHT_MEANINGS = [
-    ['noun','The natural or artificial energy that makes things visible and allows the eyes to see.','The morning light filled the room.'],
-    ['noun','The brightness or illumination that comes from a source such as the sun, a lamp, or a candle.','There was not enough light to read.'],
-    ['noun','A device that produces light, such as a lamp, bulb, or traffic signal.','Please turn off the kitchen light.'],
-    ['noun','A way of seeing, understanding, or explaining a person, event, or situation.','The new evidence put the problem in a different light.'],
-    ['noun','A source of understanding, knowledge, or guidance.','Education can bring light to difficult questions.'],
-    ['verb','To provide light to a place or object so that it can be seen.','The street lamps light the road at night.'],
-    ['verb','To cause something to start burning; to set something on fire.','She used a match to light the candle.'],
-    ['verb','To become bright or begin to shine.','The sky began to light as the sun rose.'],
-    ['adjective','Weighing comparatively little; not heavy.','This bag is light enough to carry easily.'],
-    ['adjective','Having a pale colour or a low degree of darkness.','She wore a light blue shirt.'],
-    ['adjective','Filled with or receiving a good amount of light; bright.','We chose a light room with large windows.'],
-    ['adjective','Small in amount, degree, or intensity.','There was a light rain during the afternoon.'],
-    ['adjective','Not difficult, serious, or demanding; requiring little effort.','They had a light day at work.'],
-    ['adjective','Moving easily and gracefully; not heavy or awkward in movement.','The dancer had a light step.'],
-    ['adverb','With little weight or baggage; carrying only a small amount.','For the short trip, we decided to travel light.']
+    ['noun','The natural or artificial energy that makes things visible and allows the eyes to see.'],
+    ['noun','The brightness or illumination that comes from a source such as the sun, a lamp, or a candle.'],
+    ['noun','A device that produces light, such as a lamp, bulb, or traffic signal.'],
+    ['noun','A way of seeing, understanding, or explaining a person, event, or situation.'],
+    ['noun','A source of understanding, knowledge, or guidance.'],
+    ['verb','To provide light to a place or object so that it can be seen.'],
+    ['verb','To become bright or begin to shine.'],
+    ['adjective','Weighing comparatively little; not heavy.'],
+    ['adjective','Having a pale colour or a low degree of darkness.'],
+    ['adjective','Filled with or receiving a good amount of light; bright.'],
+    ['adjective','Small in amount, degree, or intensity.'],
+    ['adjective','Not difficult, serious, or demanding; requiring little effort.'],
+    ['adjective','Moving easily and gracefully; not heavy or awkward in movement.'],
+    ['adverb','With little weight or baggage; carrying only a small amount.']
   ].map(function (item, index) {
-    return {id:'light-meaning-'+(index+1),partOfSpeech:item[0],definition:item[1],examples:[item[2]],verification:'review-required',sources:[]};
+    return {id:'light-meaning-'+(index+1),partOfSpeech:item[0],definition:item[1],examples:[],verification:'review-required',sources:[]};
   });
 
   function esc(value) {
@@ -276,7 +275,6 @@
       ? '<span class="syllable-count">' + (record.syllables.verification === 'estimated' ? '~' : '') + esc(record.syllables.count) + ' ' + (record.syllables.count === 1 ? 'syllable' : 'syllables') + '</span>'
       : '';
     var definitionPreviewLimit = Number(opts.definitionPreviewLimit) || 0;
-    var legacyDefinition = String(record.legacyDefinition || '');
     var meanings = availablePos.map(function (posValue) {
       var group = record.meanings.filter(function (meaning) {
         return String(meaning.partOfSpeech || '').toLowerCase() === posValue;
@@ -319,10 +317,7 @@
         }).join('');
         groupHtml = firstHtml + '<details class="word-meanings-more"><summary>Show ' + (group.length - visibleMeaningCount) + ' more meanings</summary>' + moreHtml + '</details>';
       }
-      var legacyHtml = posValue === 'adjective' && legacyDefinition
-        ? '<div class="legacy-definition-preserved"><span class="legacy-definition-label">Original Boku definition (preserved)</span><p class="definition">' + esc(legacyDefinition) + '</p></div>'
-        : '';
-      return '<section id="' + esc(record.id + '-meanings-' + posValue) + '" class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"' + (posValue === activePos ? '' : ' hidden') + '><h3 class="word-meaning-group-title">' + esc(label) + '</h3>' + legacyHtml + '<div class="word-meaning-list">' + groupHtml + '</div></section>';
+      return '<section id="' + esc(record.id + '-meanings-' + posValue) + '" class="word-meaning-group' + (posValue === activePos ? ' is-selected' : '') + '" data-pos-group="' + esc(posValue) + '"' + (posValue === activePos ? '' : ' hidden') + '><h3 class="word-meaning-group-title">' + esc(label) + '</h3><div class="word-meaning-list">' + groupHtml + '</div></section>';
     }).join('');
     var unclassifiedMeanings = record.meanings.filter(function (meaning) {
       return !String(meaning.partOfSpeech || '').trim();

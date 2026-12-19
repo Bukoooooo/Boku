@@ -40,7 +40,7 @@
     filter: drop-shadow(0 3px 9px color-mix(in srgb, var(--accent) 25%, transparent));
   }
 
-  body.mobile-layout-101-active header .header-word-search {
+  body.mobile-layout-101-active #mobileAppShell .header-word-search {
     padding: 5px !important;
     border: 1px solid var(--boku-mobile-edge) !important;
     border-radius: 14px !important;
@@ -48,12 +48,12 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 5px 16px rgba(0,0,0,.12);
   }
 
-  body.mobile-layout-101-active header .header-word-search input {
+  body.mobile-layout-101-active #mobileAppShell .header-word-search input {
     color: var(--text) !important;
     font-size: 14px !important;
   }
 
-  body.mobile-layout-101-active header #addWordAction,
+  body.mobile-layout-101-active #mobileAppShell #addWordAction,
   body.mobile-layout-101-active #featuredWordCard .answer-row button,
   body.mobile-layout-101-active .secondary-card-view > .word-card .actions button {
     border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)) !important;

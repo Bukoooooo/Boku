@@ -19,7 +19,7 @@ vm.runInThisContext(
 );
 
 const fixture = global.BokuLightEnrichment;
-assert.equal(fixture.meanings.length, 14, 'fixture must contain exactly 15 provisional meanings');
+assert.equal(fixture.meanings.length, 14, 'fixture must contain exactly 14 review-required meanings');
 assert.equal(fixture.status, 'test-only-review-required');
 assert.deepEqual(
   fixture.partsOfSpeech.slice().sort(),

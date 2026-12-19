@@ -4,7 +4,7 @@
 @media (max-width: 600px) {
   body.mobile-layout-101-active {
     --mobile-main-card-height: 320px;
-    --mobile-secondary-card-height: 218px;
+    --mobile-secondary-card-height: 230px;
     --mobile-card-gap: 10px;
     --mobile-card-radius: 15px;
   }

@@ -3,7 +3,7 @@
 
 /* Mobile search: center the complete search control and place Add Word inside it. */
 @media(max-width:600px){
- body.mobile-layout-101-active #mobileAppShell>header .header-search-row{
+ body.mobile-layout-101-active #mobileAppShell>main .header-search-row{
   display:block!important;
   position:relative!important;
   grid-column:1/-1!important;
@@ -19,7 +19,7 @@
   border-radius:12px!important;
   background:var(--panel2)!important;
  }
- body.mobile-layout-101-active #mobileAppShell>header .header-word-search{
+ body.mobile-layout-101-active #mobileAppShell>main .header-word-search{
   display:block!important;
   position:static!important;
   width:100%!important;
@@ -28,7 +28,7 @@
   margin:0!important;
   transform:none!important;
  }
- body.mobile-layout-101-active #mobileAppShell>header .header-word-search input{
+ body.mobile-layout-101-active #mobileAppShell>main .header-word-search input{
   display:block!important;
   width:100%!important;
   height:34px!important;
@@ -40,7 +40,7 @@
   background-color:transparent!important;
   font-size:13px!important;
  }
- body.mobile-layout-101-active #mobileAppShell>header #addWordAction{
+ body.mobile-layout-101-active #mobileAppShell>main #addWordAction{
   display:inline-flex!important;
   position:absolute!important;
   z-index:6!important;

@@ -7,6 +7,7 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/extract_webster_light_by_columns.py"
+      - "research/datasets/detect_dictionary_columns.py"
 
 permissions:
   contents: read

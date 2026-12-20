@@ -347,3 +347,11 @@
     box-sizing:border-box!important;
   }
 }
+
+
+/* Keep the next Home section below the fixed mobile dock after History. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel {
+    margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

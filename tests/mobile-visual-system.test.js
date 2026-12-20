@@ -91,3 +91,9 @@ test('mobile featured Main WordCard fills its fixed frame without a black carous
   assert.match(css, /\.boku-wordcard-carousel #featuredWordCard\s*\{[\s\S]*?width: 100% !important/);
   assert.match(css, /\.boku-wordcard-carousel #featuredWordCard \.boku-wordcard-stack-layer\.is-front > \.word-card/);
 });
+
+
+test('mobile featured WordCard promo shell has no legacy dark backdrop', () => {
+  assert.match(css, /\.boku-promo-shell\.boku-wordcard-only,[\s\S]*?background-color: transparent !important/);
+  assert.match(css, /\.boku-promo-shell\.boku-wordcard-only::before,[\s\S]*?display: none !important/);
+});

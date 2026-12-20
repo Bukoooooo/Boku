@@ -652,3 +652,29 @@
     margin-bottom: 12px !important;
   }
 }
+
+
+/* Preserve the hidden state when the mobile Browse view takes ownership. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only.hidden {
+    display: none !important;
+  }
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only:not(.hidden) {
+    display: block !important;
+  }
+
+  /* Keep the Home shortcuts visibly above the fixed dock on short screens. */
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only:not(.hidden) {
+    margin-top: 12px !important;
+    margin-bottom: 8px !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+    row-gap: 7px !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut {
+    min-height: 62px !important;
+    padding: 8px !important;
+  }
+}

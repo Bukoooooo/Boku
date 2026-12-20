@@ -1,0 +1,50 @@
+# Boku OpenGloss first review batch
+# Status: REVIEW ONLY. Not approved for production import.
+# 42 highest-priority linked candidates (tier 0), filtered to remove records with obvious lexical/definition-pattern flags.
+# Source: OpenGloss v1.3, revision 23e762f81d82e860e6fac1421b377d1688dda9c1, CC BY 4.0, Michael J. Bommarito II.
+# Relationship evidence: MorphyNet, CC BY-SA 3.0. Exact/reverse POS-aware links remain candidates, not approved family links.
+# Definitions are synthetic candidate text. They require semantic review and rewriting before any WordCard use.
+# OEWN token overlap is triage only, not sense validation.
+word	pos	candidate_definition	linked_existing_word_evidence
+acceptably	adverb	In a manner that satisfies the required or commonly accepted criteria within a given context.	unacceptably
+beautify	verb	In image processing, to apply cosmetic enhancements to digital images to improve perceived attractiveness.	beautification
+believable	adjective	Capable of being believed; credible.	believably, believe
+carelessly	adverb	In a manner showing a lack of care or attention; not careful, leading to mistakes or safety risks.	careless
+carelessness	noun	A lack of care in following instructions or completing tasks, often caused by rushing or distraction, resulting in mistakes.	careless
+creatively	adverb	In a manner that shows imagination or originality.	creative
+differ	verb	In mathematics or measurement, to have a value that is not equal to another; to yield a different result when compared.	difference, different
+employ	noun; verb	The act of using something for a purpose; the use or application	employee, employer, employment
+friendliness	noun	The degree to which an object, system, or environment is easy to use or approachable for people.	friendly
+helper	noun	A designated helper role within a routine, often rotated among participants.	help
+helplessly	adverb	Expressing inability to effect change in a personal or emotional sense; indicates a subjective state of powerlessness or resignation.	helpless
+hopeful	adjective; noun	A person who is hopeful about a specified outcome, particularly a prospective candidate in a hiring, admission, or selection process within professional and technical contexts.	hope, hopefully
+hopelessly	adverb	As an intensifier, marking a high degree or extent, often with a negative evaluation; used to emphasize the severity of a quality or outcome.	hopeless
+impossibly	adverb	As an intensifier indicating extreme improbability or incredulity; used to describe claims or predictions that are unlikely.	impossible
+inapplicable	adjective	Not able to be applied or used in a given situation; not feasible.	applicable
+informative	adjective	Giving details or examples that clarify a topic or answer a question.	inform
+internationally	adverb	In a manner relating to or involving more than one nation or requiring involvement across national borders; used to describe activities, data, or phenomena that span international boundaries.	international
+irresponsibly	adverb	In a manner that shows lack of responsibility or accountability.	irresponsible
+knowledge	noun	Knowledge is information and understanding gained through study or experience.	knowledgeable
+manageable	adjective	capable of being controlled or managed with relative ease.	manage
+manager	noun	A person in an organization responsible for planning, directing, and coordinating the activities of a unit to achieve objectives.	manage, managerial
+movable	adjective; noun	An item such as a prop that can be moved on stage or in a display.	move
+nationally	adverb	In a way that pertains to the nation as a whole; across the country.	national
+performer	noun	A person who carries out a task or duty as part of a job or project.	perform
+predictably	adverb	In a manner that can be anticipated based on prior information, data, or established patterns, such that outcomes are likely to occur as predicted.	predictable
+reactivate	verb	To cause a previously inactive or disabled entity to become active again, restoring its operative status.	activate
+recreate	verb	To produce again something that previously existed or to restore it to its original form.	create
+reliability	noun	The degree to which a measurement or assessment yields consistent results across occasions trials or raters.	reliable, unreliability
+reliably	adverb	In a way that is dependable and likely to be correct or true.	reliable
+responsibly	adverb	In a manner that demonstrates careful consideration and ethical responsibility in action or judgment.	responsible
+reuse	noun; verb	In software engineering, the practice of reusing existing software components or code in new software to accelerate development and improve reliability.	reusable
+scientifically	adverb	In a careful, orderly, and logical way used when presenting ideas.	scientific
+unacceptably	adverb	In a manner that fails to meet accepted standards or norms in behavior, quality, or compliance.	unacceptable
+uncomfortably	adverb	Adverb of manner indicating lack of comfort, formed from un- + comfortable	uncomfortable
+unfriendly	adjective	Describing environments or institutions that deter cooperation or participation by being unwelcoming or inhospitable.	friendly
+unknowing	adjective; noun	Not knowing; lacking knowledge or awareness about a specified matter.	unknowingly
+unpredictably	adverb	In a manner that cannot be predicted; in a way that defies expectation.	unpredictable
+unsuccessfully	adverb	In a manner that fails to achieve the intended result; not successful in execution or outcome.	unsuccessful
+usefully	adverb	As a discourse adverb signaling that a claim has practical implications or utility for a task or field of study.	useful
+uselessly	adverb	In a manner that yields no useful result or effect; performing actions without producing an intended or observable benefit.	useless
+wonderful	adjective; interjection	An interjection used to express genuine pleasure, approval, or delight in response to information, events, or outcomes, typically in formal or informal academic contexts.	wonder, wonderfully
+wonderment	noun	A cognitive or affective state involving curiosity or a desire to know more about a phenomenon or concept; engagement in inquiry.	wonder

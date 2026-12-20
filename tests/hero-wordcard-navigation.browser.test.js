@@ -83,7 +83,7 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
       const bounds = await stage.boundingBox();
       const carousel = await page.locator('.boku-hero-carousel').boundingBox();
       assert.ok(bounds.x >= carousel.x && bounds.x + bounds.width <= carousel.x + carousel.width + 1,
-        'hero WordCard stays inside the banner at ' + viewport.width + 'px');
+        'hero WordCard stays inside the banner at ' + viewport.width + 'px: stage=' + JSON.stringify(bounds) + ', carousel=' + JSON.stringify(carousel));
       if (viewport.width <= 520) {
         const cardBounds = await activeCard.boundingBox();
         assert.ok(bounds.height >= 320 && cardBounds && cardBounds.height >= 320,

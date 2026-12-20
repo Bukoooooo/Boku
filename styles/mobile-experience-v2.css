@@ -710,3 +710,12 @@
     line-height: 1.1 !important;
   }
 }
+
+
+/* Let the mobile header stick to the viewport instead of a clipped shell. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #mobileAppShell {
+    overflow: visible !important;
+    contain: none !important;
+  }
+}

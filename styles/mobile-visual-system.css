@@ -454,3 +454,117 @@
     display: none !important;
   }
 }
+
+
+/* Mobile-only correction: keep the global search controls in separate grid
+   columns, remove the Random Words shelf, and restore a balanced landscape
+   frame for the Main WordCard. Desktop styles and markup remain untouched. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #mobileAppShell > main .header-search-row {
+    display: block !important;
+    position: relative !important;
+    width: min(480px, calc(100vw - 32px)) !important;
+    max-width: 480px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 20px auto 22px !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > main .header-word-search {
+    display: grid !important;
+    position: relative !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: minmax(40px, auto) !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > main #headerWordSearch {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > main #addWordAction {
+    display: inline-flex !important;
+    position: static !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 86px !important;
+    max-width: 112px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 5px 9px !important;
+    transform: none !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > main #headerWordSuggestions {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 80 !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* This shelf is retired from the mobile Home screen only. */
+  body.mobile-layout-101-active #bokuWordShelf {
+    display: none !important;
+  }
+
+  /* Use the available phone width and a landscape-like card proportion. */
+  body.mobile-layout-101-active {
+    --mobile-main-card-height: 270px;
+  }
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 12px !important;
+    margin-top: 34px !important;
+    margin-bottom: 22px !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only > .boku-wordcard-carousel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage,
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel,
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    height: calc(var(--mobile-main-card-height) + 40px) !important;
+    min-height: calc(var(--mobile-main-card-height) + 40px) !important;
+    max-height: calc(var(--mobile-main-card-height) + 40px) !important;
+  }
+}

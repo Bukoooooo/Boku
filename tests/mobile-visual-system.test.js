@@ -97,3 +97,13 @@ test('mobile featured WordCard promo shell has no legacy dark backdrop', () => {
   assert.match(css, /\.boku-promo-shell\.boku-wordcard-only,[\s\S]*?background-color: transparent !important/);
   assert.match(css, /\.boku-promo-shell\.boku-wordcard-only::before,[\s\S]*?display: none !important/);
 });
+
+
+test('mobile-only home correction removes Random Words and restores a landscape Main WordCard', () => {
+  const mobileRules = css.slice(css.lastIndexOf('/* Mobile-only correction:'));
+  assert.match(mobileRules, /@media \(max-width: 600px\)/);
+  assert.match(mobileRules, /#bokuWordShelf\s*\{\s*display: none !important/);
+  assert.match(mobileRules, /--mobile-main-card-height: 270px/);
+  assert.match(mobileRules, /#addWordAction\s*\{[\s\S]*?position: static !important/);
+  assert.doesNotMatch(mobileRules, /body\.layout-hybrid/);
+});

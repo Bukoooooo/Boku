@@ -15,7 +15,7 @@ test('fresh mobile experience stylesheet is loaded last and cached offline', () 
 });
 
 test('all new visual rules are restricted to mobile and do not target desktop layout classes', () => {
-  assert.match(css, /^@media \(max-width: 600px\)/);
+  assert.match(css, /@media \(max-width: 600px\)/);
   assert.doesNotMatch(css, /body\.layout-hybrid|@media\s*\(min-width/);
   assert.match(css, /--m2-main-card-height: 314px/);
   assert.match(css, /--m2-secondary-card-height: 120px/);

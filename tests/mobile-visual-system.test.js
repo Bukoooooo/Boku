@@ -6,6 +6,7 @@ const test = require('node:test');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles', 'mobile-visual-system.css'), 'utf8');
+const responsiveCss = fs.readFileSync(path.join(root, 'styles', 'responsive-feature-overrides.css'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 
 test('mobile visual system is linked after the fixed-card layer and cached offline', () => {
@@ -30,6 +31,12 @@ test('mobile visual layer includes layered surfaces, focus states and reduced-mo
   assert.match(css, /backdrop-filter/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test('mobile page background keeps its layered gradients instead of being flattened by legacy overrides', () => {
+  assert.match(responsiveCss, /body\.mobile-layout-101-active\s*\{[\s\S]*?background-image:[\s\S]*?radial-gradient/);
+  assert.match(responsiveCss, /body\.mobile-layout-101-active main,[\s\S]*?background-color:transparent!important/);
+  assert.doesNotMatch(responsiveCss, /html,body\.mobile-layout-101-active\s*\{[^}]*background-image:none!important/);
 });
 
 test('mobile home shortcuts use consistent inline SVG icons', () => {

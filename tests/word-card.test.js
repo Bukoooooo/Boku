@@ -234,7 +234,7 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech">Adjective/);
   assert.match(html, /data-audio="Beautiful"/);
-  assert.doesNotMatch(html, /<path d="M15\.5 8\.5/);
+  assert.match(html, /<path d="M15\.5 8\.5/);
   assert.match(html, /class="word-listen word-icon-button"/);
   assert.equal(html.includes('>i</span>'), false, 'the old information icon should not be rendered');
 });

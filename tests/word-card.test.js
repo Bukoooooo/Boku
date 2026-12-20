@@ -36,6 +36,14 @@ test('adapts legacy words into the canonical WordCard model', () => {
 });
 
 
+test('falls back to the spelling when a legacy record has an empty visual-chunks array', () => {
+  const record = WordCard.createRecord('different', {}, {
+    id: 'empty-chunks', word: 'different', chunks: []
+  });
+  assert.deepEqual(Array.from(record.visualChunks.items), ['different']);
+  assert.match(WordCard.render(record), /<div class="chunks">different<\/div>/);
+});
+
 test('shows an outlined favorite star and a yellow filled star when saved', () => {
   const record = WordCard.createRecord('favorite', {}, {
     id: 'favorite-star', word: 'favorite', chunks: ['Fa', 'Vor', 'Ite']
@@ -225,7 +233,8 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
   });
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech">Adjective/);
-  assert.match(html, /data-audio="v7"/);
+  assert.match(html, /data-audio="Beautiful"/);
+  assert.doesNotMatch(html, /<path d="M15\.5 8\.5/);
   assert.match(html, /class="word-listen word-icon-button"/);
   assert.equal(html.includes('>i</span>'), false, 'the old information icon should not be rendered');
 });

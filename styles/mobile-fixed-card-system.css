@@ -1,0 +1,374 @@
+/* Mobile fixed-frame card system.
+   Independent of desktop layout. Main WordCard and SecondaryWordCardViewer
+   use separate, explicit frame tokens and consistent mobile grids. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active {
+    --mobile-main-card-height: 320px;
+    --mobile-secondary-card-height: 230px;
+    --mobile-card-gap: 10px;
+    --mobile-card-radius: 15px;
+  }
+
+  /* Main WordCard: one stable landscape frame, regardless of word length. */
+  body.mobile-layout-101-active .boku-wordcard-carousel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    margin: 14px auto 18px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    display: block !important;
+    position: relative !important;
+    width: min(100%, 440px) !important;
+    max-width: 440px !important;
+    height: calc(var(--mobile-main-card-height) + 40px) !important;
+    min-height: calc(var(--mobile-main-card-height) + 40px) !important;
+    max-height: calc(var(--mobile-main-card-height) + 40px) !important;
+    margin: 0 auto !important;
+    padding: 0 8px 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
+  body.mobile-layout-101-active #featuredWordCard > .word-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: var(--mobile-main-card-height) !important;
+    min-height: var(--mobile-main-card-height) !important;
+    max-height: var(--mobile-main-card-height) !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard {
+    position: relative !important;
+    margin: 0 auto !important;
+    isolation: isolate;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front {
+    z-index: 5 !important;
+    transform: none !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-behind {
+    transform: translate(calc(var(--stack-side, 1) * 13px), 8px) scale(.965) !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front .word-card,
+  body.mobile-layout-101-active #featuredWordCard > .word-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    padding: 17px 16px !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)) !important;
+    border-radius: var(--mobile-card-radius) !important;
+    overflow: hidden !important;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 94%, var(--accent) 6%), var(--panel)) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.24) !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-head,
+  body.mobile-layout-101-active #featuredWordCard .word-meta,
+  body.mobile-layout-101-active #featuredWordCard .chunks-row,
+  body.mobile-layout-101-active #featuredWordCard .definition,
+  body.mobile-layout-101-active #featuredWordCard .answer-row,
+  body.mobile-layout-101-active #featuredWordCard .feedback,
+  body.mobile-layout-101-active #featuredWordCard .family-tree-toggle {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word {
+    font-size: clamp(27px, 7vw, 32px) !important;
+    line-height: 1.12 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .chunks {
+    font-size: clamp(16px, 4.5vw, 19px) !important;
+    line-height: 1.2 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .definition {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    max-height: 2.8em !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .family-tree-content {
+    max-height: 54px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap,
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap input {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* SecondaryWordCardViewer: a separate, shared fixed-height card frame. */
+  body.mobile-layout-101-active .word-history-list,
+  body.mobile-layout-101-active #wordHistoryList,
+  body.mobile-layout-101-active .collection-study-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: var(--mobile-secondary-card-height) !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    gap: var(--mobile-card-gap) !important;
+  }
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view,
+  body.mobile-layout-101-active #wordHistoryList > .secondary-card-view,
+  body.mobile-layout-101-active .collection-study-cards > .collection-study-card,
+  body.mobile-layout-101-active .collection-study-card > .secondary-card-view,
+  body.mobile-layout-101-active .secondary-card-view {
+    display: flex !important;
+    width: 100% !important;
+    height: var(--mobile-secondary-card-height) !important;
+    min-height: var(--mobile-secondary-card-height) !important;
+    max-height: var(--mobile-secondary-card-height) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+  }
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active #wordHistoryList > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active .collection-study-card > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active .secondary-card-view > .word-card {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+    width: 100% !important;
+    height: var(--mobile-secondary-card-height) !important;
+    min-height: var(--mobile-secondary-card-height) !important;
+    max-height: var(--mobile-secondary-card-height) !important;
+    min-width: 0 !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box !important;
+    padding: 11px !important;
+    overflow: hidden !important;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line)) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 97%, var(--accent) 3%), var(--panel)) !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    font-size: clamp(16px, 4.3vw, 19px) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-listen {
+    width: 23px !important;
+    height: 23px !important;
+    min-width: 23px !important;
+    min-height: 23px !important;
+    flex-basis: 23px !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-meta {
+    gap: 4px !important;
+    margin: 1px 0 2px !important;
+    font-size: 9px !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .chunks {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .definition {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    overflow: hidden !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    max-height: 3.9em !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .answer-row,
+  body.mobile-layout-101-active .secondary-card-view > .word-card > .feedback {
+    display: none !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .actions {
+    gap: 4px !important;
+    margin-top: auto !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .actions button {
+    min-height: 30px !important;
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .family-tree-toggle {
+    display: none !important;
+  }
+
+  /* Very narrow phones keep the same system but switch to one column. */
+  @media (max-width: 360px) {
+    body.mobile-layout-101-active .word-history-list,
+    body.mobile-layout-101-active #wordHistoryList,
+    body.mobile-layout-101-active .collection-study-cards {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-auto-rows: var(--mobile-secondary-card-height) !important;
+    }
+  }
+}
+
+
+/* Restore the information that makes History cards useful.
+   The older compact-history layer hid metadata and definitions entirely. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .word-meta,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .chunks-row,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .definition {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .definition {
+    display: -webkit-box !important;
+  }
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .word-pending-note {
+    display: none !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+
+/* Keep the Home WordCard below the header search, never layered over it. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 30px 0 22px !important;
+    padding: 0 10px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    position: relative !important;
+    margin: 0 auto !important;
+  }
+  body.mobile-layout-101-active #wordSection {
+    position: relative !important;
+    clear: both !important;
+    padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+    margin-bottom: 0 !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel .browse-pagination {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-bottom: 22px !important;
+  }
+}
+
+
+/* Final mobile flow pass: separate the featured card from the header and
+   keep every scrollable section clear of the fixed bottom dock. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    margin-top: 76px !important;
+    margin-bottom: 26px !important;
+    padding-top: 0 !important;
+    z-index: 1 !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage,
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide::before,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide::after,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage::before,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage::after {
+    content: none !important;
+    display: none !important;
+  }
+  body.mobile-layout-101-active #wordSection,
+  body.mobile-layout-101-active #wordBrowsePanel {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-layout-101-active #bokuWordShelf {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+
+/* The featured Main WordCard must disappear completely outside Home. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.hidden,
+  body.mobile-layout-101-active .boku-wordcard-only.hidden {
+    display: none !important;
+  }
+}
+
+@media(max-width:600px){body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-carousel{overflow:visible!important}}
+
+/* Global page-end clearance: History and long Browse lists live in the
+   mobile main shell, not always inside the individual padded panels. */
+@media(max-width:600px){
+  body.mobile-layout-101-active #MobileLayOut101{
+    padding-bottom:calc(190px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+  }
+}
+
+
+/* Keep the next Home section below the fixed mobile dock after History. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel {
+    margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+
+/* Keep the featured stage inside the padded mobile carousel at narrow widths. */
+@media (max-width: 520px) {
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+}

@@ -91,16 +91,11 @@
 }
 
 
-/* Browse desktop: five-column SecondaryWordCardViewer pages and a full-width A–Z strip. */
-@media(min-width:1200px){
- body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:14px!important;
- }
-}
-@media(min-width:951px) and (max-width:1199px){
+/* Desktop Browse keeps the approved four-column SecondaryWordCardViewer grid. */
+@media(min-width:951px){
  body.layout-hybrid #wordBrowsePanel #wordList.browse-word-grid{
   grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
  }
 }
 #wordBrowsePanel #wordSearchField .browse-search-combined{

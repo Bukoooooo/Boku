@@ -19,14 +19,9 @@ const inlineStyles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
   .join('\n');
 const allStyles = inlineStyles + '\n' + desktopBase + '\n' + desktopProportions + '\n' + controlPanel + '\n' + responsiveOverrides + '\n' + readingLibraryStyles + '\n' + collectionStyles + '\n' + collectionStudyStyles + '\n' + practiceStyles + '\n' + wordcardStyles;
 
-test('Hybrid Workspace is the only selectable desktop layout', () => {
-  const layoutSelect = html.match(/<select id="layout"[^>]*>([\s\S]*?)<\/select>/);
-  assert.ok(layoutSelect, 'the layout setting remains available');
-  assert.deepEqual(
-    [...layoutSelect[1].matchAll(/<option value="([^"]+)">/g)].map(match => match[1]),
-    ['hybrid'],
-    'only Hybrid Workspace can be selected'
-  );
+test('desktop layout is canonical and no longer exposes the retired layout selector', () => {
+  assert.doesNotMatch(html, /<select id="layout"/, 'retired layout selector is absent');
+  assert.match(html, /function applyLayout\(\)/, 'canonical layout is applied by the workspace controller');
 });
 
 test('legacy desktop layout implementations are removed from active CSS', () => {

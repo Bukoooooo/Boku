@@ -114,9 +114,10 @@ test('mobile Browse alphabet stays a compact horizontally swipeable strip', () =
   assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[\s\S]*?max-width:100%/);
 });
 
-test('mobile Browse and the full page keep the active theme background while scrolling', () => {
-  assert.match(html, /html,body\.mobile-layout-101-active\{[\s\S]*?background-color:var\(--bg\)!important/);
-  assert.match(html, /body\.mobile-layout-101-active main,[\s\S]*?#wordBrowsePanel\{[\s\S]*?background-color:var\(--bg\)!important/);
+test('mobile Browse and the full page keep the layered active theme background while scrolling', () => {
+  assert.match(html, /html\{[\s\S]*?background-color:var\(--bg\)!important/);
+  assert.match(html, /body\.mobile-layout-101-active\{[\s\S]*?background-image:[\s\S]*?radial-gradient/);
+  assert.match(html, /body\.mobile-layout-101-active main,[\s\S]*?#wordBrowsePanel\{[\s\S]*?background-color:transparent!important/);
 });
 
 

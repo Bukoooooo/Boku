@@ -72,3 +72,15 @@ test('mobile global search moves below the Main WordCard and hides in Browse', (
   assert.match(html, /function showWordBrowse\(\)[\s\S]*?header-search-row'\)\?\.classList\.add\('hidden'\)/);
   assert.match(html, /function showWordHome\(\)[\s\S]*?header-search-row'\)\?\.classList\.remove\('hidden'\)/);
 });
+
+
+test('mobile theme uses rich midnight-glass surfaces and refined multi-colour icon treatment', () => {
+  assert.match(css, /#07121d 0%, #0b1b29 48%, #0a1b20 100%/);
+  assert.match(css, /rgba\(111, 193, 192, \.27\)/);
+  assert.match(css, /drop-shadow\(0 1px 4px currentColor\)/);
+  assert.match(css, /#66d9e6/);
+  assert.match(css, /#79e0bb/);
+  assert.match(css, /#f0c878/);
+  assert.match(css, /#91baff/);
+  assert.match(css, /#f0ad82/);
+});

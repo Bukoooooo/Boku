@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "dataset": "Boku vocabulary expansion pilot",
+  "status": "editorial-draft-not-production",
+  "source_selection": "OpenGloss v1.3 (CC BY 4.0), cross-checked against Open English WordNet POS and MorphyNet relationship evidence; learner-facing definitions are newly authored.",
+  "attribution": [
+    "OpenGloss v1.3, Michael J. Bommarito II, CC BY 4.0",
+    "MorphyNet, Batsuren et al. (SIGMORPHON 2021), CC BY-SA 3.0 for relationship evidence only"
+  ],
+  "count": 42,
+  "entries": [
+    {
+      "word": "acceptably",
+      "pos": "adverb",
+      "definition": "In a way that is good enough or satisfactory for a particular purpose.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "beautify",
+      "pos": "verb",
+      "definition": "To make something more beautiful or attractive.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "believable",
+      "pos": "adjective",
+      "definition": "Able to be believed; seeming true or convincing.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "carelessly",
+      "pos": "adverb",
+      "definition": "Without giving enough attention or taking enough care.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "carelessness",
+      "pos": "noun",
+      "definition": "A lack of care or attention that can lead to mistakes or harm.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "creatively",
+      "pos": "adverb",
+      "definition": "In a way that uses imagination or original ideas.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "differ",
+      "pos": "verb",
+      "definition": "To be unlike or not the same; to disagree.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "employ",
+      "pos": "verb",
+      "definition": "To give someone paid work; to use something for a particular purpose.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "friendliness",
+      "pos": "noun",
+      "definition": "The quality of being kind, pleasant, and welcoming toward others.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "helper",
+      "pos": "noun",
+      "definition": "A person who helps someone or makes a task easier.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "helplessly",
+      "pos": "adverb",
+      "definition": "In a way that shows someone cannot help themselves or change a situation.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "hopeful",
+      "pos": "adjective",
+      "definition": "Feeling or showing hope; expecting that something good may happen.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "hopelessly",
+      "pos": "adverb",
+      "definition": "Without hope; also used to emphasize that something is extremely difficult or unsuccessful.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "impossibly",
+      "pos": "adverb",
+      "definition": "In a way that cannot be done or achieved; sometimes used to mean extremely.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "inapplicable",
+      "pos": "adjective",
+      "definition": "Not relevant or suitable for a particular situation.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "informative",
+      "pos": "adjective",
+      "definition": "Providing useful facts or information.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "internationally",
+      "pos": "adverb",
+      "definition": "Between or among different countries; across national borders.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "irresponsibly",
+      "pos": "adverb",
+      "definition": "Without showing proper care or accepting responsibility for one's actions.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "knowledge",
+      "pos": "noun",
+      "definition": "Information, understanding, or skill gained through learning or experience.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "manageable",
+      "pos": "adjective",
+      "definition": "Easy enough to control, handle, or deal with.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "manager",
+      "pos": "noun",
+      "definition": "A person responsible for organizing or directing people, work, or an activity.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "movable",
+      "pos": "adjective",
+      "definition": "Able to be moved from one place or position to another.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "nationally",
+      "pos": "adverb",
+      "definition": "Across a whole country or at the level of a nation.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "performer",
+      "pos": "noun",
+      "definition": "A person who entertains an audience or carries out a task or role.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "predictably",
+      "pos": "adverb",
+      "definition": "In a way that can be expected or anticipated.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "reactivate",
+      "pos": "verb",
+      "definition": "To make something active or operational again.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "recreate",
+      "pos": "verb",
+      "definition": "To make or produce something again, often by copying or restoring it.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "reliability",
+      "pos": "noun",
+      "definition": "The quality of being dependable or consistently working as expected.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "reliably",
+      "pos": "adverb",
+      "definition": "In a dependable way; consistently and as expected.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "responsibly",
+      "pos": "adverb",
+      "definition": "In a way that shows good judgment, care, and a willingness to accept responsibility.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "reuse",
+      "pos": "verb",
+      "definition": "To use something again, often instead of throwing it away.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "scientifically",
+      "pos": "adverb",
+      "definition": "In a way that follows the methods or principles of science.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "unacceptably",
+      "pos": "adverb",
+      "definition": "To a degree or in a way that is not satisfactory or cannot be approved.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "uncomfortably",
+      "pos": "adverb",
+      "definition": "In a way that causes physical unease, embarrassment, or awkwardness.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "unfriendly",
+      "pos": "adjective",
+      "definition": "Not kind or welcoming; showing dislike or a lack of friendliness.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "unknowing",
+      "pos": "adjective",
+      "definition": "Not aware of something; lacking knowledge about it.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "unpredictably",
+      "pos": "adverb",
+      "definition": "In a way that cannot be known or expected in advance.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "unsuccessfully",
+      "pos": "adverb",
+      "definition": "Without achieving the result that was intended.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "usefully",
+      "pos": "adverb",
+      "definition": "In a way that is helpful or serves a purpose.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "uselessly",
+      "pos": "adverb",
+      "definition": "In a way that produces no useful result.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "wonderful",
+      "pos": "adjective",
+      "definition": "Extremely good, enjoyable, or impressive; causing delight or admiration.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    },
+    {
+      "word": "wonderment",
+      "pos": "noun",
+      "definition": "A feeling of surprise, curiosity, or admiration.",
+      "review_status": "editorial_review_required",
+      "source_gloss_copied": false,
+      "relationship_auto_linked": false
+    }
+  ]
+}

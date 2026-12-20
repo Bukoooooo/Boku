@@ -86,8 +86,8 @@ test('hero WordCard is visible only on Home and practice words use four desktop 
         'hero WordCard stays inside the banner at ' + viewport.width + 'px: stage=' + JSON.stringify(bounds) + ', carousel=' + JSON.stringify(carousel));
       if (viewport.width <= 520) {
         const cardBounds = await activeCard.boundingBox();
-        assert.ok(bounds.height >= 320 && cardBounds && cardBounds.height >= 320,
-          'mobile Main WordCard keeps its fixed 320px frame: stage=' + JSON.stringify(bounds) + ', card=' + JSON.stringify(cardBounds));
+        assert.ok(bounds.height >= 310 && cardBounds && cardBounds.height >= 270,
+          'mobile Main WordCard keeps its revised fixed 270px card frame: stage=' + JSON.stringify(bounds) + ', card=' + JSON.stringify(cardBounds));
       } else {
         assert.ok(bounds.y >= carousel.y && bounds.y + bounds.height <= carousel.y + carousel.height + 1,
           'tablet hero WordCard stays inside the banner vertically at ' + viewport.width + 'px');

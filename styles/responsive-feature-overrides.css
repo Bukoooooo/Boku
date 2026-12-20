@@ -363,14 +363,22 @@ body.browse-view-active .header-search-row{display:none!important}
   max-width:32px!important;height:32px!important;min-height:32px!important;
   padding:0!important;box-sizing:border-box!important
  }
- html,body.mobile-layout-101-active{
+ html{
   background-color:var(--bg)!important;
   background-image:none!important
+ }
+ body.mobile-layout-101-active{
+  background-color:var(--bg)!important;
+  background-image:
+   radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 44%),
+   radial-gradient(ellipse at 94% 26%,rgba(48,174,164,.13),transparent 38%),
+   linear-gradient(155deg,#08111d 0%,#0c1925 52%,#0b171a 100%)!important;
+  background-attachment:fixed!important
  }
  body.mobile-layout-101-active main,
  body.mobile-layout-101-active #MobileLayOut101,
  body.mobile-layout-101-active #wordBrowsePanel{
-  background-color:var(--bg)!important;
+  background-color:transparent!important;
   background-image:none!important
  }
 }

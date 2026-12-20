@@ -587,3 +587,68 @@
     transition: none !important;
   }
 }
+
+/* Correct the real hero-carousel structure and reclaim mobile vertical space. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: min(100%, 460px) !important;
+    max-width: 460px !important;
+    height: var(--m2-main-card-height) !important;
+    min-height: var(--m2-main-card-height) !important;
+    max-height: var(--m2-main-card-height) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts {
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+  }
+}

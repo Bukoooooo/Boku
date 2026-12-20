@@ -719,3 +719,14 @@
     contain: none !important;
   }
 }
+
+
+/* The site header is a direct child of body, not #mobileAppShell. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active > header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1100 !important;
+    align-self: start !important;
+  }
+}

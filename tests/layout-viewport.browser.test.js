@@ -460,7 +460,7 @@ test('the installable app service worker successfully precaches every release as
       await navigator.serviceWorker.ready;
     });
     const cached = await page.evaluate(async () => {
-      const cache = await caches.open('boku-dictionary-v205');
+      const cache = await caches.open('boku-dictionary-v206');
       const has = async path => Boolean(await cache.match(new URL(path, location.href).href));
       return {
         logo: await has('./Bokupng.png'),
@@ -484,14 +484,15 @@ test('the installable app service worker successfully precaches every release as
         heroWordcardStyles: await has('./styles/hero-wordcard.css'),
         homePracticeStyles: await has('./styles/home-practice-refinements.css'),
         mobileFixedCards: await has('./styles/mobile-fixed-card-system.css'),
-        mobileVisualSystem: await has('./styles/mobile-visual-system.css')
+        mobileVisualSystem: await has('./styles/mobile-visual-system.css'),
+        mobileExperience: await has('./styles/mobile-experience-v2.css')
       };
     });
     assert.deepEqual(cached, {
       logo: true, page: true, manifest: true, mobileBrowse: true,
       dashboard: true, audio: true, wordcard: true, mobileShell: true,
       mobileBrowseRefinements: true, browse: true, wordBuilding: true,
-      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true, mobileFixedCards: true, mobileVisualSystem: true
+      responsiveFoundation: true, wordcardMeta: true, navigationRefinements: true, cleanWordcardHome: true, lootbarInspiredHome: true, base: true, heroWordcard: true, heroWordcardStyles: true, homePracticeStyles: true, mobileFixedCards: true, mobileVisualSystem: true, mobileExperience: true
     }, 'the Boku service worker installs and stores the key app assets');
     await context.close();
   } finally {

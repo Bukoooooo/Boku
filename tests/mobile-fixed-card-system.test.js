@@ -71,3 +71,8 @@ test('mobile featured card clears the header and fixed navigation has full scrol
 test('mobile main shell reserves page-end space for History and Browse behind the dock', () => {
   assert.match(css, /#MobileLayOut101\s*\{[^}]*padding-bottom:calc\(190px \+ env\(safe-area-inset-bottom\)\)/);
 });
+
+
+test('mobile Home History clears the fixed bottom dock before the next section', () => {
+  assert.match(css, /#wordHistoryPanel\s*\{\s*margin-bottom: calc\(104px \+ env\(safe-area-inset-bottom, 0px\)\)/);
+});

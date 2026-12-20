@@ -406,3 +406,30 @@
     border-color: rgba(111, 219, 211, .24) !important;
   }
 }
+
+
+/* Mobile hero cleanup: use the full fixed-frame width and remove the legacy
+   black carousel slab behind the featured Main WordCard. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-carousel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide {
+    background: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard > .word-card,
+  body.mobile-layout-101-active .boku-wordcard-carousel #featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}

@@ -84,3 +84,10 @@ test('mobile theme uses rich midnight-glass surfaces and refined multi-colour ic
   assert.match(css, /#91baff/);
   assert.match(css, /#f0ad82/);
 });
+
+
+test('mobile featured Main WordCard fills its fixed frame without a black carousel slab', () => {
+  assert.match(css, /\.boku-wordcard-carousel \.boku-hero-carousel,[\s\S]*?background: transparent !important/);
+  assert.match(css, /\.boku-wordcard-carousel #featuredWordCard\s*\{[\s\S]*?width: 100% !important/);
+  assert.match(css, /\.boku-wordcard-carousel #featuredWordCard \.boku-wordcard-stack-layer\.is-front > \.word-card/);
+});

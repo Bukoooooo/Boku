@@ -273,3 +273,37 @@
     font-size: 10px !important;
   }
 }
+
+/* Restrained LootBar-inspired icon accents: distinct hues, shared Boku geometry. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut:nth-child(1) .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav button:nth-child(1) .nav-icon {
+    color: #55c9d9 !important;
+    background: color-mix(in srgb, #55c9d9 17%, var(--panel2)) !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut:nth-child(2) .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav button:nth-child(2) .nav-icon {
+    color: #69d6b0 !important;
+    background: color-mix(in srgb, #69d6b0 16%, var(--panel2)) !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut:nth-child(3) .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav button:nth-child(3) .nav-icon {
+    color: #e9bd68 !important;
+    background: color-mix(in srgb, #e9bd68 16%, var(--panel2)) !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut:nth-child(4) .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav button:nth-child(4) .nav-icon {
+    color: #7eafff !important;
+    background: color-mix(in srgb, #7eafff 17%, var(--panel2)) !important;
+  }
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut:nth-child(5) .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav button:nth-child(5) .nav-icon {
+    color: #e7a875 !important;
+    background: color-mix(in srgb, #e7a875 16%, var(--panel2)) !important;
+  }
+  body.mobile-layout-101-active .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav .nav-icon {
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.14);
+  }
+}

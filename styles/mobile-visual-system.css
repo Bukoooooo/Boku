@@ -433,3 +433,24 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* Remove the legacy promo-shell backdrop surrounding the mobile hero card. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only,
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only > .boku-hero-carousel,
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only .boku-hero-slide,
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only .hero-wordcard-stage,
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only .featured-word-panel {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only::before,
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only::after {
+    content: none !important;
+    display: none !important;
+  }
+}

@@ -1,0 +1,589 @@
+/* Boku mobile experience v2.
+   A clean, mobile-only presentation layer. It intentionally does not style
+   desktop breakpoints, shared desktop shells, or desktop navigation. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active {
+    --m2-bg: #10191c;
+    --m2-surface: #182528;
+    --m2-raised: #203135;
+    --m2-line: #293e42;
+    --m2-text: #edf4f1;
+    --m2-muted: #a5b6b1;
+    --m2-gold: #f2c94c;
+    --m2-radius: 17px;
+    --m2-main-card-height: 314px;
+    --m2-secondary-card-height: 120px;
+    background:
+      radial-gradient(ellipse at 8% 0%, rgba(65, 151, 143, .16), transparent 38%),
+      radial-gradient(ellipse at 96% 24%, rgba(242, 201, 76, .07), transparent 32%),
+      linear-gradient(155deg, #0d171a 0%, #10191c 56%, #122124 100%) !important;
+    color: var(--m2-text) !important;
+    min-width: 0;
+  }
+
+  body.mobile-layout-101-active #mobileAppShell > header,
+  body.mobile-layout-101-active header .header-inner {
+    background: linear-gradient(130deg, rgba(24,37,40,.98), rgba(16,25,28,.98)) !important;
+    border-color: rgba(120,164,155,.2) !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,.2) !important;
+  }
+
+  body.mobile-layout-101-active header .brand h1 {
+    color: var(--m2-text) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    letter-spacing: -.035em;
+  }
+
+  body.mobile-layout-101-active header .header-nav {
+    padding: 8px 10px !important;
+    background: transparent !important;
+  }
+
+  body.mobile-layout-101-active header .header-nav .navtabs-main {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  body.mobile-layout-101-active header .header-nav .navtabs-main::-webkit-scrollbar { display:none; }
+
+  body.mobile-layout-101-active header .header-nav .navtabs-main > button {
+    flex: 0 0 auto !important;
+    min-height: 38px !important;
+    padding: 7px 11px !important;
+    border: 1px solid rgba(165,182,177,.16) !important;
+    border-radius: 12px !important;
+    background: rgba(32,49,53,.72) !important;
+    color: var(--m2-muted) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+  body.mobile-layout-101-active header .header-nav .navtabs-main > button.active {
+    border-color: rgba(242,201,76,.48) !important;
+    background: rgba(242,201,76,.12) !important;
+    color: var(--m2-gold) !important;
+    box-shadow: inset 0 -2px 0 var(--m2-gold) !important;
+  }
+
+  body.mobile-layout-101-active .header-word-search {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto !important;
+    gap: 7px !important;
+    padding: 5px !important;
+    border: 1px solid var(--m2-line) !important;
+    border-radius: 14px !important;
+    background: var(--m2-surface) !important;
+    box-shadow: 0 7px 20px rgba(0,0,0,.16) !important;
+  }
+  body.mobile-layout-101-active .header-word-search input {
+    min-width: 0 !important;
+    min-height: 40px !important;
+    background: transparent !important;
+    color: var(--m2-text) !important;
+    font-size: 14px !important;
+  }
+  body.mobile-layout-101-active #addWordAction {
+    min-height: 38px !important;
+    padding: 7px 10px !important;
+    border: 1px solid rgba(242,201,76,.35) !important;
+    border-radius: 10px !important;
+    background: rgba(242,201,76,.13) !important;
+    color: var(--m2-gold) !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  /* The bottom dock keeps the existing real destinations and SVG artwork. */
+  body.mobile-layout-101-active #mobileBottomNav {
+    position: fixed !important;
+    z-index: 1000 !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(7px + env(safe-area-inset-bottom)) !important;
+    display: grid !important;
+    grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    gap: 3px !important;
+    padding: 7px 6px !important;
+    border: 1px solid rgba(127,164,155,.25) !important;
+    border-radius: 19px !important;
+    background: rgba(20,34,37,.94) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 14px 36px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav button {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    padding: 4px 1px !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: var(--m2-muted) !important;
+    font-size: 9px !important;
+    font-weight: 680 !important;
+    line-height: 1.1 !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav .nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 29px !important;
+    height: 28px !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.055) !important;
+    color: currentColor !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav .nav-icon svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav button.active {
+    color: var(--m2-gold) !important;
+    border-color: rgba(242,201,76,.2) !important;
+    background: rgba(242,201,76,.08) !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav button.active .nav-icon {
+    background: rgba(242,201,76,.14) !important;
+    box-shadow: 0 0 16px rgba(242,201,76,.12);
+  }
+
+  /* Fixed, reusable Main WordCard frame. Only its meaning area scrolls. */
+  body.mobile-layout-101-active .boku-promo-shell.boku-wordcard-only {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 18px 0 18px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel,
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide,
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage,
+  body.mobile-layout-101-active .boku-wordcard-carousel .featured-word-panel {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 460px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    height: var(--m2-main-card-height) !important;
+    min-height: var(--m2-main-card-height) !important;
+    max-height: var(--m2-main-card-height) !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard,
+  body.mobile-layout-101-active #featuredWordCard > .word-card,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front,
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: var(--m2-main-card-height) !important;
+    min-height: var(--m2-main-card-height) !important;
+    max-height: var(--m2-main-card-height) !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard {
+    position: relative !important;
+    isolation: isolate;
+    margin: 0 auto !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer {
+    position: absolute !important;
+    inset: 0 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .boku-wordcard-stack-layer.is-front {
+    z-index: 3 !important;
+    transform: none !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    padding: 15px !important;
+    border: 1px solid rgba(119,164,153,.27) !important;
+    border-radius: var(--m2-radius) !important;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(242,201,76,.08), transparent 42%),
+      linear-gradient(145deg, #1c2d30 0%, #172629 100%) !important;
+    box-shadow: 0 14px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.055) !important;
+    overflow: hidden !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-head {
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word {
+    color: var(--m2-text) !important;
+    font-size: clamp(27px,7vw,34px) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-meta {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    color: var(--m2-muted) !important;
+    font-size: 11px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-meta .word-pos-tab.is-active {
+    color: var(--m2-gold) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--m2-gold) !important;
+    text-underline-offset: 4px !important;
+    background: transparent !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .chunks-row {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .chunks {
+    color: #e7c875 !important;
+    font-size: 16px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-meaning-group,
+  body.mobile-layout-101-active #featuredWordCard .word-meaning-list-unclassified {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 3px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-meaning-group-title {
+    margin: 0 0 4px !important;
+    color: var(--m2-gold) !important;
+    font-size: 11px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .definition {
+    color: #d8e3df !important;
+    font-size: 12px !important;
+    line-height: 1.38 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .word-meaning-example {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .answer-row {
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap,
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap input {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .answer-input-wrap input {
+    min-height: 37px !important;
+    background: rgba(8,17,19,.42) !important;
+  }
+
+  /* SecondaryWordCardViewer: intentionally brief, never a miniature Main card. */
+  body.mobile-layout-101-active .word-history-list,
+  body.mobile-layout-101-active #wordHistoryList,
+  body.mobile-layout-101-active .collection-study-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-auto-rows: var(--m2-secondary-card-height) !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view,
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view,
+  body.mobile-layout-101-active .collection-study-card > .secondary-card-view {
+    display: flex !important;
+    width: 100% !important;
+    height: var(--m2-secondary-card-height) !important;
+    min-height: var(--m2-secondary-card-height) !important;
+    max-height: var(--m2-secondary-card-height) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: var(--m2-secondary-card-height) !important;
+    min-height: var(--m2-secondary-card-height) !important;
+    max-height: var(--m2-secondary-card-height) !important;
+    min-width: 0 !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    border: 1px solid rgba(119,164,153,.22) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, #1b2b2e, #152326) !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.045) !important;
+    overflow: hidden !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-head {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    min-width: 0 !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-open {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    color: var(--m2-text) !important;
+    font-size: clamp(16px,4.6vw,19px) !important;
+    font-weight: 760 !important;
+    line-height: 1.13 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-listen,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .collection-add,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .star,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .chunks-row,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-pending-note,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-meaning-group,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-meaning-list,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .answer-row,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .feedback,
+  body.mobile-layout-101-active .secondary-card-view > .word-card .family-tree-toggle {
+    display: none !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .word-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: auto 0 0 !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(165,182,177,.12) !important;
+    color: var(--m2-muted) !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  body.mobile-layout-101-active .secondary-card-view > .word-card .part-toggle {
+    display: none !important;
+  }
+
+  /* Browse: functional A-Z rail, filter select, and readable word tiles. */
+  body.mobile-layout-101-active #wordBrowsePanel {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 14px 12px calc(150px + env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+  }
+  body.mobile-layout-101-active #wordSearchField {
+    display: block !important;
+    width: 100% !important;
+    padding: 13px !important;
+    border: 1px solid var(--m2-line) !important;
+    border-radius: var(--m2-radius) !important;
+    background: rgba(24,37,40,.94) !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .browse-search-heading {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 9px !important;
+    color: var(--m2-text) !important;
+  }
+  body.mobile-layout-101-active .browse-search-combined {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(118px,.78fr) !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+  }
+  body.mobile-layout-101-active #wordSearchField input,
+  body.mobile-layout-101-active #wordSearchField select,
+  body.mobile-layout-101-active #wordBrowsePanel select {
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    border: 1px solid rgba(165,182,177,.2) !important;
+    border-radius: 10px !important;
+    background-color: var(--m2-raised) !important;
+    color: var(--m2-text) !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #wordSearchField select,
+  body.mobile-layout-101-active #wordBrowsePanel select {
+    color-scheme: dark;
+  }
+  body.mobile-layout-101-active #browseAlphabet {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+    margin: 11px 0 0 !important;
+    padding: 2px 0 6px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.mobile-layout-101-active #browseAlphabet button {
+    flex: 0 0 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    min-height: 31px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(165,182,177,.17) !important;
+    border-radius: 9px !important;
+    background: rgba(32,49,53,.82) !important;
+    color: var(--m2-muted) !important;
+    font-size: 11px !important;
+    font-weight: 740 !important;
+  }
+  body.mobile-layout-101-active #browseAlphabet button.active {
+    border-color: rgba(242,201,76,.58) !important;
+    background: rgba(242,201,76,.14) !important;
+    color: var(--m2-gold) !important;
+  }
+  body.mobile-layout-101-active #browseAlphabet button:disabled {
+    opacity: .28 !important;
+  }
+  body.mobile-layout-101-active #wordList.browse-word-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+  body.mobile-layout-101-active .browse-word-entry {
+    display: flex !important;
+    min-width: 0 !important;
+    min-height: 43px !important;
+  }
+  body.mobile-layout-101-active .browse-word-entry > input[type="checkbox"] {
+    width: 16px !important;
+    min-width: 16px !important;
+    margin: 0 4px 0 0 !important;
+  }
+  body.mobile-layout-101-active .browse-word-tile {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 43px !important;
+    padding: 6px 4px !important;
+    border: 1px solid rgba(119,164,153,.19) !important;
+    border-radius: 10px !important;
+    background: rgba(24,37,40,.9) !important;
+    color: var(--m2-text) !important;
+    font-size: 11px !important;
+    font-weight: 680 !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere !important;
+  }
+  body.mobile-layout-101-active .browse-word-entry.is-selected .browse-word-tile {
+    border-color: rgba(242,201,76,.55) !important;
+    background: rgba(242,201,76,.11) !important;
+  }
+  body.mobile-layout-101-active #wordPagination,
+  body.mobile-layout-101-active #wordPaginationTop {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin: 14px 0 !important;
+  }
+  body.mobile-layout-101-active #wordPagination button,
+  body.mobile-layout-101-active #wordPaginationTop button {
+    min-width: 35px !important;
+    min-height: 35px !important;
+    border: 1px solid var(--m2-line) !important;
+    border-radius: 9px !important;
+    background: var(--m2-surface) !important;
+    color: var(--m2-text) !important;
+  }
+  body.mobile-layout-101-active #wordPagination button.active {
+    border-color: rgba(242,201,76,.5) !important;
+    color: var(--m2-gold) !important;
+  }
+  body.mobile-layout-101-active #summary {
+    color: var(--m2-muted) !important;
+    font-size: 11px !important;
+  }
+
+  body.mobile-layout-101-active .market-shortcuts .market-shortcut,
+  body.mobile-layout-101-active .word-history-panel,
+  body.mobile-layout-101-active .lesson-panel,
+  body.mobile-layout-101-active .add-panel {
+    border: 1px solid var(--m2-line) !important;
+    border-radius: var(--m2-radius) !important;
+    background: linear-gradient(145deg, rgba(24,37,40,.96), rgba(20,32,35,.96)) !important;
+    box-shadow: 0 9px 24px rgba(0,0,0,.17) !important;
+  }
+  body.mobile-layout-101-active .market-shortcut-icon,
+  body.mobile-layout-101-active #mobileBottomNav .nav-icon {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 11px rgba(0,0,0,.16) !important;
+  }
+  body.mobile-layout-101-active #wordSection,
+  body.mobile-layout-101-active #MobileLayOut101 {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding-bottom: calc(142px + env(safe-area-inset-bottom)) !important;
+  }
+  body.mobile-layout-101-active :focus-visible {
+    outline: 2px solid rgba(242,201,76,.86) !important;
+    outline-offset: 2px !important;
+  }
+  body.mobile-layout-101-active button,
+  body.mobile-layout-101-active input,
+  body.mobile-layout-101-active select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-width: 360px) {
+  body.mobile-layout-101-active #wordList.browse-word-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  body.mobile-layout-101-active .browse-search-combined {
+    grid-template-columns: minmax(0,1fr) minmax(105px,.78fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mobile-layout-101-active #mobileBottomNav button {
+    transition: none !important;
+  }
+}

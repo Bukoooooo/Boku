@@ -355,3 +355,20 @@
     margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* Keep the featured stage inside the padded mobile carousel at narrow widths. */
+@media (max-width: 520px) {
+  body.mobile-layout-101-active .boku-wordcard-carousel .boku-hero-slide {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+}

@@ -749,3 +749,11 @@
     padding-top: 160px !important;
   }
 }
+
+
+/* Preserve the established single-column practice list on narrow phones. */
+@media (max-width: 520px) {
+  body.mobile-layout-101-active #practiceWordList {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

@@ -53,6 +53,14 @@ test('mobile Home shortcuts use stacked title and subtitle copy beside SVG icons
   assert.match(css, /\.market-shortcuts \.market-shortcut\s*\{[\s\S]*?width: 100%/);
 });
 
+test('mobile shortcut and dock icons use a restrained multi-colour accent palette', () => {
+  assert.match(css, /market-shortcuts \.market-shortcut:nth-child\(1\).*?#55c9d9/s);
+  assert.match(css, /market-shortcuts \.market-shortcut:nth-child\(2\).*?#69d6b0/s);
+  assert.match(css, /market-shortcuts \.market-shortcut:nth-child\(3\).*?#e9bd68/s);
+  assert.match(css, /#mobileBottomNav button:nth-child\(4\).*?#7eafff/s);
+  assert.match(css, /#mobileBottomNav button:nth-child\(5\).*?#e7a875/s);
+});
+
 test('mobile Home shortcuts fit above the fixed bottom dock in two compact columns', () => {
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /min-height: 46px !important/);

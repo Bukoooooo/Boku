@@ -1,0 +1,49 @@
+# Boku first vocabulary pilot: editorial display draft
+# 42 candidate headwords selected from OpenGloss tier 0.
+# These are newly authored learner-friendly draft definitions, not copied OpenGloss definitions.
+# Editorial status: draft for review. No production WordCards or family links have been changed.
+# Candidate source: OpenGloss v1.3 (CC BY 4.0); candidate selection evidence and attribution are in the companion TSV.
+# All relation links remain unapproved until the source direction and Boku endpoint are checked.
+word	pos	draft_definition
+acceptably	adverb	In a way that is good enough or satisfactory for a particular purpose.
+beautify	verb	To make something more beautiful or attractive.
+believable	adjective	Able to be believed; seeming true or convincing.
+carelessly	adverb	Without giving enough attention or taking enough care.
+carelessness	noun	A lack of care or attention that can lead to mistakes or harm.
+creatively	adverb	In a way that uses imagination or original ideas.
+differ	verb	To be unlike or not the same; to disagree.
+employ	verb	To give someone paid work; to use something for a particular purpose.
+friendliness	noun	The quality of being kind, pleasant, and welcoming toward others.
+helper	noun	A person who helps someone or makes a task easier.
+helplessly	adverb	In a way that shows someone cannot help themselves or change a situation.
+hopeful	adjective	Feeling or showing hope; expecting that something good may happen.
+hopelessly	adverb	Without hope; also used to emphasize that something is extremely difficult or unsuccessful.
+impossibly	adverb	In a way that cannot be done or achieved; sometimes used to mean extremely.
+inapplicable	adjective	Not relevant or suitable for a particular situation.
+informative	adjective	Providing useful facts or information.
+internationally	adverb	Between or among different countries; across national borders.
+irresponsibly	adverb	Without showing proper care or accepting responsibility for one's actions.
+knowledge	noun	Information, understanding, or skill gained through learning or experience.
+manageable	adjective	Easy enough to control, handle, or deal with.
+manager	noun	A person responsible for organizing or directing people, work, or an activity.
+movable	adjective	Able to be moved from one place or position to another.
+nationally	adverb	Across a whole country or at the level of a nation.
+performer	noun	A person who entertains an audience or carries out a task or role.
+predictably	adverb	In a way that can be expected or anticipated.
+reactivate	verb	To make something active or operational again.
+recreate	verb	To make or produce something again, often by copying or restoring it.
+reliability	noun	The quality of being dependable or consistently working as expected.
+reliably	adverb	In a dependable way; consistently and as expected.
+responsibly	adverb	In a way that shows good judgment, care, and a willingness to accept responsibility.
+reuse	verb	To use something again, often instead of throwing it away.
+scientifically	adverb	In a way that follows the methods or principles of science.
+unacceptably	adverb	To a degree or in a way that is not satisfactory or cannot be approved.
+uncomfortably	adverb	In a way that causes physical unease, embarrassment, or awkwardness.
+unfriendly	adjective	Not kind or welcoming; showing dislike or a lack of friendliness.
+unknowing	adjective	Not aware of something; lacking knowledge about it.
+unpredictably	adverb	In a way that cannot be known or expected in advance.
+unsuccessfully	adverb	Without achieving the result that was intended.
+usefully	adverb	In a way that is helpful or serves a purpose.
+uselessly	adverb	In a way that produces no useful result.
+wonderful	adjective	Extremely good, enjoyable, or impressive; causing delight or admiration.
+wonderment	noun	A feeling of surprise, curiosity, or admiration.

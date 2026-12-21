@@ -54,6 +54,6 @@
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
   window.BokuVocabularyTopicsShow=showTopics;
+  window.BokuVocabularyTopicsRender=renderTopics;
   document.getElementById('topicSearch').addEventListener('input',renderTopics);
-  document.getElementById('tabTopics').addEventListener('click',showTopics);
 })();

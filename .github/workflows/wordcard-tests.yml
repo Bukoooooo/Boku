@@ -9,6 +9,7 @@ on:
       - 'Bokupng.png'
       - 'desktop-browse.js'
       - 'browse-topics.js'
+      - 'vocabulary-topics.js'
       - 'word-card.js'
       - 'novel-library.js'
       - 'novel-glossaries.json'
@@ -47,6 +48,7 @@ jobs:
         run: |
           node --check word-card.js
           node --check browse-topics.js
+          node --check vocabulary-topics.js
           node --check desktop-browse.js
           node --check novel-library.js
           node -e "for (const f of ['novel-glossaries.json','vocabulary.json','word-metadata.json']) JSON.parse(require('fs').readFileSync(f,'utf8'));"

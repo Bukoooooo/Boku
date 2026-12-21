@@ -65560,5 +65560,455 @@
     5,
     "An ancient Gaelic seasonal festival marking the beginning of winter.",
     "Samhain"
+  ],
+  [
+    "tyrannical",
+    5,
+    "Exercising power cruelly and oppressively.",
+    "tyrannical"
+  ],
+  [
+    "despotic",
+    5,
+    "Using absolute power in an oppressive manner.",
+    "despotic"
+  ],
+  [
+    "dictatorial",
+    5,
+    "Imposing authority without accepting opposition.",
+    "dictatorial"
+  ],
+  [
+    "hegemonic",
+    5,
+    "Exercising dominant influence over others.",
+    "hegemonic"
+  ],
+  [
+    "supremacy",
+    5,
+    "The state of having superior power or authority.",
+    "supremacy"
+  ],
+  [
+    "emancipate",
+    5,
+    "To free someone from control or oppression.",
+    "emancipate"
+  ],
+  [
+    "combative",
+    5,
+    "Inclined to argue or engage in conflict.",
+    "combative"
+  ],
+  [
+    "enmity",
+    5,
+    "Deep-seated hostility.",
+    "enmity"
+  ],
+  [
+    "animus",
+    5,
+    "Strong hostility or ill feeling.",
+    "animus"
+  ],
+  [
+    "feud",
+    5,
+    "A prolonged and bitter conflict.",
+    "feud"
+  ],
+  [
+    "rancorous",
+    5,
+    "Characterised by persistent bitterness.",
+    "rancorous"
+  ],
+  [
+    "incendiary",
+    5,
+    "Likely to provoke anger or hostility.",
+    "incendiary"
+  ],
+  [
+    "pacify",
+    5,
+    "To calm someone or end hostility.",
+    "pacify"
+  ],
+  [
+    "retaliate",
+    5,
+    "To respond to an injury or attack with revenge.",
+    "retaliate"
+  ],
+  [
+    "capitulate",
+    5,
+    "To surrender or give in after resistance.",
+    "capitulate"
+  ],
+  [
+    "pungent",
+    5,
+    "Having a strong, sharp smell or taste.",
+    "pungent"
+  ],
+  [
+    "musty",
+    5,
+    "Having a stale, damp smell.",
+    "musty"
+  ],
+  [
+    "rancid",
+    5,
+    "Having an unpleasant smell or taste due to spoilage.",
+    "rancid"
+  ],
+  [
+    "tactile",
+    5,
+    "Relating to the sense of touch.",
+    "tactile"
+  ],
+  [
+    "velvety",
+    5,
+    "Having a very soft, smooth texture.",
+    "velvety"
+  ],
+  [
+    "opaque",
+    5,
+    "Not allowing light to pass through.",
+    "opaque"
+  ],
+  [
+    "iridescent",
+    5,
+    "Showing shifting colours depending on the light.",
+    "iridescent"
+  ],
+  [
+    "luminescent",
+    5,
+    "Emitting light without becoming extremely hot.",
+    "luminescent"
+  ],
+  [
+    "sonorous",
+    5,
+    "Producing a deep, rich, resonant sound.",
+    "sonorous"
+  ],
+  [
+    "cacophonous",
+    5,
+    "Producing a harsh mixture of sounds.",
+    "cacophonous"
+  ],
+  [
+    "resplendent",
+    5,
+    "Dazzlingly impressive or beautiful.",
+    "resplendent"
+  ],
+  [
+    "gaudy",
+    5,
+    "Excessively bright or showy.",
+    "gaudy"
+  ],
+  [
+    "pristine",
+    5,
+    "Completely clean or in its original condition.",
+    "pristine"
+  ],
+  [
+    "weathered",
+    5,
+    "Worn or altered through exposure to time and the elements.",
+    "weathered"
+  ],
+  [
+    "unsightly",
+    5,
+    "Unattractive in appearance.",
+    "unsightly"
+  ],
+  [
+    "ornate",
+    5,
+    "Elaborately decorated.",
+    "ornate"
+  ],
+  [
+    "minimalist",
+    5,
+    "Characterised by simplicity and restraint.",
+    "minimalist"
+  ],
+  [
+    "drab",
+    5,
+    "Dull, lifeless or lacking colour.",
+    "drab"
+  ],
+  [
+    "picturesque",
+    5,
+    "Visually attractive, like a painting.",
+    "picturesque"
+  ],
+  [
+    "saunter",
+    5,
+    "To walk in a relaxed, unhurried manner.",
+    "saunter"
+  ],
+  [
+    "trudge",
+    5,
+    "To walk slowly and heavily with effort.",
+    "trudge"
+  ],
+  [
+    "stride",
+    5,
+    "To walk with long, confident steps.",
+    "stride"
+  ],
+  [
+    "lurch",
+    5,
+    "To move suddenly and unsteadily.",
+    "lurch"
+  ],
+  [
+    "recoil",
+    5,
+    "To draw back suddenly in fear or disgust.",
+    "recoil"
+  ],
+  [
+    "scrutinise",
+    5,
+    "To examine something very carefully.",
+    "scrutinise"
+  ],
+  [
+    "alleviate",
+    5,
+    "To make suffering or difficulty less severe.",
+    "alleviate"
+  ],
+  [
+    "amble",
+    5,
+    "To walk slowly and casually.",
+    "amble"
+  ],
+  [
+    "nascent",
+    5,
+    "Just beginning to develop.",
+    "nascent"
+  ],
+  [
+    "burgeoning",
+    5,
+    "Growing or expanding rapidly.",
+    "burgeoning"
+  ],
+  [
+    "imminent",
+    5,
+    "About to happen very soon.",
+    "imminent"
+  ],
+  [
+    "obsolete",
+    5,
+    "No longer used or relevant.",
+    "obsolete"
+  ],
+  [
+    "marginalised",
+    5,
+    "Pushed to the edges of society.",
+    "marginalised"
+  ],
+  [
+    "disenfranchised",
+    5,
+    "Deprived of rights, power or representation.",
+    "disenfranchised"
+  ],
+  [
+    "indigent",
+    5,
+    "Extremely impoverished.",
+    "indigent"
+  ],
+  [
+    "proletarian",
+    5,
+    "Relating to the working class.",
+    "proletarian"
+  ],
+  [
+    "nepotism",
+    5,
+    "Giving unfair advantages to relatives.",
+    "nepotism"
+  ],
+  [
+    "corroborate",
+    5,
+    "To support a claim with additional evidence.",
+    "corroborate"
+  ],
+  [
+    "refute",
+    5,
+    "To prove an argument or claim wrong.",
+    "refute"
+  ],
+  [
+    "infer",
+    5,
+    "To reach a conclusion from available evidence.",
+    "infer"
+  ],
+  [
+    "fallacious",
+    5,
+    "Based on faulty reasoning.",
+    "fallacious"
+  ],
+  [
+    "tenable",
+    5,
+    "Capable of being defended or justified.",
+    "tenable"
+  ],
+  [
+    "untenable",
+    5,
+    "Impossible to defend convincingly.",
+    "untenable"
+  ],
+  [
+    "inconclusive",
+    5,
+    "Not producing a definite answer.",
+    "inconclusive"
+  ],
+  [
+    "unequivocal",
+    5,
+    "Leaving no room for doubt or ambiguity.",
+    "unequivocal"
+  ],
+  [
+    "refutable",
+    5,
+    "Capable of being disproved.",
+    "refutable"
+  ],
+  [
+    "conundrum",
+    5,
+    "A confusing and challenging problem.",
+    "conundrum"
+  ],
+  [
+    "impasse",
+    5,
+    "A situation in which no progress is possible.",
+    "impasse"
+  ],
+  [
+    "ordeal",
+    5,
+    "An extremely difficult or painful experience.",
+    "ordeal"
+  ],
+  [
+    "debacle",
+    5,
+    "A disastrous failure.",
+    "debacle"
+  ],
+  [
+    "repercussion",
+    5,
+    "An indirect or unintended consequence.",
+    "repercussion"
+  ],
+  [
+    "tempestuous",
+    5,
+    "Characterised by violent weather or emotional turbulence.",
+    "tempestuous"
+  ],
+  [
+    "torrential",
+    5,
+    "Falling or flowing in overwhelming quantities.",
+    "torrential"
+  ],
+  [
+    "balmy",
+    5,
+    "Pleasantly warm and mild.",
+    "balmy"
+  ],
+  [
+    "frigid",
+    5,
+    "Extremely cold.",
+    "frigid"
+  ],
+  [
+    "humid",
+    5,
+    "Containing a high amount of moisture in the air.",
+    "humid"
+  ],
+  [
+    "parched",
+    5,
+    "Extremely dry, especially from heat.",
+    "parched"
+  ],
+  [
+    "overcast",
+    5,
+    "Covered by clouds.",
+    "overcast"
+  ],
+  [
+    "rugged",
+    5,
+    "Rough, uneven or physically harsh.",
+    "rugged"
+  ],
+  [
+    "desiccated",
+    5,
+    "Completely dried out.",
+    "desiccated"
+  ],
+  [
+    "inundated",
+    5,
+    "Flooded or overwhelmed by an excessive amount.",
+    "inundated"
   ]
 ]

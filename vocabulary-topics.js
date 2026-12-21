@@ -53,6 +53,7 @@
   root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+window.BokuBrowseBridge.esc(t.name)+'</strong><span>'+window.BokuBrowseBridge.esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
+  window.BokuVocabularyTopicsShow=showTopics;
   document.getElementById('topicSearch').addEventListener('input',renderTopics);
   document.getElementById('tabTopics').addEventListener('click',showTopics);
 })();

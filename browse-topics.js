@@ -29,6 +29,8 @@
  let browsePage=0;
  let activeLetter='';
  const pageSize=16;
+ function allWords(){const source=window.BokuBrowseBridge?.words;return Array.isArray(source)?source.filter(w=>w&&w.word):[]}
+ function allWords(){const source=window.BokuBrowseBridge?.words;return Array.isArray(source)?source.filter(w=>w&&w.word):[];}
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  const panel=document.getElementById('wordBrowsePanel');
  const search=document.getElementById('search');

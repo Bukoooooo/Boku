@@ -51,7 +51,8 @@ test('Vocabulary Topics are loaded independently from Browse and retain their ex
   assert.match(html, /src="\.\/vocabulary-topics\.js"/);
   assert.match(html, /id="topicsSection"/);
   assert.match(html, /id="topicContent"/);
-  assert.match(topicsSource, /getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
+  assert.match(topicsSource, /window\.BokuVocabularyTopicsShow=showTopics/);
+  assert.match(browseSource, /getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
   assert.match(topicsSource, /getElementById\('topicSearch'\)\.addEventListener\('input',renderTopics\)/);
   assert.doesNotMatch(browseSource, /expressive-(power|conflict|senses|aesthetics|movement|change|status|reasoning|situations|environment)/);
   assert.doesNotMatch(browseSource, /const topicData=/);

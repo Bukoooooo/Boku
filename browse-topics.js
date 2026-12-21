@@ -13,6 +13,8 @@
   });
  }
  function showTopics(){if(window.BokuVocabularyTopicsShow)window.BokuVocabularyTopicsShow();}
+ function renderTopics(){if(window.BokuVocabularyTopicsRender)window.BokuVocabularyTopicsRender();}
+ document.getElementById('tabTopics').addEventListener('click',showTopics);
  function initializeMobileBrowse(){
  if(!mobileBrowseQuery.matches)return;
  disableMobileSpellingCorrections();

@@ -61,3 +61,11 @@ test('navigation uses the existing inline SVG icons and fixed five-item dock', (
   assert.equal((nav.match(/<svg\b/g) || []).length, 5);
   assert.match(css, /#mobileBottomNav[\s\S]*?grid-template-columns: repeat\(5,minmax\(0,1fr\)\)/);
 });
+
+test('mobile theme uses LootBar-inspired charcoal surfaces and yellow accents, not teal', () => {
+  assert.match(css, /--m2-bg: #171717/);
+  assert.match(css, /--m2-surface: #222222/);
+  assert.match(css, /--m2-raised: #2d2d2d/);
+  assert.match(css, /--m2-gold: #ffcc24/);
+  assert.doesNotMatch(css, /#10191c|#182528|#203135|#293e42|65,\s*151,\s*143|120,164,155|127,164,155|119,164,153/i);
+});

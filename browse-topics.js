@@ -162,7 +162,7 @@
     letterNav?.addEventListener('click', event => {
       const button = event.target.closest('[data-letter]');
       if (!button || button.disabled) return;
-      activeLetter = button.dataset.mobileLetter || '';
+      activeLetter = button.dataset.letter || '';
       page = 0;
       renderBrowse();
     });
@@ -192,9 +192,6 @@
       }, true);
     }
     document.addEventListener('boku:app-render', renderBrowse);
-    if (typeof window.BokuVocabularyTopicsShow === 'function') {
-      $('tabTopics')?.addEventListener('click', () => window.BokuVocabularyTopicsShow());
-    }
     renderBrowse();
   }
 

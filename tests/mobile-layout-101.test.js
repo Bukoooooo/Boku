@@ -24,13 +24,18 @@ test('MobileLayOut101 remains the single default mobile workspace', () => {
   assert.match(html, /#MobileLayOut101\.mobile-layout-101\{[\s\S]*?display:flex!important/);
 });
 
-test('the four top navigation destinations remain unchanged', () => {
-  const start = html.indexOf('<div class="navtabs header-nav">');
-  const end = html.indexOf('</div></div>', start);
-  const nav = html.slice(start, end);
-  for (const id of ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse']) assert.ok(nav.includes('id="' + id + '"'));
+test('the Browse header destination and three-item mobile dock remain available', () => {
+  assert.ok(html.includes('id="tabBrowse"'));
   assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/);
-  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) assert.ok(html.includes('data-mobile-target="' + id + '"'));
+  const bottomStart = html.indexOf('<nav id="mobileBottomNav"');
+  const bottomEnd = html.indexOf('</nav>', bottomStart);
+  const bottomNav = html.slice(bottomStart, bottomEnd);
+  for (const id of ['tabWords', 'tabTopics', 'tabBrowse']) {
+    assert.ok(bottomNav.includes('data-mobile-target="' + id + '"'), id + ' remains reachable from the mobile dock');
+  }
+  assert.equal((bottomNav.match(/data-mobile-target=/g) || []).length, 3);
+  assert.match(html, /id="tabTopics"/);
+  assert.match(html, /id="tabReading"/);
 });
 
 test('Browse owns one search field with its category selector and swipeable alphabet', () => {

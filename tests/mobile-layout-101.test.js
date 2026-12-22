@@ -105,7 +105,7 @@ test('the Home header search is hidden while Browse is active', () => {
 test('Vocabulary Topics remains available after the Browse rewrite', () => {
   assert.match(browse, /function showTopics\(\)/);
   assert.match(browse, /function renderTopics\(\)/);
-  assert.match(browse, /document\.getElementById\('tabTopics'\)\?\.addEventListener\('click', showTopics\)/);
+  assert.match(browse, /document\.getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
 });
 
 

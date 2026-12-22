@@ -2894,8 +2894,12 @@ let wordView='home';
 function setHomeOnlySectionsVisible(visible){
  const promo=document.querySelector('.boku-promo-shell.boku-wordcard-only');
  const library=document.getElementById('bokuWordShelf');
- promo?.classList.toggle('hidden',!visible);
- library?.classList.toggle('hidden',!visible);
+ [promo,library].forEach(section=>{
+  if(!section)return;
+  section.classList.toggle('hidden',!visible);
+  if(visible)section.style.removeProperty('display');
+  else section.style.setProperty('display','none','important');
+ });
 }
 function showWordHome(){wordView='home';document.querySelector('.header-search-row')?.classList.remove('hidden');$('cryptoDashboardHome').classList.remove('hidden');setHomeOnlySectionsVisible(true);$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.dispatchEvent(new Event('boku:word-home'));window.scrollTo({top:0,behavior:'smooth'});}
 function showWordBrowse(){showMainTab('words');wordView='browse';document.querySelector('.header-search-row')?.classList.add('hidden');$('cryptoDashboardHome').classList.add('hidden');setHomeOnlySectionsVisible(false);$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.dispatchEvent(new Event('boku:desktop-browse-open'));window.scrollTo({top:0,behavior:'smooth'});}

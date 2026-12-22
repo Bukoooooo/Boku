@@ -19,7 +19,7 @@ on:
       packet_archive:
         description: "Exact ZIP path in the private dataset repository"
         required: true
-        default: "review-queues/morphoseg-fixie-role-review-2026-12-14-f0735655fa41.zip"
+        default: "review-queues/morphoseg-fixie-role-review-2026-12-14-86d2200e9b77.zip"
         type: string
       decisions_branch:
         description: "Private Hugging Face branch containing completed P1-P4 decision files"

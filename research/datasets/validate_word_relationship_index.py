@@ -61,6 +61,29 @@ def validate_index(index: dict, schema: dict) -> list[dict]:
         if subject_form and subject_form == object_form and row.get("kind") != "semantic_relation":
             errors.append({"path": ["relationships", number],
                            "message": "non-semantic relationship cannot connect a word to itself"})
+
+        provenance = row.get("provenance", [])
+        rights = row.get("rights_review", {})
+        decisions = rights.get("decisions", []) if isinstance(rights, dict) else []
+        decision_scopes = {
+            (item.get("dataset_id"), item.get("dataset_version"),
+             item.get("source_snapshot_sha256"), item.get("source_partition"),
+             item.get("transformation_id"))
+            for item in decisions if isinstance(item, dict)
+        }
+        for source_number, source in enumerate(provenance):
+            if not isinstance(source, dict):
+                continue
+            scope = (
+                source.get("dataset_id"), source.get("dataset_version"),
+                source.get("source_snapshot_sha256"), source.get("source_partition"),
+                source.get("transformation_id")
+            )
+            if scope not in decision_scopes:
+                errors.append({
+                    "path": ["relationships", number, "provenance", source_number],
+                    "message": "no exact-scope rights decision matches this contributing source"
+                })
     return errors
 
 

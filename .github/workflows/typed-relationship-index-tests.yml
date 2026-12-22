@@ -1,6 +1,7 @@
 name: Typed relationship index tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - development/typed-relationship-staging-2026-12-22

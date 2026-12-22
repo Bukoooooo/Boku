@@ -418,7 +418,7 @@ integrity_packet = {
     "note": "Private source-bearing integrity packet. Raw labels and segmentation rows are included only for human inspection; no corrections are prefilled."
 }
 (private_out / "integrity-review.json").write_text(
-    json.dumps(integrity_packet, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    json.dumps(integrity_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (private_out / "README.md").write_text(
     "# Private Fixie and MorphoSeg role-review packet\n\n"
     "This packet contains source lexical forms and segmentation analyses for human review only. "

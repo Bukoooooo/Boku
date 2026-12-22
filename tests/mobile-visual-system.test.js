@@ -68,7 +68,7 @@ test('mobile Home shortcuts fit above the fixed bottom dock in two compact colum
 
 test('mobile global search moves below the Main WordCard and hides in Browse', () => {
   assert.match(html, /const searchRow=body\.querySelector\('\.header-search-row'\)/);
-  assert.match(html, /promo\.insertAdjacentElement\('afterend',searchRow\)/);
+  assert.match(html, /if\(searchRow&&header&&searchRow\.parentElement!==header\)header\.appendChild\(searchRow\)/);
   assert.match(html, /function showWordBrowse\(\)[\s\S]*?header-search-row'\)\?\.classList\.add\('hidden'\)/);
   assert.match(html, /function showWordHome\(\)[\s\S]*?header-search-row'\)\?\.classList\.remove\('hidden'\)/);
 });

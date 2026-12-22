@@ -144,6 +144,9 @@
     $('tabWords')?.addEventListener('click', () => {
       document.body.classList.remove('browse-view-active', 'mobile-browse-active');
     });
+    document.addEventListener('boku:word-home', () => {
+      document.body.classList.remove('browse-view-active', 'mobile-browse-active');
+    });
     $('tabReading')?.addEventListener('click', () => document.body.classList.remove('browse-view-active', 'mobile-browse-active'));
 
     $('search')?.addEventListener('input', () => { page = 0; activeLetter = ''; renderBrowse(); });

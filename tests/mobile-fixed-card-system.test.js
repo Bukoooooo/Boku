@@ -82,7 +82,7 @@ test('mobile Browse uses the same compact SecondaryWordCardViewer template as Vi
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
   assert.ok(html.includes('mobile-browse-familytree-fix.css'));
-  assert.match(css, /#wordBrowsePanel #wordList \.browse-word-entry/);
+  assert.match(css, /body #wordBrowsePanel #wordList\.browse-word-grid \.browse-word-entry/);
   assert.match(css, /grid-auto-rows: 120px/);
   assert.match(css, /\.boku-shelf-card\.secondary-card-view/);
   assert.match(css, /\.secondary-card-view > \.word-card/);

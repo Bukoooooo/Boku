@@ -1537,3 +1537,11 @@
     --mobile-secondary-card-height: 120px !important;
   }
 }
+
+
+/* Final mobile history-card override: compact previews must not expose syllable chunks. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .secondary-card-view > .word-card .chunks-row {
+    display: none !important;
+  }
+}

@@ -1,49 +1,81 @@
+import json
 import unittest
+from pathlib import Path
 
 from research.datasets.validate_word_relationship_index import validate_index
 
 
-SCHEMA = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["schema_version", "artifact_status", "production_authorized", "relationships"],
-    "properties": {
-        "schema_version": {"const": "1.0.0"},
-        "artifact_status": {"const": "staging_only"},
-        "production_authorized": {"const": False},
-        "relationships": {"type": "array", "items": {"type": "object"}}
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA = json.loads((ROOT / "schemas/word-relationship-index.schema.json").read_text(encoding="utf-8"))
+
+
+def valid_relationship():
+    return {
+        "relationship_id": "a" * 64,
+        "kind": "derivation",
+        "subject": {"form": "create", "language": "en", "part_of_speech": ["verb"]},
+        "object": {"form": "creation", "language": "en", "part_of_speech": ["noun"]},
+        "relation": {"label": "derived_form", "direction": "subject_to_object", "morphological_process": "suffixation", "affix": "ion"},
+        "editorial_review": {
+            "status": "accepted", "reviewer_ref": "reviewer-1",
+            "reviewed_at": "2026-12-22T00:00:00Z",
+            "rationale": "Fixture only.", "evidence_ref": "fixture:evidence"
+        },
+        "rights_review": {"status": "cleared_for_this_distribution", "decision_ref": "fixture:rights"},
+        "provenance": [{
+            "dataset_id": "fixture", "dataset_version": "v1",
+            "licence_id": "CC0-1.0", "attribution": "Fixture source",
+            "lineage_group": "fixture-lineage"
+        }]
     }
-}
+
+
+def index_with(*relationships):
+    return {
+        "schema_version": "1.0.0",
+        "artifact_status": "staging_only",
+        "production_authorized": False,
+        "relationships": list(relationships)
+    }
 
 
 class WordRelationshipIndexTests(unittest.TestCase):
     def test_empty_staging_index_is_valid(self):
-        index = {
-            "schema_version": "1.0.0",
-            "artifact_status": "staging_only",
-            "production_authorized": False,
-            "relationships": []
-        }
-        self.assertEqual(validate_index(index, SCHEMA), [])
+        self.assertEqual(validate_index(index_with(), SCHEMA), [])
+
+    def test_fully_reviewed_relationship_is_valid(self):
+        self.assertEqual(validate_index(index_with(valid_relationship()), SCHEMA), [])
 
     def test_production_authorization_cannot_be_enabled_in_staging_index(self):
-        index = {
-            "schema_version": "1.0.0",
-            "artifact_status": "staging_only",
-            "production_authorized": True,
-            "relationships": []
-        }
+        index = index_with()
+        index["production_authorized"] = True
         self.assertTrue(validate_index(index, SCHEMA))
 
     def test_wrong_artifact_status_is_rejected(self):
-        index = {
-            "schema_version": "1.0.0",
-            "artifact_status": "production",
-            "production_authorized": False,
-            "relationships": []
-        }
+        index = index_with()
+        index["artifact_status"] = "production"
         self.assertTrue(validate_index(index, SCHEMA))
+
+    def test_unreviewed_relationship_is_rejected(self):
+        row = valid_relationship()
+        row["editorial_review"]["status"] = "candidate"
+        self.assertTrue(validate_index(index_with(row), SCHEMA))
+
+    def test_unresolved_rights_are_rejected(self):
+        row = valid_relationship()
+        row["rights_review"]["status"] = "pending"
+        self.assertTrue(validate_index(index_with(row), SCHEMA))
+
+    def test_nonsemantic_self_relationship_is_rejected(self):
+        row = valid_relationship()
+        row["object"]["form"] = "create"
+        self.assertTrue(validate_index(index_with(row), SCHEMA))
+
+    def test_duplicate_typed_relationship_is_rejected(self):
+        first = valid_relationship()
+        second = valid_relationship()
+        second["relationship_id"] = "b" * 64
+        self.assertTrue(validate_index(index_with(first, second), SCHEMA))
 
 
 if __name__ == "__main__":

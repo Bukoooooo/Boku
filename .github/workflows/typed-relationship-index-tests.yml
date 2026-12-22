@@ -10,6 +10,8 @@ on:
       - "data/word-relationship-index.json"
       - "research/datasets/validate_word_relationship_index.py"
       - "research/datasets/test_validate_word_relationship_index.py"
+      - "word-relationships.mjs"
+      - "tests/word-relationships.test.mjs"
       - ".github/workflows/typed-relationship-index-tests.yml"
 
 permissions:
@@ -23,9 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install schema validator
         run: python -m pip install --disable-pip-version-check jsonschema
       - name: Run relationship index tests
         run: python -m unittest research.datasets.test_validate_word_relationship_index -v
+      - name: Test WordCard relationship lookup helper
+        run: node --test tests/word-relationships.test.mjs
       - name: Validate empty staging artifact
         run: python research/datasets/validate_word_relationship_index.py --index data/word-relationship-index.json

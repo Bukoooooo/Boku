@@ -18,8 +18,13 @@ FILES = ["morphoseg-fixie-private-review/role-review.json",
          "morphoseg-fixie-private-review/priority-2-review.json",
          "morphoseg-fixie-private-review/priority-3-review.json",
          "morphoseg-fixie-private-review/priority-4-review.json",
+         "morphoseg-fixie-private-review/decision-templates/P1-decisions-template.jsonl",
+         "morphoseg-fixie-private-review/decision-templates/P2-decisions-template.jsonl",
+         "morphoseg-fixie-private-review/decision-templates/P3-decisions-template.jsonl",
+         "morphoseg-fixie-private-review/decision-templates/P4-decisions-template.jsonl",
          "morphoseg-fixie-private-review/README.md",
-         "research/datasets/morphoseg_role_review_decision_schema.json"]
+         "research/datasets/morphoseg_role_review_decision_schema.json",
+         "research/datasets/validate_morphoseg_fixie_human_decisions.py"]
 
 
 def validate_priority_coverage(root: Path) -> dict:

@@ -1,0 +1,177 @@
+name: Build private UniMorph inflection review batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_private_batch:
+        description: "Publish the verified lexical review batch to a new private Hugging Face branch"
+        type: boolean
+        required: true
+        default: false
+      scope:
+        description: "Candidate extraction scope"
+        type: choice
+        options:
+          - boku
+          - all
+        default: boku
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-unimorph-inflection-review
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install normalization dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18" "jsonschema>=4.23"
+      - name: Validate normalizer and policy tests
+        run: |
+          python research/datasets/validate_dataset_assertions.py --self-test
+          python -m unittest research.datasets.test_normalizer_jsonl_export_policy research.datasets.test_candidate_form_metrics -v
+      - name: Normalize and write only UniMorph inflection assertions
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NORMALIZATION_SCOPE: ${{ inputs.scope || 'boku' }}
+          ASSERTION_JSONL: ${{ runner.temp }}/unimorph-inflection-review.jsonl
+          ASSERTION_KIND_FILTER: inflection
+        run: python research/datasets/normalize_dataset_assertions.py
+      - name: Verify review batch contents and create private packet
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from collections import Counter
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          source = root / "unimorph-inflection-review.jsonl"
+          packet = root / "unimorph-inflection-private-review"
+          packet.mkdir()
+          allowed_revision = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+          rows = 0
+          forms = set()
+          lemmas = set()
+          pos_forms = {}
+          source_files = Counter()
+          for line_number, line in enumerate(source.open(encoding="utf-8"), 1):
+              item = json.loads(line)
+              if item.get("assertion_kind") != "inflection" or item.get("source", {}).get("dataset_id") != "unimorph":
+                  raise SystemExit(f"Unexpected assertion in filtered JSONL at line {line_number}.")
+              src = item["source"]
+              if src.get("dataset_version") != allowed_revision:
+                  raise SystemExit("Unexpected UniMorph source revision.")
+              if src.get("licence_id") != "CC-BY-SA-3.0":
+                  raise SystemExit("Unexpected UniMorph inflection licence identifier.")
+              if src.get("lineage_group") != "unimorph-english-inflection":
+                  raise SystemExit("UniMorph inflection lineage group mismatch.")
+              if not src.get("source_record_locator") or not src.get("source_record_hash") or not src.get("source_snapshot_sha256"):
+                  raise SystemExit("An assertion is missing exact source-row provenance.")
+              obj = item.get("object", {})
+              form = obj.get("normalized_form", "").strip().casefold()
+              lemma = item.get("subject", {}).get("normalized_form", "").strip().casefold()
+              if not form or not lemma:
+                  raise SystemExit("An inflection assertion has an empty endpoint.")
+              forms.add(form)
+              lemmas.add(lemma)
+              source_files[src["source_file"]] += 1
+              for pos in obj.get("boku_pos", []) or ["unknown"]:
+                  pos_forms.setdefault(pos, set()).add(form)
+              rows += 1
+          if not rows:
+              raise SystemExit("No UniMorph inflection assertions were produced.")
+          shutil = __import__("shutil")
+          shutil.copyfile(source, packet / "unimorph-inflection-review.jsonl")
+          manifest = {
+              "packet_type": "private_unimorph_inflection_lexical_review",
+              "source_repository": "Gwizdo/Boku-Datasets",
+              "source_revision": allowed_revision,
+              "source_file": "UniMorph/eng-master/eng",
+              "source_license": "CC BY-SA 3.0",
+              "source_license_id": "CC-BY-SA-3.0",
+              "lineage_group": "unimorph-english-inflection",
+              "assertion_kind_filter": ["inflection"],
+              "assertion_rows": rows,
+              "unique_inflected_forms": len(forms),
+              "unique_lemmas": len(lemmas),
+              "unique_forms_by_pos": {k: len(v) for k, v in sorted(pos_forms.items())},
+              "rows_by_source_file": dict(sorted(source_files.items())),
+              "jsonl_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+              "all_rows_schema_validated": True,
+              "contains_source_row_locators_and_hashes": True,
+              "automatic_approval": False,
+              "human_linguistic_review_complete": False,
+              "rights_clearance_confirmed": False,
+              "owner_release_approval_complete": False,
+              "production_authorized": False
+          }
+          (packet / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          (packet / "README.md").write_text(
+              "# Private UniMorph inflection review batch\n\n"
+              "Contains only schema-validated UniMorph English inflection assertions. Each row retains lemma, inflected form, "
+              "feature bundle, POS, pinned dataset revision, source-row locator/hash, snapshot digest, licence and lineage.\n\n"
+              "These are morphological forms, not automatically approved dictionary headwords. Review lexical status, "
+              "frequency/utility, POS, feature bundle, spelling and learner suitability before any dictionary addition. "
+              "This packet is private review material only. No production import or approval is implied.\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(manifest, sort_keys=True))
+          PY
+      - name: Publish verified batch to a new private Hugging Face branch
+        if: ${{ inputs.publish_private_batch }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+
+          repo = "Gwizdo/Boku-Datasets"
+          branch = f"review/unimorph-inflections-run-{os.environ['GITHUB_RUN_ID']}"
+          folder = Path(os.environ["RUNNER_TEMP"]) / "unimorph-inflection-private-review"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          base = api.dataset_info(repo)
+          api.create_branch(repo, branch, repo_type="dataset", revision=base.sha)
+          api.upload_folder(
+              repo_id=repo, repo_type="dataset", folder_path=str(folder),
+              path_in_repo="review-batches/unimorph-inflections",
+              revision=branch,
+              commit_message="Add verified UniMorph inflection review batch"
+          )
+          published = api.dataset_info(repo, revision=branch)
+          files = sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
+          for relative in files:
+              remote = hf_hub_download(
+                  repo_id=repo, repo_type="dataset",
+                  filename=f"review-batches/unimorph-inflections/{relative}",
+                  revision=published.sha, token=os.environ["HF_TOKEN"], force_download=True
+              )
+              if hashlib.sha256((folder / relative).read_bytes()).hexdigest() != hashlib.sha256(Path(remote).read_bytes()).hexdigest():
+                  raise SystemExit(f"Remote byte verification failed for {relative}.")
+          print(f"Private batch published and byte-verified on {branch}; {len(files)} files.")
+          PY
+      - name: Skip private publication unless explicitly selected
+        if: ${{ !inputs.publish_private_batch }}
+        run: echo "Review batch built and verified locally. No Hugging Face write was requested."
+      - name: Remove private source and review staging
+        if: always()
+        shell: bash
+        run: |
+          rm -rf "${RUNNER_TEMP}/unimorph-inflection-review.jsonl"
+          rm -rf "${RUNNER_TEMP}/unimorph-inflection-private-review"
+          rm -rf dataset-audit
+          rm -rf "$HOME/.cache/huggingface"

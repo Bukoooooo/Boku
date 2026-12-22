@@ -177,3 +177,44 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test('Browse is a separate mobile view: Random Words stay on Home and header navigation is visible and text-first', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => !document.querySelector('#wordBrowsePanel')?.classList.contains('hidden'));
+    const browseState = await page.evaluate(() => ({
+      randomWordsHidden: document.querySelector('#bokuWordShelf')?.classList.contains('hidden') &&
+        getComputedStyle(document.querySelector('#bokuWordShelf')).display === 'none',
+      featuredHidden: document.querySelector('.boku-promo-shell')?.classList.contains('hidden') &&
+        getComputedStyle(document.querySelector('.boku-promo-shell')).display === 'none',
+      browseVisible: getComputedStyle(document.querySelector('#wordBrowsePanel')).display !== 'none',
+      navVisible: getComputedStyle(document.querySelector('header .header-nav')).display !== 'none',
+      navColumns: getComputedStyle(document.querySelector('header .header-nav .navtabs-main')).gridTemplateColumns,
+      browseTextOnly: getComputedStyle(document.querySelector('#tabBrowse')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+        getComputedStyle(document.querySelector('#tabBrowse')).borderTopWidth === '0px'
+    }));
+    assert.equal(browseState.randomWordsHidden, true, 'Random Words must not appear inside Browse');
+    assert.equal(browseState.featuredHidden, true, 'the featured Main WordCard belongs only to Home');
+    assert.equal(browseState.browseVisible, true, 'Browse content must be the active view');
+    assert.equal(browseState.navVisible, true, 'the header navigation must remain visible on mobile');
+    assert.equal(browseState.navColumns.trim().split(/\\s+/).length, 4, 'header navigation has four aligned primary destinations');
+    assert.equal(browseState.browseTextOnly, true, 'header navigation labels are text-first, not button surfaces');
+
+    await page.locator('#tabWords').click();
+    await page.waitForFunction(() => !document.querySelector('#bokuWordShelf')?.classList.contains('hidden'));
+    assert.notEqual(await page.locator('#bokuWordShelf').evaluate(el => getComputedStyle(el).display), 'none',
+      'Random Words return on Home');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

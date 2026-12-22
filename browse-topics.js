@@ -131,7 +131,13 @@
     initialized = true;
     disableMobileSpellingCorrections();
 
-    $('tabBrowse')?.addEventListener('click', () => requestAnimationFrame(renderBrowse));
+    $('tabBrowse')?.addEventListener('click', () => {
+      document.body.classList.add('browse-view-active', 'mobile-browse-active');
+      $('topicsSection')?.classList.add('hidden');
+      page = 0;
+      activeLetter = '';
+      requestAnimationFrame(renderBrowse);
+    });
     $('tabTopics')?.addEventListener('click', () => {
       if (typeof window.BokuVocabularyTopicsShow === 'function') window.BokuVocabularyTopicsShow();
     });

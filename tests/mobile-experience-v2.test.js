@@ -41,10 +41,10 @@ test('mobile Browse retains a working category selector and swipeable A-Z naviga
     assert.ok(html.includes('id="' + id + '"'), id + ' exists in the app');
   }
   assert.match(browse, /function renderLetterNav\(words\)/);
-  assert.match(browse, /letterNav\.addEventListener\('click'/);
-  assert.match(browse, /category\.addEventListener\('change'/);
-  assert.match(browse, /search\.addEventListener\('input'/);
-  assert.match(browse, /listRoot\.addEventListener\('click'/);
+  assert.match(browse, /letterNav\?\.addEventListener\('click'/);
+  assert.match(browse, /category\?\.addEventListener\('change'/);
+  assert.match(browse, /search\?\.addEventListener\('input'/);
+  assert.match(browse, /listRoot\?\.addEventListener\('click'/);
   assert.match(browse, /data-open-word/);
 });
 
@@ -52,7 +52,7 @@ test('mobile selectors and A-Z controls have touch-sized styling', () => {
   assert.match(css, /#wordSearchField select[\s\S]*?min-height: 40px/);
   assert.match(css, /#browseAlphabet button[\s\S]*?min-height: 31px/);
   assert.match(css, /#browseAlphabet button\.active/);
-  assert.match(css, /#wordList\.browse-word-grid[\s\S]*?grid-template-columns: repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(browseFixCss, /#wordList\.browse-word-grid[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
 });
 
 test('mobile navigation follows the LootBar hierarchy with a three-item bottom dock', () => {

@@ -35,6 +35,11 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                             "automatic_role_resolution": False, "items": [
                                 {"pair_id": "b" * 64, "word": "example"}
                             ]}), encoding="utf-8")
+            (root / "morphoseg-fixie-private-review/priority-3-review.json").write_text(
+                json.dumps({"priority": "P3_multiple_analyses",
+                            "automatic_analysis_selection": False, "items": [
+                                {"item_id": "c" * 64, "word": "example"}
+                            ]}), encoding="utf-8")
             payload = build_private_zip(root)
             archive_path = root / "packet.zip"
             archive_path.write_bytes(payload)
@@ -52,6 +57,10 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                     "morphoseg-fixie-private-review/priority-2-review.json"))
                 self.assertEqual(len(p2["items"]), 1)
                 self.assertFalse(p2["automatic_role_resolution"])
+                p3 = json.loads(archive.read(
+                    "morphoseg-fixie-private-review/priority-3-review.json"))
+                self.assertEqual(len(p3["items"]), 1)
+                self.assertFalse(p3["automatic_analysis_selection"])
 
     def test_invalid_p1_integrity_packet_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

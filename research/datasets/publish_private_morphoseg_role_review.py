@@ -16,6 +16,7 @@ PRIVATE_PATH = f"review-queues/morphoseg-fixie-role-review-2026-12-14-{REVISION_
 FILES = ["morphoseg-fixie-private-review/role-review.json",
          "morphoseg-fixie-private-review/integrity-review.json",
          "morphoseg-fixie-private-review/priority-2-review.json",
+         "morphoseg-fixie-private-review/priority-3-review.json",
          "morphoseg-fixie-private-review/README.md",
          "research/datasets/morphoseg_role_review_decision_schema.json"]
 

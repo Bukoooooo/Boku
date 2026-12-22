@@ -756,7 +756,7 @@ test('desktop Browse uses four columns and the canonical WordCard remains presen
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
     const columns = await page.locator('#wordList').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(columns, 4, 'wide desktop Browse presents four SecondaryWordCardViewer columns');
-    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
+    await page.locator('#tabWords').click();
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
     assert.ok(await page.locator('#featuredWordCard .word-card').boundingBox(), 'desktop Main WordCard has a measurable size');
     assert.equal(await page.locator('#layoutCardWidth, #layoutCardHeight').count(), 0, 'retired card-size sliders are absent');

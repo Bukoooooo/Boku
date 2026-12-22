@@ -132,6 +132,9 @@
     disableMobileSpellingCorrections();
 
     $('tabBrowse')?.addEventListener('click', () => requestAnimationFrame(renderBrowse));
+    $('tabTopics')?.addEventListener('click', () => {
+      if (typeof window.BokuVocabularyTopicsShow === 'function') window.BokuVocabularyTopicsShow();
+    });
     $('tabWords')?.addEventListener('click', () => {
       document.body.classList.remove('browse-view-active', 'mobile-browse-active');
     });

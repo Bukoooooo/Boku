@@ -64,13 +64,14 @@
   function renderPagination(pageCount) {
     const root = $('wordPagination');
     if (!root) return;
-    const buttons = [];
-    if (page > 0) buttons.push('<button type="button" data-mobile-page="' + (page - 1) + '" aria-label="Previous page">‹</button>');
-    buttons.push('<span id="mobileBrowsePageInfo" aria-live="polite">Page ' + (page + 1) + ' of ' + pageCount + '</span>');
-    if (page < pageCount - 1) buttons.push('<button type="button" data-mobile-page="' + (page + 1) + '" aria-label="Next page">›</button>');
-    root.innerHTML = buttons.join('');
+    const previous = $('prevPage');
+    const next = $('nextPage');
+    const info = $('pageInfo');
+    if (previous) previous.disabled = page <= 0;
+    if (next) next.disabled = page >= pageCount - 1;
+    if (info) info.textContent = 'Page ' + (page + 1) + ' of ' + pageCount;
     root.classList.toggle('hidden', pageCount <= 1);
-    root.style.display = pageCount <= 1 ? 'none' : 'flex';
+    root.querySelector('.browse-page-jump')?.classList.add('hidden');
   }
 
   function renderBrowse() {
@@ -158,6 +159,8 @@
       page = 0;
       renderBrowse();
     });
+    $('prevPage')?.addEventListener('click', () => { if (page > 0) { page -= 1; renderBrowse(); } });
+    $('nextPage')?.addEventListener('click', () => { page += 1; renderBrowse(); });
     $('wordPagination')?.addEventListener('click', event => {
       const button = event.target.closest('[data-mobile-page]');
       if (!button) return;

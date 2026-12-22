@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 function startServer() {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) {
       res.writeHead(403).end('Forbidden'); return;

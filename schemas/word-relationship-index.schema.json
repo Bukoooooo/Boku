@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/word-relationship-index.schema.json",
+  "title": "Boku learner-facing typed word relationship index",
+  "description": "A release projection containing only explicitly reviewed and rights-cleared relationships. Candidate research assertions must never be copied directly into this index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_status", "production_authorized", "relationships"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "artifact_status": { "const": "staging_only" },
+    "production_authorized": { "const": false },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" }
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form", "language", "part_of_speech"],
+      "properties": {
+        "form": { "type": "string", "minLength": 1 },
+        "language": { "const": "en" },
+        "part_of_speech": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["noun", "verb", "adjective", "adverb", "other"] }
+        },
+        "sense_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relationship_id", "kind", "subject", "object", "relation", "editorial_review", "rights_review", "provenance"],
+      "properties": {
+        "relationship_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "kind": { "enum": ["derivation", "inflection", "semantic_relation", "etymology"] },
+        "subject": { "$ref": "#/$defs/endpoint" },
+        "object": { "$ref": "#/$defs/endpoint" },
+        "relation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "direction"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "direction": { "enum": ["subject_to_object", "symmetric"] },
+            "morphological_process": { "type": "string" },
+            "affix": { "type": "string" }
+          }
+        },
+        "editorial_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reviewer_ref", "reviewed_at", "rationale", "evidence_ref"],
+          "properties": {
+            "status": { "const": "accepted" },
+            "reviewer_ref": { "type": "string", "minLength": 1 },
+            "reviewed_at": { "type": "string", "format": "date-time" },
+            "rationale": { "type": "string", "minLength": 1 },
+            "evidence_ref": { "type": "string", "minLength": 1 }
+          }
+        },
+        "rights_review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "decision_ref"],
+          "properties": {
+            "status": { "const": "cleared_for_this_distribution" },
+            "decision_ref": { "type": "string", "minLength": 1 }
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["dataset_id", "dataset_version", "licence_id", "attribution", "lineage_group"],
+            "properties": {
+              "dataset_id": { "type": "string", "minLength": 1 },
+              "dataset_version": { "type": "string", "minLength": 1 },
+              "licence_id": { "type": "string", "minLength": 1 },
+              "attribution": { "type": "string", "minLength": 1 },
+              "lineage_group": { "type": "string", "minLength": 1 },
+              "source_url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

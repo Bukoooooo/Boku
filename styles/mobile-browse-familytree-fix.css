@@ -78,6 +78,9 @@
   body #wordBrowsePanel #wordPaginationTop {
     display: none !important;
   }
+  body #wordBrowsePanel #wordPagination .browse-page-jump {
+    display: none !important;
+  }
   body #wordBrowsePanel #wordPagination.hidden {
     display: none !important;
   }

@@ -200,6 +200,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const dock = document.getElementById('mobileBottomNav');
       const browse = document.getElementById('tabBrowse');
       const browseRect = browse?.getBoundingClientRect();
+      const headerNavRect = document.querySelector('.header-nav .navtabs-main')?.getBoundingClientRect();
       const cardRect = card?.getBoundingClientRect();
       const shortcutRect = shortcuts?.getBoundingClientRect();
       const iconCenters = [...document.querySelectorAll('.market-shortcut-icon')].map(node => {
@@ -214,7 +215,9 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
         firstRowEven: iconCenters.length === 5 && Math.abs((iconCenters[1] - iconCenters[0]) - (iconCenters[2] - iconCenters[1])) < 2,
         secondRowCentered: iconCenters.length === 5 && Math.abs(((iconCenters[3] + iconCenters[4]) / 2) - 195) < 3,
         browseIsTextLink: browse?.tagName === 'BUTTON',
-        browseCentered: browseRect ? Math.abs((browseRect.left + browseRect.width / 2) - 195) < 3 : false,
+        browseAlignedInFourLinkRow: browseRect && headerNavRect
+          ? Math.abs((browseRect.left + browseRect.width / 2) - (headerNavRect.left + headerNavRect.width * 0.875)) < 3
+          : false,
         browseHasNoButtonSurface: browse ? getComputedStyle(browse).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(browse).borderTopWidth === '0px' : false,
         dockFixed: getComputedStyle(dock).position === 'fixed'
       };
@@ -226,7 +229,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
     assert.equal(home.firstRowEven, true, 'the three first-row shortcut icons are evenly aligned');
     assert.equal(home.secondRowCentered, true, 'the two second-row shortcut icons are centred as a pair');
     assert.equal(home.browseIsTextLink, true, 'the top Browse navigation is a clickable text-only control');
-    assert.equal(home.browseCentered, true, 'the top Browse text link is centred');
+    assert.equal(home.browseAlignedInFourLinkRow, true, 'the top Browse text link occupies the fourth equal slot in the four-destination header row');
     assert.equal(home.browseHasNoButtonSurface, true, 'the top Browse text link has no button surface');
     assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
 

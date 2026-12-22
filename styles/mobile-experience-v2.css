@@ -1529,3 +1529,11 @@
     margin-top: 7px !important;
   }
 }
+
+
+/* Keep the shared mobile secondary-card frame token aligned with the approved compact size. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active {
+    --mobile-secondary-card-height: 120px !important;
+  }
+}

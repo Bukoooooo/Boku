@@ -199,14 +199,14 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const shortcuts = document.querySelector('.market-shortcuts');
       const dock = document.getElementById('mobileBottomNav');
       return {
-        searchInMain: search?.parentElement?.id === 'MobileLayOut101',
-        searchAfterCard: promo?.nextElementSibling === search && search.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
+        searchInMain: search?.parentElement?.tagName === 'HEADER',
+        searchAfterCard: search?.getBoundingClientRect().bottom <= card?.getBoundingClientRect().top + 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
         shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
       };
     });
-    assert.equal(home.searchInMain, true, 'mobile global search is moved out of the header and into main');
-    assert.equal(home.searchAfterCard, true, 'mobile global search follows the featured Main WordCard');
+    assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');
+    assert.equal(home.searchAfterCard, true, 'mobile global search appears above the featured Main WordCard');
     assert.equal(home.shortcutColumns, 3, 'Home shortcuts use the approved three-column icon grid');
     assert.equal(home.shortcutsClearDock, true, 'Home shortcuts do not sit underneath the fixed bottom dock');
 
@@ -636,6 +636,10 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       }, null, { timeout: 20000 });
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
+      if (viewport.width <= 600) {
+        assert.equal(await page.locator('#wordHistoryPanel').isVisible(), false, 'mobile home omits Viewing History');
+        await page.screenshot({ path: path.join(outputDir, 'boku-mobile-history.png') });
+      }
       if (viewport.width > 600) {
         const shelfColumns = await page.locator('#bokuWordShelfGrid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
         assert.equal(shelfColumns, 4, 'Boku Library shelf uses four desktop columns');

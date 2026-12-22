@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from jsonschema import Draft202012Validator
 
 from research.datasets.validate_morphoseg_fixie_human_decisions import (
     build_templates, packet_items, validate_all,
@@ -59,6 +60,24 @@ def write_packets(root):
 
 
 class HumanDecisionValidatorTests(unittest.TestCase):
+    def test_four_tier_schema_accepts_valid_p2_and_rejects_missing_priority(self):
+        schema_path = Path(__file__).with_name("morphoseg_fixie_human_decision_schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        valid = {
+            "review_item_id": H2,
+            "priority": P2,
+            "review_decision": "accept_both_as_alternatives",
+            "selected_source_record_hashes": [H1, H2],
+            "decision_evidence": "Both analyses have evidence and are retained.",
+            "reviewed_by": "reviewer-01",
+            "reviewed_at_utc": "2026-12-22T12:00:00Z",
+        }
+        self.assertEqual(list(validator.iter_errors(valid)), [])
+        invalid = dict(valid)
+        invalid.pop("priority")
+        self.assertTrue(list(validator.iter_errors(invalid)))
+
     def test_blank_templates_cover_all_four_tiers_without_words(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

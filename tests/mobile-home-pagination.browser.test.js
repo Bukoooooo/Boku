@@ -120,7 +120,7 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
         document.querySelectorAll('#wordList .secondary-card-view .word-open[data-open-word]').length > 0);
       assert.ok(await page.locator('#wordList .secondary-card-view .word-open[data-open-word]').count() > 0,
         'Home Browse shortcut ' + trigger + ' opens the populated Browse workspace');
-      await page.locator('#tabWords').click();
+      await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     }
 
     await page.locator('#tabBrowse').click();

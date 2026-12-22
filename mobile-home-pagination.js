@@ -3,6 +3,9 @@
   if (!window.matchMedia || !window.matchMedia('(max-width: 600px)').matches) return;
 
   const PAGE_SIZE = 4;
+  // Mobile uses every history entry, split into pages; desktop keeps its existing preview behavior.
+  if (typeof showAllWordHistory !== 'undefined') showAllWordHistory = true;
+  if (typeof renderWordHistory === 'function') renderWordHistory();
   const targets = [
     { id: 'wordHistoryList', card: '.secondary-card-view', label: 'Viewing History' },
     { id: 'bokuWordShelfGrid', card: '.boku-shelf-card', label: 'Random Words' }

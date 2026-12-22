@@ -813,7 +813,7 @@
   body.mobile-layout-101-active > header .settings-toggle .settings-icon {
     font-size: 17px !important;
   }
-  body.mobile-layout-101-active > header .header-nav {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
@@ -822,15 +822,15 @@
     background: transparent !important;
     box-shadow: none !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main {
     display: block !important;
     width: 100% !important;
     overflow: visible !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > button {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > button {
     display: none !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > #tabBrowse {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
@@ -849,14 +849,14 @@
     line-height: 1.15 !important;
     text-align: left !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > #tabBrowse::after {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse::after {
     content: "⌄";
     margin-left: 8px;
     color: #ffcc24;
     font-size: 18px;
     font-weight: 700;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > #tabBrowse.active {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse.active {
     color: #f7f7f7 !important;
     background: transparent !important;
     border: 0 !important;
@@ -1293,7 +1293,7 @@
    and centered text-only Browse navigation. Desktop styles are untouched. */
 @media (max-width: 600px) {
   /* Keep the single header destination as centered clickable text, not a button tile. */
-  body.mobile-layout-101-active > header .header-nav {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav {
     display: flex !important;
     justify-content: center !important;
     width: 100% !important;
@@ -1301,17 +1301,17 @@
     margin: 0 auto !important;
     box-sizing: border-box !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
     width: 100% !important;
     text-align: center !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > button {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > button {
     display: none !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > #tabBrowse {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse {
     display: inline !important;
     width: auto !important;
     min-width: 0 !important;
@@ -1332,7 +1332,7 @@
     appearance: none !important;
     -webkit-appearance: none !important;
   }
-  body.mobile-layout-101-active > header .header-nav .navtabs-main > #tabBrowse::after {
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse::after {
     content: none !important;
     display: none !important;
   }

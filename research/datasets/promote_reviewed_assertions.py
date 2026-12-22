@@ -5,7 +5,7 @@ This is intentionally separate from the legacy family-pair CSV review format:
 a pair-level decision is not sufficient to identify a pinned source assertion.
 """
 from __future__ import annotations
-import argparse, hashlib, json
+import argparse, hashlib, json, re
 from pathlib import Path
 from datetime import datetime
 from typing import Any
@@ -71,6 +71,8 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
             result = {"form": form, "language": "en", "part_of_speech": sorted(set(pos))}
             if value.get("sense_id"): result["sense_id"] = value["sense_id"]
             return result
+        if not isinstance(subject, dict) or not isinstance(obj, dict) or not isinstance(rel, dict):
+            raise ValueError(f"subject, object and relation must be objects: {aid}")
         if not isinstance(rel.get("relation_type"), str) or not rel["relation_type"].strip():
             raise ValueError(f"typed relation label missing: {aid}")
         direction = rel.get("direction")
@@ -90,8 +92,18 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         rights_row = rights_by_scope.get(source_scope)
         if not rights_row or rights_row.get("status") != "cleared_for_this_distribution":
             raise ValueError(f"no exact-scope cleared rights decision for assertion {aid}")
-        if not rights_row.get("decision_id") or not src.get("licence_id") or not src.get("attribution_id"):
-            raise ValueError(f"rights decision ID, licence and attribution are required: {aid}")
+        if not isinstance(rights_row.get("decision_id"), str) or not re.fullmatch("[a-f0-9]{32,64}", rights_row["decision_id"]):
+            raise ValueError(f"rights decision ID must be a 32-64 character lowercase hexadecimal digest: {aid}")
+        for field in ("dataset_id", "dataset_version", "source_file", "source_record_locator", "source_record_hash", "source_snapshot_sha256", "licence_id", "attribution_id"):
+            if not isinstance(src.get(field), str) or not src[field].strip():
+                raise ValueError(f"source provenance field {field} is required: {aid}")
+        for field in ("source_record_hash", "source_snapshot_sha256"):
+            if not re.fullmatch("[a-f0-9]{64}", src[field]):
+                raise ValueError(f"{field} must be a SHA-256 digest: {aid}")
+        if not isinstance(d.get("source_partition"), str) or not d["source_partition"].strip():
+            raise ValueError(f"source_partition is required: {aid}")
+        if not isinstance(d.get("decision_id"), str) or not d["decision_id"].strip():
+            raise ValueError(f"editorial decision_id is required: {aid}")
         provenance = {
             "dataset_id": src["dataset_id"], "dataset_version": src["dataset_version"],
             "source_file": src["source_file"], "source_record_locator": src["source_record_locator"],

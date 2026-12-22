@@ -1,6 +1,6 @@
 /* Mobile Browse reuses the approved compact SecondaryWordCardViewer frame. */
 @media (max-width: 600px) {
-  #wordBrowsePanel #wordList.browse-word-grid {
+  body #wordBrowsePanel #wordList.browse-word-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     grid-auto-rows: 120px !important;
@@ -9,7 +9,7 @@
     gap: 9px !important;
     margin: 10px 0 14px !important;
   }
-  #wordBrowsePanel #wordList .browse-word-entry {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-word-entry {
     position: relative !important;
     display: flex !important;
     width: 100% !important;
@@ -23,7 +23,7 @@
     border: 0 !important;
     background: transparent !important;
   }
-  #wordBrowsePanel #wordList .browse-word-entry > .boku-shelf-card.secondary-card-view {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-word-entry > .boku-shelf-card.secondary-card-view {
     display: flex !important;
     flex: 1 1 auto !important;
     width: 100% !important;
@@ -34,7 +34,7 @@
     margin: 0 !important;
     box-sizing: border-box !important;
   }
-  #wordBrowsePanel #wordList .browse-word-entry > .boku-shelf-card.secondary-card-view > .word-card {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-word-entry > .boku-shelf-card.secondary-card-view > .word-card {
     width: 100% !important;
     height: 120px !important;
     min-height: 120px !important;
@@ -42,7 +42,7 @@
     padding: 10px !important;
     overflow: hidden !important;
   }
-  #wordBrowsePanel #wordList .browse-card-select {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-card-select {
     position: absolute !important;
     z-index: 9 !important;
     top: 5px !important;
@@ -54,12 +54,12 @@
     border-radius: 50% !important;
     font-size: 12px !important;
   }
-  #wordBrowsePanel #wordList .browse-word-entry.is-selected .secondary-card-view {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-word-entry.is-selected .secondary-card-view {
     outline: 2px solid var(--accent) !important;
     outline-offset: 1px !important;
     border-radius: 13px !important;
   }
-  #wordBrowsePanel #wordList .browse-empty {
+  body #wordBrowsePanel #wordList.browse-word-grid .browse-empty {
     grid-column: 1 / -1 !important;
   }
   #wordBrowsePanel #wordPagination {
@@ -75,10 +75,10 @@
     font-size: 11px !important;
   }
 
-  #wordBrowsePanel #wordPaginationTop {
+  body #wordBrowsePanel #wordPaginationTop {
     display: none !important;
   }
-  #wordBrowsePanel #wordPagination.hidden {
+  body #wordBrowsePanel #wordPagination.hidden {
     display: none !important;
   }
 

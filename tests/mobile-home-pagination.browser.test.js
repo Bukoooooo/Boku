@@ -142,7 +142,7 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
     assert.ok(browse.count > 0, 'Browse should populate word cards');
     assert.equal(browse.cardHeight, 120, 'Browse cards should match compact Viewing History cards');
     assert.equal(browse.cardTemplate, true, 'Browse cards should use the full SecondaryWordCard template');
-    assert.equal(browse.columns.trim().split(/\\s+/).length, 2, 'Browse cards should use the same two-column mobile rhythm: ' + JSON.stringify(browse));
+    assert.equal(browse.columns.trim().split(/\s+/).length, 2, 'Browse cards should use the same two-column mobile rhythm: ' + JSON.stringify(browse));
 
     await page.evaluate(() => window.BokuBrowseBridge.openWord('beautiful'));
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word')?.textContent.trim().toLowerCase() === 'beautiful');

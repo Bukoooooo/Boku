@@ -1513,3 +1513,11 @@
     max-height: 48px !important;
   }
 }
+
+
+/* 2026-12-22: keep the header divider visually separate from the search field. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #mobileAppShell > header .header-search-row {
+    margin-top: 7px !important;
+  }
+}

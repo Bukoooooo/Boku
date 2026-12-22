@@ -112,7 +112,8 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
 
     for (const trigger of [
       '.market-shortcuts [data-market-target="tabBrowse"]',
-      '.boku-shelf-heading [data-boku-target="tabBrowse"]'
+      '.boku-shelf-heading [data-boku-target="tabBrowse"]',
+      '#mobileBottomNav [data-mobile-target="tabBrowse"]'
     ]) {
       await page.locator(trigger).click();
       await page.waitForFunction(() => !document.querySelector('#wordBrowsePanel')?.classList.contains('hidden') &&

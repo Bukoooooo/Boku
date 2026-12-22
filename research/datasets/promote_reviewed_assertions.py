@@ -87,7 +87,7 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         try: datetime.fromisoformat(reviewed_at.replace("Z","+00:00"))
         except ValueError: raise ValueError(f"reviewed_at must be ISO-8601: {aid}")
         source_scope = (src.get("dataset_id"), src.get("dataset_version"), src.get("source_snapshot_sha256"),
-                        d.get("source_partition"), src.get("transformation_id"), output_channel,
+                        src.get("source_file"), src.get("transformation_id"), output_channel,
                         distribution_model, commercial_use, jurisdiction)
         rights_row = rights_by_scope.get(source_scope)
         if not rights_row or rights_row.get("status") != "cleared_for_this_distribution":
@@ -117,7 +117,7 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         rights_decision = {
             "status": "cleared_for_this_distribution", "decision_id": rights_row["decision_id"],
             "dataset_id": src["dataset_id"], "dataset_version": src["dataset_version"],
-            "source_snapshot_sha256": src["source_snapshot_sha256"], "source_partition": d["source_partition"],
+            "source_snapshot_sha256": src["source_snapshot_sha256"], "source_partition": src["source_file"],
             "transformation_id": src["transformation_id"], "output_channel": output_channel,
             "distribution_model": distribution_model, "commercial_use": commercial_use, "jurisdiction": jurisdiction
         }

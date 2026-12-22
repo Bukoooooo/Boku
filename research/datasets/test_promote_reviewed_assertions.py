@@ -1,5 +1,5 @@
 import unittest
-from promote_reviewed_assertions import promote
+from research.datasets.promote_reviewed_assertions import promote
 
 class PromotionTests(unittest.TestCase):
     def setUp(self):

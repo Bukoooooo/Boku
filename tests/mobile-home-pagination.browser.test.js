@@ -131,13 +131,18 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
         count: cards.length,
         cardHeight: cards[0]?.getBoundingClientRect().height,
         cardTemplate: Boolean(cards[0]?.querySelector('.word-card .word-open[data-open-word]')),
-        columns: getComputedStyle(document.querySelector('#wordList')).gridTemplateColumns
+        columns: getComputedStyle(document.querySelector('#wordList')).gridTemplateColumns,
+        display: getComputedStyle(document.querySelector('#wordList')).display,
+        listClass: document.querySelector('#wordList').className,
+        mobileLayout: document.body.classList.contains('mobile-layout-101-active'),
+        mediaMatch: matchMedia('(max-width:600px)').matches,
+        stylesheetLoaded: Boolean(document.querySelector('link[href*="mobile-browse-familytree-fix.css"]')?.sheet)
       };
     });
     assert.ok(browse.count > 0, 'Browse should populate word cards');
     assert.equal(browse.cardHeight, 120, 'Browse cards should match compact Viewing History cards');
     assert.equal(browse.cardTemplate, true, 'Browse cards should use the full SecondaryWordCard template');
-    assert.equal(browse.columns.trim().split(/\\s+/).length, 2, 'Browse cards should use the same two-column mobile rhythm');
+    assert.equal(browse.columns.trim().split(/\\s+/).length, 2, 'Browse cards should use the same two-column mobile rhythm: ' + JSON.stringify(browse));
 
     await page.evaluate(() => window.BokuBrowseBridge.openWord('beautiful'));
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word')?.textContent.trim().toLowerCase() === 'beautiful');

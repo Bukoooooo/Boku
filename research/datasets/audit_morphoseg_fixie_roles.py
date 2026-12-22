@@ -80,7 +80,7 @@ with open(fixie_local, encoding="utf-8", errors="replace", newline="") as handle
         fixie_structure_counts["+".join(roles)] += 1
         fixie_by_word[word].append({
             "row": row_no, "hash": row_hash, "surface": surface,
-            "underlying": underlying, "roles": roles
+            "underlying": underlying, "roles": roles, "raw_roles": raw_roles
         })
 
 morpho_paths = {
@@ -139,7 +139,7 @@ for split, path in morpho_paths.items():
             }
             morpho_by_word[word].append({
                 "split": split, "row": source_row_number(row_offset, i), "hash": digest(raw_record),
-                "segments": segments, "roles": roles
+                "segments": segments, "roles": roles, "raw_roles": list(raw_roles)
             })
         row_offset += batch.num_rows
 
@@ -370,6 +370,55 @@ private_packet = {
 }
 (private_out / "role-review.json").write_text(
     json.dumps(private_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+# P1 integrity review includes the private source-bearing records for each affected word.
+# This is separate from exact-surface role-pair review and is never uploaded publicly.
+p1_integrity_items = []
+for word, item in sorted(queue_by_word.items()):
+    reasons = item["reason_codes"]
+    if not ({"morphoseg_segment_pos_length_mismatch",
+             "morphoseg_missing_segment_pos_label"} & reasons):
+        continue
+    source_rows = {
+        "fixie": [
+            {"row": row["row"], "surface_segments": list(row["surface"]),
+             "underlying_morphemes": list(row["underlying"]),
+             "raw_role_labels": list(row["raw_roles"]), "normalized_roles": list(row["roles"]),
+             "source_record_sha256": row["hash"]}
+            for row in fixie_by_word.get(word, [])
+        ],
+        "morphoseg": [
+            {"split": row["split"], "row": row["row"], "segments": list(row["segments"]),
+             "raw_role_labels": list(row["raw_roles"]), "normalized_roles": list(row["roles"]),
+             "segment_count": len(row["segments"]), "role_label_count": len(row["roles"]),
+             "source_record_sha256": row["hash"]}
+            for row in morpho_by_word.get(word, [])
+        ]
+    }
+    item_id = digest({
+        "source_revision": REVISION, "word": word,
+        "fixie_hashes": [row["source_record_sha256"] for row in source_rows["fixie"]],
+        "morphoseg_hashes": [
+            {"split": row["split"], "hash": row["source_record_sha256"]}
+            for row in source_rows["morphoseg"]
+        ]
+    })
+    p1_integrity_items.append({
+        "item_id": item_id, "word": word,
+        "reason_codes": sorted(reasons),
+        "review_status": "needs_human_review",
+        "sources": source_rows
+    })
+integrity_packet = {
+    "source_revision": REVISION,
+    "priority": "P1_integrity_or_role_label_problem",
+    "decision_status": "needs_human_review",
+    "automatic_repair": False,
+    "items": p1_integrity_items,
+    "note": "Private source-bearing integrity packet. Raw labels and segmentation rows are included only for human inspection; no corrections are prefilled."
+}
+(private_out / "integrity-review.json").write_text(
+    json.dumps(integrity_packet, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
 (private_out / "README.md").write_text(
     "# Private Fixie and MorphoSeg role-review packet\n\n"
     "This packet contains source lexical forms and segmentation analyses for human review only. "

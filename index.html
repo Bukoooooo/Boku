@@ -3133,8 +3133,7 @@ function syncShellPlacement(isMobile){
    body.insertBefore(shell,header||main||collection||null);
   }
   [header,main,collection].filter(Boolean).forEach(node=>{if(node.parentElement!==shell)shell.appendChild(node);});
-  const promo=main&&main.querySelector('.boku-promo-shell.boku-wordcard-only');
-  if(searchRow&&promo&&searchRow.parentElement!==main)promo.insertAdjacentElement('afterend',searchRow);
+  if(searchRow&&header&&searchRow.parentElement!==header)header.appendChild(searchRow);
  }else if(shell){
   const header=shell.querySelector(':scope > header');
   const main=shell.querySelector(':scope > main');

@@ -274,21 +274,20 @@ test('Viewing History SecondaryWordCardViewers have a fixed equal-height frame',
 });
 
 
-test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses a compact list', () => {
+test('Desktop and mobile Browse use SecondaryWordCardViewer cards with compact mobile sizing', () => {
   const desktopBrowse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   const mobileBrowse = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   const secondaryCss = fs.readFileSync(path.join(root, 'styles', 'secondary-card-view.css'), 'utf8');
-  const mobileCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse.css'), 'utf8');
+  const mobileCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
   assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(mobileBrowse, /const pageSize\s*=\s*16/);
-  assert.match(mobileBrowse, /class="browse-word-tile" data-open-word=/);
-  assert.doesNotMatch(mobileBrowse, /BokuBrowseBridge\.renderCard\(word\)/);
-  assert.match(mobileCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(mobileBrowse, /bridge\(\)\.renderCard\(item, \{ definitionPreviewLimit: 80 \}\)/);
+  assert.match(mobileBrowse, /class="boku-shelf-card secondary-card-view"/);
+  assert.match(mobileCss, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important/);
+  assert.match(mobileCss, /grid-auto-rows: 120px/);
   assert.match(secondaryCss, /body\.layout-hybrid \.boku-shelf-card\.secondary-card-view>\.word-card/);
-  assert.match(secondaryCss, /#wordBrowsePanel #wordList\.browse-word-grid\s*\{[^}]*grid-auto-rows:250px!important/);
 });
-
 
 test('Home WordCard audio uses browser speech synthesis with an available English voice', () => {
   assert.match(html, /function speak\(word\)/);

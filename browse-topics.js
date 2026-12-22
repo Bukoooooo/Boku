@@ -149,7 +149,7 @@
       activeLetter = '';
       requestAnimationFrame(renderBrowse);
     });
-    document.getElementById('tabTopics')?.addEventListener('click', showTopics);
+    document.getElementById('tabTopics').addEventListener('click',showTopics);
     $('tabWords')?.addEventListener('click', () => {
       document.body.classList.remove('browse-view-active', 'mobile-browse-active');
     });

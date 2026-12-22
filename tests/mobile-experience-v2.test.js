@@ -54,12 +54,20 @@ test('mobile selectors and A-Z controls have touch-sized styling', () => {
   assert.match(css, /#wordList\.browse-word-grid[\s\S]*?grid-template-columns: repeat\(3,minmax\(0,1fr\)\)/);
 });
 
-test('navigation uses the existing inline SVG icons and fixed five-item dock', () => {
+test('mobile navigation follows the LootBar hierarchy with a three-item bottom dock', () => {
   const start = html.indexOf('<nav id="mobileBottomNav"');
   const end = html.indexOf('</nav>', start) + 6;
   const nav = html.slice(start, end);
-  assert.equal((nav.match(/<svg\b/g) || []).length, 5);
-  assert.match(css, /#mobileBottomNav[\s\S]*?grid-template-columns: repeat\(5,minmax\(0,1fr\)\)/);
+  assert.equal((nav.match(/<svg\b/g) || []).length, 3);
+  assert.match(nav, /data-mobile-target="tabWords"[\s\S]*?>Home</);
+  assert.match(nav, /data-mobile-target="tabTopics"[\s\S]*?>Topics</);
+  assert.match(nav, /data-mobile-target="tabBrowse"[\s\S]*?>Browse</);
+  assert.match(css, /header-nav[\s\S]*?#tabBrowse/);
+  assert.match(css, /header-search-row[\s\S]*?header-word-search/);
+  assert.match(css, /market-shortcuts[\s\S]*?grid-template-columns: repeat\(3, minmax\(0,1fr\)\)/);
+  assert.match(css, /#wordHistoryPanel[\s\S]*?display: none/);
+  assert.match(css, /#mobileBottomNav[\s\S]*?grid-template-columns: repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(html, /id="bokuWordShelf"[\s\S]*?Random Words/);
 });
 
 test('mobile theme uses LootBar-inspired charcoal surfaces and yellow accents, not teal', () => {

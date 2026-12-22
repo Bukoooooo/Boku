@@ -1,4 +1,7 @@
 import unittest
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
 from research.datasets.promote_reviewed_assertions import promote
 
 class PromotionTests(unittest.TestCase):
@@ -11,10 +14,10 @@ class PromotionTests(unittest.TestCase):
           "object":{"form":"teacher","language":"en","boku_pos":["noun"]},
           "relation":{"relation_type":"agent_noun","direction":"subject_to_object"},
           "validation":{"status":"candidate"}}
-        self.decision={"assertion_id":"assertion:0000001","decision_id":"review-1","status":"accepted",
+        self.decision={"assertion_id":"assertion:0000001","decision_id":"c"*32,"status":"accepted",
           "reviewer_ref":"reviewer-1","reviewed_at":"2026-12-22T10:00:00Z","rationale":"Clear derivational relation",
           "evidence_refs":["private-review:row-1"],"source_partition":"derivations"}
-        self.rights={"status":"cleared_for_this_distribution","decision_id":"rights-1","dataset_id":"morphynet",
+        self.rights={"status":"cleared_for_this_distribution","decision_id":"d"*32,"dataset_id":"morphynet",
           "dataset_version":"v1","source_snapshot_sha256":"b"*64,"source_partition":"derivations",
           "transformation_id":"boku-dataset-assertion-normalization-v1","output_channel":"web_application",
           "distribution_model":"noncommercial","commercial_use":"no","jurisdiction":"SA"}
@@ -24,6 +27,12 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(summary["promoted"],1)
         self.assertFalse(result["production_authorized"])
         self.assertEqual(result["relationships"][0]["subject"]["form"],"teach")
+    def test_output_conforms_to_staging_schema(self):
+        result, _ = promote([self.assertion],[self.decision],[self.rights],**self.scope)
+        schema = json.loads(Path("schemas/word-relationship-index.schema.json").read_text(encoding="utf-8"))
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(result))
+        self.assertEqual(errors, [])
+
     def test_unreviewed_is_not_promoted(self):
         d={**self.decision,"status":"defer"}
         result,summary=promote([self.assertion],[d],[self.rights],**self.scope)
@@ -38,6 +47,10 @@ class PromotionTests(unittest.TestCase):
     def test_duplicate_decisions_fail(self):
         with self.assertRaisesRegex(ValueError,"duplicates/conflicts"):
             promote([self.assertion],[self.decision,self.decision],[self.rights],**self.scope)
+    def test_malformed_source_hash_fails(self):
+        a={**self.assertion,"source":{**self.assertion["source"],"source_record_hash":"not-a-hash"}}
+        with self.assertRaisesRegex(ValueError,"SHA-256"):
+            promote([a],[self.decision],[self.rights],**self.scope)
     def test_missing_pos_fails(self):
         a={**self.assertion,"subject":{**self.assertion["subject"],"boku_pos":["unknown"]}}
         with self.assertRaisesRegex(ValueError,"POS"):

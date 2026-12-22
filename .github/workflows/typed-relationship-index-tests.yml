@@ -12,6 +12,11 @@ on:
       - "research/datasets/test_validate_word_relationship_index.py"
       - "research/datasets/promote_reviewed_assertions.py"
       - "research/datasets/test_promote_reviewed_assertions.py"
+      - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/test_normalizer_jsonl_export_policy.py"
+      - "research/datasets/test_candidate_form_metrics.py"
+      - "research/datasets/candidate_form_metrics.py"
+      - ".github/workflows/dataset-normalization-preview.yml"
       - "word-relationships.mjs"
       - "tests/word-relationships.test.mjs"
       - ".github/workflows/typed-relationship-index-tests.yml"
@@ -36,6 +41,8 @@ jobs:
         run: python -m unittest research.datasets.test_validate_word_relationship_index -v
       - name: Test assertion-level promotion gates
         run: python -m unittest research.datasets.test_promote_reviewed_assertions -v
+      - name: Test dataset normalizer export and candidate metrics
+        run: python -m unittest research.datasets.test_normalizer_jsonl_export_policy research.datasets.test_candidate_form_metrics -v
       - name: Test WordCard relationship lookup helper
         run: node --test tests/word-relationships.test.mjs
       - name: Validate empty staging artifact

@@ -20,6 +20,18 @@ FILES = ["morphoseg-fixie-private-review/role-review.json",
 
 
 def build_private_zip(root: Path) -> bytes:
+    role_packet = json.loads((root / "morphoseg-fixie-private-review/role-review.json").read_text(encoding="utf-8"))
+    integrity_packet = json.loads((root / "morphoseg-fixie-private-review/integrity-review.json").read_text(encoding="utf-8"))
+    if not isinstance(role_packet.get("items"), list):
+        raise ValueError("Private role-review packet must contain an items array.")
+    integrity_items = integrity_packet.get("items")
+    if (integrity_packet.get("priority") != "P1_integrity_or_role_label_problem"
+            or integrity_packet.get("automatic_repair") is not False
+            or not isinstance(integrity_items, list)):
+        raise ValueError("Private P1 integrity packet has an invalid shape or unsafe repair flag.")
+    item_ids = [item.get("item_id") for item in integrity_items if isinstance(item, dict)]
+    if len(item_ids) != len(integrity_items) or len(set(item_ids)) != len(item_ids):
+        raise ValueError("Private P1 integrity packet contains invalid or duplicate item identifiers.")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for relative in FILES:
@@ -60,6 +72,7 @@ def main():
     print(json.dumps({
         "status": status, "private_repository": REPO, "private_branch": BRANCH,
         "private_path": PRIVATE_PATH, "review_items": len(packet.get("items", [])),
+        "p1_integrity_review_items": len(json.loads(Path("morphoseg-fixie-private-review/integrity-review.json").read_text(encoding="utf-8")).get("items", [])),
         "archive_bytes": len(payload), "archive_sha256": hashlib.sha256(payload).hexdigest(),
         "commit_url": commit_url, "public_artifact_contains_raw_review_rows": False
     }, indent=2))

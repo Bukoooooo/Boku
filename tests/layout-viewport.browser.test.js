@@ -196,25 +196,66 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const promo = document.querySelector('.boku-promo-shell.boku-wordcard-only');
       const search = document.querySelector('.header-search-row');
       const card = document.querySelector('#featuredWordCard .word-card');
-      const shortcuts = document.querySelector('.market-shortcuts');
+      const shortcuts = document.querySelector('#wordSection .home-layout .market-shortcuts');
       const dock = document.getElementById('mobileBottomNav');
+      const browse = document.getElementById('tabBrowse');
+      const browseRect = browse?.getBoundingClientRect();
+      const cardRect = card?.getBoundingClientRect();
+      const shortcutRect = shortcuts?.getBoundingClientRect();
+      const iconCenters = [...document.querySelectorAll('.market-shortcut-icon')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.left + rect.width / 2;
+      });
       return {
         searchInMain: search?.parentElement?.tagName === 'HEADER',
         searchAfterCard: search?.getBoundingClientRect().bottom <= card?.getBoundingClientRect().top + 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
+        shortcutGap: shortcutRect && cardRect ? shortcutRect.top - cardRect.bottom : -1,
+        firstRowEven: iconCenters.length === 5 && Math.abs((iconCenters[1] - iconCenters[0]) - (iconCenters[2] - iconCenters[1])) < 2,
+        secondRowCentered: iconCenters.length === 5 && Math.abs(((iconCenters[3] + iconCenters[4]) / 2) - 195) < 3,
+        browseIsTextLink: browse?.tagName === 'BUTTON',
+        browseCentered: browseRect ? Math.abs((browseRect.left + browseRect.width / 2) - 195) < 3 : false,
+        browseHasNoButtonSurface: browse ? getComputedStyle(browse).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(browse).borderTopWidth === '0px' : false,
         dockFixed: getComputedStyle(dock).position === 'fixed'
       };
     });
     assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');
     assert.equal(home.searchAfterCard, true, 'mobile global search appears above the featured Main WordCard');
     assert.equal(home.shortcutColumns, 6, 'Home shortcuts use the six-column grid to centre the second row');
+    assert.ok(home.shortcutGap >= 24, 'Home shortcuts have a clear gap below the Main WordCard');
+    assert.equal(home.firstRowEven, true, 'the three first-row shortcut icons are evenly aligned');
+    assert.equal(home.secondRowCentered, true, 'the two second-row shortcut icons are centred as a pair');
+    assert.equal(home.browseIsTextLink, true, 'the top Browse navigation is a clickable text-only control');
+    assert.equal(home.browseCentered, true, 'the top Browse text link is centred');
+    assert.equal(home.browseHasNoButtonSurface, true, 'the top Browse text link has no button surface');
     assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
+
+    await page.waitForSelector('#bokuWordShelfGrid .word-open', { timeout: 15000 });
+    await page.locator('#bokuWordShelfGrid .word-open').first().click();
+    await page.waitForSelector('#wordHistoryList .secondary-card-view .word-card', { timeout: 5000 });
+    const secondary = await page.locator('#wordHistoryList .secondary-card-view').first().evaluate(node => {
+      const card = node.querySelector('.word-card');
+      return {
+        height: Math.round(node.getBoundingClientRect().height),
+        cardHeight: Math.round(card.getBoundingClientRect().height),
+        wordVisible: getComputedStyle(card.querySelector('.word')).display !== 'none',
+        metadataVisible: getComputedStyle(card.querySelector('.word-meta')).display !== 'none',
+        chunksHidden: getComputedStyle(card.querySelector('.chunks-row')).display === 'none',
+        definitionHidden: getComputedStyle(card.querySelector('.word-meaning')).display === 'none'
+      };
+    });
+    assert.equal(secondary.height, 120, 'mobile SecondaryWordCardViewer keeps its approved compact height');
+    assert.equal(secondary.cardHeight, 120, 'the secondary WordCard fills its compact frame');
+    assert.equal(secondary.wordVisible, true, 'the secondary WordCard shows the word');
+    assert.equal(secondary.metadataVisible, true, 'the secondary WordCard shows brief metadata');
+    assert.equal(secondary.chunksHidden, true, 'the secondary WordCard hides detailed chunks');
+    assert.equal(secondary.definitionHidden, true, 'the secondary WordCard hides full definitions');
 
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
     assert.equal(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
       'Browse uses its own search controls without a duplicate global search row');
-    await page.locator('#tabWords').click();
+    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     await page.waitForFunction(() => !document.getElementById('wordHomeView').classList.contains('hidden'));
     assert.notEqual(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
       'returning Home restores the global search row');
@@ -549,7 +590,7 @@ test('mobile featured WordCard is hidden outside Home views', async () => {
     await page.waitForFunction(() => document.getElementById('wordBrowsePanel') && !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
     const feature = page.locator('.boku-promo-shell.boku-wordcard-only');
     assert.equal(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard is not displayed in Browse');
-    await page.locator('#tabWords').click();
+    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
     assert.notEqual(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard returns on Home');
     await context.close();

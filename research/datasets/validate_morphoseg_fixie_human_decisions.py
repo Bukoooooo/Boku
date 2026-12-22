@@ -155,6 +155,9 @@ def validate_decision(record: dict, priority: str, item: dict, identifier: str) 
     if decision == "accept_custom_analysis":
         if not isinstance(custom_roles, list) or not custom_roles or any(x not in ROLE_VALUES for x in custom_roles):
             errors.append("accept_custom_analysis requires a non-empty valid custom_role_sequence")
+        if priority == "P3_multiple_analyses":
+            if not isinstance(custom_segments, list) or not custom_segments or any(not isinstance(x, str) or not x.strip() for x in custom_segments):
+                errors.append("P3 accept_custom_analysis also requires non-empty custom_segments")
     if decision == "accept_custom_segmentation":
         if not isinstance(custom_segments, list) or not custom_segments or any(not isinstance(x, str) or not x.strip() for x in custom_segments):
             errors.append("accept_custom_segmentation requires non-empty custom_segments")
@@ -231,11 +234,11 @@ def validate_all(packet_dir: Path, decisions_dir: Path | None = None) -> dict:
             if identifier in seen:
                 errors.append(f"line {line_no}: duplicate decision for {identifier}")
                 continue
-            seen.add(identifier)
             item = items.get(identifier)
             if item is None:
                 errors.append(f"line {line_no}: unknown review_item_id {identifier}")
                 continue
+            seen.add(identifier)
             problems = validate_decision(record, priority, item, identifier)
             errors.extend(f"line {line_no} ({identifier}): {problem}" for problem in problems)
             if not problems:
@@ -243,7 +246,7 @@ def validate_all(packet_dir: Path, decisions_dir: Path | None = None) -> dict:
         total_decisions += len(seen)
         priority_summary = {
             "packet_items": len(items), "decisions_submitted": len(seen),
-            "pending": len(items) - len(seen),
+            "pending": len(items) - sum(decision_counts.values()),
             "valid_decisions": sum(decision_counts.values()),
             "decision_counts": dict(sorted(decision_counts.items())),
             "errors": errors,
@@ -253,8 +256,8 @@ def validate_all(packet_dir: Path, decisions_dir: Path | None = None) -> dict:
             summary["valid"] = False
             summary["errors"].extend(f"{prefix}: {error}" for error in errors)
     summary["decisions_submitted"] = total_decisions
-    summary["pending"] = summary["review_queue_items"] - total_decisions
     summary["valid_decisions"] = sum(x["valid_decisions"] for x in summary["priorities"].values())
+    summary["pending"] = summary["review_queue_items"] - summary["valid_decisions"]
     return summary
 
 

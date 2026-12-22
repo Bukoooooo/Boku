@@ -1,0 +1,59 @@
+name: Private MorphoSeg Fixie human decision intake
+
+on:
+  workflow_dispatch:
+    inputs:
+      packet_branch:
+        description: "Exact private Hugging Face branch containing the review packet"
+        required: true
+        default: "research-morphoseg-fixie-role-review-2026-12-14"
+        type: string
+      packet_archive:
+        description: "Exact ZIP path in the private dataset repository"
+        required: true
+        default: "review-queues/morphoseg-fixie-role-review-2026-12-14-f0735655fa41.zip"
+        type: string
+      decisions_branch:
+        description: "Private Hugging Face branch containing completed P1-P4 decision files"
+        required: true
+        type: string
+      decisions_path:
+        description: "Folder in that branch containing P1-decisions.jsonl through P4-decisions.jsonl"
+        required: true
+        default: "review-decisions/morphoseg-fixie"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-morphoseg-fixie-private-decision-intake
+  cancel-in-progress: false
+
+jobs:
+  validate-and-publish-aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private dataset client
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Validate private decisions and publish aggregate-only progress
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PACKET_BRANCH: ${{ inputs.packet_branch }}
+          PACKET_ARCHIVE: ${{ inputs.packet_archive }}
+          DECISIONS_BRANCH: ${{ inputs.decisions_branch }}
+          DECISIONS_PATH: ${{ inputs.decisions_path }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python research/datasets/publish_morphoseg_fixie_review_progress.py
+      - name: Remove private reviewer material from runner
+        if: always()
+        shell: bash
+        run: |
+          rm -rf "$HOME/.cache/huggingface"

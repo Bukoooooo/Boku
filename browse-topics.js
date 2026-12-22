@@ -146,7 +146,7 @@
       $('topicsSection')?.classList.add('hidden');
       page = 0;
       activeLetter = '';
-      requestAnimationFrame(renderBrowse);
+      renderBrowse();
     });
     document.getElementById('tabTopics').addEventListener('click',showTopics);
     $('tabWords')?.addEventListener('click', () => {

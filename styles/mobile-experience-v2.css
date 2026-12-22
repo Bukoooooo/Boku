@@ -1417,6 +1417,11 @@
   }
 
   /* Restore the approved compact SecondaryWordCardViewer proportions on mobile. */
+  body.mobile-layout-101-active .word-history-list,
+  body.mobile-layout-101-active #wordHistoryList,
+  body.mobile-layout-101-active .collection-study-cards {
+    grid-auto-rows: 120px !important;
+  }
   body.mobile-layout-101-active .secondary-card-view {
     display: flex !important;
     width: 100% !important;

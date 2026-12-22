@@ -39,13 +39,17 @@ def validate_index(index: dict, schema: dict) -> list[dict]:
         subject = row.get("subject", {})
         obj = row.get("object", {})
         relation = row.get("relation", {})
+        if not all(isinstance(value, dict) for value in (subject, obj, relation)):
+            continue
+        subject_form = str(subject.get("form", "")).casefold()
+        object_form = str(obj.get("form", "")).casefold()
         identity = (
             row.get("kind"),
-            str(subject.get("form", "")).casefold(),
-            tuple(sorted(subject.get("part_of_speech", []))),
+            subject_form,
+            tuple(sorted(subject.get("part_of_speech", []))) if isinstance(subject.get("part_of_speech", []), list) else (),
             subject.get("sense_id"),
-            str(obj.get("form", "")).casefold(),
-            tuple(sorted(obj.get("part_of_speech", []))),
+            object_form,
+            tuple(sorted(obj.get("part_of_speech", []))) if isinstance(obj.get("part_of_speech", []), list) else (),
             obj.get("sense_id"),
             relation.get("label"),
             relation.get("direction"),
@@ -54,7 +58,7 @@ def validate_index(index: dict, schema: dict) -> list[dict]:
             errors.append({"path": ["relationships", number],
                            "message": "duplicate typed relationship identity"})
         seen_edges.add(identity)
-        if subject.get("form", "").casefold() == obj.get("form", "").casefold() and row.get("kind") != "semantic_relation":
+        if subject_form and subject_form == object_form and row.get("kind") != "semantic_relation":
             errors.append({"path": ["relationships", number],
                            "message": "non-semantic relationship cannot connect a word to itself"})
     return errors

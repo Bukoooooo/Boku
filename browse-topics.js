@@ -199,7 +199,11 @@
 
   if (typeof media.addEventListener === 'function') {
     media.addEventListener('change', () => {
-      if (media.matches) { initialize(); renderBrowse(); }
+      if (media.matches) {
+        initialize();
+        if (!$('wordBrowsePanel')?.classList.contains('hidden')) document.body.classList.add('browse-view-active', 'mobile-browse-active');
+        renderBrowse();
+      }
       else {
         document.body.classList.remove('browse-view-active', 'mobile-browse-active');
         if (!$('wordBrowsePanel')?.classList.contains('hidden')) window.BokuDesktopBrowse?.render();

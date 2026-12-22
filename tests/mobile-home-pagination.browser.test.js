@@ -95,6 +95,7 @@ test('service worker refreshes the mobile Home cache and precaches pagination', 
   assert.match(serviceWorker, /boku-dictionary-v211/, 'cache version is incremented so existing devices install the updated assets');
   assert.match(serviceWorker, /\.\/mobile-home-pagination\.js/, 'mobile pagination script is precached for reliable loading');
   assert.match(serviceWorker, /\.\/styles\/mobile-browse-familytree-fix\.css/, 'mobile Browse and family-tree styles are precached');
+  assert.match(serviceWorker, /\.\/styles\/mobile-browse-home-separation\.css/, 'Home and Browse view separation styles are precached');
 });
 
 

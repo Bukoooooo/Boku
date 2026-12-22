@@ -87,6 +87,16 @@
 
   /* Opening the family tree expands the Main WordCard naturally instead of
      clipping the family list inside a tiny nested scroll area. */
+  .boku-promo-shell.boku-wordcard-only:has(#featuredWordCard .family-tree-toggle[open]),
+  .boku-wordcard-carousel:has(#featuredWordCard .family-tree-toggle[open]),
+  .boku-wordcard-carousel .boku-hero-slide:has(#featuredWordCard .family-tree-toggle[open]),
+  .boku-wordcard-carousel .featured-word-panel:has(#featuredWordCard .family-tree-toggle[open]),
+  .boku-wordcard-carousel .hero-wordcard-stage:has(#featuredWordCard .family-tree-toggle[open]) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
   .boku-wordcard-carousel .hero-wordcard-stage:has(#featuredWordCard .family-tree-toggle[open]) {
     height: auto !important;
     min-height: 0 !important;

@@ -1,6 +1,14 @@
 name: Private MorphoSeg Fixie human decision intake
 
 on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/publish_morphoseg_fixie_review_progress.py"
+      - "research/datasets/test_publish_morphoseg_fixie_review_progress.py"
+      - "research/datasets/validate_morphoseg_fixie_human_decisions.py"
+      - ".github/workflows/private-morphoseg-fixie-decision-intake.yml"
   workflow_dispatch:
     inputs:
       packet_branch:
@@ -31,7 +39,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test-intake:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Test aggregate-only output and fail-closed validation
+        run: python -m unittest research.datasets.test_publish_morphoseg_fixie_review_progress -v
+
   validate-and-publish-aggregate:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -230,6 +230,27 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
     assert.equal(home.browseHasNoButtonSurface, true, 'the top Browse text link has no button surface');
     assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
 
+    await page.waitForSelector('#bokuWordShelfGrid .word-open', { timeout: 15000 });
+    await page.locator('#bokuWordShelfGrid .word-open').first().click();
+    await page.waitForSelector('#wordHistoryList .secondary-card-view .word-card', { timeout: 5000 });
+    const secondary = await page.locator('#wordHistoryList .secondary-card-view').first().evaluate(node => {
+      const card = node.querySelector('.word-card');
+      return {
+        height: Math.round(node.getBoundingClientRect().height),
+        cardHeight: Math.round(card.getBoundingClientRect().height),
+        wordVisible: getComputedStyle(card.querySelector('.word')).display !== 'none',
+        metadataVisible: getComputedStyle(card.querySelector('.word-meta')).display !== 'none',
+        chunksHidden: getComputedStyle(card.querySelector('.chunks-row')).display === 'none',
+        definitionHidden: getComputedStyle(card.querySelector('.word-meaning')).display === 'none'
+      };
+    });
+    assert.equal(secondary.height, 120, 'mobile SecondaryWordCardViewer keeps its approved compact height');
+    assert.equal(secondary.cardHeight, 120, 'the secondary WordCard fills its compact frame');
+    assert.equal(secondary.wordVisible, true, 'the secondary WordCard shows the word');
+    assert.equal(secondary.metadataVisible, true, 'the secondary WordCard shows brief metadata');
+    assert.equal(secondary.chunksHidden, true, 'the secondary WordCard hides detailed chunks');
+    assert.equal(secondary.definitionHidden, true, 'the secondary WordCard hides full definitions');
+
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
     assert.equal(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',

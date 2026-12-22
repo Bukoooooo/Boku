@@ -40,6 +40,18 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                     b"private test payload",
                 )
 
+    def test_invalid_p1_integrity_packet_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for relative in FILES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}", encoding="utf-8")
+            (root / "morphoseg-fixie-private-review/role-review.json").write_text(
+                json.dumps({"items": []}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                build_private_zip(root)
+
     def test_missing_private_payload_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(FileNotFoundError):

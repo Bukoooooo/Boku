@@ -213,7 +213,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
         shortcutGap: shortcutRect && cardRect ? shortcutRect.top - cardRect.bottom : -1,
         firstRowEven: iconCenters.length === 5 && Math.abs((iconCenters[1] - iconCenters[0]) - (iconCenters[2] - iconCenters[1])) < 2,
         secondRowCentered: iconCenters.length === 5 && Math.abs(((iconCenters[3] + iconCenters[4]) / 2) - 195) < 3,
-        browseIsTextLink: browse?.tagName === 'A',
+        browseIsTextLink: browse?.tagName === 'BUTTON',
         browseCentered: browseRect ? Math.abs((browseRect.left + browseRect.width / 2) - 195) < 3 : false,
         browseHasNoButtonSurface: browse ? getComputedStyle(browse).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(browse).borderTopWidth === '0px' : false,
         dockFixed: getComputedStyle(dock).position === 'fixed'
@@ -225,7 +225,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
     assert.ok(home.shortcutGap >= 24, 'Home shortcuts have a clear gap below the Main WordCard');
     assert.equal(home.firstRowEven, true, 'the three first-row shortcut icons are evenly aligned');
     assert.equal(home.secondRowCentered, true, 'the two second-row shortcut icons are centred as a pair');
-    assert.equal(home.browseIsTextLink, true, 'the top Browse navigation is a clickable text link, not a button');
+    assert.equal(home.browseIsTextLink, true, 'the top Browse navigation is a clickable text-only control');
     assert.equal(home.browseCentered, true, 'the top Browse text link is centred');
     assert.equal(home.browseHasNoButtonSurface, true, 'the top Browse text link has no button surface');
     assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');

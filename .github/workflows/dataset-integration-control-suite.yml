@@ -118,6 +118,7 @@ jobs:
             research.datasets.test_validate_family_review_decisions \
             research.datasets.test_validate_morphoseg_role_review_decisions \
             research.datasets.test_validate_morphoseg_fixie_human_decisions \
+            research.datasets.test_prepare_morphoseg_fixie_reviewer_kit \
             research.datasets.test_validate_oewn_sense_pos_review_decisions \
             research.datasets.test_validate_private_oewn_review_packet \
             research.datasets.test_external_candidate_source_register \

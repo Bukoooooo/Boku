@@ -19,12 +19,15 @@ def valid_relationship():
         "editorial_review": {
             "status": "accepted", "reviewer_ref": "reviewer-1",
             "reviewed_at": "2026-12-22T00:00:00Z",
-            "rationale": "Fixture only.", "evidence_ref": "fixture:evidence"
+            "rationale": "Fixture only.", "evidence_ref": ["fixture:evidence"]
         },
-        "rights_review": {"status": "cleared_for_this_distribution", "decision_ref": "fixture:rights"},
+        "rights_review": {"status": "cleared_for_this_distribution", "decision_id": "c" * 32, "output_channel": "web_application", "distribution_model": "noncommercial", "commercial_use": "no", "jurisdiction": "test"},
         "provenance": [{
             "dataset_id": "fixture", "dataset_version": "v1",
-            "licence_id": "CC0-1.0", "attribution": "Fixture source",
+            "source_file": "fixture.tsv", "source_record_locator": "row:1",
+            "source_record_hash": "d" * 64, "source_snapshot_sha256": "e" * 64,
+            "transformation_id": "boku-dataset-assertion-normalization-v1",
+            "licence_id": "CC0-1.0", "attribution_id": "Fixture source",
             "lineage_group": "fixture-lineage"
         }]
     }

@@ -105,7 +105,7 @@
       const checked = selected.has(key);
       const card = bridge().renderCard(item, { definitionPreviewLimit: 80 });
       return '<article class="browse-word-entry ' + (checked ? 'is-selected' : '') + '">' +
-        '<button type="button" class="browse-card-select" data-mobile-select="' + bridge().esc(key) +
+        '<button type="button" class="browse-card-select" data-collection-select="' + bridge().esc(key) +
         '" aria-label="' + (checked ? 'Deselect ' : 'Select ') + bridge().esc(spelling) +
         '" aria-pressed="' + checked + '" tabindex="' + (selectionMode ? '0' : '-1') +
         '"><span aria-hidden="true">' + (checked ? '✓' : '') + '</span></button>' +
@@ -157,7 +157,7 @@
       renderBrowse();
     });
     $('wordList')?.addEventListener('click', event => {
-      const select = event.target.closest('[data-mobile-select]');
+      const select = event.target.closest('[data-collection-select]');
       if (!select) return;
       event.preventDefault();
       event.stopPropagation();

@@ -12,7 +12,7 @@ class PromotionTests(unittest.TestCase):
             "transformation_id":"boku-dataset-assertion-normalization-v1","licence_id":"CC-BY-SA-3.0","attribution_id":"attr-1"},
           "subject":{"form":"teach","language":"en","boku_pos":["verb"]},
           "object":{"form":"teacher","language":"en","boku_pos":["noun"]},
-          "relation":{"relation_type":"agent_noun","direction":"subject_to_object"},
+          "relation":{"relation_type":"agent_noun","direction":"subject_to_object","affix_surface":"-er","affix_canonical":"-er","feature_bundle":["agent","noun-forming"],"semantic_label":"agent noun"},
           "validation":{"status":"candidate"}}
         self.decision={"assertion_id":"assertion:0000001","decision_id":"c"*32,"status":"accepted",
           "reviewer_ref":"reviewer-1","reviewed_at":"2026-12-22T10:00:00Z","rationale":"Clear derivational relation",
@@ -27,6 +27,11 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(summary["promoted"],1)
         self.assertFalse(result["production_authorized"])
         self.assertEqual(result["relationships"][0]["subject"]["form"],"teach")
+        relation = result["relationships"][0]["relation"]
+        self.assertEqual(relation["affix_surface"], "-er")
+        self.assertEqual(relation["affix_canonical"], "-er")
+        self.assertEqual(relation["feature_bundle"], ["agent", "noun-forming"])
+        self.assertEqual(relation["semantic_label"], "agent noun")
     def test_output_conforms_to_staging_schema(self):
         result, _ = promote([self.assertion],[self.decision],[self.rights],**self.scope)
         schema = json.loads(Path("schemas/word-relationship-index.schema.json").read_text(encoding="utf-8"))

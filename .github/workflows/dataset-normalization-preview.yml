@@ -1,6 +1,12 @@
 name: Boku dataset normalization preview
 
 on:
+  # One-time bootstrap execution on the isolated staging branch when this trigger is committed.
+  push:
+    branches:
+      - development/typed-relationship-staging-2026-12-22
+    paths:
+      - ".github/workflows/dataset-normalization-preview.yml"
   workflow_dispatch:
     inputs:
       scope:

@@ -16,9 +16,9 @@ class PromotionTests(unittest.TestCase):
           "validation":{"status":"candidate"}}
         self.decision={"assertion_id":"assertion:0000001","decision_id":"c"*32,"status":"accepted",
           "reviewer_ref":"reviewer-1","reviewed_at":"2026-12-22T10:00:00Z","rationale":"Clear derivational relation",
-          "evidence_refs":["private-review:row-1"],"source_partition":"derivations"}
+          "evidence_refs":["private-review:row-1"],"source_partition":"x.tsv"}
         self.rights={"status":"cleared_for_this_distribution","decision_id":"d"*32,"dataset_id":"morphynet",
-          "dataset_version":"v1","source_snapshot_sha256":"b"*64,"source_partition":"derivations",
+          "dataset_version":"v1","source_snapshot_sha256":"b"*64,"source_partition":"x.tsv",
           "transformation_id":"boku-dataset-assertion-normalization-v1","output_channel":"web_application",
           "distribution_model":"noncommercial","commercial_use":"no","jurisdiction":"SA"}
         self.scope=dict(output_channel="web_application",distribution_model="noncommercial",commercial_use="no",jurisdiction="SA")
@@ -47,6 +47,11 @@ class PromotionTests(unittest.TestCase):
     def test_duplicate_decisions_fail(self):
         with self.assertRaisesRegex(ValueError,"duplicates/conflicts"):
             promote([self.assertion],[self.decision,self.decision],[self.rights],**self.scope)
+    def test_reviewer_cannot_override_source_partition(self):
+        d={**self.decision,"source_partition":"other.tsv"}
+        with self.assertRaisesRegex(ValueError,"exactly match assertion source_file"):
+            promote([self.assertion],[d],[self.rights],**self.scope)
+
     def test_malformed_source_hash_fails(self):
         a={**self.assertion,"source":{**self.assertion["source"],"source_record_hash":"not-a-hash"}}
         with self.assertRaisesRegex(ValueError,"SHA-256"):

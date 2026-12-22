@@ -199,16 +199,16 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const shortcuts = document.querySelector('.market-shortcuts');
       const dock = document.getElementById('mobileBottomNav');
       return {
-        searchInMain: search?.parentElement?.id === 'MobileLayOut101',
-        searchAfterCard: promo?.nextElementSibling === search && search.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
+        searchInMain: search?.parentElement?.tagName === 'HEADER',
+        searchAfterCard: search?.getBoundingClientRect().bottom <= card?.getBoundingClientRect().top + 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
-        shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
+        dockFixed: getComputedStyle(dock).position === 'fixed'
       };
     });
-    assert.equal(home.searchInMain, true, 'mobile global search is moved out of the header and into main');
-    assert.equal(home.searchAfterCard, true, 'mobile global search follows the featured Main WordCard');
-    assert.equal(home.shortcutColumns, 2, 'Home shortcuts use two compact columns');
-    assert.equal(home.shortcutsClearDock, true, 'Home shortcuts do not sit underneath the fixed bottom dock');
+    assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');
+    assert.equal(home.searchAfterCard, true, 'mobile global search appears above the featured Main WordCard');
+    assert.equal(home.shortcutColumns, 3, 'Home shortcuts use the approved three-column icon grid');
+    assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
 
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
@@ -571,7 +571,7 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
     const layout = await page.evaluate(() => {
       const header = document.querySelector('#mobileAppShell > header');
       const main = document.querySelector('#mobileAppShell > main');
-      const row = main?.querySelector('.header-search-row');
+      const row = header?.querySelector('.header-search-row');
       const searchWrap = row?.querySelector('#headerWordSearchWrap');
       const input = row?.querySelector('#headerWordSearch');
       const add = row?.querySelector('#addWordAction');
@@ -636,6 +636,10 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       }, null, { timeout: 20000 });
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
+      if (viewport.width <= 600) {
+        assert.equal(await page.locator('#wordHistoryPanel').isVisible(), false, 'mobile home omits Viewing History');
+        await page.screenshot({ path: path.join(outputDir, 'boku-mobile-history.png') });
+      }
       if (viewport.width > 600) {
         const shelfColumns = await page.locator('#bokuWordShelfGrid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
         assert.equal(shelfColumns, 4, 'Boku Library shelf uses four desktop columns');
@@ -644,31 +648,30 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
         assert.equal(await page.locator('#bokuWordShelfGrid .word-card').first().evaluate(node => getComputedStyle(node).aspectRatio), 'auto', 'Boku Library shelf cards grow to fit their content');
       }
 
-      await page.evaluate(() => {
-        const bridge = window.BokuBrowseBridge;
-        const preferred = ['beautiful', 'because', 'different', 'important', 'necessary', 'unnecessary'];
-        const records = preferred.map(word => bridge.words.find(item => item.word.toLowerCase() === word)).filter(Boolean);
-        const chosen = records.length >= 5 ? records : bridge.words.slice(0, 6);
-        chosen.forEach(item => bridge.openWord(item.word));
-      });
-      await page.locator('#toggleWordHistory').click();
-      await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .secondary-card-view').length >= 4);
-      const historyColumns = await page.locator('#wordHistoryList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-      assert.equal(historyColumns, viewport.width > 600 ? 4 : 2,
-        'history uses four desktop columns and two mobile columns');
-      const historyCardBoxes = await page.locator('#wordHistoryList .secondary-card-view .word-card').evaluateAll(nodes =>
-        nodes.map(node => {
-          const box = node.getBoundingClientRect();
-          return { width: box.width, height: box.height };
-        })
-      );
-      assert.ok(historyCardBoxes.length >= 4 && historyCardBoxes.every(box => box.width > 0),
-        'history SecondaryWordCardViewers have measurable dimensions');
-      const expectedHistoryHeight = viewport.width > 600 ? 250 : 230;
-      assert.ok(historyCardBoxes.every(box => Math.abs(box.height - expectedHistoryHeight) < 1),
-        'every history SecondaryWordCardViewer uses the same fixed height');
-      await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-history.png') });
-
+      if (viewport.width > 600) {
+        await page.evaluate(() => {
+          const bridge = window.BokuBrowseBridge;
+          const preferred = ['beautiful', 'because', 'different', 'important', 'necessary', 'unnecessary'];
+          const records = preferred.map(word => bridge.words.find(item => item.word.toLowerCase() === word)).filter(Boolean);
+          const chosen = records.length >= 5 ? records : bridge.words.slice(0, 6);
+          chosen.forEach(item => bridge.openWord(item.word));
+        });
+        await page.locator('#toggleWordHistory').click();
+        await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .secondary-card-view').length >= 4);
+        const historyColumns = await page.locator('#wordHistoryList').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+        assert.equal(historyColumns, 4, 'desktop history retains four columns');
+        const historyCardBoxes = await page.locator('#wordHistoryList .secondary-card-view .word-card').evaluateAll(nodes =>
+          nodes.map(node => {
+            const box = node.getBoundingClientRect();
+            return { width: box.width, height: box.height };
+          })
+        );
+        assert.ok(historyCardBoxes.length >= 4 && historyCardBoxes.every(box => box.width > 0),
+          'desktop history SecondaryWordCardViewers have measurable dimensions');
+        assert.ok(historyCardBoxes.every(box => Math.abs(box.height - 250) < 1),
+          'desktop history SecondaryWordCardViewers retain their fixed height');
+        await page.screenshot({ path: path.join(outputDir, 'boku-desktop-history.png') });
+      }
       await page.locator('#tabBrowse').click();
       if (viewport.width <= 600) {
         await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry').length > 0);

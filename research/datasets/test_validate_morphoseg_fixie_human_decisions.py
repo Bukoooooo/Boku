@@ -108,7 +108,7 @@ class HumanDecisionValidatorTests(unittest.TestCase):
                 "reviewed_by": "reviewer-01",
                 "reviewed_at_utc": "2026-12-22T12:00:00Z",
             }
-            (decisions / "P2-decisions.jsonl").write_text(json.dumps(row) + "\\n", encoding="utf-8")
+            (decisions / "P2-decisions.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
             summary = validate_all(root, decisions)
             self.assertTrue(summary["valid"])
             self.assertEqual(summary["review_queue_items"], 4)
@@ -131,7 +131,7 @@ class HumanDecisionValidatorTests(unittest.TestCase):
                 "reviewed_at_utc": "not-a-date",
             }
             text = json.dumps(row)
-            (decisions / "P2-decisions.jsonl").write_text(text + "\\n" + text + "\\n", encoding="utf-8")
+            (decisions / "P2-decisions.jsonl").write_text(text + "\n" + text + "\n", encoding="utf-8")
             summary = validate_all(root, decisions)
             self.assertFalse(summary["valid"])
             self.assertTrue(any("duplicate decision" in error for error in summary["errors"]))
@@ -153,7 +153,7 @@ class HumanDecisionValidatorTests(unittest.TestCase):
                 "reviewed_by": "reviewer-01",
                 "reviewed_at_utc": "2026-12-22T12:00:00Z",
             }
-            (decisions / "P2-decisions.jsonl").write_text(json.dumps(row) + "\\n", encoding="utf-8")
+            (decisions / "P2-decisions.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
             summary = validate_all(root, decisions)
             self.assertFalse(summary["valid"])
             self.assertTrue(any("only Fixie source hashes" in error for error in summary["errors"]))

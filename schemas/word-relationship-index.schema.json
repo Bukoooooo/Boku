@@ -120,6 +120,20 @@
             },
             "affix": {
               "type": "string"
+            },
+            "affix_surface": {
+              "type": "string"
+            },
+            "affix_canonical": {
+              "type": "string"
+            },
+            "feature_bundle": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "semantic_label": {
+              "type": "string"
             }
           }
         },

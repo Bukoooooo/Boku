@@ -552,7 +552,7 @@ for prefix, items, id_field in template_packets:
             "evidence_refs": []
         })
     (template_dir / f"{prefix}-decisions-template.jsonl").write_text(
-        "".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in template_rows),
+        "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in template_rows),
         encoding="utf-8"
     )
 

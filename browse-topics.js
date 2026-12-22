@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const media = window.matchMedia ? window.matchMedia('(max-width: 600px)') : { matches: window.innerWidth <= 600 };
+  const media = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: window.innerWidth <= 600 };
   const $ = id => document.getElementById(id);
   const bridge = () => window.BokuBrowseBridge;
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -27,7 +27,7 @@
     return Array.isArray(source) ? source.filter(item => item && item.word) : [];
   }
 
-  function filteredWords() {
+  function baseWords() {
     const search = $('search');
     const category = $('filter');
     const query = search ? search.value.trim().toLocaleLowerCase('en-US') : '';
@@ -45,7 +45,7 @@
     }).sort((a, b) => String(a.word).localeCompare(String(b.word), 'en', { sensitivity: 'base' }));
   }
 
-  function renderLetters(base) {
+  function renderLetterNav(base) {
     const root = $('browseAlphabet');
     if (!root) return;
     const counts = new Map();
@@ -54,8 +54,8 @@
       if (/^[A-Z]$/.test(letter)) counts.set(letter, (counts.get(letter) || 0) + 1);
     });
     if (activeLetter && !counts.has(activeLetter)) activeLetter = '';
-    root.innerHTML = '<button type="button" data-mobile-letter="" class="' + (!activeLetter ? 'active' : '') + '" aria-pressed="' + (!activeLetter) + '">All</button>' +
-      alphabet.map(letter => '<button type="button" data-mobile-letter="' + letter + '" ' +
+    root.innerHTML = '<button type="button" data-letter="" class="' + (!activeLetter ? 'active' : '') + '" aria-pressed="' + (!activeLetter) + '">All</button>' +
+      alphabet.map(letter => '<button type="button" data-letter="' + letter + '" ' +
         (counts.has(letter) ? '' : 'disabled') + ' class="' + (activeLetter === letter ? 'active' : '') +
         '" aria-label="' + letter + ', ' + (counts.get(letter) || 0) + ' words" aria-pressed="' +
         (activeLetter === letter) + '">' + letter + '</button>').join('');
@@ -80,8 +80,8 @@
     const list = $('wordList');
     if (!panel || panel.classList.contains('hidden') || !list) return;
 
-    const base = filteredWords();
-    renderLetters(base);
+    const base = baseWords();
+    renderLetterNav(base);
     const matches = activeLetter ? base.filter(item => String(item.word).toLocaleUpperCase('en-US').startsWith(activeLetter)) : base;
     const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.max(0, Math.min(page, pageCount - 1));
@@ -153,7 +153,7 @@
     $('search')?.addEventListener('input', () => { page = 0; activeLetter = ''; renderBrowse(); });
     $('filter')?.addEventListener('change', () => { page = 0; activeLetter = ''; renderBrowse(); });
     $('browseAlphabet')?.addEventListener('click', event => {
-      const button = event.target.closest('[data-mobile-letter]');
+      const button = event.target.closest('[data-letter]');
       if (!button || button.disabled) return;
       activeLetter = button.dataset.mobileLetter || '';
       page = 0;

@@ -1545,3 +1545,208 @@
     display: none !important;
   }
 }
+
+
+/* 2026-12-22 mobile home correction: restore a restrained Browse header,
+   keep search in normal document flow, and present Home lists as swipe pages. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #mobileAppShell > header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 30 !important;
+    width: 100% !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 14px 4px !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 30px !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > button {
+    display: none !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 28px !important;
+    margin: 0 auto !important;
+    padding: 2px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #f5f5f5 !important;
+    font-size: 16px !important;
+    font-weight: 720 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-nav .navtabs-main > #tabBrowse::after {
+    content: none !important;
+    display: none !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-search-row {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: calc(100% - 28px) !important;
+    max-width: 520px !important;
+    margin: 7px auto 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-search-row.hidden {
+    display: none !important;
+  }
+  body.mobile-layout-101-active #mobileAppShell > header .header-word-search {
+    width: 100% !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Preserve the five shortcut items in DOM order: three above, two centered below. */
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    justify-items: center !important;
+    align-items: start !important;
+  }
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts > .market-shortcut:nth-child(1),
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts > .market-shortcut:nth-child(2),
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts > .market-shortcut:nth-child(3) {
+    grid-column: span 2 !important;
+  }
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts > .market-shortcut:nth-child(4) {
+    grid-column: 2 / span 2 !important;
+  }
+  body.mobile-layout-101-active #wordSection .home-layout .market-shortcuts > .market-shortcut:nth-child(5) {
+    grid-column: 4 / span 2 !important;
+  }
+
+  /* Random Words and Viewing History share a compact, four-card swipe-page pattern. */
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list,
+  body.mobile-layout-101-active #bokuWordShelfGrid {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-viewport {
+    display: flex !important;
+    width: 100% !important;
+    gap: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    touch-action: pan-x pan-y !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-viewport::-webkit-scrollbar {
+    display: none !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-page {
+    display: grid !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 120px !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    padding: 2px 1px 4px !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-page > .secondary-card-view,
+  body.mobile-layout-101-active .mobile-swipe-page > .boku-shelf-card {
+    display: flex !important;
+    width: 100% !important;
+    height: 120px !important;
+    min-width: 0 !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-page > .secondary-card-view > .word-card,
+  body.mobile-layout-101-active .mobile-swipe-page > .boku-shelf-card > .word-card {
+    width: 100% !important;
+    height: 120px !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    overflow: hidden !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    min-height: 34px !important;
+    margin: 8px auto 0 !important;
+    color: #bdbdbd !important;
+    font-size: 11px !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-controls button {
+    display: inline-grid !important;
+    place-items: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.13) !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.055) !important;
+    color: #f5f5f5 !important;
+    font-size: 17px !important;
+    line-height: 1 !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-controls button:disabled {
+    opacity: .28 !important;
+  }
+  body.mobile-layout-101-active .mobile-swipe-controls .mobile-swipe-count {
+    min-width: 38px !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-actions {
+    display: none !important;
+  }
+}
+
+
+/* Keep the approved compact SecondaryWordCard size even before its swipe page
+   wrapper is initialized, and prevent legacy history rules from expanding it. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .secondary-card-view,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .secondary-card-view > .word-card,
+  body.mobile-layout-101-active #bokuWordShelfGrid .boku-shelf-card,
+  body.mobile-layout-101-active #bokuWordShelfGrid .boku-shelf-card > .word-card {
+    height: 120px !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+}

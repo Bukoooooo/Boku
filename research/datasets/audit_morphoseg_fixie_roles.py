@@ -528,6 +528,34 @@ integrity_packet = {
 }
 (private_out / "integrity-review.json").write_text(
     json.dumps(integrity_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+# Blank decision templates are generated from stable IDs only; no lexical data or decisions are prefilled.
+template_dir = private_out / "decision-templates"
+template_dir.mkdir(exist_ok=True)
+template_packets = [
+    ("P1", p1_integrity_items, "item_id"),
+    ("P2", p2_role_pairs, "pair_id"),
+    ("P3", p3_multiple_analysis_items, "item_id"),
+    ("P4", p4_surface_disagreement_items, "item_id"),
+]
+for prefix, items, id_field in template_packets:
+    template_rows = []
+    for item in items:
+        template_rows.append({
+            "review_item_id": item[id_field],
+            "priority": next(key for key in review_priority_counts if key.startswith(prefix + "_")),
+            "review_decision": "",
+            "reviewed_by": "",
+            "reviewed_at_utc": "",
+            "decision_evidence": "",
+            "reviewer_notes": "",
+            "selected_source_record_hashes": [],
+            "evidence_refs": []
+        })
+    (template_dir / f"{prefix}-decisions-template.jsonl").write_text(
+        "".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in template_rows),
+        encoding="utf-8"
+    )
+
 (private_out / "README.md").write_text(
     "# Private Fixie and MorphoSeg role-review packet\n\n"
     "This packet contains source lexical forms and segmentation analyses for human review only. "
@@ -541,12 +569,15 @@ integrity_packet = {
     "Attribution and licence notices are included in role-review.json. Fixie derives from MorphyNet; "
     "MorphoSeg and MorphyNet have Wiktionary lineage, so agreement is not independent corroboration. "
     "No role decisions are prefilled and no automatic role resolution is authorized.\n\n"
-    "Record one private JSONL decision per pair using the included schema. Required fields are pair_id, "
-    "review_decision, reviewed_by (pseudonymous), and reviewed_at_utc (UTC Z timestamp). Accepted/rejected "
-    "decisions need decision_evidence; ambiguous/deferred decisions need reviewer_notes. Validate with "
-    "python research/datasets/validate_morphoseg_role_review_decisions.py --decisions PRIVATE.jsonl "
-    "--packet role-review.json --summary aggregate-summary.json. Keep packet and decisions private; "
-    "publish only the aggregate summary.\n",
+    "Blank decision templates are in decision-templates/P1-decisions-template.jsonl through P4-decisions-template.jsonl. "
+    "Copy a template to a private decisions directory and fill only decisions that have actually been reviewed. "
+    "Each record uses review_item_id (the pair_id for P2), priority, review_decision, reviewed_by (pseudonymous), "
+    "and reviewed_at_utc (UTC Z timestamp). Source selections must cite source_record_sha256 values present in the item. "
+    "Accepted/rejected decisions need decision_evidence; ambiguous/deferred decisions need reviewer_notes. "
+    "Validate with python research/datasets/validate_morphoseg_fixie_human_decisions.py --packet-dir PRIVATE_PACKET "
+    "--decisions-dir PRIVATE_DECISIONS --summary aggregate-summary.json. The validator permits partial decisions, "
+    "rejects duplicate/unknown IDs and mismatched source hashes, and emits aggregate counts only. Keep packet and "
+    "decisions private; publish only the aggregate summary.\n",
     encoding="utf-8")
 lines = [
     "# Fixie and MorphoSeg role reconciliation audit", "",

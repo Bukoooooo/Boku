@@ -72166,5 +72166,767 @@
     5,
     "Having the same opinion or being willing to accept.",
     "agreeing"
+  ],
+  [
+    "babble",
+    5,
+    "To talk quickly and foolishly or make unclear sounds.",
+    "babble"
+  ],
+  [
+    "babbler",
+    5,
+    "A person who talks rapidly or incoherently.",
+    "babbler"
+  ],
+  [
+    "babbling",
+    5,
+    "Talking rapidly and incoherently; making a continuous flowing sound.",
+    "babbling"
+  ],
+  [
+    "baboon",
+    5,
+    "A large monkey with a long face and dog-like muzzle.",
+    "baboon"
+  ],
+  [
+    "babyhood",
+    5,
+    "The period of life when someone is a baby.",
+    "babyhood"
+  ],
+  [
+    "babyish",
+    5,
+    "Behaving in a way considered typical of a baby or young child.",
+    "babyish"
+  ],
+  [
+    "babysitting",
+    5,
+    "The activity of looking after children temporarily.",
+    "babysitting"
+  ],
+  [
+    "backache",
+    5,
+    "Pain in the back.",
+    "backache"
+  ],
+  [
+    "backbite",
+    5,
+    "To speak maliciously about someone who is absent.",
+    "backbite"
+  ],
+  [
+    "backbiter",
+    5,
+    "A person who speaks maliciously about others behind their backs.",
+    "backbiter"
+  ],
+  [
+    "backbiting",
+    5,
+    "The act of speaking maliciously about someone who is absent.",
+    "backbiting"
+  ],
+  [
+    "backbreaking",
+    5,
+    "Extremely hard and physically tiring.",
+    "backbreaking"
+  ],
+  [
+    "backer",
+    5,
+    "A person or organization that supports someone or something.",
+    "backer"
+  ],
+  [
+    "backhanded",
+    5,
+    "Indirect or ambiguous, often in a way that sounds insulting.",
+    "backhanded"
+  ],
+  [
+    "backhandedly",
+    5,
+    "In an indirect way that may seem insulting.",
+    "backhandedly"
+  ],
+  [
+    "backlash",
+    5,
+    "A strong negative reaction to an action or development.",
+    "backlash"
+  ],
+  [
+    "backless",
+    5,
+    "Having no back or a low-cut back.",
+    "backless"
+  ],
+  [
+    "backlog",
+    5,
+    "A quantity of work waiting to be dealt with.",
+    "backlog"
+  ],
+  [
+    "backlogged",
+    5,
+    "Having a backlog of unfinished work.",
+    "backlogged"
+  ],
+  [
+    "backpacker",
+    5,
+    "A person who travels with belongings in a backpack.",
+    "backpacker"
+  ],
+  [
+    "backpacking",
+    5,
+    "The activity of travelling or hiking with a backpack.",
+    "backpacking"
+  ],
+  [
+    "backrest",
+    5,
+    "A support for a person's back when sitting.",
+    "backrest"
+  ],
+  [
+    "backstroke",
+    5,
+    "A swimming stroke performed on the back.",
+    "backstroke"
+  ],
+  [
+    "backtrack",
+    5,
+    "To return along the route taken or reverse a previous position.",
+    "backtrack"
+  ],
+  [
+    "backtracking",
+    5,
+    "The act of returning along a route or reversing a position.",
+    "backtracking"
+  ],
+  [
+    "backwardness",
+    5,
+    "The state of being less developed or advanced.",
+    "backwardness"
+  ],
+  [
+    "backwards",
+    5,
+    "Towards the back or in the opposite direction.",
+    "backwards"
+  ],
+  [
+    "backwash",
+    5,
+    "Water driven back after a forward movement.",
+    "backwash"
+  ],
+  [
+    "backwater",
+    5,
+    "A quiet or isolated place; water separated from a main current.",
+    "backwater"
+  ],
+  [
+    "backwoods",
+    5,
+    "A remote, sparsely populated rural area.",
+    "backwoods"
+  ],
+  [
+    "bacteriologist",
+    5,
+    "A scientist who studies bacteria.",
+    "bacteriologist"
+  ],
+  [
+    "bacteriology",
+    5,
+    "The scientific study of bacteria.",
+    "bacteriology"
+  ],
+  [
+    "bacteriological",
+    5,
+    "Relating to the scientific study of bacteria.",
+    "bacteriological"
+  ],
+  [
+    "bactericide",
+    5,
+    "A substance that kills bacteria.",
+    "bactericide"
+  ],
+  [
+    "bactericidal",
+    5,
+    "Able to kill bacteria.",
+    "bactericidal"
+  ],
+  [
+    "bacteriophage",
+    5,
+    "A virus that infects bacteria.",
+    "bacteriophage"
+  ],
+  [
+    "bacteriostasis",
+    5,
+    "The inhibition of bacterial growth.",
+    "bacteriostasis"
+  ],
+  [
+    "bacteriostatic",
+    5,
+    "Preventing bacteria from growing or multiplying.",
+    "bacteriostatic"
+  ],
+  [
+    "bad-tempered",
+    5,
+    "Easily annoyed or likely to become angry.",
+    "bad-tempered"
+  ],
+  [
+    "bad-temperedly",
+    5,
+    "In an irritable or easily angered way.",
+    "bad-temperedly"
+  ],
+  [
+    "bad-temperedness",
+    5,
+    "The quality of being irritable or easily angered.",
+    "bad-temperedness"
+  ],
+  [
+    "badness",
+    5,
+    "The quality or state of being bad.",
+    "badness"
+  ],
+  [
+    "baffled",
+    5,
+    "Confused or unable to understand something.",
+    "baffled"
+  ],
+  [
+    "bafflement",
+    5,
+    "A state of confusion or puzzlement.",
+    "bafflement"
+  ],
+  [
+    "baffling",
+    5,
+    "Difficult to understand or explain.",
+    "baffling"
+  ],
+  [
+    "bafflingly",
+    5,
+    "In a way that is difficult to understand.",
+    "bafflingly"
+  ],
+  [
+    "baffler",
+    5,
+    "Something that causes confusion or puzzlement.",
+    "baffler"
+  ],
+  [
+    "bailiff",
+    5,
+    "An official who keeps order in a court or carries out court orders.",
+    "bailiff"
+  ],
+  [
+    "baiting",
+    5,
+    "The act of deliberately provoking or tormenting someone.",
+    "baiting"
+  ],
+  [
+    "balding",
+    5,
+    "Losing hair or becoming bald.",
+    "balding"
+  ],
+  [
+    "baldly",
+    5,
+    "In a direct or blunt manner.",
+    "baldly"
+  ],
+  [
+    "baldness",
+    5,
+    "The condition of having little or no hair on the head.",
+    "baldness"
+  ],
+  [
+    "baleful",
+    5,
+    "Threatening harm or showing an evil influence.",
+    "baleful"
+  ],
+  [
+    "balefully",
+    5,
+    "In a threatening or menacing way.",
+    "balefully"
+  ],
+  [
+    "balefulness",
+    5,
+    "The quality of seeming threatening or harmful.",
+    "balefulness"
+  ],
+  [
+    "balk",
+    5,
+    "To hesitate or refuse to proceed.",
+    "balk"
+  ],
+  [
+    "balky",
+    5,
+    "Unwilling to cooperate or difficult to control.",
+    "balky"
+  ],
+  [
+    "balladeer",
+    5,
+    "A singer or writer of ballads.",
+    "balladeer"
+  ],
+  [
+    "balladic",
+    5,
+    "Relating to a ballad.",
+    "balladic"
+  ],
+  [
+    "balladry",
+    5,
+    "The writing or performance of ballads.",
+    "balladry"
+  ],
+  [
+    "ballast",
+    5,
+    "Heavy material used to stabilize a ship, vehicle, or structure.",
+    "ballast"
+  ],
+  [
+    "ballasted",
+    5,
+    "Stabilized with ballast.",
+    "ballasted"
+  ],
+  [
+    "balletic",
+    5,
+    "Relating to or resembling ballet.",
+    "balletic"
+  ],
+  [
+    "balletically",
+    5,
+    "In a manner resembling ballet.",
+    "balletically"
+  ],
+  [
+    "balloonist",
+    5,
+    "A person who pilots or travels in a balloon.",
+    "balloonist"
+  ],
+  [
+    "ballooning",
+    5,
+    "The activity of travelling in a balloon; increasing rapidly.",
+    "ballooning"
+  ],
+  [
+    "balloting",
+    5,
+    "The act or process of voting.",
+    "balloting"
+  ],
+  [
+    "bandage",
+    5,
+    "A strip of material used to cover or support an injured body part.",
+    "bandage"
+  ],
+  [
+    "bandaged",
+    5,
+    "Covered or wrapped with a bandage.",
+    "bandaged"
+  ],
+  [
+    "bandaging",
+    5,
+    "The act of applying a bandage.",
+    "bandaging"
+  ],
+  [
+    "bandanna",
+    5,
+    "A large coloured handkerchief worn around the head or neck.",
+    "bandanna"
+  ],
+  [
+    "bandana",
+    5,
+    "An alternative spelling of bandanna.",
+    "bandana"
+  ],
+  [
+    "banditry",
+    5,
+    "The activities or behaviour of bandits.",
+    "banditry"
+  ],
+  [
+    "bandleader",
+    5,
+    "A person who leads a musical band.",
+    "bandleader"
+  ],
+  [
+    "bandmaster",
+    5,
+    "A person who directs a musical band.",
+    "bandmaster"
+  ],
+  [
+    "bandstand",
+    5,
+    "A raised platform for a band to perform on.",
+    "bandstand"
+  ],
+  [
+    "bandwagon",
+    5,
+    "A popular trend or activity that attracts increasing support.",
+    "bandwagon"
+  ],
+  [
+    "bane",
+    5,
+    "A cause of great distress, annoyance, or harm.",
+    "bane"
+  ],
+  [
+    "baneful",
+    5,
+    "Causing harm, distress, or ruin.",
+    "baneful"
+  ],
+  [
+    "banefully",
+    5,
+    "In a harmful or destructive way.",
+    "banefully"
+  ],
+  [
+    "banefulness",
+    5,
+    "The quality of causing harm or distress.",
+    "banefulness"
+  ],
+  [
+    "banished",
+    5,
+    "Forced to leave a place or country.",
+    "banished"
+  ],
+  [
+    "banishing",
+    5,
+    "Forcing someone to leave a place.",
+    "banishing"
+  ],
+  [
+    "banishment",
+    5,
+    "The act of forcing someone to leave a place or country.",
+    "banishment"
+  ],
+  [
+    "banister",
+    5,
+    "A handrail supported by posts along a staircase.",
+    "banister"
+  ],
+  [
+    "bankable",
+    5,
+    "Likely to be successful or profitable; acceptable to a bank.",
+    "bankable"
+  ],
+  [
+    "bankability",
+    5,
+    "The quality of being likely to succeed or be profitable.",
+    "bankability"
+  ],
+  [
+    "bankroll",
+    5,
+    "To provide money to finance a person or project.",
+    "bankroll"
+  ],
+  [
+    "bankroller",
+    5,
+    "A person or organization that provides financial support.",
+    "bankroller"
+  ],
+  [
+    "bankrolling",
+    5,
+    "The act of financing a person or project.",
+    "bankrolling"
+  ],
+  [
+    "bankrupted",
+    5,
+    "Made financially insolvent.",
+    "bankrupted"
+  ],
+  [
+    "bankrupting",
+    5,
+    "Causing a person or organization to become insolvent.",
+    "bankrupting"
+  ],
+  [
+    "bankruptcies",
+    5,
+    "Plural of bankruptcy.",
+    "bankruptcies"
+  ],
+  [
+    "baptize",
+    5,
+    "To perform a baptism; to give a name to something.",
+    "baptize"
+  ],
+  [
+    "baptizer",
+    5,
+    "A person who performs a baptism.",
+    "baptizer"
+  ],
+  [
+    "baptizing",
+    5,
+    "Performing a baptism.",
+    "baptizing"
+  ],
+  [
+    "baptismally",
+    5,
+    "In a manner relating to baptism.",
+    "baptismally"
+  ],
+  [
+    "barbarically",
+    5,
+    "In a cruel or uncivilized way.",
+    "barbarically"
+  ],
+  [
+    "barbarity",
+    5,
+    "Extreme cruelty or lack of civilization.",
+    "barbarity"
+  ],
+  [
+    "barbarize",
+    5,
+    "To make or become barbaric.",
+    "barbarize"
+  ],
+  [
+    "barbarized",
+    5,
+    "Made or became barbaric.",
+    "barbarized"
+  ],
+  [
+    "barbarizing",
+    5,
+    "Making or becoming barbaric.",
+    "barbarizing"
+  ],
+  [
+    "barbarously",
+    5,
+    "In an extremely cruel or uncivilized way.",
+    "barbarously"
+  ],
+  [
+    "barbarousness",
+    5,
+    "The quality of being barbarous.",
+    "barbarousness"
+  ],
+  [
+    "barbarianism",
+    5,
+    "The condition or behaviour associated with barbarians.",
+    "barbarianism"
+  ],
+  [
+    "barbarianly",
+    5,
+    "In a manner characteristic of a barbarian.",
+    "barbarianly"
+  ],
+  [
+    "barefaced",
+    5,
+    "Open and shameless; without covering on the face.",
+    "barefaced"
+  ],
+  [
+    "barefacedly",
+    5,
+    "In an open and shameless way.",
+    "barefacedly"
+  ],
+  [
+    "barefacedness",
+    5,
+    "The quality of being shameless or undisguised.",
+    "barefacedness"
+  ],
+  [
+    "barefooted",
+    5,
+    "Wearing no shoes or socks.",
+    "barefooted"
+  ],
+  [
+    "barefootedly",
+    5,
+    "Without wearing shoes or socks.",
+    "barefootedly"
+  ],
+  [
+    "barefootedness",
+    5,
+    "The state of having no shoes or socks on.",
+    "barefootedness"
+  ],
+  [
+    "bareness",
+    5,
+    "The state of being uncovered or lacking decoration.",
+    "bareness"
+  ],
+  [
+    "bargainer",
+    5,
+    "A person who negotiates prices or terms.",
+    "bargainer"
+  ],
+  [
+    "bargainable",
+    5,
+    "Able to be negotiated or obtained at a favourable price.",
+    "bargainable"
+  ],
+  [
+    "bargainous",
+    5,
+    "Characteristic of a bargain or good value.",
+    "bargainous"
+  ],
+  [
+    "bargainously",
+    5,
+    "In a way that offers good value.",
+    "bargainously"
+  ],
+  [
+    "bargain-hunter",
+    5,
+    "A person who searches for goods at low prices.",
+    "bargain-hunter"
+  ],
+  [
+    "bargain-hunting",
+    5,
+    "The activity of searching for goods at low prices.",
+    "bargain-hunting"
+  ],
+  [
+    "bargain-basement",
+    5,
+    "Very cheap or low-priced.",
+    "bargain-basement"
+  ],
+  [
+    "bargain-priced",
+    5,
+    "Offered at a low or favourable price.",
+    "bargain-priced"
+  ],
+  [
+    "bargain-price",
+    5,
+    "A low or favourable price.",
+    "bargain-price"
+  ],
+  [
+    "bargain-rate",
+    5,
+    "A particularly low price or charge.",
+    "bargain-rate"
+  ],
+  [
+    "bargain-value",
+    5,
+    "The quality of being worth more than the price paid.",
+    "bargain-value"
+  ],
+  [
+    "bargainability",
+    5,
+    "The quality of being negotiable.",
+    "bargainability"
+  ],
+  [
+    "bargainably",
+    5,
+    "In a way that allows negotiation.",
+    "bargainably"
+  ],
+  [
+    "bargainor",
+    5,
+    "A person who bargains.",
+    "bargainor"
   ]
 ]

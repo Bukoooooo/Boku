@@ -65,6 +65,6 @@ test('Browse retains its own search, alphabetical filter, paging, and selection 
 });
 
 test('the dedicated topic module is included in the service-worker cache with a new version', () => {
-  assert.match(sw, /boku-dictionary-v208/);
+  assert.match(sw, /boku-dictionary-v209/);
   assert.match(sw, /\.\/vocabulary-topics\.js/);
 });

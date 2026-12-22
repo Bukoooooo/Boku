@@ -60,3 +60,5 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GITHUB_SHA: ${{ github.sha }}
         run: python research/datasets/publish_private_morphoseg_role_review.py
+
+# Manual audit refresh trigger: keep workflow_dispatch available on the research branch.

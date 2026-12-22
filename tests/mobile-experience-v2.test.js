@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'styles', 'mobile-experience-v2.css'), 'utf8');
 const browse = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
+const browseFixCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
 
 test('fresh mobile experience stylesheet is loaded last and cached offline', () => {
   assert.ok(html.indexOf('mobile-experience-v2.css') > html.indexOf('mobile-visual-system.css'));

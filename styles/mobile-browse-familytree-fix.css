@@ -103,7 +103,7 @@
     max-height: none !important;
     padding-bottom: 12px !important;
   }
-  #featuredWordCard:has(.family-tree-toggle[open]) {
+  body.mobile-layout-101-active #featuredWordCard:has(.family-tree-toggle[open]) {
     display: block !important;
     height: auto !important;
     min-height: 0 !important;

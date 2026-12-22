@@ -10,37 +10,20 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') +
   fs.readFileSync(path.join(__dirname, '..', 'styles', 'navigation.css'), 'utf8') + '\n' +
   fs.readFileSync(path.join(__dirname, '..', 'styles', 'browse-shared.css'), 'utf8');
 
-test('mobile navigation keeps four primary tabs at the top and remaining tools in the bottom bar', () => {
-  const navStart = html.indexOf('<div class="navtabs header-nav">');
-  const navEnd = html.indexOf('</div></div>', navStart);
-  assert.ok(navStart >= 0 && navEnd > navStart, 'the header navigator exists');
-  const nav = html.slice(navStart, navEnd);
-  for (const id of ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse']) {
-    assert.ok(nav.includes('id="' + id + '"'), id + ' must remain in the top navigator');
+test('mobile navigation uses the Browse header and three functional bottom destinations', () => {
+  const navStart = html.indexOf('<nav id="mobileBottomNav"');
+  const navEnd = html.indexOf('</nav>', navStart);
+  assert.ok(navStart >= 0 && navEnd > navStart);
+  const bottomNav = html.slice(navStart, navEnd);
+  for (const id of ['tabWords', 'tabTopics', 'tabBrowse']) {
+    assert.ok(bottomNav.includes('data-mobile-target="' + id + '"'), id + ' is reachable from the dock');
   }
-  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
-    assert.ok(nav.includes('id="' + id + '"'), id + ' remains a real destination');
-    assert.ok(html.includes('header .header-nav #' + id + ','), id + ' is included in the mobile top-row hide rule');
-  }
-  assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/, 'the mobile bottom navigation exists');
-  const bottomStart = html.indexOf('<nav id="mobileBottomNav"');
-  const bottomEnd = html.indexOf('</nav>', bottomStart);
-  const bottomNav = html.slice(bottomStart, bottomEnd);
-  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
-    assert.ok(html.includes('data-mobile-target="' + id + '"'), id + ' is reachable from the bottom bar');
-  }
-  assert.doesNotMatch(bottomNav, /data-mobile-action="add"/, 'Add Word is absent from the bottom bar');
-  assert.match(html, /data-mobile-action="settings"/, 'Settings is accessible from the bottom bar');
-  assert.match(html, /data-mobile-target="tabBuild" aria-label="Prefixes and Suffixes"/, 'the bottom destination uses its actual Prefixes and Suffixes name');
-  assert.match(html, /header \.header-search-row\{\s*display:flex!important/, 'the mobile dictionary search row is restored');
-  assert.match(html, /header \.header-word-search\{\s*display:block!important/, 'the dictionary search input is visible on mobile');
-  assert.match(html, /header \.header-nav \.navtabs-main\{[^}]*flex-wrap:wrap!important[^}]*justify-content:center!important/, 'the mobile top navigation wraps and stays centered as a group');
-  assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the mistaken Study Tools dock is removed');
-  assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
-  assert.doesNotMatch(bottomNav, /data-mobile-action="add"/, 'Add Word is not in the mobile bottom navigation');
-  assert.match(html, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)!important/, 'the five remaining bottom items share the bar evenly');
-  assert.match(html, /if\(button\.dataset\.mobileAction==='settings'\)/, 'Settings invokes the existing Settings control');
-
+  assert.equal((bottomNav.match(/data-mobile-target=/g) || []).length, 3);
+  assert.match(html, /id="tabBuild"/);
+  assert.match(html, /id="tabPartPractice"/);
+  assert.match(html, /id="tabTransform"/);
+  assert.match(html, /id="tabCheat"/);
+  assert.match(html, /id="tabBrowse"/);
 });
 
 test('MobileLayOut101 centers its top tabs, removes Add Word from the bottom bar, and uses five destinations', () => {

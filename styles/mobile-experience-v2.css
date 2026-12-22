@@ -868,6 +868,9 @@
     margin: 0 !important;
     padding: 0 !important;
   }
+  body.mobile-layout-101-active #mobileAppShell > header .header-search-row.hidden {
+    display: none !important;
+  }
   body.mobile-layout-101-active #mobileAppShell > header .header-word-search {
     display: flex !important;
     align-items: center !important;
@@ -894,6 +897,9 @@
     box-shadow: none !important;
   }
   body.mobile-layout-101-active #mobileAppShell > header #addWordAction {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     flex: 0 0 auto !important;
     min-height: 35px !important;
     padding: 6px 10px !important;

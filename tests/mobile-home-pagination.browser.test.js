@@ -92,6 +92,88 @@ test('mobile Home uses a restrained Browse header and swipe-paged compact word s
 
 test('service worker refreshes the mobile Home cache and precaches pagination', () => {
   const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(serviceWorker, /boku-dictionary-v209/, 'cache version is incremented so existing devices install the updated assets');
+  assert.match(serviceWorker, /boku-dictionary-v210/, 'cache version is incremented so existing devices install the updated assets');
   assert.match(serviceWorker, /\.\/mobile-home-pagination\.js/, 'mobile pagination script is precached for reliable loading');
+  assert.match(serviceWorker, /\.\/styles\/mobile-browse-familytree-fix\.css/, 'mobile Browse and family-tree styles are precached');
+});
+
+
+test('mobile Browse opens history-style SecondaryWordCards and Main WordCard family trees expand fully', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
+
+    for (const trigger of [
+      '.market-shortcuts [data-market-target="tabBrowse"]',
+      '.boku-shelf-heading [data-boku-target="tabBrowse"]',
+      '#mobileBottomNav [data-mobile-target="tabBrowse"]'
+    ]) {
+      await page.locator(trigger).click();
+      await page.waitForFunction(() => !document.querySelector('#wordBrowsePanel')?.classList.contains('hidden') &&
+        document.querySelectorAll('#wordList .secondary-card-view .word-open[data-open-word]').length > 0);
+      assert.ok(await page.locator('#wordList .secondary-card-view .word-open[data-open-word]').count() > 0,
+        'Home Browse shortcut ' + trigger + ' opens the populated Browse workspace');
+      await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
+    }
+
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0);
+    const browse = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('#wordList .browse-word-entry > .secondary-card-view')];
+      return {
+        count: cards.length,
+        cardHeight: cards[0]?.getBoundingClientRect().height,
+        cardTemplate: Boolean(cards[0]?.querySelector('.word-card .word-open[data-open-word]')),
+        columns: getComputedStyle(document.querySelector('#wordList')).gridTemplateColumns,
+        display: getComputedStyle(document.querySelector('#wordList')).display,
+        listClass: document.querySelector('#wordList').className,
+        mobileLayout: document.body.classList.contains('mobile-layout-101-active'),
+        mediaMatch: matchMedia('(max-width:600px)').matches,
+        stylesheetLoaded: Boolean(document.querySelector('link[href*="mobile-browse-familytree-fix.css"]')?.sheet)
+      };
+    });
+    assert.ok(browse.count > 0, 'Browse should populate word cards');
+    assert.equal(browse.cardHeight, 120, 'Browse cards should match compact Viewing History cards');
+    assert.equal(browse.cardTemplate, true, 'Browse cards should use the full SecondaryWordCard template');
+    assert.equal(browse.columns.trim().split(/\s+/).length, 2, 'Browse cards should use the same two-column mobile rhythm: ' + JSON.stringify(browse));
+
+    await page.evaluate(() => window.BokuBrowseBridge.openWord('beautiful'));
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word')?.textContent.trim().toLowerCase() === 'beautiful');
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .family-tree-toggle'));
+    const tree = page.locator('#featuredWordCard .family-tree-toggle');
+    assert.ok(await tree.count() > 0, 'Beautiful should expose its family tree on the Main WordCard');
+    await tree.locator('summary').click();
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .family-tree-toggle')?.open === true);
+    const expanded = await page.evaluate(() => {
+      const card = document.querySelector('#featuredWordCard .boku-wordcard-stack-layer.is-front > .word-card');
+      const stage = document.querySelector('.boku-wordcard-carousel .hero-wordcard-stage');
+      const content = document.querySelector('#featuredWordCard .family-tree-content');
+      return {
+        cardHeight: card.getBoundingClientRect().height,
+        cardScrollHeight: card.scrollHeight,
+        stageHeight: stage.getBoundingClientRect().height,
+        contentHeight: content.getBoundingClientRect().height,
+        contentScrollHeight: content.scrollHeight,
+        contentOverflow: getComputedStyle(content).overflowY
+      };
+    });
+    assert.ok(expanded.cardHeight >= 320, 'the Main WordCard should retain at least its collapsed frame while expanding for the family tree');
+    assert.ok(expanded.cardScrollHeight <= expanded.cardHeight + 1, 'the expanded Main WordCard should not clip its contents');
+    assert.ok(expanded.stageHeight >= expanded.cardHeight, 'the Main WordCard stage should reserve the expanded card height');
+    assert.ok(expanded.contentHeight > 54, 'the family tree should no longer be confined to the old 54px viewport');
+    assert.ok(expanded.contentHeight >= expanded.contentScrollHeight - 1, 'the complete family tree should be visible without internal clipping');
+    assert.equal(expanded.contentOverflow, 'visible', 'the family tree content should not become a nested scroll area');
+    assert.deepEqual(errors, [], 'mobile Browse and family tree interactions should not throw browser errors');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
 });

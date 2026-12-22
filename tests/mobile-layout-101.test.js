@@ -11,6 +11,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8') +
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
 const mobileBrowseStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');
+const mobileBrowseFixStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
 const mobileBrowseRefinements = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse-refinements.css'), 'utf8');
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
@@ -65,33 +66,30 @@ test('Create list controls appear before the Browse results and pagination', () 
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse uses word-only entries', () => {
-  assert.match(browse, /function initializeMobileBrowse\(\)[\s\S]*?renderBrowse\(\)/);
-  assert.match(browse, /mobileBrowseQuery\.addEventListener\('change'/);
-  assert.match(browse, /window\.BokuMobileBrowseRender=renderBrowse/);
-  assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
+test('Desktop and mobile Browse both use SecondaryWordCardViewer cards', () => {
+  assert.match(browse, /function initialize\(\)/);
+  assert.match(browse, /media\.addEventListener\('change'/);
+  assert.match(browse, /window\.BokuMobileBrowseRender = renderBrowse/);
   assert.match(html, /id="browseAlphabet"/);
   assert.match(html, /id="wordPagination"/);
-  assert.match(desktopBrowse, /\$\('wordList'\)/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
   assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
-  assert.match(desktopBrowse, /data-collection-select=/);
-  assert.doesNotMatch(desktopBrowse, /desktopBrowseExperience|desktopBrowseGrid/);
-  assert.match(browse, /class="browse-word-tile" data-open-word=/);
-  assert.doesNotMatch(browse, /BokuBrowseBridge\.renderCard\(word\)/);
-  assert.match(browse, /closest\('\[data-open-word\]'\)/);
+  assert.match(browse, /bridge\(\)\.renderCard\(item, \{ definitionPreviewLimit: 80 \}\)/);
+  assert.match(browse, /class="boku-shelf-card secondary-card-view"/);
+  assert.match(browse, /data-collection-select=/);
+  assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
 });
-test('Mobile Browse retains its independent compact renderer and interactions', () => {
-  assert.match(browse, /search\.addEventListener\('input'/);
-  assert.match(browse, /category\.addEventListener\('change'/);
-  assert.match(browse, /letterNav\.addEventListener\('click'/);
-  assert.match(browse, /pageNav\.addEventListener\('click'/);
-  assert.match(browse, /closest\('\[data-open-word\]'\)/);
-  assert.match(browse, /const originalRender=render;[\s\S]*?render=function\(\)/);
+test('Mobile Browse keeps its own filters, alphabet, paging, and selection hooks', () => {
+  assert.match(browse, /search\?\.addEventListener\('input'/);
+  assert.match(browse, /category\?\.addEventListener\('change'/);
+  assert.match(browse, /letterNav\?\.addEventListener\('click'/);
+  assert.match(browse, /pageNav\?\.addEventListener\('click'/);
+  assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
+  assert.match(browse, /document\.addEventListener\('boku:app-render', renderBrowse\)/);
 });
 
 test('Browse selection uses the shared collection Set and updates the create-list button', () => {
-  assert.match(browse, /window\.BokuBrowseBridge\.collectionSelection/);
+  assert.match(browse, /bridge\(\)\.collectionSelection/);
   assert.match(browse, /data-collection-select=/);
   
   assert.match(html, /id="collectionAddSelected" class="primary browse-create-list" disabled/);
@@ -100,8 +98,8 @@ test('Browse selection uses the shared collection Set and updates the create-lis
 
 test('the Home header search is hidden while Browse is active', () => {
   assert.match(html, /body\.browse-view-active \.header-search-row\{display:none!important\}/);
-  assert.match(browse, /classList\.add\('browse-view-active','mobile-browse-active'\)/);
-  assert.match(browse, /classList\.remove\('browse-view-active','mobile-browse-active'\)/);
+  assert.match(browse, /classList\.add\('browse-view-active', 'mobile-browse-active'\)/);
+  assert.match(browse, /classList\.remove\('browse-view-active', 'mobile-browse-active'\)/);
 });
 
 test('Vocabulary Topics remains available after the Browse rewrite', () => {
@@ -142,12 +140,11 @@ test('mobile Browse refinements cannot affect desktop or non-mobile layouts', ()
   }
 });
 
-test('Mobile Browse uses a compact three-column word list while desktop keeps secondary cards', () => {
-  assert.ok(mobileBrowseStyles, 'the mobile Browse stylesheet remains present');
-  assert.match(mobileBrowseStyles, /grid-template-columns\s*:\s*repeat\(3,minmax\(0,1fr\)\)!important/);
-  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-tile\{[\s\S]*?font-size\s*:\s*12px!important/);
-  assert.match(browse, /class="browse-word-tile" data-open-word=/);
-  assert.doesNotMatch(browse, /BokuBrowseBridge\.renderCard\(word\)/);
+test('Mobile Browse uses the compact two-column SecondaryWordCard grid', () => {
+  assert.ok(mobileBrowseStyles, 'the legacy mobile Browse stylesheet remains present');
+  assert.match(mobileBrowseFixStyles, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) !important/);
+  assert.match(mobileBrowseFixStyles, /grid-auto-rows: 120px/);
+  assert.match(browse, /bridge\(\)\.renderCard\(item, \{ definitionPreviewLimit: 80 \}\)/);
+  assert.match(browse, /class="boku-shelf-card secondary-card-view"/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view" data-secondary-card-view="true"/);
-  assert.match(desktopBrowse, /bridge\.renderCard\(item\)/);
 });

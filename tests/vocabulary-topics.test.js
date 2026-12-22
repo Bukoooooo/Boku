@@ -59,12 +59,12 @@ test('Vocabulary Topics are loaded independently from Browse and retain their ex
 });
 
 test('Browse retains its own search, alphabetical filter, paging, and selection behavior', () => {
-  for (const marker of ['function baseWords()', 'function renderLetterNav(', 'function renderPageNavigation(', 'function renderBrowse()', 'data-collection-select', 'BokuMobileBrowseRender']) {
+  for (const marker of ['function baseWords()', 'function renderLetterNav(', 'function renderPagination(', 'function renderBrowse()', 'data-collection-select', 'BokuMobileBrowseRender']) {
     assert.ok(browseSource.includes(marker), 'Missing Browse behavior: ' + marker);
   }
 });
 
 test('the dedicated topic module is included in the service-worker cache with a new version', () => {
-  assert.match(sw, /boku-dictionary-v209/);
+  assert.match(sw, /boku-dictionary-v210/);
   assert.match(sw, /\.\/vocabulary-topics\.js/);
 });

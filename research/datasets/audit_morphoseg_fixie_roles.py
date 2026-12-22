@@ -459,5 +459,5 @@ print(json.dumps({
     "target_words": len(TARGETS), "fixie_target_words": len(fixie_words),
     "morphoseg_target_words": len(morpho_words), "shared_target_words": len(shared_words),
     "exact_surface_words": len(exact_words), "role_conflicts": role_conflict_pairs,
-    "review_queue_items": len(review_items), "raw_lexical_forms_or_segmentations_exported": False
+    "review_queue_items": len(review_items), "p1_integrity_review_items": len(p1_integrity_items), "raw_lexical_forms_or_segmentations_exported": False
 }, indent=2))

@@ -68824,5 +68824,311 @@
     5,
     "So unlikely, surprising, or extraordinary that it is difficult to believe.",
     "unbelievable"
+  ],
+  [
+    "unaccompanied",
+    5,
+    "Without another person or thing being present or going along.",
+    "unaccompanied"
+  ],
+  [
+    "constructively",
+    5,
+    "In a useful way that helps improve a situation or solve a problem.",
+    "constructively"
+  ],
+  [
+    "delightfully",
+    5,
+    "In a way that gives great pleasure or enjoyment.",
+    "delightfully"
+  ],
+  [
+    "engagingly",
+    5,
+    "In an interesting or attractive way that holds someone's attention.",
+    "engagingly"
+  ],
+  [
+    "entertainingly",
+    5,
+    "In an amusing or enjoyable way.",
+    "entertainingly"
+  ],
+  [
+    "noticeably",
+    5,
+    "In a way that is easy to see, hear, or recognise.",
+    "noticeably"
+  ],
+  [
+    "ambiguously",
+    5,
+    "In a way that has more than one possible meaning or interpretation.",
+    "ambiguously"
+  ],
+  [
+    "approvingly",
+    5,
+    "In a way that shows agreement, support, or satisfaction.",
+    "approvingly"
+  ],
+  [
+    "arrogantly",
+    5,
+    "In a way that shows an exaggerated sense of one's own importance or ability.",
+    "arrogantly"
+  ],
+  [
+    "benevolently",
+    5,
+    "In a kind and generous way, especially towards people who need help.",
+    "benevolently"
+  ],
+  [
+    "charmingly",
+    5,
+    "In a pleasant or attractive way that makes people like someone or something.",
+    "charmingly"
+  ],
+  [
+    "compassionately",
+    5,
+    "In a way that shows concern for the suffering or difficulties of others.",
+    "compassionately"
+  ],
+  [
+    "conveniently",
+    5,
+    "In a way that makes something easy or suitable to do, use, or reach.",
+    "conveniently"
+  ],
+  [
+    "dangerously",
+    5,
+    "In a way that is likely to cause harm, injury, or damage.",
+    "dangerously"
+  ],
+  [
+    "destructively",
+    5,
+    "In a way that causes serious damage or ruin.",
+    "destructively"
+  ],
+  [
+    "greedily",
+    5,
+    "In a way that shows an excessive desire for more food, money, or possessions.",
+    "greedily"
+  ],
+  [
+    "humbly",
+    5,
+    "In a modest way, without acting as though one is more important than others.",
+    "humbly"
+  ],
+  [
+    "manually",
+    5,
+    "By using one's hands or physical effort rather than automatic equipment.",
+    "manually"
+  ],
+  [
+    "penetrable",
+    5,
+    "Able to be entered, passed through, or pierced.",
+    "penetrable"
+  ],
+  [
+    "pleasingly",
+    5,
+    "In a way that gives satisfaction or enjoyment.",
+    "pleasingly"
+  ],
+  [
+    "realizable",
+    5,
+    "Able to be achieved, completed, or made real.",
+    "realizable"
+  ],
+  [
+    "rhetorically",
+    5,
+    "In a way that relates to effective or persuasive speaking and writing.",
+    "rhetorically"
+  ],
+  [
+    "satisfactorily",
+    5,
+    "In a way that is good enough or meets the required standard.",
+    "satisfactorily"
+  ],
+  [
+    "verifiable",
+    5,
+    "Able to be checked or confirmed as true or accurate.",
+    "verifiable"
+  ],
+  [
+    "vulnerably",
+    5,
+    "In a way that leaves someone or something open to harm, attack, or criticism.",
+    "vulnerably"
+  ],
+  [
+    "warmly",
+    5,
+    "In a friendly, kind, or enthusiastic way; also, with warmth.",
+    "warmly"
+  ],
+  [
+    "breathlessly",
+    5,
+    "In a way that leaves someone short of breath, often because of exertion, excitement, or surprise.",
+    "breathlessly"
+  ],
+  [
+    "busily",
+    5,
+    "In an active way, with many tasks or activities taking up one's time.",
+    "busily"
+  ],
+  [
+    "charitably",
+    5,
+    "In a generous or helpful way, especially towards people in need.",
+    "charitably"
+  ],
+  [
+    "doubtfully",
+    5,
+    "In a way that shows uncertainty or lack of confidence.",
+    "doubtfully"
+  ],
+  [
+    "expensively",
+    5,
+    "At a high cost; in a way that requires a lot of money.",
+    "expensively"
+  ],
+  [
+    "exuberantly",
+    5,
+    "In a lively, energetic, and enthusiastic way.",
+    "exuberantly"
+  ],
+  [
+    "fancifully",
+    5,
+    "In an imaginative or unrealistic way.",
+    "fancifully"
+  ],
+  [
+    "fashionably",
+    5,
+    "In a way that follows or reflects current styles and trends.",
+    "fashionably"
+  ],
+  [
+    "harmlessly",
+    5,
+    "In a way that does not cause injury, damage, or offence.",
+    "harmlessly"
+  ],
+  [
+    "heroically",
+    5,
+    "In a way that shows great courage or self-sacrifice.",
+    "heroically"
+  ],
+  [
+    "incorrectly",
+    5,
+    "In a way that is wrong or inaccurate.",
+    "incorrectly"
+  ],
+  [
+    "industriously",
+    5,
+    "In a hardworking and persistent way.",
+    "industriously"
+  ],
+  [
+    "meticulously",
+    5,
+    "With great care and attention to every detail.",
+    "meticulously"
+  ],
+  [
+    "naively",
+    5,
+    "In a way that shows a lack of experience, judgement, or awareness of possible problems.",
+    "naively"
+  ],
+  [
+    "persistently",
+    5,
+    "In a steady and determined way, continuing despite difficulty or opposition.",
+    "persistently"
+  ],
+  [
+    "politely",
+    5,
+    "In a respectful and considerate way.",
+    "politely"
+  ],
+  [
+    "powerfully",
+    5,
+    "With great strength, force, or influence.",
+    "powerfully"
+  ],
+  [
+    "prettily",
+    5,
+    "In an attractive or pleasing way.",
+    "prettily"
+  ],
+  [
+    "preventable",
+    5,
+    "Able to be stopped or avoided before it happens.",
+    "preventable"
+  ],
+  [
+    "prudently",
+    5,
+    "In a careful and sensible way that avoids unnecessary risks.",
+    "prudently"
+  ],
+  [
+    "restlessly",
+    5,
+    "In a way that shows an inability to stay still, calm, or satisfied.",
+    "restlessly"
+  ],
+  [
+    "sentimentally",
+    5,
+    "In a way that is strongly influenced by tender feelings, memories, or emotions.",
+    "sentimentally"
+  ],
+  [
+    "subtly",
+    5,
+    "In a way that is slight, indirect, or not immediately obvious.",
+    "subtly"
+  ],
+  [
+    "swiftly",
+    5,
+    "Quickly and without delay.",
+    "swiftly"
+  ],
+  [
+    "sympathetically",
+    5,
+    "In a way that shows understanding and care for another person's feelings or problems.",
+    "sympathetically"
   ]
 ]

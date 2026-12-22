@@ -23,6 +23,13 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                 path = root / relative
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("private test payload", encoding="utf-8")
+            (root / "morphoseg-fixie-private-review/role-review.json").write_text(
+                json.dumps({"items": []}), encoding="utf-8")
+            (root / "morphoseg-fixie-private-review/integrity-review.json").write_text(
+                json.dumps({"priority": "P1_integrity_or_role_label_problem",
+                            "automatic_repair": False, "items": [
+                                {"item_id": "a" * 64}
+                            ]}), encoding="utf-8")
             payload = build_private_zip(root)
             archive_path = root / "packet.zip"
             archive_path.write_bytes(payload)

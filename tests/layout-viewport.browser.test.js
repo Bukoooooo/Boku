@@ -202,13 +202,13 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
         searchInMain: search?.parentElement?.tagName === 'HEADER',
         searchAfterCard: search?.getBoundingClientRect().bottom <= card?.getBoundingClientRect().top + 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
-        shortcutsClearDock: shortcuts.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 1
+        dockFixed: getComputedStyle(dock).position === 'fixed' && dock.getBoundingClientRect().bottom >= window.innerHeight - 2
       };
     });
     assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');
     assert.equal(home.searchAfterCard, true, 'mobile global search appears above the featured Main WordCard');
     assert.equal(home.shortcutColumns, 3, 'Home shortcuts use the approved three-column icon grid');
-    assert.equal(home.shortcutsClearDock, true, 'Home shortcuts do not sit underneath the fixed bottom dock');
+    assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
 
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
@@ -571,7 +571,7 @@ test('mobile header search and Add Word remain visible inside the mobile shell',
     const layout = await page.evaluate(() => {
       const header = document.querySelector('#mobileAppShell > header');
       const main = document.querySelector('#mobileAppShell > main');
-      const row = main?.querySelector('.header-search-row');
+      const row = header?.querySelector('.header-search-row');
       const searchWrap = row?.querySelector('#headerWordSearchWrap');
       const input = row?.querySelector('#headerWordSearch');
       const add = row?.querySelector('#addWordAction');

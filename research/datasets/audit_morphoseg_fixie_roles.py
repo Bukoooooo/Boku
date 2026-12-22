@@ -251,10 +251,33 @@ if len({item["pair_id"] for item in role_review_pairs}) != len(role_review_pairs
 review_items = []
 review_queue_reason_counts = Counter()
 review_queue_reason_count_distribution = Counter()
+review_priority_counts = Counter()
+review_priority_reason_counts = {
+    "P1_integrity_or_role_label_problem": Counter(),
+    "P2_role_conflict_or_unresolved_alignment": Counter(),
+    "P3_multiple_analyses": Counter(),
+    "P4_surface_segmentation_disagreement": Counter(),
+}
 for word, item in sorted(queue_by_word.items()):
-    review_queue_reason_count_distribution[str(len(item["reason_codes"]))] += 1
-    for reason in item["reason_codes"]:
+    reasons = item["reason_codes"]
+    review_queue_reason_count_distribution[str(len(reasons))] += 1
+    for reason in reasons:
         review_queue_reason_counts[reason] += 1
+
+    # Mutually exclusive triage tier per word; retain all underlying reason codes.
+    if {"morphoseg_segment_pos_length_mismatch", "morphoseg_missing_segment_pos_label"} & reasons:
+        priority = "P1_integrity_or_role_label_problem"
+    elif {"role_conflict_on_exact_surface_segmentation",
+          "role_alignment_unresolved_on_exact_surface_match"} & reasons:
+        priority = "P2_role_conflict_or_unresolved_alignment"
+    elif {"multiple_fixie_analyses_for_target_word",
+            "multiple_morphoseg_analyses_for_target_word"} & reasons:
+        priority = "P3_multiple_analyses"
+    else:
+        priority = "P4_surface_segmentation_disagreement"
+    review_priority_counts[priority] += 1
+    for reason in reasons:
+        review_priority_reason_counts[priority][reason] += 1
 
     for source in item["sources"].values():
         source["row_locators"] = sorted(set(source["row_locators"]))
@@ -309,6 +332,18 @@ report = {
     "review_queue_items": len(review_items),
     "review_queue_reason_counts": dict(sorted(review_queue_reason_counts.items())),
     "review_queue_items_by_number_of_reasons": dict(sorted(review_queue_reason_count_distribution.items(), key=lambda item: int(item[0]))),
+    "review_priority_counts_exclusive": dict(sorted(review_priority_counts.items())),
+    "review_priority_reason_counts": {
+        priority: dict(sorted(counts.items()))
+        for priority, counts in sorted(review_priority_reason_counts.items())
+    },
+    "review_priority_policy": {
+        "P1_integrity_or_role_label_problem": "Missing role labels or segment/role length mismatch; review source integrity first.",
+        "P2_role_conflict_or_unresolved_alignment": "Exact surface segmentation exists but roles conflict or cannot be aligned.",
+        "P3_multiple_analyses": "More than one source analysis exists for a target word.",
+        "P4_surface_segmentation_disagreement": "No exact surface segmentation match and no higher-priority issue applies.",
+        "assignment": "One mutually exclusive highest-priority tier per target word; all reason codes remain recorded separately."
+    },
     "raw_lexical_forms_or_segmentations_exported": False,
     "automatic_role_resolution": False
 }

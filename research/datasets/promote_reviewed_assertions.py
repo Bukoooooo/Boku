@@ -21,10 +21,10 @@ def canonical(value: Any) -> str:
 
 def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *,
             output_channel: str, distribution_model: str, commercial_use: str,
-            jurisdiction: str) -> tuple[list[dict], dict]:
+            jurisdiction: str) -> tuple[dict, dict]:
     if output_channel not in ALLOWED_CHANNELS or distribution_model not in ALLOWED_DISTRIBUTIONS:
         raise ValueError("unsupported output channel or distribution model")
-    if commercial_use not in {"yes", "no"} or not jurisdiction.strip():
+    if commercial_use not in {"yes", "no"} or not isinstance(jurisdiction, str) or len(jurisdiction.strip()) < 2:
         raise ValueError("commercial_use and jurisdiction are required")
     by_id = {}
     for a in assertions:

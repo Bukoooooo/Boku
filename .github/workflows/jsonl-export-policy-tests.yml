@@ -6,6 +6,8 @@ on:
       - "research/datasets/source_export_policy.py"
       - "research/datasets/test_normalizer_jsonl_export_policy.py"
       - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/test_candidate_form_metrics.py"
+      - "research/datasets/candidate_form_metrics.py"
       - ".github/workflows/jsonl-export-policy-tests.yml"
   pull_request:
     paths:
@@ -25,5 +27,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test JSONL export policy
-        run: python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
+      - name: Test JSONL export policy and candidate metrics
+        run: python -m unittest research.datasets.test_normalizer_jsonl_export_policy research.datasets.test_candidate_form_metrics -v

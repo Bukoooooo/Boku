@@ -4,7 +4,10 @@ from __future__ import annotations
 import hashlib, json, os, shutil, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 from huggingface_hub import hf_hub_download
-from validate_morphoseg_fixie_human_decisions import build_templates, packet_items
+try:
+    from research.datasets.validate_morphoseg_fixie_human_decisions import build_templates, packet_items
+except ModuleNotFoundError:
+    from validate_morphoseg_fixie_human_decisions import build_templates, packet_items
 
 REPO = "Gwizdo/Boku-Datasets"
 PACKET_PREFIX = "morphoseg-fixie-private-review/"

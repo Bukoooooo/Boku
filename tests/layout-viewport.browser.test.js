@@ -255,7 +255,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
     await page.waitForFunction(() => !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
     assert.equal(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
       'Browse uses its own search controls without a duplicate global search row');
-    await page.locator('#tabWords').click();
+    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     await page.waitForFunction(() => !document.getElementById('wordHomeView').classList.contains('hidden'));
     assert.notEqual(await page.locator('.header-search-row').evaluate(node => getComputedStyle(node).display), 'none',
       'returning Home restores the global search row');
@@ -590,7 +590,7 @@ test('mobile featured WordCard is hidden outside Home views', async () => {
     await page.waitForFunction(() => document.getElementById('wordBrowsePanel') && !document.getElementById('wordBrowsePanel').classList.contains('hidden'));
     const feature = page.locator('.boku-promo-shell.boku-wordcard-only');
     assert.equal(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard is not displayed in Browse');
-    await page.locator('#tabWords').click();
+    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     await page.waitForFunction(() => document.body.classList.contains('boku-home-view'));
     assert.notEqual(await feature.evaluate(node => getComputedStyle(node).display), 'none', 'featured Main WordCard returns on Home');
     await context.close();
@@ -756,7 +756,7 @@ test('desktop Browse uses four columns and the canonical WordCard remains presen
     await page.waitForFunction(() => document.querySelectorAll('#wordList .browse-word-entry .word-open[data-desktop-word]').length > 0);
     const columns = await page.locator('#wordList').evaluate(element => getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length);
     assert.equal(columns, 4, 'wide desktop Browse presents four SecondaryWordCardViewer columns');
-    await page.locator('#tabWords').click();
+    await page.locator('#mobileBottomNav [data-mobile-target="tabWords"]').click();
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
     assert.ok(await page.locator('#featuredWordCard .word-card').boundingBox(), 'desktop Main WordCard has a measurable size');
     assert.equal(await page.locator('#layoutCardWidth, #layoutCardHeight').count(), 0, 'retired card-size sliders are absent');

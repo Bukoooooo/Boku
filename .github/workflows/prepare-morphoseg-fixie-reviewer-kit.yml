@@ -1,0 +1,64 @@
+name: Prepare private MorphoSeg Fixie reviewer kit
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/prepare_morphoseg_fixie_reviewer_kit.py"
+      - "research/datasets/test_prepare_morphoseg_fixie_reviewer_kit.py"
+      - ".github/workflows/prepare-morphoseg-fixie-reviewer-kit.yml"
+  workflow_dispatch:
+    inputs:
+      packet_branch:
+        description: "Private Hugging Face branch containing the review packet"
+        required: true
+        default: "research-morphoseg-fixie-role-review-2026-12-14"
+        type: string
+      packet_archive:
+        description: "Exact private ZIP path"
+        required: true
+        default: "review-queues/morphoseg-fixie-role-review-2026-12-14-86d2200e9b77.zip"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test-kit:
+    if: \${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - run: python -m unittest research.datasets.test_prepare_morphoseg_fixie_reviewer_kit -v
+
+  prepare-kit:
+    if: \${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Prepare templates from private packet
+        env:
+          HF_TOKEN: \${{ secrets.HF_TOKEN }}
+          PACKET_BRANCH: \${{ inputs.packet_branch }}
+          PACKET_ARCHIVE: \${{ inputs.packet_archive }}
+        run: python research/datasets/prepare_morphoseg_fixie_reviewer_kit.py
+      - name: Upload blank reviewer kit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: morphoseg-fixie-reviewer-kit
+          path: morphoseg-fixie-reviewer-kit.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove private packet cache
+        if: always()
+        run: rm -rf "$HOME/.cache/huggingface"

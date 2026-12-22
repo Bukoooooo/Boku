@@ -207,7 +207,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
     });
     assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');
     assert.equal(home.searchAfterCard, true, 'mobile global search appears above the featured Main WordCard');
-    assert.equal(home.shortcutColumns, 3, 'Home shortcuts use the approved three-column icon grid');
+    assert.equal(home.shortcutColumns, 6, 'Home shortcuts use the six-column grid to centre the second row');
     assert.equal(home.dockFixed, true, 'the three-item bottom dock stays fixed to the viewport');
 
     await page.locator('#tabBrowse').click();
@@ -637,7 +637,7 @@ test('captures desktop and mobile home and Browse visual baselines', async () =>
       await page.evaluate(() => document.fonts && document.fonts.ready);
       await page.screenshot({ path: path.join(outputDir, 'boku-' + viewport.name + '-home.png') });
       if (viewport.width <= 600) {
-        assert.equal(await page.locator('#wordHistoryPanel').isVisible(), false, 'mobile home omits Viewing History');
+        assert.equal(await page.locator('#wordHistoryPanel').isVisible(), true, 'mobile Home restores Viewing History');
         await page.screenshot({ path: path.join(outputDir, 'boku-mobile-history.png') });
       }
       if (viewport.width > 600) {

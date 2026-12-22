@@ -59,7 +59,7 @@ test('Vocabulary Topics are loaded independently from Browse and retain their ex
 });
 
 test('Browse retains its own search, alphabetical filter, paging, and selection behavior', () => {
-  for (const marker of ['function baseWords()', 'function renderLetterNav(', 'function renderPageNavigation(', 'function renderBrowse()', 'data-collection-select', 'BokuMobileBrowseRender']) {
+  for (const marker of ['function baseWords()', 'function renderLetterNav(', 'function renderPagination(', 'function renderBrowse()', 'data-collection-select', 'BokuMobileBrowseRender']) {
     assert.ok(browseSource.includes(marker), 'Missing Browse behavior: ' + marker);
   }
 });

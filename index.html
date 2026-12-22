@@ -2861,10 +2861,10 @@ function renderWordHistory(){
  const activeKey=active?normalizeWordKey(active.word):'';
  viewHistory=viewHistory.filter((value,index,array)=>value&&value!==activeKey&&array.indexOf(value)===index);
  const entries=viewHistory.map(getOrCreateHistoryWord).filter(Boolean);
- const visibleEntries=showAllWordHistory?entries:entries.slice(0,4);
+ const visibleEntries=entries;
  list.innerHTML=entries.length?visibleEntries.map(renderSecondaryCardView).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
  $('wordHistoryHint').textContent=entries.length?entries.length+' previous WordCard'+(entries.length===1?'':'s'):'Previous WordCards appear here';
- const toggle=$('toggleWordHistory');toggle.classList.toggle('hidden',entries.length<=4);toggle.textContent=showAllWordHistory?'Show less':'Show all history';
+ const toggle=$('toggleWordHistory');toggle.classList.add('hidden');
  bindWordCardActions(list);
 }
 function resolveWordRecord(id){
@@ -3501,6 +3501,7 @@ document.querySelectorAll('[data-market-target]').forEach(button=>{
 
 </script>
 <script src='./boku-market-home.js'></script>
+<script src='./mobile-home-pagination.js'></script>
 <script>if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
 }

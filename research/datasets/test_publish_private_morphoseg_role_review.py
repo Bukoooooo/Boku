@@ -37,8 +37,12 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                 self.assertEqual(set(archive.namelist()), set(FILES))
                 self.assertEqual(
                     archive.read("morphoseg-fixie-private-review/role-review.json"),
-                    b"private test payload",
+                    b'{"items": []}',
                 )
+                integrity = json.loads(archive.read(
+                    "morphoseg-fixie-private-review/integrity-review.json"))
+                self.assertEqual(len(integrity["items"]), 1)
+                self.assertFalse(integrity["automatic_repair"])
 
     def test_invalid_p1_integrity_packet_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

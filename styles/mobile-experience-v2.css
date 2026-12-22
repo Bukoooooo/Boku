@@ -1422,6 +1422,9 @@
   body.mobile-layout-101-active .collection-study-cards {
     grid-auto-rows: 120px !important;
   }
+  body.mobile-layout-101-active #wordHistoryList .secondary-card-view,
+  body.mobile-layout-101-active .word-history-list > .secondary-card-view,
+  body.mobile-layout-101-active .collection-study-cards .secondary-card-view,
   body.mobile-layout-101-active .secondary-card-view {
     display: flex !important;
     width: 100% !important;

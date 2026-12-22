@@ -17,6 +17,8 @@ on:
       - "research/datasets/test_validate_morphoseg_role_review_decisions.py"
       - "research/datasets/validate_morphoseg_fixie_human_decisions.py"
       - "research/datasets/test_validate_morphoseg_fixie_human_decisions.py"
+      - "research/datasets/publish_morphoseg_fixie_review_progress.py"
+      - "research/datasets/test_publish_morphoseg_fixie_review_progress.py"
       - ".github/workflows/morphoseg-fixie-role-audit.yml"
 
 permissions:
@@ -43,6 +45,8 @@ jobs:
         run: python -m unittest research.datasets.test_validate_morphoseg_role_review_decisions -v
       - name: Test four-tier human decision templates and validator
         run: python -m unittest research.datasets.test_validate_morphoseg_fixie_human_decisions -v
+      - name: Test private decision-intake aggregate publisher
+        run: python -m unittest research.datasets.test_publish_morphoseg_fixie_review_progress -v
       - name: Test private role-review packet publisher
         run: python -m unittest research.datasets.test_publish_private_morphoseg_role_review -v
       - name: Test global Parquet source row locators

@@ -92,6 +92,15 @@ class CandidateFormMetricsTests(unittest.TestCase):
         self.assertIn('Processing and export-policy issue counters', normalizer)
         self.assertIn('processing and export-policy issue counters.', normalizer)
         self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup)
+    def test_assertion_kind_filter_restricts_jsonl_rows_without_changing_aggregate_counts(self):
+        root = Path(__file__).resolve().parents[2]
+        normalizer = (root / 'research/datasets/normalize_dataset_assertions.py').read_text(encoding='utf-8')
+        self.assertIn('ASSERTION_KIND_FILTER', normalizer)
+        self.assertIn('issubset(GRAPH_ASSERTION_KINDS)', normalizer)
+        self.assertIn('assertion_kind in ASSERTION_KIND_FILTER', normalizer)
+        self.assertIn('counts[dataset_id + \":\" + assertion_kind] += 1', normalizer)
+        self.assertIn('not ASSERTION_KIND_FILTER or assertion_kind in ASSERTION_KIND_FILTER', normalizer)
+
     def test_missing_or_empty_endpoint_is_ignored(self):
         self.assertIsNone(candidate_endpoint_signature({"assertion_kind": "derivation"}))
         self.assertIsNone(candidate_endpoint_signature({

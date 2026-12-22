@@ -66,8 +66,9 @@ test('mobile Home uses a restrained Browse header and swipe-paged compact word s
     assert.equal(shelf.cardHeight, 120, 'Random Words use the compact SecondaryWordCard height');
     assert.equal(shelf.swipeEnabled, true, 'Random Words support horizontal snap swiping');
 
-    await page.locator('#bokuWordShelfGrid .boku-shelf-card .word-open').first().click();
-    await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .mobile-swipe-page .secondary-card-view').length > 0);
+    const shelfWords = page.locator('#bokuWordShelfGrid .boku-shelf-card .word-open');
+    for (let i = 0; i < Math.min(6, await shelfWords.count()); i++) await shelfWords.nth(i).click();
+    await page.waitForFunction(() => document.querySelectorAll('#wordHistoryList .mobile-swipe-page .secondary-card-view').length >= 4);
     const history = await page.evaluate(() => {
       const viewport = document.querySelector('#wordHistoryList > .mobile-swipe-viewport');
       return {
@@ -77,7 +78,7 @@ test('mobile Home uses a restrained Browse header and swipe-paged compact word s
         swipeEnabled: getComputedStyle(viewport).scrollSnapType.includes('x')
       };
     });
-    assert.ok(history.pages >= 1, 'Viewing History is rendered as swipe pages');
+    assert.ok(history.pages >= 2, 'Viewing History is divided into multiple swipe pages');
     assert.ok(history.cards >= 1, 'Viewing History retains opened words');
     assert.equal(history.cardHeight, 120, 'Viewing History uses compact SecondaryWordCards');
     assert.equal(history.swipeEnabled, true, 'Viewing History supports horizontal snap swiping');

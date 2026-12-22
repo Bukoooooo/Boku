@@ -76,3 +76,22 @@ test('mobile main shell reserves page-end space for History and Browse behind th
 test('mobile Home History clears the fixed bottom dock before the next section', () => {
   assert.match(css, /#wordHistoryPanel\s*\{\s*margin-bottom: calc\(104px \+ env\(safe-area-inset-bottom, 0px\)\)/);
 });
+
+
+test('mobile Browse uses the same compact SecondaryWordCardViewer template as Viewing History', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
+  assert.ok(html.includes('mobile-browse-familytree-fix.css'));
+  assert.match(css, /#wordBrowsePanel #wordList \.browse-word-entry/);
+  assert.match(css, /grid-auto-rows: 120px/);
+  assert.match(css, /\.boku-shelf-card\.secondary-card-view/);
+  assert.match(css, /\.secondary-card-view > \.word-card/);
+});
+
+test('opening the Main WordCard family tree removes the fixed-height clipping', () => {
+  const css = fs.readFileSync(path.join(root, 'styles', 'mobile-browse-familytree-fix.css'), 'utf8');
+  assert.match(css, /#featuredWordCard:has\(\.family-tree-toggle\[open\]\)/);
+  assert.match(css, /\.boku-wordcard-stack-layer\.is-front \{[\s\S]*?height: auto !important/);
+  assert.match(css, /\.family-tree-content \{[\s\S]*?max-height: none !important/);
+  assert.match(css, /overflow: visible !important/);
+});

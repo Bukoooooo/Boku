@@ -179,6 +179,19 @@
       selectionMode = !selectionMode;
       renderBrowse();
     });
+    if (!window.BokuDesktopBrowse) {
+      listRoot?.addEventListener('click', event => {
+        const select = event.target.closest('[data-collection-select]');
+        if (!select) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const key = select.dataset.collectionSelect;
+        const selected = bridge().collectionSelection;
+        if (selected.has(key)) selected.delete(key);
+        else selected.add(key);
+        renderBrowse();
+      }, true);
+    }
     document.addEventListener('boku:app-render', renderBrowse);
     if (typeof window.BokuVocabularyTopicsShow === 'function') {
       $('tabTopics')?.addEventListener('click', () => window.BokuVocabularyTopicsShow());

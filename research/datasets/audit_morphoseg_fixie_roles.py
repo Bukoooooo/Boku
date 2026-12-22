@@ -252,6 +252,7 @@ review_items = []
 review_queue_reason_counts = Counter()
 review_queue_reason_count_distribution = Counter()
 review_priority_counts = Counter()
+review_priority_by_word = {}
 review_priority_reason_counts = {
     "P1_integrity_or_role_label_problem": Counter(),
     "P2_role_conflict_or_unresolved_alignment": Counter(),
@@ -276,6 +277,7 @@ for word, item in sorted(queue_by_word.items()):
     else:
         priority = "P4_surface_segmentation_disagreement"
     review_priority_counts[priority] += 1
+    review_priority_by_word[word] = priority
     for reason in reasons:
         review_priority_reason_counts[priority][reason] += 1
 
@@ -371,6 +373,22 @@ private_packet = {
 (private_out / "role-review.json").write_text(
     json.dumps(private_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+# P2 contains only words whose highest-priority tier is role conflict/unresolved alignment.
+p2_role_pairs = [
+    pair for pair in role_review_pairs
+    if review_priority_by_word.get(pair["word"]) == "P2_role_conflict_or_unresolved_alignment"
+]
+p2_packet = {
+    "source_revision": REVISION,
+    "priority": "P2_role_conflict_or_unresolved_alignment",
+    "decision_status": "needs_human_review",
+    "automatic_role_resolution": False,
+    "items": p2_role_pairs,
+    "note": "Only exact-surface pairs belonging to P2 words are included. P1 integrity cases are handled in integrity-review.json; multiple-analysis and segmentation disagreements remain separate."
+}
+(private_out / "priority-2-review.json").write_text(
+    json.dumps(p2_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
 # P1 integrity review includes the private source-bearing records for each affected word.
 # This is separate from exact-surface role-pair review and is never uploaded publicly.
 p1_integrity_items = []
@@ -460,5 +478,5 @@ print(json.dumps({
     "target_words": len(TARGETS), "fixie_target_words": len(fixie_words),
     "morphoseg_target_words": len(morpho_words), "shared_target_words": len(shared_words),
     "exact_surface_words": len(exact_words), "role_conflicts": role_conflict_pairs,
-    "review_queue_items": len(review_items), "p1_integrity_review_items": len(p1_integrity_items), "raw_lexical_forms_or_segmentations_exported": False
+    "review_queue_items": len(review_items), "p1_integrity_review_items": len(p1_integrity_items), "p2_role_review_pairs": len(p2_role_pairs), "p2_role_review_words": len({item["word"] for item in p2_role_pairs}), "raw_lexical_forms_or_segmentations_exported": False
 }, indent=2))

@@ -28,23 +28,34 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
             (root / "morphoseg-fixie-private-review/integrity-review.json").write_text(
                 json.dumps({"priority": "P1_integrity_or_role_label_problem",
                             "automatic_repair": False, "items": [
-                                {"item_id": "a" * 64}
+                                {"item_id": "a" * 64, "word": "p1-example"}
                             ]}), encoding="utf-8")
             (root / "morphoseg-fixie-private-review/priority-2-review.json").write_text(
                 json.dumps({"priority": "P2_role_conflict_or_unresolved_alignment",
                             "automatic_role_resolution": False, "items": [
-                                {"pair_id": "b" * 64, "word": "example"}
+                                {"pair_id": "b" * 64, "word": "p2-example"}
                             ]}), encoding="utf-8")
             (root / "morphoseg-fixie-private-review/priority-3-review.json").write_text(
                 json.dumps({"priority": "P3_multiple_analyses",
                             "automatic_analysis_selection": False, "items": [
-                                {"item_id": "c" * 64, "word": "example"}
+                                {"item_id": "c" * 64, "word": "p3-example"}
                             ]}), encoding="utf-8")
             (root / "morphoseg-fixie-private-review/priority-4-review.json").write_text(
                 json.dumps({"priority": "P4_surface_segmentation_disagreement",
                             "automatic_segmentation_selection": False, "items": [
-                                {"item_id": "d" * 64, "word": "example"}
+                                {"item_id": "d" * 64, "word": "p4-example"}
                             ]}), encoding="utf-8")
+            report_path = root / "morphoseg-fixie-role-audit/role-audit.json"
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps({
+                "review_priority_counts_exclusive": {
+                    "P1_integrity_or_role_label_problem": 1,
+                    "P2_role_conflict_or_unresolved_alignment": 1,
+                    "P3_multiple_analyses": 1,
+                    "P4_surface_segmentation_disagreement": 1
+                },
+                "review_queue_items": 4
+            }), encoding="utf-8")
             payload = build_private_zip(root)
             archive_path = root / "packet.zip"
             archive_path.write_bytes(payload)
@@ -80,6 +91,17 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                 path.write_text("{}", encoding="utf-8")
             (root / "morphoseg-fixie-private-review/role-review.json").write_text(
                 json.dumps({"items": []}), encoding="utf-8")
+            report_path = root / "morphoseg-fixie-role-audit/role-audit.json"
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps({
+                "review_priority_counts_exclusive": {
+                    "P1_integrity_or_role_label_problem": 0,
+                    "P2_role_conflict_or_unresolved_alignment": 0,
+                    "P3_multiple_analyses": 0,
+                    "P4_surface_segmentation_disagreement": 0
+                },
+                "review_queue_items": 0
+            }), encoding="utf-8")
             with self.assertRaises(ValueError):
                 build_private_zip(root)
 

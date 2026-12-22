@@ -62,7 +62,7 @@
   body #wordBrowsePanel #wordList.browse-word-grid .browse-empty {
     grid-column: 1 / -1 !important;
   }
-  #wordBrowsePanel #wordPagination {
+  #wordBrowsePanel #wordPagination.browse-pagination {
     position: relative !important;
     bottom: auto !important;
     justify-content: center !important;
@@ -75,7 +75,7 @@
     font-size: 11px !important;
   }
 
-  body #wordBrowsePanel #wordPaginationTop {
+  body #wordBrowsePanel #wordPaginationTop.browse-pagination-top {
     display: none !important;
   }
   body #wordBrowsePanel #wordPagination .browse-page-jump {

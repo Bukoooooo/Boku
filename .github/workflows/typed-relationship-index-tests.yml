@@ -1,0 +1,30 @@
+name: Typed relationship index tests
+
+on:
+  push:
+    branches:
+      - development/typed-relationship-staging-2026-12-22
+    paths:
+      - "schemas/word-relationship-index.schema.json"
+      - "data/word-relationship-index.json"
+      - "research/datasets/validate_word_relationship_index.py"
+      - "research/datasets/test_validate_word_relationship_index.py"
+      - ".github/workflows/typed-relationship-index-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-staging-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Run relationship index tests
+        run: python -m unittest research.datasets.test_validate_word_relationship_index -v
+      - name: Validate empty staging artifact
+        run: python research/datasets/validate_word_relationship_index.py --index data/word-relationship-index.json

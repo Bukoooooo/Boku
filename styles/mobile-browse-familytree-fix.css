@@ -1,0 +1,112 @@
+/* Mobile Browse reuses the approved compact SecondaryWordCardViewer frame. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordBrowsePanel #wordList.browse-word-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 120px !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    gap: 9px !important;
+    margin: 10px 0 14px !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    height: 120px !important;
+    min-width: 0 !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry > .boku-shelf-card.secondary-card-view {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 120px !important;
+    min-width: 0 !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry > .boku-shelf-card.secondary-card-view > .word-card {
+    width: 100% !important;
+    height: 120px !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    padding: 10px !important;
+    overflow: hidden !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-card-select {
+    position: absolute !important;
+    z-index: 9 !important;
+    top: 5px !important;
+    right: 5px !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 12px !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry.is-selected .secondary-card-view {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 1px !important;
+    border-radius: 13px !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-empty {
+    grid-column: 1 / -1 !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordPagination {
+    position: relative !important;
+    bottom: auto !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    margin: 12px 0 20px !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordPagination #mobileBrowsePageInfo {
+    flex: 0 1 auto !important;
+    color: var(--muted) !important;
+    font-size: 11px !important;
+  }
+
+  /* Opening the family tree expands the Main WordCard naturally instead of
+     clipping the family list inside a tiny nested scroll area. */
+  body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage:has(#featuredWordCard .family-tree-toggle[open]) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-bottom: 12px !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard:has(.family-tree-toggle[open]) {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard:has(.family-tree-toggle[open]) .boku-wordcard-stack-layer.is-front {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard:has(.family-tree-toggle[open]) .boku-wordcard-stack-layer.is-front > .word-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body.mobile-layout-101-active #featuredWordCard .family-tree-content {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

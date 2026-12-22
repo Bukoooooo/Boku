@@ -40,6 +40,11 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                             "automatic_analysis_selection": False, "items": [
                                 {"item_id": "c" * 64, "word": "example"}
                             ]}), encoding="utf-8")
+            (root / "morphoseg-fixie-private-review/priority-4-review.json").write_text(
+                json.dumps({"priority": "P4_surface_segmentation_disagreement",
+                            "automatic_segmentation_selection": False, "items": [
+                                {"item_id": "d" * 64, "word": "example"}
+                            ]}), encoding="utf-8")
             payload = build_private_zip(root)
             archive_path = root / "packet.zip"
             archive_path.write_bytes(payload)
@@ -61,6 +66,10 @@ class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
                     "morphoseg-fixie-private-review/priority-3-review.json"))
                 self.assertEqual(len(p3["items"]), 1)
                 self.assertFalse(p3["automatic_analysis_selection"])
+                p4 = json.loads(archive.read(
+                    "morphoseg-fixie-private-review/priority-4-review.json"))
+                self.assertEqual(len(p4["items"]), 1)
+                self.assertFalse(p4["automatic_segmentation_selection"])
 
     def test_invalid_p1_integrity_packet_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

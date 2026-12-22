@@ -22,7 +22,49 @@ FILES = ["morphoseg-fixie-private-review/role-review.json",
          "research/datasets/morphoseg_role_review_decision_schema.json"]
 
 
+def validate_priority_coverage(root: Path) -> dict:
+    report = json.loads((root / "morphoseg-fixie-role-audit/role-audit.json").read_text(encoding="utf-8"))
+    packets = {
+        "P1_integrity_or_role_label_problem": json.loads((root / "morphoseg-fixie-private-review/integrity-review.json").read_text(encoding="utf-8")),
+        "P2_role_conflict_or_unresolved_alignment": json.loads((root / "morphoseg-fixie-private-review/priority-2-review.json").read_text(encoding="utf-8")),
+        "P3_multiple_analyses": json.loads((root / "morphoseg-fixie-private-review/priority-3-review.json").read_text(encoding="utf-8")),
+        "P4_surface_segmentation_disagreement": json.loads((root / "morphoseg-fixie-private-review/priority-4-review.json").read_text(encoding="utf-8")),
+    }
+    expected = report.get("review_priority_counts_exclusive")
+    if not isinstance(expected, dict):
+        raise ValueError("Aggregate audit is missing exclusive priority counts.")
+    words_by_priority = {}
+    for priority, packet in packets.items():
+        if packet.get("priority") != priority or not isinstance(packet.get("items"), list):
+            raise ValueError(f"{priority} packet is missing or malformed.")
+        words = []
+        for item in packet["items"]:
+            if not isinstance(item, dict) or not isinstance(item.get("word"), str) or not item["word"]:
+                raise ValueError(f"{priority} packet contains an item without a word.")
+            words.append(item["word"])
+        if len(words) != len(set(words)):
+            raise ValueError(f"{priority} packet contains duplicate words.")
+        words_by_priority[priority] = set(words)
+        if len(words) != expected.get(priority):
+            raise ValueError(f"{priority} packet count does not match the aggregate audit.")
+    priorities = list(words_by_priority)
+    for index, priority in enumerate(priorities):
+        for other in priorities[index + 1:]:
+            if words_by_priority[priority] & words_by_priority[other]:
+                raise ValueError(f"Priority packets overlap: {priority} and {other}.")
+    total = sum(len(words) for words in words_by_priority.values())
+    if total != report.get("review_queue_items"):
+        raise ValueError("Priority packets do not cover the complete review queue.")
+    return {
+        "review_queue_words": total,
+        "priority_word_counts": {key: len(value) for key, value in words_by_priority.items()},
+        "priorities_are_disjoint": True,
+        "complete_queue_coverage": True,
+    }
+
+
 def build_private_zip(root: Path) -> bytes:
+    validate_priority_coverage(root)
     role_packet = json.loads((root / "morphoseg-fixie-private-review/role-review.json").read_text(encoding="utf-8"))
     integrity_packet = json.loads((root / "morphoseg-fixie-private-review/integrity-review.json").read_text(encoding="utf-8"))
     if not isinstance(role_packet.get("items"), list):
@@ -106,6 +148,7 @@ def main():
         "p2_role_review_pairs": len(json.loads(Path("morphoseg-fixie-private-review/priority-2-review.json").read_text(encoding="utf-8")).get("items", [])),
         "p3_multiple_analysis_words": len(json.loads(Path("morphoseg-fixie-private-review/priority-3-review.json").read_text(encoding="utf-8")).get("items", [])),
         "p4_surface_disagreement_words": len(json.loads(Path("morphoseg-fixie-private-review/priority-4-review.json").read_text(encoding="utf-8")).get("items", [])),
+        "priority_coverage": validate_priority_coverage(Path(".")),
         "archive_bytes": len(payload), "archive_sha256": hashlib.sha256(payload).hexdigest(),
         "commit_url": commit_url, "public_artifact_contains_raw_review_rows": False
     }, indent=2))

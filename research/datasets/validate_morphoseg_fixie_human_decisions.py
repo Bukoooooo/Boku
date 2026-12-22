@@ -208,7 +208,7 @@ def build_templates(indexed_packets: dict, output_dir: Path) -> dict:
                 "evidence_refs": [],
             })
         path = output_dir / f"{priority.split('_')[0]}-decisions-template.jsonl"
-        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\\n" for row in rows), encoding="utf-8")
+        path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
         created[priority] = {"path": path.name, "template_rows": len(rows)}
     return created
 
@@ -280,7 +280,7 @@ def main() -> int:
     output = json.dumps(summary, indent=2, ensure_ascii=False)
     if args.summary:
         args.summary.parent.mkdir(parents=True, exist_ok=True)
-        args.summary.write_text(output + "\\n", encoding="utf-8")
+        args.summary.write_text(output + "\n", encoding="utf-8")
     print(output)
     return 0 if summary["valid"] else 1
 

@@ -198,7 +198,8 @@ test('Browse is a separate mobile view: Random Words stay on Home and header nav
         getComputedStyle(document.querySelector('.boku-promo-shell')).display === 'none',
       browseVisible: getComputedStyle(document.querySelector('#wordBrowsePanel')).display !== 'none',
       navVisible: getComputedStyle(document.querySelector('header .header-nav')).display !== 'none',
-      navColumns: getComputedStyle(document.querySelector('header .header-nav .navtabs-main')).gridTemplateColumns,
+      navDisplay: getComputedStyle(document.querySelector('header .header-nav .navtabs-main')).display,
+      navDestinations: ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse'].map(id => ({ id, display: getComputedStyle(document.getElementById(id)).display, width: document.getElementById(id).getBoundingClientRect().width })),
       browseTextOnly: getComputedStyle(document.querySelector('#tabBrowse')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
         getComputedStyle(document.querySelector('#tabBrowse')).borderTopWidth === '0px'
     }));
@@ -206,7 +207,12 @@ test('Browse is a separate mobile view: Random Words stay on Home and header nav
     assert.equal(browseState.featuredHidden, true, 'the featured Main WordCard belongs only to Home');
     assert.equal(browseState.browseVisible, true, 'Browse content must be the active view');
     assert.equal(browseState.navVisible, true, 'the header navigation must remain visible on mobile');
-    assert.equal(browseState.navColumns.trim().split(/\s+/).length, 4, 'header navigation has four aligned primary destinations');
+    assert.equal(browseState.navDisplay, 'flex', 'header navigation uses a single aligned row');
+    assert.equal(browseState.navDestinations.length, 4);
+    for (const destination of browseState.navDestinations) {
+      assert.notEqual(destination.display, 'none', destination.id + ' must remain visible in the header');
+      assert.ok(destination.width > 0, destination.id + ' must have visible width');
+    }
     assert.equal(browseState.browseTextOnly, true, 'header navigation labels are text-first, not button surfaces');
 
     await page.locator('#tabWords').click();

@@ -281,7 +281,7 @@ test('Desktop Browse keeps SecondaryWordCardViewer cards while mobile Browse use
   const mobileCss = fs.readFileSync(path.join(root, 'styles', 'mobile-browse.css'), 'utf8');
   assert.match(desktopBrowse, /return columns\*8/);
   assert.match(desktopBrowse, /class="boku-shelf-card secondary-card-view"/);
-  assert.match(mobileBrowse, /const pageSize=16/);
+  assert.match(mobileBrowse, /const pageSize\s*=\s*16/);
   assert.match(mobileBrowse, /class="browse-word-tile" data-open-word=/);
   assert.doesNotMatch(mobileBrowse, /BokuBrowseBridge\.renderCard\(word\)/);
   assert.match(mobileCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);

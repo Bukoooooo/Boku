@@ -86,6 +86,7 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 <link rel="stylesheet" href="./styles/mobile-fixed-card-system.css">
 <link rel="stylesheet" href="./styles/mobile-visual-system.css">
 <link rel="stylesheet" href="./styles/mobile-experience-v2.css">
+<link rel="stylesheet" href="./styles/mobile-browse-familytree-fix.css">
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -2540,7 +2541,7 @@ const partOverrides=saved.partOverrides||{};
 let customCollections=Array.isArray(saved.customCollections)?saved.customCollections.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&Array.isArray(c.words)).map(c=>({id:c.id,name:c.name,words:[...new Set(c.words.map(normalizeWordKey).filter(Boolean))]})):[];
 let collectionSelection=new Set();let collectionPickerWords=[];let activeCollectionId=null;
 // Explicit bridge for the separate Browse script and offline/mobile rendering.
-window.BokuBrowseBridge={get words(){return words},get favorites(){return favorites},get collectionSelection(){return collectionSelection},get esc(){return esc},renderCard(word){return renderWordCard(word)},bindCardActions(container){bindWordCardActions(container)},openWord(spelling){openWordCard(spelling,true)},updateSelection(){updateCollectionSelection()},normalizeWordKey(value){return normalizeWordKey(value)},showMainTab(which){showMainTab(which)},showBrowse(){showWordBrowse()},showHome(){showWordHome()}};
+window.BokuBrowseBridge={get words(){return words},get favorites(){return favorites},get collectionSelection(){return collectionSelection},get esc(){return esc},renderCard(word,options){return renderWordCard(word,options)},bindCardActions(container){bindWordCardActions(container)},openWord(spelling){openWordCard(spelling,true)},updateSelection(){updateCollectionSelection()},normalizeWordKey(value){return normalizeWordKey(value)},showMainTab(which){showMainTab(which)},showBrowse(){showWordBrowse()},showHome(){showWordHome()}};
 let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 
 

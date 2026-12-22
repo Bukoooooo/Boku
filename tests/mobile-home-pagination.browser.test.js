@@ -206,7 +206,7 @@ test('Browse is a separate mobile view: Random Words stay on Home and header nav
     assert.equal(browseState.featuredHidden, true, 'the featured Main WordCard belongs only to Home');
     assert.equal(browseState.browseVisible, true, 'Browse content must be the active view');
     assert.equal(browseState.navVisible, true, 'the header navigation must remain visible on mobile');
-    assert.equal(browseState.navColumns.trim().split(/\\s+/).length, 4, 'header navigation has four aligned primary destinations');
+    assert.equal(browseState.navColumns.trim().split(/\s+/).length, 4, 'header navigation has four aligned primary destinations');
     assert.equal(browseState.browseTextOnly, true, 'header navigation labels are text-first, not button surfaces');
 
     await page.locator('#tabWords').click();

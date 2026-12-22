@@ -84,7 +84,7 @@ test('Mobile Browse keeps its own filters, alphabet, paging, and selection hooks
   assert.match(browse, /category\?\.addEventListener\('change'/);
   assert.match(browse, /letterNav\?\.addEventListener\('click'/);
   assert.match(browse, /pageNav\?\.addEventListener\('click'/);
-  assert.match(browse, /listRoot\?\.addEventListener\('click'/);
+  assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
   assert.match(browse, /document\.addEventListener\('boku:app-render', renderBrowse\)/);
 });
 

@@ -146,7 +146,8 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
         contentOverflow: getComputedStyle(content).overflowY
       };
     });
-    assert.ok(expanded.cardHeight > 320, 'the Main WordCard should grow beyond its collapsed frame when the family tree opens');
+    assert.ok(expanded.cardHeight >= 320, 'the Main WordCard should retain at least its collapsed frame while expanding for the family tree');
+    assert.ok(expanded.cardScrollHeight <= expanded.cardHeight + 1, 'the expanded Main WordCard should not clip its contents');
     assert.ok(expanded.stageHeight >= expanded.cardHeight, 'the Main WordCard stage should reserve the expanded card height');
     assert.ok(expanded.contentHeight > 54, 'the family tree should no longer be confined to the old 54px viewport');
     assert.ok(expanded.contentHeight >= expanded.contentScrollHeight - 1, 'the complete family tree should be visible without internal clipping');

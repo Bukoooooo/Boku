@@ -300,6 +300,23 @@
           ]
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "priority": {
+            "const": "P3_multiple_analyses"
+          },
+          "review_decision": {
+            "const": "accept_custom_analysis"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "custom_segments"
+        ]
+      }
     }
   ]
 }

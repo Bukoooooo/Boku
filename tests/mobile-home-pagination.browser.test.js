@@ -110,6 +110,18 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
     await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
 
+    for (const trigger of [
+      '.market-shortcuts [data-market-target="tabBrowse"]',
+      '.boku-shelf-heading [data-boku-target="tabBrowse"]'
+    ]) {
+      await page.locator(trigger).click();
+      await page.waitForFunction(() => !document.querySelector('#wordBrowsePanel')?.classList.contains('hidden') &&
+        document.querySelectorAll('#wordList .secondary-card-view .word-open[data-open-word]').length > 0);
+      assert.ok(await page.locator('#wordList .secondary-card-view .word-open[data-open-word]').count() > 0,
+        'Home Browse shortcut ' + trigger + ' opens the populated Browse workspace');
+      await page.locator('#tabWords').click();
+    }
+
     await page.locator('#tabBrowse').click();
     await page.waitForFunction(() => document.querySelectorAll('#wordList .secondary-card-view .word-card').length > 0);
     const browse = await page.evaluate(() => {

@@ -196,7 +196,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
       const promo = document.querySelector('.boku-promo-shell.boku-wordcard-only');
       const search = document.querySelector('.header-search-row');
       const card = document.querySelector('#featuredWordCard .word-card');
-      const shortcuts = document.querySelector('.market-shortcuts');
+      const shortcuts = document.querySelector('#wordSection .home-layout .market-shortcuts');
       const dock = document.getElementById('mobileBottomNav');
       const browse = document.getElementById('tabBrowse');
       const browseRect = browse?.getBoundingClientRect();

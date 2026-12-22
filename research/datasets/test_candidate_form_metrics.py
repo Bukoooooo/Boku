@@ -101,6 +101,20 @@ class CandidateFormMetricsTests(unittest.TestCase):
         self.assertIn('counts[dataset_id + \":\" + assertion_kind] += 1', normalizer)
         self.assertIn('not ASSERTION_KIND_FILTER or assertion_kind in ASSERTION_KIND_FILTER', normalizer)
 
+    def test_unimorph_review_workflow_is_private_and_kind_filtered(self):
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / '.github/workflows/unimorph-inflection-private-review.yml').read_text(encoding='utf-8')
+        self.assertIn('ASSERTION_KIND_FILTER: inflection', workflow)
+        self.assertIn('assertion_kind") != "inflection"', workflow)
+        self.assertIn('dataset_id") != "unimorph"', workflow)
+        self.assertIn('unimorph-english-inflection', workflow)
+        self.assertIn('if: ${{ inputs.publish_private_batch }}', workflow)
+        self.assertIn('default: false', workflow)
+        self.assertIn('api.create_branch', workflow)
+        self.assertIn('Remote byte verification failed', workflow)
+        self.assertNotIn('actions/upload-artifact', workflow)
+        self.assertIn('"production_authorized": False', workflow)
+
     def test_missing_or_empty_endpoint_is_ignored(self):
         self.assertIsNone(candidate_endpoint_signature({"assertion_kind": "derivation"}))
         self.assertIsNone(candidate_endpoint_signature({

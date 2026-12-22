@@ -1048,12 +1048,12 @@ def main():
     lines += ["","## Unique non-target candidate forms by source, assertion kind and part of speech","","| Source / kind / POS | Unique forms |","|---|---:|"]
     for key, value in sorted(report["candidate_endpoint_form_counts"]["unique_non_target_forms_by_source_kind_and_pos"].items()):
         lines.append(f"| {key} | {value:,} |")
-    lines += ["","Counts are POS-specific; a form tagged with multiple parts of speech appears in each relevant POS count. These remain unreviewed candidates, not approved headwords.","","**Approval status:** no candidate forms are approved, rights-cleared, human-reviewed, owner-approved or authorized for production import.","","## Parser issues",""]
+    lines += ["","Counts are POS-specific; a form tagged with multiple parts of speech appears in each relevant POS count. These remain unreviewed candidates, not approved headwords.","","**Approval status:** no candidate forms are approved, rights-cleared, human-reviewed, owner-approved or authorized for production import.","","## Processing and export-policy issue counters",""]
     lines += [f"- {k}: {v:,}" for k,v in sorted(issues.items())] or ["- None detected."]
     lines += ["","## Review queue", "", f"- Items requiring source-row review: {len(review_items):,}", "",
               "The companion JSON queue contains dataset version, file, row locator, source-row hash and reason, but no source word forms.", "",
               "No candidates are automatically accepted. Output contains aggregate counts only unless ASSERTION_JSONL is explicitly set."]
     (OUT/"normalization-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-    print(f"Normalized {sum(counts.values()):,} candidate assertions; {sum(issues.values()):,} parser issues.")
+    print(f"Normalized {sum(counts.values()):,} candidate assertions; {sum(issues.values()):,} processing and export-policy issue counters.")
 if __name__ == "__main__":
     main()

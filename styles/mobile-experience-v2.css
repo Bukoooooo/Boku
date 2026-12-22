@@ -1734,3 +1734,19 @@
     display: none !important;
   }
 }
+
+
+/* Keep the approved compact SecondaryWordCard size even before its swipe page
+   wrapper is initialized, and prevent legacy history rules from expanding it. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .secondary-card-view,
+  body.mobile-layout-101-active #wordHistoryPanel .word-history-list .secondary-card-view > .word-card,
+  body.mobile-layout-101-active #bokuWordShelfGrid .boku-shelf-card,
+  body.mobile-layout-101-active #bokuWordShelfGrid .boku-shelf-card > .word-card {
+    height: 120px !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+}

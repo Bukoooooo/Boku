@@ -85,8 +85,12 @@ class CandidateFormMetricsTests(unittest.TestCase):
         self.assertIn('normalization-preview.json', upload_section)
         self.assertIn('normalization-preview.md', upload_section)
         self.assertNotIn('candidate-form-hashes.json', upload_section)
+        self.assertIn('retention-days: 30', upload_section)
         cleanup = workflow.split('name: Remove private normalization staging and cache', 1)[1]
         self.assertIn('rm -rf dataset-audit', cleanup)
+        self.assertNotIn('retention-days:', cleanup)
+        self.assertIn('Processing and export-policy issue counters', normalizer)
+        self.assertIn('processing and export-policy issue counters.', normalizer)
         self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup)
     def test_missing_or_empty_endpoint_is_ignored(self):
         self.assertIsNone(candidate_endpoint_signature({"assertion_kind": "derivation"}))

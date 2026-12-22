@@ -862,13 +862,13 @@
     border: 0 !important;
     box-shadow: none !important;
   }
-  body.mobile-layout-101-active > header .header-search-row {
+  body.mobile-layout-101-active #mobileAppShell > header .header-search-row {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
   }
-  body.mobile-layout-101-active > header .header-word-search {
+  body.mobile-layout-101-active #mobileAppShell > header .header-word-search {
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
@@ -880,7 +880,7 @@
     background: #2a2a2a !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
   }
-  body.mobile-layout-101-active > header .header-word-search input {
+  body.mobile-layout-101-active #mobileAppShell > header .header-word-search input {
     flex: 1 1 auto !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -893,7 +893,7 @@
     font-size: 13px !important;
     box-shadow: none !important;
   }
-  body.mobile-layout-101-active > header #addWordAction {
+  body.mobile-layout-101-active #mobileAppShell > header #addWordAction {
     flex: 0 0 auto !important;
     min-height: 35px !important;
     padding: 6px 10px !important;

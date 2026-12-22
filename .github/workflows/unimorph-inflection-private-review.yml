@@ -7,7 +7,7 @@ on:
         description: "Publish the verified lexical review batch to a new private Hugging Face branch"
         type: boolean
         required: true
-        default: false
+        default: true
       scope:
         description: "Candidate extraction scope"
         type: choice
@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Report private publication selection
+        run: echo "publish_private_batch=${{ inputs.publish_private_batch }}"
       - uses: actions/checkout@v4
       - name: Check out the isolated dataset-integration research branch
         uses: actions/checkout@v4

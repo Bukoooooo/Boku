@@ -17,7 +17,7 @@ def valid_relationship():
         "object": {"form": "creation", "language": "en", "part_of_speech": ["noun"]},
         "relation": {"label": "derived_form", "direction": "subject_to_object", "morphological_process": "suffixation", "affix": "ion"},
         "editorial_review": {
-            "status": "accepted", "reviewer_ref": "reviewer-1",
+            "status": "accepted", "decision_id": "f" * 32, "reviewer_ref": "reviewer-1",
             "reviewed_at": "2026-12-22T00:00:00Z",
             "rationale": "Fixture only.", "evidence_ref": ["fixture:evidence"]
         },

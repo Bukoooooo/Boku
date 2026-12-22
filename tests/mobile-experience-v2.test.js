@@ -45,7 +45,7 @@ test('mobile Browse retains a working category selector and swipeable A-Z naviga
   assert.match(browse, /category\?\.addEventListener\('change'/);
   assert.match(browse, /search\?\.addEventListener\('input'/);
   assert.match(browse, /listRoot\?\.addEventListener\('click'/);
-  assert.match(browse, /data-open-word/);
+  assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
 });
 
 test('mobile selectors and A-Z controls have touch-sized styling', () => {

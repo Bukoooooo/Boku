@@ -423,6 +423,7 @@ integrity_packet = {
     "# Private Fixie and MorphoSeg role-review packet\n\n"
     "This packet contains source lexical forms and segmentation analyses for human review only. "
     "Keep it in the private Boku dataset repository; never publish it as a public GitHub artifact.\n\n"
+    "The separate integrity-review.json file contains the P1 source-bearing queue, including raw source role labels, segment arrays, source locators, record hashes, and stable item identifiers for words with missing role labels or segment/role length mismatches. Review these rows without pre-approving or repairing them.\\n\\n"
     "Fixie row locators are physical CSV line numbers (header is line 1; first data row is line 2). "
     "MorphoSeg row locators are one-based Parquet data-row numbers within each split.\n\n"
     "Attribution and licence notices are included in role-review.json. Fixie derives from MorphyNet; "

@@ -14,6 +14,7 @@ BRANCH = "research-morphoseg-fixie-role-review-2026-12-14"
 REVISION_TAG = os.environ.get("GITHUB_SHA", "local")[:12]
 PRIVATE_PATH = f"review-queues/morphoseg-fixie-role-review-2026-12-14-{REVISION_TAG}.zip"
 FILES = ["morphoseg-fixie-private-review/role-review.json",
+         "morphoseg-fixie-private-review/integrity-review.json",
          "morphoseg-fixie-private-review/README.md",
          "research/datasets/morphoseg_role_review_decision_schema.json"]
 

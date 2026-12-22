@@ -122,7 +122,7 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         row = {
             "kind": kind, "subject": endpoint(subject), "object": endpoint(obj),
             "relation": {"label": rel["relation_type"], "direction": direction},
-            "editorial_review": {"status":"accepted", "reviewer_ref":reviewer, "reviewed_at":reviewed_at,
+            "editorial_review": {"status":"accepted", "decision_id":d["decision_id"], "reviewer_ref":reviewer, "reviewed_at":reviewed_at,
                                 "rationale":rationale, "evidence_ref":evidence},
             "rights_review": {"decisions":[rights_decision]}, "provenance":[provenance]
         }

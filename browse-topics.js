@@ -5,6 +5,11 @@
   const media = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: window.innerWidth <= 600 };
   const $ = id => document.getElementById(id);
   const bridge = () => window.BokuBrowseBridge;
+  const search = $('search');
+  const category = $('filter');
+  const letterNav = $('browseAlphabet');
+  const listRoot = $('wordList');
+  const pageNav = $('wordPagination');
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   let initialized = false;
   let page = 0;
@@ -45,11 +50,11 @@
     }).sort((a, b) => String(a.word).localeCompare(String(b.word), 'en', { sensitivity: 'base' }));
   }
 
-  function renderLetterNav(base) {
+  function renderLetterNav(words) {
     const root = $('browseAlphabet');
     if (!root) return;
     const counts = new Map();
-    base.forEach(item => {
+    words.forEach(item => {
       const letter = String(item.word).charAt(0).toLocaleUpperCase('en-US');
       if (/^[A-Z]$/.test(letter)) counts.set(letter, (counts.get(letter) || 0) + 1);
     });
@@ -77,7 +82,7 @@
   function renderBrowse() {
     if (!media.matches) return;
     const panel = $('wordBrowsePanel');
-    const list = $('wordList');
+    const list = listRoot;
     if (!panel || panel.classList.contains('hidden') || !list) return;
 
     const base = baseWords();
@@ -127,6 +132,11 @@
     renderPagination(pageCount);
   }
 
+  window.BokuMobileBrowseRender = renderBrowse;
+
+  function showTopics() { if (typeof window.BokuVocabularyTopicsShow === 'function') window.BokuVocabularyTopicsShow(); }
+  function renderTopics() { if (typeof window.BokuVocabularyTopicsRender === 'function') window.BokuVocabularyTopicsRender(); }
+
   function initialize() {
     if (!media.matches || initialized) return;
     initialized = true;
@@ -139,9 +149,7 @@
       activeLetter = '';
       requestAnimationFrame(renderBrowse);
     });
-    $('tabTopics')?.addEventListener('click', () => {
-      if (typeof window.BokuVocabularyTopicsShow === 'function') window.BokuVocabularyTopicsShow();
-    });
+    document.getElementById('tabTopics')?.addEventListener('click', showTopics);
     $('tabWords')?.addEventListener('click', () => {
       document.body.classList.remove('browse-view-active', 'mobile-browse-active');
     });
@@ -150,9 +158,9 @@
     });
     $('tabReading')?.addEventListener('click', () => document.body.classList.remove('browse-view-active', 'mobile-browse-active'));
 
-    $('search')?.addEventListener('input', () => { page = 0; activeLetter = ''; renderBrowse(); });
-    $('filter')?.addEventListener('change', () => { page = 0; activeLetter = ''; renderBrowse(); });
-    $('browseAlphabet')?.addEventListener('click', event => {
+    search?.addEventListener('input', () => { page = 0; activeLetter = ''; renderBrowse(); });
+    category?.addEventListener('change', () => { page = 0; activeLetter = ''; renderBrowse(); });
+    letterNav?.addEventListener('click', event => {
       const button = event.target.closest('[data-letter]');
       if (!button || button.disabled) return;
       activeLetter = button.dataset.mobileLetter || '';
@@ -161,7 +169,7 @@
     });
     $('prevPage')?.addEventListener('click', () => { if (page > 0) { page -= 1; renderBrowse(); } });
     $('nextPage')?.addEventListener('click', () => { page += 1; renderBrowse(); });
-    $('wordPagination')?.addEventListener('click', event => {
+    pageNav?.addEventListener('click', event => {
       const button = event.target.closest('[data-mobile-page]');
       if (!button) return;
       page = Number(button.dataset.mobilePage) || 0;
@@ -171,7 +179,7 @@
       selectionMode = !selectionMode;
       renderBrowse();
     });
-    $('wordList')?.addEventListener('click', event => {
+    listRoot?.addEventListener('click', event => {
       const select = event.target.closest('[data-collection-select]');
       if (!select) return;
       event.preventDefault();

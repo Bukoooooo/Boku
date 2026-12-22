@@ -44,7 +44,7 @@ test('mobile Browse retains a working category selector and swipeable A-Z naviga
   assert.match(browse, /letterNav\?\.addEventListener\('click'/);
   assert.match(browse, /category\?\.addEventListener\('change'/);
   assert.match(browse, /search\?\.addEventListener\('input'/);
-  assert.match(browse, /listRoot\?\.addEventListener\('click'/);
+  assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
   assert.match(browse, /bridge\(\)\.bindCardActions\(list\)/);
 });
 

@@ -240,6 +240,14 @@ if out_path:
     except ValueError as error:
         raise SystemExit(f"Unsafe ASSERTION_JSONL output path: {error}")
 out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
+raw_kind_filter = os.environ.get("ASSERTION_KIND_FILTER", "").strip()
+ASSERTION_KIND_FILTER = frozenset(
+    item.strip() for item in raw_kind_filter.split(",") if item.strip()
+)
+if not ASSERTION_KIND_FILTER.issubset(GRAPH_ASSERTION_KINDS):
+    raise SystemExit(
+        "ASSERTION_KIND_FILTER may contain only: " + ", ".join(sorted(GRAPH_ASSERTION_KINDS))
+    )
 
 def flag_review(dataset, path, row_no, raw, reason):
     review_items.append({
@@ -266,10 +274,12 @@ def emit(assertion):
         })
         return
     aid = assertion["assertion_id"]
-    write_jsonl = bool(out_handle)
+    dataset_id=assertion["source"]["dataset_id"]
+    assertion_kind=assertion["assertion_kind"]
+    write_jsonl = bool(out_handle) and (
+        not ASSERTION_KIND_FILTER or assertion_kind in ASSERTION_KIND_FILTER
+    )
     if write_jsonl:
-        dataset_id=assertion["source"]["dataset_id"]
-        assertion_kind=assertion["assertion_kind"]
         if dataset_id=="catvar" and assertion_kind in GRAPH_ASSERTION_KINDS:
             issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
         if not jsonl_export_allowed(dataset_id,assertion_kind):

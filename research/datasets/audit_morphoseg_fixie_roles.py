@@ -249,7 +249,13 @@ if len({item["pair_id"] for item in role_review_pairs}) != len(role_review_pairs
     raise SystemExit("Private role-review packet contains duplicate source-pair identifiers.")
 
 review_items = []
+review_queue_reason_counts = Counter()
+review_queue_reason_count_distribution = Counter()
 for word, item in sorted(queue_by_word.items()):
+    review_queue_reason_count_distribution[str(len(item["reason_codes"]))] += 1
+    for reason in item["reason_codes"]:
+        review_queue_reason_counts[reason] += 1
+
     for source in item["sources"].values():
         source["row_locators"] = sorted(set(source["row_locators"]))
         source["source_record_hashes"] = sorted(set(source["source_record_hashes"]))
@@ -301,6 +307,8 @@ report = {
         "lineage_note": "Fixie derives from MorphyNet; MorphyNet and MorphoSeg both have Wiktionary lineage. Agreement is useful for reconciliation but must not be counted as fully independent corroboration."
     },
     "review_queue_items": len(review_items),
+    "review_queue_reason_counts": dict(sorted(review_queue_reason_counts.items())),
+    "review_queue_items_by_number_of_reasons": dict(sorted(review_queue_reason_count_distribution.items(), key=lambda item: int(item[0]))),
     "raw_lexical_forms_or_segmentations_exported": False,
     "automatic_role_resolution": False
 }

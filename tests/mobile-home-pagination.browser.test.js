@@ -128,6 +128,7 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
 
     await page.evaluate(() => window.BokuBrowseBridge.openWord('beautiful'));
     await page.waitForFunction(() => document.querySelector('#featuredWordCard .word')?.textContent.trim().toLowerCase() === 'beautiful');
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .family-tree-toggle'));
     const tree = page.locator('#featuredWordCard .family-tree-toggle');
     assert.ok(await tree.count() > 0, 'Beautiful should expose its family tree on the Main WordCard');
     await tree.locator('summary').click();

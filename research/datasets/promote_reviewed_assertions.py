@@ -100,8 +100,10 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         for field in ("source_record_hash", "source_snapshot_sha256"):
             if not re.fullmatch("[a-f0-9]{64}", src[field]):
                 raise ValueError(f"{field} must be a SHA-256 digest: {aid}")
-        if not isinstance(d.get("source_partition"), str) or not d["source_partition"].strip():
-            raise ValueError(f"source_partition is required: {aid}")
+        if not isinstance(src.get("source_file"), str) or not src["source_file"].strip():
+            raise ValueError(f"assertion source_file is required to derive source_partition: {aid}")
+        if d.get("source_partition") != src["source_file"]:
+            raise ValueError(f"decision source_partition must exactly match assertion source_file: {aid}")
         if not isinstance(d.get("decision_id"), str) or not d["decision_id"].strip():
             raise ValueError(f"editorial decision_id is required: {aid}")
         provenance = {
@@ -110,7 +112,7 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
             "source_record_hash": src["source_record_hash"], "source_snapshot_sha256": src["source_snapshot_sha256"],
             "transformation_id": src["transformation_id"], "licence_id": src["licence_id"],
             "attribution_id": src["attribution_id"], "lineage_group": src.get("lineage_group") or src["dataset_id"],
-            "source_partition": d["source_partition"]
+            "source_partition": src["source_file"]
         }
         rights_decision = {
             "status": "cleared_for_this_distribution", "decision_id": rights_row["decision_id"],

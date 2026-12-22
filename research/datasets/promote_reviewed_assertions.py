@@ -123,7 +123,11 @@ def promote(assertions: list[dict], decisions: list[dict], rights: list[dict], *
         }
         row = {
             "kind": kind, "subject": endpoint(subject), "object": endpoint(obj),
-            "relation": {"label": rel["relation_type"], "direction": direction},
+            "relation": {"label": rel["relation_type"], "direction": direction,
+                         **({"affix_surface": rel["affix_surface"]} if isinstance(rel.get("affix_surface"), str) and rel["affix_surface"] else {}),
+                         **({"affix_canonical": rel["affix_canonical"]} if isinstance(rel.get("affix_canonical"), str) and rel["affix_canonical"] else {}),
+                         **({"feature_bundle": sorted(set(rel["feature_bundle"]))} if isinstance(rel.get("feature_bundle"), list) and all(isinstance(x, str) and x for x in rel["feature_bundle"]) else {}),
+                         **({"semantic_label": rel["semantic_label"]} if isinstance(rel.get("semantic_label"), str) and rel["semantic_label"] else {})},
             "editorial_review": {"status":"accepted", "decision_id":d["decision_id"], "reviewer_ref":reviewer, "reviewed_at":reviewed_at,
                                 "rationale":rationale, "evidence_ref":evidence},
             "rights_review": {"decisions":[rights_decision]}, "provenance":[provenance]

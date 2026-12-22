@@ -75,6 +75,13 @@
     font-size: 11px !important;
   }
 
+  body.mobile-layout-101-active #wordBrowsePanel #wordPaginationTop {
+    display: none !important;
+  }
+  body.mobile-layout-101-active #wordBrowsePanel #wordPagination.hidden {
+    display: none !important;
+  }
+
   /* Opening the family tree expands the Main WordCard naturally instead of
      clipping the family list inside a tiny nested scroll area. */
   body.mobile-layout-101-active .boku-wordcard-carousel .hero-wordcard-stage:has(#featuredWordCard .family-tree-toggle[open]) {

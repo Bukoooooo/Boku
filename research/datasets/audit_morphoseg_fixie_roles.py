@@ -435,6 +435,51 @@ p3_packet = {
 (private_out / "priority-3-review.json").write_text(
     json.dumps(p3_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+# P4 preserves both source segmentations for shared words without an exact surface match.
+p4_surface_disagreement_items = []
+for word, item in sorted(queue_by_word.items()):
+    if review_priority_by_word.get(word) != "P4_surface_segmentation_disagreement":
+        continue
+    source_rows = {
+        "fixie": [
+            {"row": row["row"], "surface_segments": list(row["surface"]),
+             "underlying_morphemes": list(row["underlying"]),
+             "raw_role_labels": list(row["raw_roles"]), "normalized_roles": list(row["roles"]),
+             "source_record_sha256": row["hash"]}
+            for row in fixie_by_word.get(word, [])
+        ],
+        "morphoseg": [
+            {"split": row["split"], "row": row["row"], "segments": list(row["segments"]),
+             "raw_role_labels": list(row["raw_roles"]), "normalized_roles": list(row["roles"]),
+             "source_record_sha256": row["hash"]}
+            for row in morpho_by_word.get(word, [])
+        ]
+    }
+    item_id = digest({
+        "source_revision": REVISION, "word": word,
+        "fixie_hashes": [row["source_record_sha256"] for row in source_rows["fixie"]],
+        "morphoseg_hashes": [
+            {"split": row["split"], "hash": row["source_record_sha256"]}
+            for row in source_rows["morphoseg"]
+        ]
+    })
+    p4_surface_disagreement_items.append({
+        "item_id": item_id, "word": word,
+        "reason_codes": sorted(item["reason_codes"]),
+        "review_status": "needs_human_review",
+        "sources": source_rows
+    })
+p4_packet = {
+    "source_revision": REVISION,
+    "priority": "P4_surface_segmentation_disagreement",
+    "decision_status": "needs_human_review",
+    "automatic_segmentation_selection": False,
+    "items": p4_surface_disagreement_items,
+    "note": "Both source analyses are retained. Different surface segmentation is not itself proof that either source is incorrect; no segmentation is selected automatically."
+}
+(private_out / "priority-4-review.json").write_text(
+    json.dumps(p4_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
 # P1 integrity review includes the private source-bearing records for each affected word.
 # This is separate from exact-surface role-pair review and is never uploaded publicly.
 p1_integrity_items = []
@@ -526,5 +571,5 @@ print(json.dumps({
     "target_words": len(TARGETS), "fixie_target_words": len(fixie_words),
     "morphoseg_target_words": len(morpho_words), "shared_target_words": len(shared_words),
     "exact_surface_words": len(exact_words), "role_conflicts": role_conflict_pairs,
-    "review_queue_items": len(review_items), "p1_integrity_review_items": len(p1_integrity_items), "p2_role_review_pairs": len(p2_role_pairs), "p2_role_review_words": len({item["word"] for item in p2_role_pairs}), "p3_multiple_analysis_words": len(p3_multiple_analysis_items), "raw_lexical_forms_or_segmentations_exported": False
+    "review_queue_items": len(review_items), "p1_integrity_review_items": len(p1_integrity_items), "p2_role_review_pairs": len(p2_role_pairs), "p2_role_review_words": len({item["word"] for item in p2_role_pairs}), "p3_multiple_analysis_words": len(p3_multiple_analysis_items), "p4_surface_disagreement_words": len(p4_surface_disagreement_items), "raw_lexical_forms_or_segmentations_exported": False
 }, indent=2))

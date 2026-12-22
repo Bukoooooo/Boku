@@ -17,6 +17,7 @@ on:
       - "research/datasets/test_candidate_form_metrics.py"
       - "research/datasets/candidate_form_metrics.py"
       - ".github/workflows/dataset-normalization-preview.yml"
+      - ".github/workflows/unimorph-inflection-private-review.yml"
       - "word-relationships.mjs"
       - "tests/word-relationships.test.mjs"
       - ".github/workflows/typed-relationship-index-tests.yml"

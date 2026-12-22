@@ -15,6 +15,7 @@ REVISION_TAG = os.environ.get("GITHUB_SHA", "local")[:12]
 PRIVATE_PATH = f"review-queues/morphoseg-fixie-role-review-2026-12-14-{REVISION_TAG}.zip"
 FILES = ["morphoseg-fixie-private-review/role-review.json",
          "morphoseg-fixie-private-review/integrity-review.json",
+         "morphoseg-fixie-private-review/priority-2-review.json",
          "morphoseg-fixie-private-review/README.md",
          "research/datasets/morphoseg_role_review_decision_schema.json"]
 
@@ -32,6 +33,15 @@ def build_private_zip(root: Path) -> bytes:
     item_ids = [item.get("item_id") for item in integrity_items if isinstance(item, dict)]
     if len(item_ids) != len(integrity_items) or len(set(item_ids)) != len(item_ids):
         raise ValueError("Private P1 integrity packet contains invalid or duplicate item identifiers.")
+    p2_packet = json.loads((root / "morphoseg-fixie-private-review/priority-2-review.json").read_text(encoding="utf-8"))
+    p2_items = p2_packet.get("items")
+    if (p2_packet.get("priority") != "P2_role_conflict_or_unresolved_alignment"
+            or p2_packet.get("automatic_role_resolution") is not False
+            or not isinstance(p2_items, list)):
+        raise ValueError("Private P2 role-review packet has an invalid shape or unsafe resolution flag.")
+    p2_pair_ids = [item.get("pair_id") for item in p2_items if isinstance(item, dict)]
+    if len(p2_pair_ids) != len(p2_items) or len(set(p2_pair_ids)) != len(p2_pair_ids):
+        raise ValueError("Private P2 role-review packet contains invalid or duplicate pair identifiers.")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for relative in FILES:
@@ -73,6 +83,7 @@ def main():
         "status": status, "private_repository": REPO, "private_branch": BRANCH,
         "private_path": PRIVATE_PATH, "review_items": len(packet.get("items", [])),
         "p1_integrity_review_items": len(json.loads(Path("morphoseg-fixie-private-review/integrity-review.json").read_text(encoding="utf-8")).get("items", [])),
+        "p2_role_review_pairs": len(json.loads(Path("morphoseg-fixie-private-review/priority-2-review.json").read_text(encoding="utf-8")).get("items", [])),
         "archive_bytes": len(payload), "archive_sha256": hashlib.sha256(payload).hexdigest(),
         "commit_url": commit_url, "public_artifact_contains_raw_review_rows": False
     }, indent=2))

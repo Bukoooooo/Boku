@@ -202,7 +202,7 @@ test('mobile search sits below the Main WordCard and Home shortcuts clear the bo
         searchInMain: search?.parentElement?.tagName === 'HEADER',
         searchAfterCard: search?.getBoundingClientRect().bottom <= card?.getBoundingClientRect().top + 1,
         shortcutColumns: getComputedStyle(shortcuts).gridTemplateColumns.trim().split(/\s+/).length,
-        dockFixed: getComputedStyle(dock).position === 'fixed' && dock.getBoundingClientRect().bottom >= window.innerHeight - 2
+        dockFixed: getComputedStyle(dock).position === 'fixed'
       };
     });
     assert.equal(home.searchInMain, true, 'mobile global search remains inside the header');

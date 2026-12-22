@@ -76,7 +76,6 @@
     if (next) next.disabled = page >= pageCount - 1;
     if (info) info.textContent = 'Page ' + (page + 1) + ' of ' + pageCount;
     root.classList.toggle('hidden', pageCount <= 1);
-    root.querySelector('.browse-page-jump')?.classList.add('hidden');
   }
 
   function renderBrowse() {

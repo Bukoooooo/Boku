@@ -156,7 +156,7 @@ jobs:
           folder = Path(os.environ["RUNNER_TEMP"]) / "unimorph-inflection-private-review"
           api = HfApi(token=os.environ["HF_TOKEN"])
           base = api.dataset_info(repo)
-          api.create_branch(repo, branch, repo_type="dataset", revision=base.sha)
+          api.create_branch(repo, branch=branch, repo_type="dataset", revision=base.sha)
           api.upload_folder(
               repo_id=repo, repo_type="dataset", folder_path=str(folder),
               path_in_repo="review-batches/unimorph-inflections",

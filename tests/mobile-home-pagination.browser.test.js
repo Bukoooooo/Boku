@@ -92,9 +92,10 @@ test('mobile Home uses a restrained Browse header and swipe-paged compact word s
 
 test('service worker refreshes the mobile Home cache and precaches pagination', () => {
   const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(serviceWorker, /boku-dictionary-v210/, 'cache version is incremented so existing devices install the updated assets');
+  assert.match(serviceWorker, /boku-dictionary-v211/, 'cache version is incremented so existing devices install the updated assets');
   assert.match(serviceWorker, /\.\/mobile-home-pagination\.js/, 'mobile pagination script is precached for reliable loading');
   assert.match(serviceWorker, /\.\/styles\/mobile-browse-familytree-fix\.css/, 'mobile Browse and family-tree styles are precached');
+  assert.match(serviceWorker, /\.\/styles\/mobile-browse-home-separation\.css/, 'Home and Browse view separation styles are precached');
 });
 
 
@@ -171,6 +172,53 @@ test('mobile Browse opens history-style SecondaryWordCards and Main WordCard fam
     assert.ok(expanded.contentHeight >= expanded.contentScrollHeight - 1, 'the complete family tree should be visible without internal clipping');
     assert.equal(expanded.contentOverflow, 'visible', 'the family tree content should not become a nested scroll area');
     assert.deepEqual(errors, [], 'mobile Browse and family tree interactions should not throw browser errors');
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+
+test('Browse is a separate mobile view: Random Words stay on Home and header navigation is visible and text-first', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:' + address.port + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#featuredWordCard .word-card'));
+    await page.locator('#tabBrowse').click();
+    await page.waitForFunction(() => !document.querySelector('#wordBrowsePanel')?.classList.contains('hidden'));
+    const browseState = await page.evaluate(() => ({
+      randomWordsHidden: document.querySelector('#bokuWordShelf')?.classList.contains('hidden') &&
+        getComputedStyle(document.querySelector('#bokuWordShelf')).display === 'none',
+      featuredHidden: document.querySelector('.boku-promo-shell')?.classList.contains('hidden') &&
+        getComputedStyle(document.querySelector('.boku-promo-shell')).display === 'none',
+      browseVisible: getComputedStyle(document.querySelector('#wordBrowsePanel')).display !== 'none',
+      navVisible: getComputedStyle(document.querySelector('header .header-nav')).display !== 'none',
+      navDisplay: getComputedStyle(document.querySelector('header .header-nav .navtabs-main')).display,
+      navDestinations: ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse'].map(id => ({ id, display: getComputedStyle(document.getElementById(id)).display, width: document.getElementById(id).getBoundingClientRect().width })),
+      browseTextOnly: getComputedStyle(document.querySelector('#tabBrowse')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+        getComputedStyle(document.querySelector('#tabBrowse')).borderTopWidth === '0px'
+    }));
+    assert.equal(browseState.randomWordsHidden, true, 'Random Words must not appear inside Browse');
+    assert.equal(browseState.featuredHidden, true, 'the featured Main WordCard belongs only to Home');
+    assert.equal(browseState.browseVisible, true, 'Browse content must be the active view');
+    assert.equal(browseState.navVisible, true, 'the header navigation must remain visible on mobile');
+    assert.equal(browseState.navDisplay, 'flex', 'header navigation uses a single aligned row');
+    assert.equal(browseState.navDestinations.length, 4);
+    for (const destination of browseState.navDestinations) {
+      assert.notEqual(destination.display, 'none', destination.id + ' must remain visible in the header');
+      assert.ok(destination.width > 0, destination.id + ' must have visible width');
+    }
+    assert.equal(browseState.browseTextOnly, true, 'header navigation labels are text-first, not button surfaces');
+
+    await page.locator('#tabWords').click();
+    await page.waitForFunction(() => !document.querySelector('#bokuWordShelf')?.classList.contains('hidden'));
+    assert.notEqual(await page.locator('#bokuWordShelf').evaluate(el => getComputedStyle(el).display), 'none',
+      'Random Words return on Home');
     await context.close();
   } finally {
     await browser.close();

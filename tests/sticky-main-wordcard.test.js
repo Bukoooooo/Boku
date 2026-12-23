@@ -30,6 +30,6 @@ test('the sticky treatment is desktop-only and leaves the mobile card layout unt
 
 test('the service worker refreshes its cache and precaches the sticky stylesheet', () => {
   const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-  assert.match(serviceWorker, /boku-dictionary-v212/);
+  assert.match(serviceWorker, /boku-dictionary-v213/);
   assert.ok(serviceWorker.includes("'./styles/sticky-main-wordcard.css'"));
 });

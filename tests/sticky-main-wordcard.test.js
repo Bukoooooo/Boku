@@ -41,7 +41,7 @@ test('Chromium keeps the desktop Main WordCard pinned during real page scrolling
   const mime = { '.css': 'text/css; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
-    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep) && filename !== path.join(root, 'index.html')) {
       res.writeHead(403).end('Forbidden');

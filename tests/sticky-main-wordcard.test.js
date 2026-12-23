@@ -15,6 +15,8 @@ test('the sticky Main WordCard stylesheet is loaded after the existing layout st
 
 test('desktop Main WordCard stays pinned near the top while the Home workspace scrolls', () => {
   assert.match(stickyStyles, /@media\s*\(min-width:\s*951px\)/);
+  assert.match(stickyStyles, /grid-template-rows:\s*auto auto\s*!important/);
+  assert.match(stickyStyles, /body\.layout-hybrid > main\s*\{[^}]*overflow:\s*visible\s*!important/s);
   assert.match(stickyStyles, /body\.layout-hybrid \.boku-promo-shell\.boku-wordcard-only\s*\{[^}]*position:\s*sticky\s*!important/s);
   assert.match(stickyStyles, /top:\s*10px\s*!important/);
   assert.match(stickyStyles, /z-index:\s*40\s*!important/);

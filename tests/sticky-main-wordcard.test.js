@@ -25,3 +25,9 @@ test('the sticky treatment is desktop-only and leaves the mobile card layout unt
   assert.doesNotMatch(stickyStyles, /@media\s*\(max-width:\s*600px\)[\s\S]*?position:\s*sticky/);
   assert.match(stickyStyles, /Desktop only:[\s\S]*?consume too much of the available reading area/);
 });
+
+test('the service worker refreshes its cache and precaches the sticky stylesheet', () => {
+  const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  assert.match(serviceWorker, /boku-dictionary-v212/);
+  assert.ok(serviceWorker.includes("'./styles/sticky-main-wordcard.css'"));
+});

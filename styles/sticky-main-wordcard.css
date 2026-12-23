@@ -2,7 +2,21 @@
    Desktop only: the card is full-width on phones, so pinning it there would
    consume too much of the available reading area. */
 @media (min-width: 951px) {
+  /* The desktop shell's 1fr main row can constrain <main> to the viewport.
+     Let the row grow with its content so the sticky element has the full
+     Home workspace as its containing block. */
+  body.layout-hybrid {
+    grid-template-rows: auto auto !important;
+  }
+
+  body.layout-hybrid > main {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
   body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    position: -webkit-sticky !important;
     position: sticky !important;
     top: 10px !important;
     z-index: 40 !important;

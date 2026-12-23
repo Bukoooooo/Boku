@@ -1,0 +1,35 @@
+/* Keep the featured Main WordCard in view while the Home workspace scrolls.
+   Desktop only: the card is full-width on phones, so pinning it there would
+   consume too much of the available reading area. */
+@media (min-width: 951px) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    position: sticky !important;
+    top: 10px !important;
+    z-index: 40 !important;
+    align-self: start !important;
+    isolation: isolate;
+    margin-top: 10px !important;
+    margin-bottom: 18px !important;
+    padding: 8px 0 12px !important;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg, #17191e) 96%, transparent),
+      color-mix(in srgb, var(--bg, #17191e) 90%, transparent)
+    ) !important;
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only .boku-wordcard-carousel {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Respect reduced-motion preferences; sticky positioning itself is immediate. */
+@media (prefers-reduced-motion: reduce) {
+  body.layout-hybrid .boku-promo-shell.boku-wordcard-only {
+    scroll-behavior: auto !important;
+  }
+}

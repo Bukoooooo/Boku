@@ -279,7 +279,9 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
     id: 'v7', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
   });
   const html = WordCard.render(record);
-  assert.match(html, /aria-label="Part of speech">Adjective/);
+  assert.match(html, /aria-label="Part of speech and meaning navigation"/);
+  assert.match(html, /data-pos-select="adjective"[^>]*aria-pressed="true"/);
+  assert.match(html, />Adjective<\/span>/);
   assert.match(html, /data-audio="Beautiful"/);
   assert.match(html, /<path d="M15\.5 8\.5/);
   assert.match(html, /class="word-listen word-icon-button"/);

@@ -89,7 +89,17 @@
         antonyms: Array.isArray(meaning.antonyms) ? meaning.antonyms.slice() : [],
         verification: meaning.verification || 'pending',
         sources: Array.isArray(meaning.sources) ? meaning.sources.slice() : [],
-        sourceIds: Array.isArray(meaning.sourceIds) ? meaning.sourceIds.slice() : []
+        sourceIds: Array.isArray(meaning.sourceIds) ? meaning.sourceIds.map(String) : [],
+        senseMappings: (Array.isArray(meaning.senseMappings) ? meaning.senseMappings : (meaning.senseKey ? [{senseKey:meaning.senseKey,mappingStatus:'unresolved',sourceIds:[],note:'Migrated from legacy singular senseKey'}] : [])).filter(function (mapping) {
+          return mapping && String(mapping.senseKey || '').trim();
+        }).map(function (mapping) {
+          return {
+            senseKey: String(mapping.senseKey),
+            mappingStatus: String(mapping.mappingStatus || 'unresolved'),
+            sourceIds: Array.isArray(mapping.sourceIds) ? mapping.sourceIds.map(String) : [],
+            note: String(mapping.note || '')
+          };
+        })
       };
     }) : (definition ? [{
       id: id + '-meaning-1',
@@ -122,6 +132,36 @@
     var metadataRelationships = meta.relationships && typeof meta.relationships === 'object' ? meta.relationships : {};
     var familyGroupIds = Array.isArray(source.familyGroupIds) ? source.familyGroupIds.slice() : (Array.isArray(relationshipSource.familyGroupIds) ? relationshipSource.familyGroupIds.slice() : (Array.isArray(metadataRelationships.familyGroupIds) ? metadataRelationships.familyGroupIds.slice() : []));
     var inflectionRelationIds = Array.isArray(relationshipSource.inflectionRelationIds) ? relationshipSource.inflectionRelationIds.slice() : (Array.isArray(source.inflectionRelationIds) ? source.inflectionRelationIds.slice() : (Array.isArray(metadataRelationships.inflectionRelationIds) ? metadataRelationships.inflectionRelationIds.slice() : (Array.isArray(meta.inflectionRelationIds) ? meta.inflectionRelationIds.slice() : [])));
+    var sourceRegistrySource = Array.isArray(source.sources) && source.sources.every(function (item) { return item && typeof item === 'object' && item.id; })
+      ? source.sources
+      : (Array.isArray(source.sourceRegistry) ? source.sourceRegistry : (Array.isArray(meta.sources) ? meta.sources : (Array.isArray(meta.sourceRegistry) ? meta.sourceRegistry : [])));
+    var sourceRegistry = sourceRegistrySource.map(function (item, index) {
+      var entry = item || {};
+      return {
+        id: String(entry.id || 'source-' + (index + 1)),
+        sourceType: String(entry.sourceType || entry.type || ''),
+        title: String(entry.title || ''),
+        url: String(entry.url || ''),
+        version: String(entry.version || ''),
+        commit: String(entry.commit || ''),
+        license: String(entry.license || ''),
+        attribution: Array.isArray(entry.attribution) ? entry.attribution.map(String) : [],
+        evidenceScope: String(entry.evidenceScope || ''),
+        rightsStatus: String(entry.rightsStatus || 'unverified'),
+        notes: String(entry.notes || '')
+      };
+    });
+    var collisionSource = Array.isArray(source.senseKeyCollisions) ? source.senseKeyCollisions : (Array.isArray(meta.senseKeyCollisions) ? meta.senseKeyCollisions : []);
+    var senseKeyCollisions = collisionSource.map(function (item) {
+      var collision = item || {};
+      return {
+        senseKey: String(collision.senseKey || ''),
+        meaningIds: Array.isArray(collision.meaningIds) ? collision.meaningIds.map(String) : [],
+        resolutionStatus: String(collision.resolutionStatus || 'unresolved'),
+        sourceIds: Array.isArray(collision.sourceIds) ? collision.sourceIds.map(String) : [],
+        note: String(collision.note || '')
+      };
+    });
     var inflectionSource = Array.isArray(source.inflectionForms) ? source.inflectionForms : (Array.isArray(meta.inflectionForms) ? meta.inflectionForms : []);
     var inflectionForms = inflectionSource.map(function (form, index) {
       var item = form || {};
@@ -137,6 +177,8 @@
       spelling: spelling,
       displaySpelling: spelling ? spelling.charAt(0).toLocaleUpperCase('en-US') + spelling.slice(1) : '',
       meanings: meanings,
+      sources: sourceRegistry,
+      senseKeyCollisions: senseKeyCollisions,
       legacyDefinition: definition,
       grammar: {
         partsOfSpeech: pos,

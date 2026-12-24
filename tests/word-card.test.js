@@ -235,6 +235,16 @@ test('preserves usage notes, source IDs, taxonomy usages, and separate inflectio
   assert.match(html, /Base: separate/);
 });
 
+
+test('keeps the Main WordCard family tree expanded while secondary cards remain compact', () => {
+  const record = WordCard.createRecord('separate', {}, { id: 'family-open', word: 'separate' });
+  const familyHtml = '<ul><li>separation</li><li>separately</li></ul>';
+  const main = WordCard.render(record, { familyHtml });
+  const secondary = WordCard.render(record, { familyHtml, compactMeanings: true });
+  assert.match(main, /<details class="family-tree-toggle" open>/);
+  assert.doesNotMatch(secondary, /<details class="family-tree-toggle" open>/);
+});
+
 test('escapes word and definition content before rendering', () => {
   const record = WordCard.createRecord('<script>', {}, {
     id: 'v6', word: '<script>', definition: '<img src=x onerror=alert(1)>',

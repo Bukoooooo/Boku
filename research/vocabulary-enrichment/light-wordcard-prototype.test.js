@@ -19,7 +19,7 @@ vm.runInThisContext(
 );
 
 const fixture = global.BokuLightEnrichment;
-assert.equal(fixture.meanings.length, 14, 'fixture must contain exactly 14 review-required meanings');
+assert.equal(fixture.meanings.length, 15, 'fixture must contain exactly 15 review-required meanings');
 assert.equal(fixture.status, 'test-only-review-required');
 assert.deepEqual(
   fixture.partsOfSpeech.slice().sort(),
@@ -35,23 +35,24 @@ const record = BokuWordCard.createRecord('light', {}, {
 });
 const html = BokuWordCard.render(record);
 
-assert.equal((html.match(/data-meaning-id=/g) || []).length, 14, 'all 14 meanings must render');
+assert.equal((html.match(/data-meaning-id=/g) || []).length, 15, 'all 15 meanings must render');
 assert.equal((html.match(/data-pos-select=/g) || []).length, 4, 'all four POS controls must render');
 assert.equal((html.match(/<article class="word-card"/g) || []).length, 1, 'render exactly one WordCard');
 assert.equal(record.legacyDefinition, originalDefinition, 'preserve the exact original Boku definition in the record');
-assert.ok(!html.includes(originalDefinition), 'do not add the original definition as a second display block');
+assert.ok(html.includes(originalDefinition), 'show the original definition as one of the adjective meanings');
 assert.ok(!html.includes('Original Boku definition (preserved)'));
-assert.ok(fixture.meanings.every(meaning => meaning.examples.length === 0), 'do not include generated examples');
-assert.ok(!fixture.meanings.some(meaning => /start burning|set something on fire/i.test(meaning.definition)));
+assert.ok(fixture.meanings.slice(0, 14).every(meaning => meaning.examples.length === 0), 'existing meanings remain without generated examples');
+assert.equal(fixture.meanings[14].examples.length, 2, 'the new fire-starting sense has two researched examples');
+assert.match(fixture.meanings[14].definition, /start a fire or cause something to begin burning/i);
 assert.ok(!/data-meaning-id="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must not be hidden by POS');
 assert.ok(!/data-meaning-pos="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must remain accessible within their group');
 
-const expectedCounts = { adjective: 6, adverb: 1, noun: 5, verb: 2 };
+const expectedCounts = { adjective: 6, adverb: 1, noun: 5, verb: 3 };
 for (const [pos, count] of Object.entries(expectedCounts)) {
   const group = html.match(new RegExp('<section[^>]*data-pos-group="' + pos + '"[^>]*>([\\s\\S]*?)</section>'));
   assert.ok(group, 'missing ' + pos + ' group');
   assert.equal((group[1].match(/data-meaning-id=/g) || []).length, count, pos + ' meaning count mismatch');
-  assert.equal(/\shidden(?:\s|>)/.test(group[0]), pos !== 'adjective', pos + ' initial visibility mismatch');
+  assert.equal(/\shidden(?:\s|>)/.test(group[0]), false, pos + ' group should be visible initially');
 }
 
 assert.ok(clickHandler, 'POS click handler must be registered');
@@ -67,17 +68,19 @@ const buttons = positions.map(pos => ({
       if (name === 'is-active') buttons.find(button => button.pos === pos).active = Boolean(value);
     }
   },
+  dataset: {},
   closest(selector) { return selector === '.word-card' ? card : null; }
 }));
 const groups = positions.map(pos => ({
   pos,
   selected: pos === 'adjective',
-  hidden: pos !== 'adjective',
+  hidden: false,
   attributes: { 'data-pos-group': pos },
   getAttribute(name) { return this.attributes[name] || null; },
   classList: { toggle(name, value) { if (name === 'is-selected') groups.find(group => group.pos === pos).selected = Boolean(value); } }
 }));
 const card = {
+  getAttribute(name) { return name === 'data-compact-meanings' ? 'false' : null; },
   querySelectorAll(selector) {
     if (selector === '[data-pos-select]') return buttons;
     if (selector === '[data-pos-group]') return groups;
@@ -92,9 +95,9 @@ for (const pos of [...positions, ...positions, 'noun', 'adjective']) {
   assert.equal(button.attributes['aria-pressed'], 'true', pos + ' button should expose pressed state');
   assert.equal(groups.find(group => group.pos === pos).selected, true, pos + ' group should be highlighted');
   assert.equal(groups.find(group => group.pos === pos).hidden, false, pos + ' group should be visible');
-  assert.equal(groups.filter(group => !group.hidden).length, 1, 'exactly one POS group should be visible');
+  assert.equal(groups.filter(group => !group.hidden).length, 4, 'all four POS groups should remain visible');
   assert.equal(groups.filter(group => group.selected).length, 1, 'exactly one POS group should be highlighted');
   assert.equal(groups.length, 4, 'all POS groups must remain present after switching');
 }
 
-console.log('Light WordCard prototype checks passed: 14 meanings, 4 POS groups, original definition retained in record, one card, repeatable selection.');
+console.log('Light WordCard prototype checks passed: 15 meanings, 4 visible POS groups, original definition displayed, one card, repeatable navigation.');

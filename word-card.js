@@ -372,7 +372,7 @@
       }).join('') + '</ul></section>';
     }
     var chunks = record.visualChunks.items.map(esc).join(' – ');
-    var family = opts.familyHtml ? '<details class="family-tree-toggle"' + (compactMeanings ? '' : ' open') + '><summary><span class="family-tree-show">Show family tree</span><span class="family-tree-hide">Hide family tree</span></summary><div class="family-tree-content">' + opts.familyHtml + '</div></details>' : '';
+    var family = opts.familyHtml ? '<details class="family-tree-toggle"><summary><span class="family-tree-show">Show family tree</span><span class="family-tree-hide">Hide family tree</span></summary><div class="family-tree-content">' + opts.familyHtml + '</div></details>' : '';
     var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle likely prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">P/S</span>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';

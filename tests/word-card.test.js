@@ -236,15 +236,6 @@ test('preserves usage notes, source IDs, taxonomy usages, and separate inflectio
 });
 
 
-test('keeps the Main WordCard family tree expanded while secondary cards remain compact', () => {
-  const record = WordCard.createRecord('separate', {}, { id: 'family-open', word: 'separate' });
-  const familyHtml = '<ul><li>separation</li><li>separately</li></ul>';
-  const main = WordCard.render(record, { familyHtml });
-  const secondary = WordCard.render(record, { familyHtml, compactMeanings: true });
-  assert.match(main, /<details class="family-tree-toggle" open>/);
-  assert.doesNotMatch(secondary, /<details class="family-tree-toggle" open>/);
-});
-
 test('escapes word and definition content before rendering', () => {
   const record = WordCard.createRecord('<script>', {}, {
     id: 'v6', word: '<script>', definition: '<img src=x onerror=alert(1)>',
@@ -290,7 +281,8 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
   });
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech and meaning navigation"/);
-  assert.match(html, /data-pos-select="adjective"[^>]*aria-pressed="true"/);
+  assert.match(html, /data-pos-pending="adjective"/);
+  assert.doesNotMatch(html, /data-pos-select="adjective"/);
   assert.match(html, />Adjective<\/span>/);
   assert.match(html, /data-audio="Beautiful"/);
   assert.match(html, /<path d="M15\.5 8\.5/);

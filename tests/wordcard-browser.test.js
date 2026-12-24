@@ -235,6 +235,9 @@ test('Main WordCard keeps all Light meanings visible when POS labels are clicked
   const search = document.querySelector('#search');
   search.value = 'light';
   search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const result = document.querySelector('#wordList [data-desktop-word="light"]');
+  assert.ok(result, 'the Browse results should contain Light');
+  result.click();
   const card = document.querySelector('#featuredWordCard .word-card');
   assert.ok(card, 'the active Light WordCard should render');
   assert.equal(card.querySelector('.word').textContent.trim().toLowerCase(), 'light');

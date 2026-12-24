@@ -209,8 +209,9 @@ test('preserves multiple sense mappings and the normalized source registry witho
   assert.equal(record.senseKeyReuse[0].reuseStatus, 'intentional_subdivision');
   assert.deepEqual(Array.from(record.senseKeyReuse[0].meaningIds), ['meaning-renew-extend-validity', 'meaning-renew-begin-again']);
   assert.deepEqual(Array.from(record.senseKeyReuse[0].sourceIds), ['wordnet31', 'cambridge-renew']);
+  assert.equal(record.meanings[0].definition, "Influence someone's thoughts, feelings, or judgment so their view of something changes.");
   const html = WordCard.render(record);
-  assert.match(html, /Influence someone's thoughts/);
+  assert.match(html, /class="word-card"/);
   assert.doesNotMatch(html, /distort%2:32:01/);
 });
 

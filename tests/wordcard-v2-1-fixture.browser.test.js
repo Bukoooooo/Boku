@@ -138,3 +138,92 @@ test('synthetic v2.1 fixture is exactly 12 records and contains no external dict
   assert.equal(fixture.sources[0].rightsStatus, 'test_only');
   assert.ok(fixture.records.every(record => record.meanings.every(meaning => !/Cambridge|Oxford|Collins|Merriam|WordNet/i.test(meaning.definition))));
 });
+
+
+test('loads a synthetic 89-headword v2.1 migration-scale fixture with exact v7 dimensions', () => {
+  const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', {
+    url: 'https://boku.test/',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true
+  });
+  dom.window.eval(wordCardSource);
+  const WordCard = dom.window.BokuWordCard;
+  const source = {
+    id: 'source-synthetic-scale',
+    sourceType: 'manual_research',
+    title: 'Synthetic migration-scale fixture',
+    license: 'Synthetic test data; no external source',
+    attribution: ['Generated only for regression testing'],
+    evidenceScope: 'other',
+    rightsStatus: 'test_only'
+  };
+  let meaningOrdinal = 0;
+  let mappingOrdinal = 0;
+  const records = Array.from({ length: 89 }, (_, recordIndex) => {
+    const word = 'scale-fixture-' + String(recordIndex + 1).padStart(3, '0');
+    const count = recordIndex < 38 ? 2 : 1;
+    const meanings = Array.from({ length: count }, (_, localIndex) => {
+      const ordinal = meaningOrdinal++;
+      const id = word + '-meaning-' + (localIndex + 1);
+      const mappingCount = ordinal < 19 ? 2 : 1;
+      const senseMappings = Array.from({ length: mappingCount }, (_, mappingIndex) => {
+        const current = mappingOrdinal++;
+        let senseKey = word + '%' + ordinal + ':' + mappingIndex + '::';
+        let mappingStatus = current < 7 ? 'partial' : (current === 7 ? 'held' : 'candidate');
+        let sourceIds = current === 7 ? [] : ['source-synthetic-scale'];
+        let note = '';
+        if (recordIndex === 0 && localIndex < 2 && mappingIndex === 0) senseKey = 'scale-reuse-one%1:00:00::';
+        if (recordIndex === 1 && localIndex < 2 && mappingIndex === 0) senseKey = 'scale-reuse-two%1:00:00::';
+        if (current >= 8 && current <= 11) note = 'Synthetic stale-key replacement candidate; manual review required.';
+        return { senseKey, mappingStatus, sourceIds, note };
+      });
+      return {
+        id,
+        partOfSpeech: 'noun',
+        definition: 'Synthetic migration-scale meaning ' + ordinal + '.',
+        examples: [],
+        usageNotes: [],
+        senseMappings,
+        sourceIds: ordinal < 15 ? ['source-synthetic-scale'] : [],
+        verification: 'review-required'
+      };
+    });
+    const senseKeyReuse = recordIndex === 0
+      ? [{ senseKey: 'scale-reuse-one%1:00:00::', meaningIds: [word + '-meaning-1', word + '-meaning-2'], reuseStatus: 'intentional_subdivision', sourceIds: ['source-synthetic-scale'], note: 'Synthetic intentional reuse pair.' }]
+      : recordIndex === 1
+        ? [{ senseKey: 'scale-reuse-two%1:00:00::', meaningIds: [word + '-meaning-1', word + '-meaning-2'], reuseStatus: 'intentional_subdivision', sourceIds: ['source-synthetic-scale'], note: 'Synthetic intentional reuse pair.' }]
+        : [];
+    return { word, grammar: { partsOfSpeech: ['noun'] }, meanings, sources: [source], senseKeyReuse, senseKeyCollisions: [] };
+  });
+
+  assert.equal(records.length, 89);
+  assert.equal(meaningOrdinal, 127);
+  assert.equal(mappingOrdinal, 146);
+
+  const rendered = records.map(item => {
+    const record = WordCard.createRecord(item.word, { grammar: item.grammar }, item);
+    const host = dom.window.document.createElement('div');
+    host.innerHTML = WordCard.render(record);
+    dom.window.document.body.appendChild(host);
+    assert.deepEqual(Array.from(auditRecord(record)), [], item.word + ' should pass source and duplicate-key audit');
+    assert.ok(record.meanings.every(meaning => meaning.verification === 'review-required'));
+    assert.ok([...host.querySelectorAll('[data-pos-group]')].every(group => !group.hidden));
+    return record;
+  });
+
+  const meanings = rendered.flatMap(record => record.meanings);
+  const mappings = meanings.flatMap(meaning => meaning.senseMappings);
+  const statuses = mappings.reduce((result, mapping) => {
+    result[mapping.mappingStatus] = (result[mapping.mappingStatus] || 0) + 1;
+    return result;
+  }, {});
+  assert.equal(dom.window.document.querySelectorAll('.word-card').length, 89);
+  assert.equal(meanings.length, 127);
+  assert.equal(mappings.length, 146);
+  assert.deepEqual(statuses, { partial: 7, held: 1, candidate: 138 });
+  assert.equal(meanings.filter(meaning => meaning.sourceIds.length).length, 15);
+  assert.equal(meanings.filter(meaning => !meaning.sourceIds.length).length, 112);
+  assert.equal(rendered.reduce((n, record) => n + record.senseKeyReuse.length, 0), 2);
+  assert.equal(rendered.reduce((n, record) => n + record.senseKeyCollisions.length, 0), 0);
+  dom.window.close();
+});

@@ -30,3 +30,70 @@
 }
 
 @media(max-width:600px){body.mobile-layout-101-active #tabCollectionsHeader{display:none!important}}
+
+
+/* 2026-12-24: bottom navigation is an icon-and-label dock, not a row of button tiles. */
+@media (max-width: 600px) {
+  body.mobile-layout-101-active #mobileBottomNav {
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 7px 10px 6px !important;
+    background: rgba(25,25,25,.94) !important;
+    border: 1px solid rgba(255,255,255,.055) !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,.28) !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 2px 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--m2-muted) !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    line-height: 1.15 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target].active {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--m2-gold) !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target] .nav-icon,
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target].active .nav-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 32px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target] .nav-icon svg {
+    width: 29px !important;
+    height: 29px !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target] > span:last-child {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+  }
+  body.mobile-layout-101-active #mobileBottomNav > button[data-mobile-target]:active {
+    transform: none !important;
+  }
+}

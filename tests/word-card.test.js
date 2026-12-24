@@ -162,6 +162,66 @@ test('supports multiple meanings without requiring them for legacy words', () =>
   assert.match(html, /Not heavy/);
 });
 
+test('preserves multiple sense mappings and the normalized source registry without changing the visible card', () => {
+  const record = WordCard.createRecord('distort', { pos: ['verb'] }, {
+    id: 'sense-map-distort',
+    word: 'distort',
+    meanings: [{
+      id: 'distort-psychological',
+      partOfSpeech: 'verb',
+      definition: "Influence someone's thoughts, feelings, or judgment so their view of something changes.",
+      examples: ["Fear can distort a person's judgment."],
+      sourceIds: ['oewn2026'],
+      senseMappings: [
+        { senseKey: 'distort%2:32:01::', mappingStatus: 'partial', sourceIds: ['oewn2026', 'wordnet31'], note: 'Needs editorial review.' },
+        { senseKey: 'distort%2:32:00::', mappingStatus: 'exact', sourceIds: ['wordnet31'] }
+      ]
+    }],
+    sources: [
+      { id: 'oewn2026', sourceType: 'lexical_database', title: 'Open English Wordnet 2026', license: 'CC BY 4.0', attribution: ['Princeton WordNet', 'OEWN team'] },
+      { id: 'wordnet31', sourceType: 'lexical_database', title: 'Princeton WordNet 3.1', license: 'Princeton WordNet license' }
+    ],
+    senseKeyCollisions: [{
+      senseKey: 'renew%2:36:00::',
+      meaningIds: ['renew-1', 'renew-2'],
+      resolutionStatus: 'unresolved',
+      sourceIds: ['wordnet31'],
+      note: 'Research collision pending resolution.'
+    }]
+  });
+
+  assert.deepEqual(Array.from(record.meanings[0].senseMappings.map(item => item.senseKey)), [
+    'distort%2:32:01::',
+    'distort%2:32:00::'
+  ]);
+  assert.equal(record.meanings[0].senseMappings[0].mappingStatus, 'partial');
+  assert.deepEqual(Array.from(record.meanings[0].senseMappings[0].sourceIds), ['oewn2026', 'wordnet31']);
+  assert.deepEqual(Array.from(record.sources.map(item => item.id)), ['oewn2026', 'wordnet31']);
+  assert.equal(record.sources[0].license, 'CC BY 4.0');
+  assert.equal(record.senseKeyCollisions[0].resolutionStatus, 'unresolved');
+  const html = WordCard.render(record);
+  assert.match(html, /Influence someone's thoughts/);
+  assert.doesNotMatch(html, /distort%2:32:01/);
+});
+
+test('adapts a legacy singular senseKey into one unresolved senseMappings item', () => {
+  const record = WordCard.createRecord('select', {}, {
+    id: 'legacy-sense-key',
+    word: 'select',
+    meanings: [{
+      id: 'select-adjective',
+      partOfSpeech: 'adjective',
+      definition: 'Of especially high quality.',
+      senseKey: 'select%5:00:02:superior:02'
+    }]
+  });
+
+  assert.equal(record.meanings[0].senseMappings.length, 1);
+  assert.equal(record.meanings[0].senseMappings[0].senseKey, 'select%5:00:02:superior:02');
+  assert.equal(record.meanings[0].senseMappings[0].mappingStatus, 'unresolved');
+  assert.match(record.meanings[0].senseMappings[0].note, /legacy singular senseKey/);
+});
+
 test('shows all 15 Light meanings, preserves the exact original definition, and keeps the fire-starting sense separate', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'light-direct', word: 'light',

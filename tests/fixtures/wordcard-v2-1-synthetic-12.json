@@ -479,36 +479,6 @@
           "senseMappings": [],
           "sourceIds": [],
           "verification": "pending"
-        },
-        {
-          "id": "mu-v",
-          "partOfSpeech": "verb",
-          "definition": "Synthetic verb meaning.",
-          "examples": [],
-          "usageNotes": [],
-          "senseMappings": [],
-          "sourceIds": [],
-          "verification": "pending"
-        },
-        {
-          "id": "mu-a",
-          "partOfSpeech": "adjective",
-          "definition": "Synthetic adjective meaning.",
-          "examples": [],
-          "usageNotes": [],
-          "senseMappings": [],
-          "sourceIds": [],
-          "verification": "pending"
-        },
-        {
-          "id": "mu-r",
-          "partOfSpeech": "adverb",
-          "definition": "Synthetic adverb meaning.",
-          "examples": [],
-          "usageNotes": [],
-          "senseMappings": [],
-          "sourceIds": [],
-          "verification": "pending"
         }
       ]
     }

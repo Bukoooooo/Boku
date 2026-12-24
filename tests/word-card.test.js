@@ -23,7 +23,7 @@ test('adapts legacy words into the canonical WordCard model', () => {
     familyGroupIds: ['family-beauty']
   });
 
-  assert.equal(record.schemaVersion, 1);
+  assert.equal(record.schemaVersion, 2);
   assert.equal(record.id, 'v1');
   assert.equal(record.canonicalId, 'word:beautiful');
   assert.equal(record.displaySpelling, 'Beautiful');
@@ -162,30 +162,77 @@ test('supports multiple meanings without requiring them for legacy words', () =>
   assert.match(html, /Not heavy/);
 });
 
-test('shows 14 Light meanings without generated examples or an extra legacy-definition label', () => {
+test('shows all 15 Light meanings, preserves the exact original definition, and keeps the fire-starting sense separate', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'light-direct', word: 'light',
     definition: 'of comparatively little physical weight or density',
     chunks: ['Light']
   });
-  assert.equal(record.meanings.length, 14);
+  assert.equal(record.meanings.length, 15);
   assert.deepEqual(
     Array.from(new Set(record.meanings.map(meaning => meaning.partOfSpeech))),
     ['noun', 'verb', 'adjective', 'adverb']
   );
   assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
-  assert.ok(record.meanings.every(meaning => meaning.examples.length === 0));
-  assert.equal(record.meanings.some(meaning => /start burning|set something on fire/i.test(meaning.definition)), false);
+  assert.equal(record.meanings[7].definition, 'of comparatively little physical weight or density');
+  assert.equal(record.meanings[14].definition, 'To start a fire or cause something to begin burning.');
+  assert.equal(record.meanings[14].examples.length, 2);
+  assert.equal(record.meanings[14].usageNotes.length, 3);
+  assert.equal(record.meanings[14].verification, 'review-required');
   const html = WordCard.render(record);
   assert.doesNotMatch(html, /Original Boku definition/);
-  assert.doesNotMatch(html, /of comparatively little physical weight or density/);
+  assert.match(html, /of comparatively little physical weight or density/);
+  assert.match(html, /To start a fire or cause something to begin burning/);
+  assert.match(html, /He used a match to light the paper/);
+  assert.match(html, /Transitive: light a candle, fire, or stove/);
   assert.doesNotMatch(html, /The morning light filled the room/);
   assert.doesNotMatch(html, /For the short trip, we decided to travel light/);
   assert.match(html, /data-pos-select="noun"/);
   assert.match(html, /data-pos-select="verb"/);
   assert.match(html, /data-pos-select="adjective"/);
   assert.match(html, /data-pos-select="adverb"/);
-  assert.equal((html.match(/class="word-meaning"/g) || []).length, 14);
+  assert.equal((html.match(/class="word-meaning"/g) || []).length, 15);
+  assert.equal((html.match(/data-pos-group=/g) || []).length, 4);
+  const groups = Array.from(html.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]);
+  assert.ok(groups.every(group => !/\shidden(?:\s|>)/.test(group)), 'all Light POS groups should be visible initially');
+});
+
+
+test('keeps secondary WordCards compact while the main card shows all groups', () => {
+  const record = WordCard.createRecord('light', {}, { id: 'light-compact', word: 'light', chunks: ['Light'] });
+  const compact = WordCard.render(record, { compactMeanings: true, definitionPreviewLimit: 80 });
+  assert.match(compact, /data-compact-meanings="true"/);
+  assert.match(compact, /<details class="word-meanings-more">/);
+  const hiddenGroups = Array.from(compact.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]).filter(group => /\shidden(?:\s|>)/.test(group));
+  assert.ok(hiddenGroups.length > 0, 'compact mode should keep inactive groups hidden');
+  const full = WordCard.render(record);
+  assert.match(full, /data-compact-meanings="false"/);
+  assert.doesNotMatch(full, /<details class="word-meanings-more">/);
+});
+
+test('preserves usage notes, source IDs, taxonomy usages, and separate inflection forms', () => {
+  const record = WordCard.createRecord('separate', {
+    pos: ['verb'],
+    grammar: { usages: [{ id: 'usage-primary', partOfSpeech: 'verb', subtype: 'primary auxiliary', construction: 'do + not', example: 'They do not agree.', sourceIds: ['grammar-source-1'] }] }
+  }, {
+    id: 'separate-v2',
+    word: 'separate',
+    meanings: [{ id: 'separate-verb', partOfSpeech: 'verb', definition: 'To divide into parts.', usageNotes: ['Transitive use with a direct object.'], sourceIds: ['meaning-source-1'] }],
+    relationships: { familyGroupIds: ['family-separate'], inflectionRelationIds: ['separate-plural-1'] },
+    inflectionForms: [{ id: 'separate-plural-1', surfaceForm: 'separates', baseLemma: 'separate', feature: 'third-person singular present', direction: 'base_to_surface' }]
+  });
+  const html = WordCard.render(record);
+  assert.equal(record.schemaVersion, 2);
+  assert.deepEqual(Array.from(record.meanings[0].sourceIds), ['meaning-source-1']);
+  assert.deepEqual(Array.from(record.relationships.inflectionRelationIds), ['separate-plural-1']);
+  assert.equal(record.grammar.usages[0].subtype, 'primary auxiliary');
+  assert.match(html, /word-meaning-usage-note/);
+  assert.match(html, /Transitive use with a direct object/);
+  assert.match(html, /primary auxiliary/);
+  assert.match(html, /Forms/);
+  assert.match(html, /separates/);
+  assert.match(html, /third-person singular present/);
+  assert.match(html, /Base: separate/);
 });
 
 test('escapes word and definition content before rendering', () => {
@@ -369,14 +416,14 @@ test('secondary WordCard definition previews end with three dots and preserve th
 });
 
 
-test('renders separate POS meaning groups with only the first group visible', () => {
+test('renders every tagged POS group and leaves metadata POS without a meaning as a pending label', () => {
   const pos = ['adjective', 'adverb', 'noun', 'verb'];
   const meanings = pos.map((partOfSpeech) => ({
     id: 'light-' + partOfSpeech,
     partOfSpeech,
     definition: partOfSpeech + ' meaning'
   }));
-  const record = WordCard.createRecord('light', {}, {
+  const record = WordCard.createRecord('light', { pos: pos.concat('pronoun') }, {
     id: 'light-pos-test',
     word: 'light',
     definition: 'of comparatively little physical weight or density',
@@ -388,12 +435,11 @@ test('renders separate POS meaning groups with only the first group visible', ()
   const activeGroup = html.match(/<section[^>]*data-pos-group="adjective"[^>]*>/);
   assert.ok(activeGroup, 'expected an adjective meaning group');
   assert.match(activeGroup[0], /class="word-meaning-group is-selected"/);
-  for (const partOfSpeech of pos.slice(1)) {
-    const group = html.match(new RegExp('<section[^>]*data-pos-group="' + partOfSpeech + '"[^>]*>'));
-    assert.ok(group, 'expected a ' + partOfSpeech + ' meaning group');
-    assert.match(group[0], /\shidden(?:\s|>)/, partOfSpeech + ' group should start hidden');
-  }
+  const groups = Array.from(html.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]);
+  assert.ok(groups.every(group => !/\shidden(?:\s|>)/.test(group)), 'all tagged POS groups should be visible');
   assert.match(html, /data-pos-select="adverb"/);
+  assert.match(html, /data-pos-pending="pronoun"/);
+  assert.doesNotMatch(html, /data-pos-select="pronoun"/);
   assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
   assert.doesNotMatch(html, /of comparatively little physical weight or density/);
 });

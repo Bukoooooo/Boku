@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "2.1-synthetic-test",
+  "status": "test_only_no_research_content",
+  "sources": [
+    {
+      "id": "source-synthetic-fixture",
+      "sourceType": "manual_research",
+      "title": "Synthetic WordCard regression fixture",
+      "license": "Synthetic test data; no external source",
+      "attribution": [
+        "Generated solely for automated regression testing"
+      ],
+      "evidenceScope": "other",
+      "rightsStatus": "test_only",
+      "notes": "No real dictionary definitions, examples, source extracts, or licensed sense keys are included."
+    }
+  ],
+  "records": [
+    {
+      "word": "fixture-alpha",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "alpha-n",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic noun meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-alpha%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-beta",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "beta-v",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic verb meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-beta%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-beta%2:00:01::",
+              "mappingStatus": "partial",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-gamma",
+      "grammar": {
+        "partsOfSpeech": [
+          "adjective"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "gamma-a",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic adjective meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-gamma%3:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-gamma%3:00:01::",
+              "mappingStatus": "partial",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-delta",
+      "grammar": {
+        "partsOfSpeech": [
+          "adverb"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "delta-r",
+          "partOfSpeech": "adverb",
+          "definition": "Synthetic held meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-delta%4:00:00::",
+              "mappingStatus": "held",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ],
+              "note": "Held for manual review."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-epsilon",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "epsilon-one",
+          "partOfSpeech": "noun",
+          "definition": "First synthetic subdivision.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-epsilon%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "epsilon-two",
+          "partOfSpeech": "noun",
+          "definition": "Second synthetic subdivision.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-epsilon%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [
+        {
+          "senseKey": "fixture-epsilon%1:00:00::",
+          "meaningIds": [
+            "epsilon-one",
+            "epsilon-two"
+          ],
+          "resolutionStatus": "unresolved",
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "note": "Deliberately unresolved collision fixture."
+        }
+      ]
+    },
+    {
+      "word": "fixture-zeta",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "zeta-one",
+          "partOfSpeech": "noun",
+          "definition": "First intentional subdivision.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-zeta%1:00:00::",
+              "mappingStatus": "partial",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "zeta-two",
+          "partOfSpeech": "noun",
+          "definition": "Second intentional subdivision.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-zeta%1:00:00::",
+              "mappingStatus": "partial",
+              "sourceIds": [
+                "source-synthetic-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyReuse": [
+        {
+          "senseKey": "fixture-zeta%1:00:00::",
+          "meaningIds": [
+            "zeta-one",
+            "zeta-two"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "note": "Synthetic example of a shared key across learner-facing subdivisions."
+        }
+      ]
+    },
+    {
+      "word": "fixture-eta",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "eta-v",
+          "partOfSpeech": "verb",
+          "definition": "Legacy singular sense-key adapter.",
+          "examples": [],
+          "usageNotes": [],
+          "senseKey": "fixture-eta%2:00:00::",
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-theta",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "theta-n",
+          "partOfSpeech": "noun",
+          "definition": "Headword-level source is not sense mapping.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [
+            "source-synthetic-fixture"
+          ],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-iota",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "iota-v",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic verb with inflection forms.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        }
+      ],
+      "inflectionForms": [
+        {
+          "id": "iota-past",
+          "surfaceForm": "fixture-iotaed",
+          "baseLemma": "fixture-iota",
+          "feature": "past",
+          "pos": "verb",
+          "relationType": "inflected_form_of",
+          "direction": "base_to_surface",
+          "status": "candidate"
+        }
+      ],
+      "relationships": {
+        "familyGroupIds": [
+          "synthetic-family"
+        ],
+        "inflectionRelationIds": [
+          "iota-past"
+        ]
+      }
+    },
+    {
+      "word": "fixture-kappa",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun",
+          "verb"
+        ],
+        "usages": [
+          {
+            "id": "kappa-use",
+            "partOfSpeech": "verb",
+            "subtype": "transitive",
+            "construction": "kappa something",
+            "example": "They kappa the synthetic value.",
+            "scope": "synthetic test only",
+            "register": "neutral",
+            "sourceIds": [
+              "source-synthetic-fixture"
+            ]
+          }
+        ],
+        "taxonomyNotes": [
+          "Synthetic taxonomy note."
+        ]
+      },
+      "meanings": [
+        {
+          "id": "kappa-n",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic noun use.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "kappa-v",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic verb use.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-lambda",
+      "grammar": {
+        "partsOfSpeech": [
+          "adjective",
+          "noun"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "lambda-a",
+          "partOfSpeech": "adjective",
+          "definition": "Tagged adjective meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "lambda-u",
+          "partOfSpeech": "",
+          "definition": "Unclassified legacy meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        }
+      ]
+    },
+    {
+      "word": "fixture-mu",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun",
+          "verb",
+          "adjective",
+          "adverb"
+        ]
+      },
+      "meanings": [
+        {
+          "id": "mu-n1",
+          "partOfSpeech": "noun",
+          "definition": "First synthetic noun meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "mu-n2",
+          "partOfSpeech": "noun",
+          "definition": "Second synthetic noun meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "mu-n3",
+          "partOfSpeech": "noun",
+          "definition": "Third synthetic noun meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "mu-v",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic verb meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "mu-a",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic adjective meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "mu-r",
+          "partOfSpeech": "adverb",
+          "definition": "Synthetic adverb meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [],
+          "verification": "pending"
+        }
+      ]
+    }
+  ],
+  "senseKeyCollisions": [
+    {
+      "senseKey": "fixture-epsilon%1:00:00::",
+      "meaningIds": [
+        "epsilon-one",
+        "epsilon-two"
+      ],
+      "resolutionStatus": "unresolved",
+      "sourceIds": [
+        "source-synthetic-fixture"
+      ],
+      "note": "Deliberately unresolved collision fixture."
+    }
+  ],
+  "senseKeyReuse": [
+    {
+      "senseKey": "fixture-zeta%1:00:00::",
+      "meaningIds": [
+        "zeta-one",
+        "zeta-two"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-fixture"
+      ],
+      "note": "Synthetic example of a shared key across learner-facing subdivisions."
+    }
+  ],
+  "notice": "Synthetic words, definitions, examples, and sense keys are generated only for regression tests. They are not dictionary data."
+}

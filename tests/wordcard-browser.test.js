@@ -229,6 +229,31 @@ test('Reading Library opens books and glossary WordCards, and Collections is rea
   dom.window.close();
 });
 
+
+test('Main WordCard keeps all Light meanings visible when POS labels are clicked and history cards stay compact', async () => {
+  const { dom, window, document } = await createApp();
+  const search = document.querySelector('#search');
+  search.value = 'light';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const card = document.querySelector('#featuredWordCard .word-card');
+  assert.ok(card, 'the active Light WordCard should render');
+  assert.equal(card.querySelector('.word').textContent.trim().toLowerCase(), 'light');
+  assert.equal(card.querySelectorAll('.word-meaning').length, 15, 'all 15 Light meanings should be visible');
+  const groups = [...card.querySelectorAll('[data-pos-group]')];
+  assert.equal(groups.length, 4, 'noun, verb, adjective, and adverb groups should render');
+  assert.ok(groups.every(group => !group.hidden), 'all POS groups should be visible before navigation');
+  const verbTab = card.querySelector('[data-pos-select="verb"]');
+  assert.ok(verbTab, 'the verb label should be clickable');
+  verbTab.click();
+  assert.ok(groups.every(group => !group.hidden), 'clicking a POS label must not hide other meaning groups');
+  assert.equal(card.querySelectorAll('.word-meaning').length, 15, 'all meanings should remain visible after POS navigation');
+  assert.equal(verbTab.getAttribute('aria-pressed'), 'true');
+  const secondary = document.querySelector('#wordHistoryList .word-card');
+  assert.ok(secondary, 'changing the active word should place the previous word in history');
+  assert.equal(secondary.dataset.compactMeanings, 'true', 'secondary history cards should retain compact rendering');
+  dom.window.close();
+});
+
 test('homepage history shows four recent WordCards with an expandable full list', async () => {
   const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary', 'necessity'];
   const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });

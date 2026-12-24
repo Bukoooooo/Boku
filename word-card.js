@@ -404,7 +404,7 @@
     });
     document.addEventListener('click', function (event) {
       var tab = event.target && event.target.closest ? event.target.closest('[data-pos-select]') : null;
-      if (!tab || tab.dataset.posSelectBound === 'true') return;
+      if (!tab || (tab.dataset && tab.dataset.posSelectBound === 'true')) return;
       var card = tab.closest('.word-card');
       if (!card) return;
       var selected = String(tab.getAttribute('data-pos-select') || '').toLowerCase();

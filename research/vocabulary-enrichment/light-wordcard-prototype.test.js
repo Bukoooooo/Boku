@@ -42,6 +42,8 @@ assert.equal(record.legacyDefinition, originalDefinition, 'preserve the exact or
 assert.ok(html.includes(originalDefinition), 'show the original definition as one of the adjective meanings');
 assert.ok(!html.includes('Original Boku definition (preserved)'));
 assert.ok(fixture.meanings.slice(0, 14).every(meaning => meaning.examples.length === 0), 'existing meanings remain without generated examples');
+assert.equal(fixture.meanings[6].definition, 'To become illuminated, especially when a lamp or other device is switched on.', 'the intransitive illumination sense uses the narrower Collins-supported definition');
+assert.equal(fixture.meanings[6].verification, 'review-required', 'the dictionary-backed sense remains a candidate pending full review');
 assert.equal(fixture.meanings[14].examples.length, 2, 'the new fire-starting sense has two researched examples');
 assert.match(fixture.meanings[14].definition, /start a fire or cause something to begin burning/i);
 assert.ok(!/data-meaning-id="[^"]+"[^>]*\shidden/.test(html), 'individual meanings must not be hidden by POS');

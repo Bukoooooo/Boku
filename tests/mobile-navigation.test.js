@@ -48,3 +48,11 @@ test('Browse uses a swipeable alphabet and compact two-column SecondaryWordCards
   assert.match(browse, /class="browse-word-entry /);
   assert.match(browse, /class="boku-shelf-card secondary-card-view"/);
 });
+
+test('mobile bottom navigation is visually icon-first with labels underneath, not button tiles', () => {
+  assert.match(html, /#mobileBottomNav > button\[data-mobile-target\] \{[\s\S]*?flex-direction: column[\s\S]*?background: transparent !important/);
+  assert.match(html, /#mobileBottomNav > button\[data-mobile-target\]\.active \{[\s\S]*?background: transparent !important/);
+  assert.match(html, /#mobileBottomNav > button\[data-mobile-target\] \.nav-icon,[\s\S]*?background: transparent !important/);
+  assert.match(html, /#mobileBottomNav > button\[data-mobile-target\] > span:last-child/);
+  assert.equal((html.match(/<button[^>]*data-mobile-target=/g) || []).length, 3, 'all three destinations remain accessible and functional');
+});

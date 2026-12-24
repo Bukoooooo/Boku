@@ -110,13 +110,17 @@ test('loads all 12 synthetic v2.1 records through the browser WordCard renderer'
   assert.match(lambda.card.innerHTML, /word-meaning-group-unclassified/);
   assert.match(lambda.card.innerHTML, /Meaning awaiting POS review/);
 
+  const kappaGroups = rendered.get('fixture-kappa').card.querySelectorAll('[data-pos-group]');
+  assert.equal(kappaGroups.length, 2, 'two POS meanings should create two visible groups');
+  assert.ok([...kappaGroups].every(group => !group.hidden));
+
   const mu = rendered.get('fixture-mu');
-  assert.equal(mu.card.querySelectorAll('.word-meaning').length, 6);
+  assert.equal(mu.card.querySelectorAll('.word-meaning').length, 3);
   const nounTab = mu.card.querySelector('[data-pos-select="noun"]');
   assert.ok(nounTab, 'multi-POS record should expose noun navigation');
   nounTab.click();
   assert.ok([...mu.card.querySelectorAll('[data-pos-group]')].every(group => !group.hidden), 'clicking a POS label must not hide other groups in Main WordCard');
-  assert.equal(mu.card.querySelectorAll('.word-meaning').length, 6);
+  assert.equal(mu.card.querySelectorAll('.word-meaning').length, 3);
 
   const compactHost = dom.window.document.createElement('div');
   compactHost.innerHTML = WordCard.render(mu.record, { compactMeanings: true });
@@ -129,6 +133,7 @@ test('loads all 12 synthetic v2.1 records through the browser WordCard renderer'
 
 test('synthetic v2.1 fixture is exactly 12 records and contains no external dictionary content', () => {
   assert.equal(fixture.records.length, 12);
+  assert.equal(fixture.records.reduce((n, record) => n + record.meanings.length, 0), 18);
   assert.equal(fixture.sources.length, 1);
   assert.equal(fixture.sources[0].rightsStatus, 'test_only');
   assert.ok(fixture.records.every(record => record.meanings.every(meaning => !/Cambridge|Oxford|Collins|Merriam|WordNet/i.test(meaning.definition))));

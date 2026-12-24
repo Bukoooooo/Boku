@@ -151,6 +151,17 @@
         notes: String(entry.notes || '')
       };
     });
+    var reuseSource = Array.isArray(source.senseKeyReuse) ? source.senseKeyReuse : (Array.isArray(meta.senseKeyReuse) ? meta.senseKeyReuse : []);
+    var senseKeyReuse = reuseSource.map(function (item) {
+      var reuse = item || {};
+      return {
+        senseKey: String(reuse.senseKey || ''),
+        meaningIds: Array.isArray(reuse.meaningIds) ? reuse.meaningIds.map(String) : [],
+        reuseStatus: String(reuse.reuseStatus || 'unresolved_collision'),
+        sourceIds: Array.isArray(reuse.sourceIds) ? reuse.sourceIds.map(String) : [],
+        note: String(reuse.note || '')
+      };
+    });
     var collisionSource = Array.isArray(source.senseKeyCollisions) ? source.senseKeyCollisions : (Array.isArray(meta.senseKeyCollisions) ? meta.senseKeyCollisions : []);
     var senseKeyCollisions = collisionSource.map(function (item) {
       var collision = item || {};
@@ -179,6 +190,7 @@
       meanings: meanings,
       sources: sourceRegistry,
       senseKeyCollisions: senseKeyCollisions,
+      senseKeyReuse: senseKeyReuse,
       legacyDefinition: definition,
       grammar: {
         partsOfSpeech: pos,

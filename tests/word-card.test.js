@@ -182,11 +182,18 @@ test('preserves multiple sense mappings and the normalized source registry witho
       { id: 'wordnet31', sourceType: 'lexical_database', title: 'Princeton WordNet 3.1', license: 'Princeton WordNet license' }
     ],
     senseKeyCollisions: [{
-      senseKey: 'renew%2:36:00::',
-      meaningIds: ['renew-1', 'renew-2'],
+      senseKey: 'example%1:00:00::',
+      meaningIds: ['example-1', 'example-2'],
       resolutionStatus: 'unresolved',
       sourceIds: ['wordnet31'],
-      note: 'Research collision pending resolution.'
+      note: 'Legacy unresolved collision format is preserved.'
+    }],
+    senseKeyReuse: [{
+      senseKey: 'renew%2:36:00::',
+      meaningIds: ['meaning-renew-extend-validity', 'meaning-renew-begin-again'],
+      reuseStatus: 'intentional_subdivision',
+      sourceIds: ['wordnet31', 'cambridge-renew'],
+      note: 'One WordNet sense is intentionally subdivided into two learner-facing meanings.'
     }]
   });
 
@@ -199,6 +206,9 @@ test('preserves multiple sense mappings and the normalized source registry witho
   assert.deepEqual(Array.from(record.sources.map(item => item.id)), ['oewn2026', 'wordnet31']);
   assert.equal(record.sources[0].license, 'CC BY 4.0');
   assert.equal(record.senseKeyCollisions[0].resolutionStatus, 'unresolved');
+  assert.equal(record.senseKeyReuse[0].reuseStatus, 'intentional_subdivision');
+  assert.deepEqual(Array.from(record.senseKeyReuse[0].meaningIds), ['meaning-renew-extend-validity', 'meaning-renew-begin-again']);
+  assert.deepEqual(Array.from(record.senseKeyReuse[0].sourceIds), ['wordnet31', 'cambridge-renew']);
   const html = WordCard.render(record);
   assert.match(html, /Influence someone's thoughts/);
   assert.doesNotMatch(html, /distort%2:32:01/);

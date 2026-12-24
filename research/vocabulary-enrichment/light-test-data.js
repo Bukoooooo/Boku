@@ -21,7 +21,7 @@
       {id:'light-n-04',partOfSpeech:'noun',definition:'A way of seeing, understanding, or explaining a person, event, or situation.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
       {id:'light-n-05',partOfSpeech:'noun',definition:'A source of understanding, knowledge, or guidance.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
       {id:'light-v-01',partOfSpeech:'verb',definition:'To provide light to a place or object so that it can be seen.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
-      {id:'light-v-03',partOfSpeech:'verb',definition:'To become bright or begin to shine.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-v-03',partOfSpeech:'verb',definition:'To become illuminated, especially when a lamp or other device is switched on.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
       {id:'light-a-01',partOfSpeech:'adjective',definition:'of comparatively little physical weight or density',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
       {id:'light-a-02',partOfSpeech:'adjective',definition:'Having a pale colour or a low degree of darkness.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
       {id:'light-a-03',partOfSpeech:'adjective',definition:'Filled with or receiving a good amount of light; bright.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},

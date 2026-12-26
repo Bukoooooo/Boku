@@ -98,6 +98,10 @@ test('real Chromium service worker installs, controls desktop/mobile pages, and 
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
+  // Stop the local server as well: Chromium may still reach loopback while offline mode is enabled.
+  // A closed origin makes the fetch rejection deterministic and exercises the SW catch fallback.
+  await new Promise(resolve => server.close(resolve));
+  server = null;
 
   const offlineResults = await page.evaluate(async () => {
     const loader = await fetch('./word-sense-loader.js');

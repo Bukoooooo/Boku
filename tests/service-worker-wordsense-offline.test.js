@@ -45,11 +45,15 @@ function createServiceWorkerHarness() {
   return { listeners, cacheEntries, getPrecacheFiles: () => precacheFiles, getNetworkCalls: () => networkCalls };
 }
 
-test('service worker precaches the WordSense loader and data with the current cache version', async () => {
-  const harness = createServiceWorkerHarness();
+async function install(harness) {
   let installPromise;
   harness.listeners.get('install')({ waitUntil: promise => { installPromise = promise; } });
   await installPromise;
+}
+
+test('service worker precaches the WordSense loader and data with the current cache version', async () => {
+  const harness = createServiceWorkerHarness();
+  await install(harness);
   const files = harness.getPrecacheFiles();
   assert.ok(files.includes('./word-sense-loader.js'));
   assert.ok(files.includes('./word-senses.json'));
@@ -59,9 +63,7 @@ test('service worker precaches the WordSense loader and data with the current ca
 
 test('offline requests can read the cached WordSense assets without a network request', async () => {
   const harness = createServiceWorkerHarness();
-  let installPromise;
-  harness.listeners.get('install')({ waitUntil: promise => { installPromise = promise; } });
-  await installPromise;
+  await install(harness);
 
   for (const asset of ['./word-sense-loader.js', './word-senses.json']) {
     let responsePromise;
@@ -77,6 +79,7 @@ test('offline requests can read the cached WordSense assets without a network re
 
 test('uncached same-origin requests fall back to the cached app shell when offline', async () => {
   const harness = createServiceWorkerHarness();
+  await install(harness);
   let responsePromise;
   harness.listeners.get('fetch')({
     request: { method: 'GET', url: 'https://boku.test/not-cached.json' },

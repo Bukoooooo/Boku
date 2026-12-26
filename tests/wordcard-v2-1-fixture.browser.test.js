@@ -285,3 +285,65 @@ test('reviewed synthetic fixture contains no external dictionary text or real se
   assert.doesNotMatch(serialized, /dictionary\.cambridge|collinsdictionary|oxfordlearners|WordNet 3\.[01]|Cambridge Learner/i);
   assert.ok(reviewedFixture.records.every(record => record.word.startsWith('fixture-reviewed-')));
 });
+
+
+test('loads the current v17-scale 89-headword structure with complete synthetic source coverage', () => {
+  const scaleFixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/wordcard-v2-1-v17-scale-synthetic-89.json'), 'utf8'));
+  const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', {
+    url: 'https://boku.test/',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true
+  });
+  dom.window.eval(wordCardSource);
+  const WordCard = dom.window.BokuWordCard;
+  let meaningCount = 0;
+  let mappingCount = 0;
+  const statuses = { exact: 0, candidate: 0, partial: 0, held: 0, unresolved: 0 };
+  const ids = new Set(scaleFixture.sources.map(source => source.id));
+  scaleFixture.records.forEach(item => {
+    const record = WordCard.createRecord(item.word, { grammar: item.grammar }, item);
+    const host = dom.window.document.createElement('div');
+    host.innerHTML = WordCard.render(record);
+    dom.window.document.body.appendChild(host);
+    assert.ok(host.querySelector('.word-card'), item.word + ' should render');
+    assert.deepEqual(Array.from(auditRecord(record)), [], item.word + ' should pass source and duplicate-key audit');
+    meaningCount += record.meanings.length;
+    record.meanings.forEach(meaning => {
+      assert.equal(meaning.verification, 'pending');
+      assert.equal(meaning.researchVerificationStatus, 'review-required');
+      assert.ok(meaning.sourceIds.length > 0);
+      assert.ok(meaning.sourceIds.every(id => ids.has(id)));
+      meaning.senseMappings.forEach(mapping => {
+        mappingCount++;
+        statuses[mapping.mappingStatus]++;
+        assert.ok(mapping.sourceIds.length > 0);
+        assert.ok(mapping.sourceIds.every(id => ids.has(id)));
+      });
+    });
+    assert.ok([...host.querySelectorAll('[data-pos-group]')].every(group => !group.hidden));
+  });
+  assert.equal(scaleFixture.records.length, 89);
+  assert.equal(dom.window.document.querySelectorAll('.word-card').length, 89);
+  assert.equal(meaningCount, 138);
+  assert.equal(mappingCount, 154);
+  assert.deepEqual(statuses, { exact: 4, candidate: 149, partial: 1, held: 0, unresolved: 0 });
+  assert.equal(scaleFixture.heldSenseDecisions.length, 46);
+  assert.equal(scaleFixture.senseKeyReuse.length, 2);
+  assert.equal(scaleFixture.senseKeyCollisions.length, 0);
+  assert.equal(scaleFixture.records.flatMap(record => record.meanings).filter(meaning => !meaning.senseMappings.length).length, 0);
+  assert.equal(scaleFixture.sources.length, 1);
+  assert.equal(scaleFixture.sources[0].rightsStatus, 'test_only');
+  assert.ok(scaleFixture.records.every(record => record.word.startsWith('scale-v17-')));
+  dom.window.close();
+});
+
+test('v17-scale synthetic fixture contains no real words, dictionary text, or external sources', () => {
+  const scaleFixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/wordcard-v2-1-v17-scale-synthetic-89.json'), 'utf8'));
+  const serialized = JSON.stringify(scaleFixture);
+  assert.equal(scaleFixture.records.length, 89);
+  assert.equal(scaleFixture.records.reduce((n, record) => n + record.meanings.length, 0), 138);
+  assert.equal(scaleFixture.sources.length, 1);
+  assert.equal(scaleFixture.sources[0].rightsStatus, 'test_only');
+  assert.doesNotMatch(serialized, /dictionary\.cambridge|collinsdictionary|oxfordlearners|WordNet 3\.[01]/i);
+  assert.ok(scaleFixture.records.every(record => record.word.startsWith('scale-v17-')));
+});

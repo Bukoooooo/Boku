@@ -227,3 +227,61 @@ test('loads a synthetic 89-headword v2.1 migration-scale fixture with exact v7 d
   assert.equal(rendered.reduce((n, record) => n + record.senseKeyCollisions.length, 0), 0);
   dom.window.close();
 });
+
+
+test('loads the reviewed 24-meaning v2.1 structure using synthetic-only records', () => {
+  const reviewedFixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/wordcard-v2-1-reviewed-24-meaning-synthetic.json'), 'utf8'));
+  const dom = new JSDOM('<!doctype html><html><head></head><body></body></html>', {
+    url: 'https://boku.test/',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true
+  });
+  dom.window.eval(wordCardSource);
+  const WordCard = dom.window.BokuWordCard;
+  const rendered = new Map();
+  reviewedFixture.records.forEach(item => {
+    const metadata = { grammar: item.grammar, posVerification: 'synthetic-test-only' };
+    const state = { ...item, sources: reviewedFixture.sources, word: item.word };
+    const record = WordCard.createRecord(item.word, metadata, state);
+    const host = dom.window.document.createElement('div');
+    host.innerHTML = WordCard.render(record);
+    dom.window.document.body.appendChild(host);
+    rendered.set(item.word, { record, card: host.querySelector('.word-card') });
+  });
+
+  assert.equal(rendered.size, 12);
+  assert.equal(dom.window.document.querySelectorAll('.word-card').length, 12);
+  let meaningCount = 0;
+  let mappingCount = 0;
+  const statusCounts = { exact: 0, candidate: 0, partial: 0, held: 0, unresolved: 0 };
+  for (const [word, item] of rendered) {
+    assert.ok(item.card, word + ' should render');
+    assert.deepEqual(Array.from(auditRecord(item.record)), [], word + ' should pass source and duplicate-key audit');
+    meaningCount += item.record.meanings.length;
+    mappingCount += item.record.meanings.reduce((n, meaning) => n + meaning.senseMappings.length, 0);
+    item.record.meanings.forEach(meaning => meaning.senseMappings.forEach(mapping => statusCounts[mapping.mappingStatus]++));
+    assert.equal(item.card.querySelectorAll('.word-meaning').length, item.record.meanings.length);
+    assert.ok([...item.card.querySelectorAll('[data-pos-group]')].every(group => !group.hidden));
+    assert.ok(item.record.meanings.every(meaning => meaning.verification === 'pending'));
+  }
+  assert.equal(meaningCount, 24);
+  assert.equal(mappingCount, 27);
+  assert.deepEqual(statusCounts, { exact: 22, candidate: 5, partial: 0, held: 0, unresolved: 0 });
+  assert.equal(reviewedFixture.senseKeyReuse.length, 3);
+  assert.equal(reviewedFixture.heldSenseDecisions.length, 4);
+  assert.equal(reviewedFixture.sources.length, 1);
+  assert.equal(reviewedFixture.sources[0].rightsStatus, 'test_only');
+  assert.ok(reviewedFixture.records.every(record => record.word.startsWith('fixture-reviewed-')));
+  dom.window.close();
+});
+
+test('reviewed synthetic fixture contains no external dictionary text or real sense keys', () => {
+  const reviewedFixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixtures/wordcard-v2-1-reviewed-24-meaning-synthetic.json'), 'utf8'));
+  const serialized = JSON.stringify(reviewedFixture);
+  assert.equal(reviewedFixture.records.length, 12);
+  assert.equal(reviewedFixture.records.reduce((n, record) => n + record.meanings.length, 0), 24);
+  assert.equal(reviewedFixture.sources.length, 1);
+  assert.equal(reviewedFixture.sources[0].rightsStatus, 'test_only');
+  assert.doesNotMatch(serialized, /dictionary\.cambridge|collinsdictionary|oxfordlearners|WordNet 3\.[01]|Cambridge Learner/i);
+  assert.ok(reviewedFixture.records.every(record => record.word.startsWith('fixture-reviewed-')));
+});

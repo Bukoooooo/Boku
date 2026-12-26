@@ -1,4 +1,4 @@
-const CACHE_NAME = 'boku-dictionary-v211';
+const CACHE_NAME = 'boku-dictionary-v212';
 const APP_FILES = [
   './',
   './index.html',
@@ -55,12 +55,14 @@ const APP_FILES = [
   './styles/main-wordcard-featured.css',
   './styles/home-practice-refinements.css',
   './word-card.js',
+  './word-sense-loader.js',
   './research/vocabulary-enrichment/light-test-data.js',
   './novel-library.js',
   './novel-glossaries.json',
   './vocabulary.json',
   './word-metadata.json',
   './word-families.json',
+  './word-senses.json',
   './manifest.webmanifest'
 ];
 self.addEventListener('install', event => {

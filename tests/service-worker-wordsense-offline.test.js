@@ -25,7 +25,7 @@ function createServiceWorkerHarness() {
     match: async request => cacheEntries.get(typeof request === 'string' ? new URL(request, 'https://boku.test/').href : request.url) || null
   };
   const self = {
-    location: { origin: 'https://boku.test/' },
+    location: { origin: 'https://boku.test' },
     clients: { claim: async () => {} },
     skipWaiting: () => {},
     addEventListener: (name, callback) => listeners.set(name, callback)

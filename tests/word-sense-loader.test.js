@@ -62,6 +62,25 @@ test('repeated merge is idempotent and does not duplicate meanings', () => {
   assert.equal(entry.meanings.length, 2);
 });
 
+test('does not treat matching IDs with changed content as already applied', () => {
+  const entry = word('office', 'a room or building used for work');
+  const data = payload({
+    office: {
+      expected_legacy_definition: entry.definition,
+      legacy_definition_pos: 'noun',
+      legacy_definition_action: 'preserve',
+      additional_meanings: [sense('office-position', 'a position of authority')]
+    }
+  });
+  assert.equal(WordSenses.mergeWords([entry], data).applied, 1);
+  entry.meanings[1].definition = 'tampered definition';
+  const second = WordSenses.mergeWords([entry], data);
+  assert.equal(second.applied, 0);
+  assert.equal(second.alreadyApplied, 0);
+  assert.equal(second.skipped[0].reason, 'existing_meanings_mismatch');
+  assert.equal(entry.meanings[1].definition, 'tampered definition');
+});
+
 test('skips a stale legacy definition without changing the word', () => {
   const entry = word('keep', 'a castle tower');
   const result = WordSenses.mergeWords([entry], payload({

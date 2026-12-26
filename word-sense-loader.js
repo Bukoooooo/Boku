@@ -38,6 +38,24 @@
     return null;
   }
 
+  function sameArray(left, right) {
+    return isArray(left) && isArray(right) && left.length === right.length &&
+      left.every(function (value, index) { return String(value) === String(right[index]); });
+  }
+
+  function meaningMatches(existing, expected) {
+    return !!existing && typeof existing === 'object' && !Array.isArray(existing) &&
+      String(existing.id || '') === expected.id &&
+      String(existing.partOfSpeech || '').toLowerCase() === expected.partOfSpeech &&
+      String(existing.definition || '') === expected.definition &&
+      sameArray(existing.examples, expected.examples) &&
+      sameArray(existing.usageNotes, expected.usageNotes) &&
+      sameArray(existing.synonyms, expected.synonyms) &&
+      sameArray(existing.antonyms, expected.antonyms) &&
+      String(existing.verification || '') === 'verified' &&
+      sameArray(existing.sources, expected.sources);
+  }
+
   function mergeWords(words, payload) {
     var report = { applied: 0, alreadyApplied: 0, skipped: [] };
     if (!isArray(words)) {
@@ -120,12 +138,37 @@
         return;
       }
       if (isArray(word.meanings) && word.meanings.length) {
-        var existingIds = word.meanings.map(function (meaning) { return String(meaning && meaning.id || ''); });
-        if (existingIds.indexOf(legacyId) !== -1 &&
-            additions.every(function (meaning) { return existingIds.indexOf(meaning.id) !== -1; })) {
-          report.alreadyApplied++;
-          additions.forEach(function (meaning) { usedIds.add(meaning.id); });
-          usedIds.add(legacyId);
+        var existingMeanings = word.meanings;
+        var existingLegacy = existingMeanings.find(function (meaning) {
+          return String(meaning && meaning.id || '') === legacyId;
+        });
+        var additionsPresent = additions.every(function (meaning) {
+          return existingMeanings.some(function (existing) {
+            return String(existing && existing.id || '') === meaning.id;
+          });
+        });
+        if (existingLegacy && additionsPresent) {
+          var legacyMatches = String(existingLegacy.partOfSpeech || '').toLowerCase() === legacyPos &&
+            String(existingLegacy.definition || '') === String(word.definition) &&
+            sameArray(existingLegacy.examples, []) &&
+            sameArray(existingLegacy.usageNotes, []) &&
+            sameArray(existingLegacy.synonyms, []) &&
+            sameArray(existingLegacy.antonyms, []) &&
+            String(existingLegacy.verification || '') === 'unverified' &&
+            sameArray(existingLegacy.sources, []);
+          var additionsMatch = additions.every(function (expected) {
+            var existing = existingMeanings.find(function (meaning) {
+              return String(meaning && meaning.id || '') === expected.id;
+            });
+            return meaningMatches(existing, expected);
+          });
+          if (legacyMatches && additionsMatch) {
+            report.alreadyApplied++;
+            additions.forEach(function (meaning) { usedIds.add(meaning.id); });
+            usedIds.add(legacyId);
+            return;
+          }
+          report.skipped.push({ word: key, reason: 'existing_meanings_mismatch' });
           return;
         }
         report.skipped.push({ word: key, reason: 'existing_meanings_preserved' });

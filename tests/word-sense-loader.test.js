@@ -206,6 +206,27 @@ test('rejects duplicate meaning IDs and invalid POS', () => {
   assert.equal(result.skipped[1].reason, 'invalid_part_of_speech');
 });
 
+test('rejects duplicate normalized headword keys instead of silently overwriting', () => {
+  const entry = word('office', 'a room or building used for work');
+  const result = WordSenses.mergeWords([entry], payload({
+    office: {
+      expected_legacy_definition: entry.definition,
+      legacy_definition_pos: 'noun',
+      legacy_definition_action: 'preserve',
+      additional_meanings: [sense('office-first', 'first proposal')]
+    },
+    Office: {
+      expected_legacy_definition: entry.definition,
+      legacy_definition_pos: 'noun',
+      legacy_definition_action: 'preserve',
+      additional_meanings: [sense('office-second', 'second proposal')]
+    }
+  }));
+  assert.equal(result.applied, 0);
+  assert.equal(result.skipped.some(item => item.reason === 'duplicate_normalized_headword'), true);
+  assert.equal('meanings' in entry, false);
+});
+
 test('rejects invalid payloads safely', () => {
   const entry = word('office', 'a room or building used for work');
   const result = WordSenses.mergeWords([entry], { schemaVersion: 2, words: {} });

@@ -70,8 +70,22 @@
     }
 
     var records = new Map();
+    var duplicateKeys = new Set();
     Object.keys(payload.words).forEach(function (key) {
-      records.set(normalizeWord(key), payload.words[key]);
+      var normalizedKey = normalizeWord(key);
+      if (!normalizedKey) {
+        report.skipped.push({ word: String(key), reason: 'invalid_headword_key' });
+        return;
+      }
+      if (records.has(normalizedKey)) {
+        records.delete(normalizedKey);
+        duplicateKeys.add(normalizedKey);
+        return;
+      }
+      if (!duplicateKeys.has(normalizedKey)) records.set(normalizedKey, payload.words[key]);
+    });
+    duplicateKeys.forEach(function (key) {
+      report.skipped.push({ word: key, reason: 'duplicate_normalized_headword' });
     });
     var usedIds = new Set();
 

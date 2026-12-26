@@ -13,7 +13,7 @@ assert.ok(officeEntry, 'office must exist in the current vocabulary fixture');
 const fixture = {
   schemaVersion: 1,
   words: {
-    office: {
+    Office: {
       expected_legacy_definition: officeEntry[2],
       legacy_definition_pos: 'noun',
       legacy_definition_action: 'preserve',
@@ -50,6 +50,24 @@ const fixture = {
           antonyms: [],
           verification: 'verified',
           sources: ['https://dictionary.example.test/office-appoint']
+        }
+      ]
+    },
+    Affect: {
+      expected_legacy_definition: vocabulary.find(entry => Array.isArray(entry) && String(entry[0]).toLowerCase() === 'affect')[2],
+      legacy_definition_pos: 'verb',
+      legacy_definition_action: 'preserve',
+      additional_meanings: [
+        {
+          id: 'affect-review-required-browser-test',
+          partOfSpeech: 'verb',
+          definition: 'A synthetic meaning that must remain blocked until editorial review.',
+          examples: [],
+          usageNotes: [],
+          synonyms: [],
+          antonyms: [],
+          verification: 'review_required',
+          sources: ['https://dictionary.example.test/affect-review-required']
         }
       ]
     }
@@ -107,7 +125,8 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
   await page.goto(origin + '/index.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => {
     const office = words.find(item => item && item.word.toLowerCase() === 'office');
-    return Boolean(office && Array.isArray(office.meanings) && office.meanings.length === 4);
+    const affect = words.find(item => item && item.word.toLowerCase() === 'affect');
+    return Boolean(office && Array.isArray(office.meanings) && office.meanings.length === 4 && affect);
   }, { timeout: 20000 });
 
   for (const width of [1440, 390]) {
@@ -115,10 +134,13 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
     await page.evaluate(() => openWordCard('office'));
     const state = await page.evaluate(() => {
       const office = words.find(item => item && item.word.toLowerCase() === 'office');
+      const affect = words.find(item => item && item.word.toLowerCase() === 'affect');
       const card = document.querySelector('#featuredWordCard .word-card');
       return {
         viewportWidth: innerWidth,
         definition: office.definition,
+        affectDefinition: affect.definition,
+        affectMeanings: Array.isArray(affect.meanings) ? affect.meanings.length : 0,
         meaningCount: office.meanings.length,
         cardMeaningCount: card ? card.querySelectorAll('[data-meaning-id]').length : 0,
         nounMeaning: card && card.querySelector('[data-meaning-id="office-position-browser-test"] .definition')?.textContent,
@@ -129,6 +151,8 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
     });
     assert.equal(state.viewportWidth, width);
     assert.equal(state.definition, officeEntry[2], 'legacy definition must remain unchanged');
+    assert.equal(state.affectDefinition, vocabulary.find(entry => String(entry[0]).toLowerCase() === 'affect')[2], 'second legacy definition must remain unchanged');
+    assert.equal(state.affectMeanings, 0, 'review-required meaning must not become a live WordCard meaning');
     assert.equal(state.meaningCount, 4);
     assert.equal(state.cardMeaningCount, 4, 'real app WordCard should render legacy plus three synthetic meanings');
     assert.equal(state.nounMeaning, 'A position of authority in an organisation.');

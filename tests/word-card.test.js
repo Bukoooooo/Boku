@@ -23,7 +23,7 @@ test('adapts legacy words into the canonical WordCard model', () => {
     familyGroupIds: ['family-beauty']
   });
 
-  assert.equal(record.schemaVersion, 1);
+  assert.equal(record.schemaVersion, 2);
   assert.equal(record.id, 'v1');
   assert.equal(record.canonicalId, 'word:beautiful');
   assert.equal(record.displaySpelling, 'Beautiful');
@@ -162,31 +162,150 @@ test('supports multiple meanings without requiring them for legacy words', () =>
   assert.match(html, /Not heavy/);
 });
 
-test('shows 14 Light meanings without generated examples or an extra legacy-definition label', () => {
+test('preserves multiple sense mappings and the normalized source registry without changing the visible card', () => {
+  const record = WordCard.createRecord('distort', { pos: ['verb'] }, {
+    id: 'sense-map-distort',
+    word: 'distort',
+    meanings: [{
+      id: 'distort-psychological',
+      partOfSpeech: 'verb',
+      definition: "Influence someone's thoughts, feelings, or judgment so their view of something changes.",
+      examples: ["Fear can distort a person's judgment."],
+      sourceIds: ['oewn2026'],
+      senseMappings: [
+        { senseKey: 'distort%2:32:01::', mappingStatus: 'partial', sourceIds: ['oewn2026', 'wordnet31'], note: 'Needs editorial review.' },
+        { senseKey: 'distort%2:32:00::', mappingStatus: 'exact', sourceIds: ['wordnet31'] }
+      ]
+    }],
+    sources: [
+      { id: 'oewn2026', sourceType: 'lexical_database', title: 'Open English Wordnet 2026', license: 'CC BY 4.0', attribution: ['Princeton WordNet', 'OEWN team'] },
+      { id: 'wordnet31', sourceType: 'lexical_database', title: 'Princeton WordNet 3.1', license: 'Princeton WordNet license' }
+    ],
+    senseKeyCollisions: [{
+      senseKey: 'example%1:00:00::',
+      meaningIds: ['example-1', 'example-2'],
+      resolutionStatus: 'unresolved',
+      sourceIds: ['wordnet31'],
+      note: 'Legacy unresolved collision format is preserved.'
+    }],
+    senseKeyReuse: [{
+      senseKey: 'renew%2:36:00::',
+      meaningIds: ['meaning-renew-extend-validity', 'meaning-renew-begin-again'],
+      reuseStatus: 'intentional_subdivision',
+      sourceIds: ['wordnet31', 'cambridge-renew'],
+      note: 'One WordNet sense is intentionally subdivided into two learner-facing meanings.'
+    }]
+  });
+
+  assert.deepEqual(Array.from(record.meanings[0].senseMappings.map(item => item.senseKey)), [
+    'distort%2:32:01::',
+    'distort%2:32:00::'
+  ]);
+  assert.equal(record.meanings[0].senseMappings[0].mappingStatus, 'partial');
+  assert.deepEqual(Array.from(record.meanings[0].senseMappings[0].sourceIds), ['oewn2026', 'wordnet31']);
+  assert.deepEqual(Array.from(record.sources.map(item => item.id)), ['oewn2026', 'wordnet31']);
+  assert.equal(record.sources[0].license, 'CC BY 4.0');
+  assert.equal(record.senseKeyCollisions[0].resolutionStatus, 'unresolved');
+  assert.equal(record.senseKeyReuse[0].reuseStatus, 'intentional_subdivision');
+  assert.deepEqual(Array.from(record.senseKeyReuse[0].meaningIds), ['meaning-renew-extend-validity', 'meaning-renew-begin-again']);
+  assert.deepEqual(Array.from(record.senseKeyReuse[0].sourceIds), ['wordnet31', 'cambridge-renew']);
+  assert.equal(record.meanings[0].definition, "Influence someone's thoughts, feelings, or judgment so their view of something changes.");
+  const html = WordCard.render(record);
+  assert.match(html, /class="word-card"/);
+  assert.doesNotMatch(html, /distort%2:32:01/);
+});
+
+test('adapts a legacy singular senseKey into one unresolved senseMappings item', () => {
+  const record = WordCard.createRecord('select', {}, {
+    id: 'legacy-sense-key',
+    word: 'select',
+    meanings: [{
+      id: 'select-adjective',
+      partOfSpeech: 'adjective',
+      definition: 'Of especially high quality.',
+      senseKey: 'select%5:00:02:superior:02'
+    }]
+  });
+
+  assert.equal(record.meanings[0].senseMappings.length, 1);
+  assert.equal(record.meanings[0].senseMappings[0].senseKey, 'select%5:00:02:superior:02');
+  assert.equal(record.meanings[0].senseMappings[0].mappingStatus, 'unresolved');
+  assert.match(record.meanings[0].senseMappings[0].note, /legacy singular senseKey/);
+});
+
+test('shows all 15 Light meanings, preserves the exact original definition, and keeps the fire-starting sense separate', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'light-direct', word: 'light',
     definition: 'of comparatively little physical weight or density',
     chunks: ['Light']
   });
-  assert.equal(record.meanings.length, 14);
+  assert.equal(record.meanings.length, 15);
   assert.deepEqual(
     Array.from(new Set(record.meanings.map(meaning => meaning.partOfSpeech))),
     ['noun', 'verb', 'adjective', 'adverb']
   );
   assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
-  assert.ok(record.meanings.every(meaning => meaning.examples.length === 0));
-  assert.equal(record.meanings.some(meaning => /start burning|set something on fire/i.test(meaning.definition)), false);
+  assert.equal(record.meanings[7].definition, 'of comparatively little physical weight or density');
+  assert.equal(record.meanings[14].definition, 'To start a fire or cause something to begin burning.');
+  assert.equal(record.meanings[14].examples.length, 2);
+  assert.equal(record.meanings[14].usageNotes.length, 3);
+  assert.equal(record.meanings[14].verification, 'review-required');
   const html = WordCard.render(record);
   assert.doesNotMatch(html, /Original Boku definition/);
-  assert.doesNotMatch(html, /of comparatively little physical weight or density/);
+  assert.match(html, /of comparatively little physical weight or density/);
+  assert.match(html, /To start a fire or cause something to begin burning/);
+  assert.match(html, /He used a match to light the paper/);
+  assert.match(html, /Transitive: light a candle, fire, or stove/);
   assert.doesNotMatch(html, /The morning light filled the room/);
   assert.doesNotMatch(html, /For the short trip, we decided to travel light/);
   assert.match(html, /data-pos-select="noun"/);
   assert.match(html, /data-pos-select="verb"/);
   assert.match(html, /data-pos-select="adjective"/);
   assert.match(html, /data-pos-select="adverb"/);
-  assert.equal((html.match(/class="word-meaning"/g) || []).length, 14);
+  assert.equal((html.match(/class="word-meaning"/g) || []).length, 15);
+  assert.equal((html.match(/data-pos-group=/g) || []).length, 4);
+  const groups = Array.from(html.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]);
+  assert.ok(groups.every(group => !/\shidden(?:\s|>)/.test(group)), 'all Light POS groups should be visible initially');
 });
+
+
+test('keeps secondary WordCards compact while the main card shows all groups', () => {
+  const record = WordCard.createRecord('light', {}, { id: 'light-compact', word: 'light', chunks: ['Light'] });
+  const compact = WordCard.render(record, { compactMeanings: true, definitionPreviewLimit: 80 });
+  assert.match(compact, /data-compact-meanings="true"/);
+  assert.match(compact, /<details class="word-meanings-more">/);
+  const hiddenGroups = Array.from(compact.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]).filter(group => /\shidden(?:\s|>)/.test(group));
+  assert.ok(hiddenGroups.length > 0, 'compact mode should keep inactive groups hidden');
+  const full = WordCard.render(record);
+  assert.match(full, /data-compact-meanings="false"/);
+  assert.doesNotMatch(full, /<details class="word-meanings-more">/);
+});
+
+test('preserves usage notes, source IDs, taxonomy usages, and separate inflection forms', () => {
+  const record = WordCard.createRecord('separate', {
+    pos: ['verb'],
+    grammar: { usages: [{ id: 'usage-primary', partOfSpeech: 'verb', subtype: 'primary auxiliary', construction: 'do + not', example: 'They do not agree.', sourceIds: ['grammar-source-1'] }] }
+  }, {
+    id: 'separate-v2',
+    word: 'separate',
+    meanings: [{ id: 'separate-verb', partOfSpeech: 'verb', definition: 'To divide into parts.', usageNotes: ['Transitive use with a direct object.'], sourceIds: ['meaning-source-1'] }],
+    relationships: { familyGroupIds: ['family-separate'], inflectionRelationIds: ['separate-plural-1'] },
+    inflectionForms: [{ id: 'separate-plural-1', surfaceForm: 'separates', baseLemma: 'separate', feature: 'third-person singular present', direction: 'base_to_surface' }]
+  });
+  const html = WordCard.render(record);
+  assert.equal(record.schemaVersion, 2);
+  assert.deepEqual(Array.from(record.meanings[0].sourceIds), ['meaning-source-1']);
+  assert.deepEqual(Array.from(record.relationships.inflectionRelationIds), ['separate-plural-1']);
+  assert.equal(record.grammar.usages[0].subtype, 'primary auxiliary');
+  assert.match(html, /word-meaning-usage-note/);
+  assert.match(html, /Transitive use with a direct object/);
+  assert.match(html, /primary auxiliary/);
+  assert.match(html, /Forms/);
+  assert.match(html, /separates/);
+  assert.match(html, /third-person singular present/);
+  assert.match(html, /Base: separate/);
+});
+
 
 test('escapes word and definition content before rendering', () => {
   const record = WordCard.createRecord('<script>', {}, {
@@ -232,7 +351,10 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
     id: 'v7', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
   });
   const html = WordCard.render(record);
-  assert.match(html, /aria-label="Part of speech">Adjective/);
+  assert.match(html, /aria-label="Part of speech and meaning navigation"/);
+  assert.match(html, /data-pos-pending="adjective"/);
+  assert.doesNotMatch(html, /data-pos-select="adjective"/);
+  assert.match(html, />Adjective<\/span>/);
   assert.match(html, /data-audio="Beautiful"/);
   assert.match(html, /<path d="M15\.5 8\.5/);
   assert.match(html, /class="word-listen word-icon-button"/);
@@ -369,14 +491,14 @@ test('secondary WordCard definition previews end with three dots and preserve th
 });
 
 
-test('renders separate POS meaning groups with only the first group visible', () => {
+test('renders every tagged POS group and leaves metadata POS without a meaning as a pending label', () => {
   const pos = ['adjective', 'adverb', 'noun', 'verb'];
   const meanings = pos.map((partOfSpeech) => ({
     id: 'light-' + partOfSpeech,
     partOfSpeech,
     definition: partOfSpeech + ' meaning'
   }));
-  const record = WordCard.createRecord('light', {}, {
+  const record = WordCard.createRecord('light', { pos: pos.concat('pronoun') }, {
     id: 'light-pos-test',
     word: 'light',
     definition: 'of comparatively little physical weight or density',
@@ -388,12 +510,11 @@ test('renders separate POS meaning groups with only the first group visible', ()
   const activeGroup = html.match(/<section[^>]*data-pos-group="adjective"[^>]*>/);
   assert.ok(activeGroup, 'expected an adjective meaning group');
   assert.match(activeGroup[0], /class="word-meaning-group is-selected"/);
-  for (const partOfSpeech of pos.slice(1)) {
-    const group = html.match(new RegExp('<section[^>]*data-pos-group="' + partOfSpeech + '"[^>]*>'));
-    assert.ok(group, 'expected a ' + partOfSpeech + ' meaning group');
-    assert.match(group[0], /\shidden(?:\s|>)/, partOfSpeech + ' group should start hidden');
-  }
+  const groups = Array.from(html.matchAll(/<section[^>]*data-pos-group="[^"]+"[^>]*>/g)).map(match => match[0]);
+  assert.ok(groups.every(group => !/\shidden(?:\s|>)/.test(group)), 'all tagged POS groups should be visible');
   assert.match(html, /data-pos-select="adverb"/);
+  assert.match(html, /data-pos-pending="pronoun"/);
+  assert.doesNotMatch(html, /data-pos-select="pronoun"/);
   assert.equal(record.legacyDefinition, 'of comparatively little physical weight or density');
   assert.doesNotMatch(html, /of comparatively little physical weight or density/);
 });

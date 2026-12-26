@@ -2809,7 +2809,7 @@ function wordCardPartsEnabled(word){
   ? Boolean(partOverrides[word.id])
   : highlightPartsDefault;
 }
-function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w,{definitionPreviewLimit:80})+'</div>';}
+function renderSecondaryCardView(w){return '<div class="secondary-card-view" data-secondary-card-view="true">'+renderWordCard(w,{definitionPreviewLimit:80,compactMeanings:true})+'</div>';}
 function renderWordCard(w,renderOptions){
  const key=normalizeWordKey(w.word);
  const metadata={...getWordMetadata(w.word),...(w.metadata||{})};
@@ -2926,7 +2926,7 @@ function bindWordCardActions(container){
    if(event.key==='Enter'||event.key===' '){activate(event);}
   });
  });
- // Bind POS tabs directly after each WordCard is inserted into the DOM.
+ // Main WordCard POS labels navigate to visible meaning groups. Secondary cards keep compact filtering.
  container.querySelectorAll('[data-pos-select]').forEach(button=>{
   if(button.dataset.posSelectBound==='true')return;
   button.dataset.posSelectBound='true';
@@ -2936,14 +2936,31 @@ function bindWordCardActions(container){
    const card=button.closest('.word-card');
    if(!card)return;
    const selected=String(button.getAttribute('data-pos-select')||'').toLowerCase();
+   const compact=card.dataset.compactMeanings==='true';
    card.querySelectorAll('[data-pos-select]').forEach(tab=>{
     const active=String(tab.getAttribute('data-pos-select')||'').toLowerCase()===selected;
     tab.classList.toggle('is-active',active);
-    tab.setAttribute('aria-selected',String(active));
+    tab.setAttribute('aria-pressed',String(active));
    });
-   card.querySelectorAll('[data-meaning-pos]').forEach(meaning=>{
-    meaning.hidden=String(meaning.getAttribute('data-meaning-pos')||'').toLowerCase()!==selected;
-   });
+   if(compact){
+    card.querySelectorAll('[data-pos-group]').forEach(group=>{
+     const active=String(group.getAttribute('data-pos-group')||'').toLowerCase()===selected;
+     group.classList.toggle('is-selected',active);
+     group.hidden=!active;
+    });
+    card.querySelectorAll('[data-meaning-pos]').forEach(meaning=>{
+     meaning.hidden=String(meaning.getAttribute('data-meaning-pos')||'').toLowerCase()!==selected;
+    });
+   }else{
+    let target=null;
+    card.querySelectorAll('[data-pos-group]').forEach(group=>{
+     const active=String(group.getAttribute('data-pos-group')||'').toLowerCase()===selected;
+     group.classList.toggle('is-selected',active);
+     group.hidden=false;
+     if(active)target=group;
+    });
+    if(target&&typeof target.scrollIntoView==='function')target.scrollIntoView({behavior:'smooth',block:'nearest'});
+   }
   });
  });
  if(container.dataset.wordCardActionsBound==='true')return;

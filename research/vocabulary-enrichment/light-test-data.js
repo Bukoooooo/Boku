@@ -1,6 +1,6 @@
 /* Boku Light test enrichment.
- * TEST DATA ONLY: POS switching and multiple-meaning behaviour.
- * Definitions are learner-facing paraphrases. OEWN synset alignment remains pending review.
+ * TEST DATA ONLY: 15-meaning POS coverage and all-groups-visible behavior.
+ * Definitions are editorial paraphrases. Source mappings remain research-only and are not distribution approval.
  */
 (function (global) {
   'use strict';
@@ -8,29 +8,28 @@
     word: 'light',
     status: 'test-only-review-required',
     source: {
-      name: 'Open English WordNet',
-      release: '2025-edition',
-      license: 'CC BY 4.0',
-      url: 'https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition',
-      attribution: 'Open English WordNet Community and Princeton WordNet',
-      note: 'Synset IDs and one-to-one sense alignment must be confirmed against the pinned release before production import.'
+      name: 'Boku private meaning research candidate',
+      release: '2026-12-24',
+      license: 'Mixed source evidence; not approved for distribution',
+      note: 'This fixture validates UI behavior only. Underlying dictionary and lexical sources remain in private research provenance.'
     },
     partsOfSpeech: ['noun', 'verb', 'adjective', 'adverb'],
     meanings: [
-      {id:'light-n-01',partOfSpeech:'noun',definition:'The natural or artificial energy that makes things visible and allows the eyes to see.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-n-02',partOfSpeech:'noun',definition:'The brightness or illumination that comes from a source such as the sun, a lamp, or a candle.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-n-03',partOfSpeech:'noun',definition:'A device that produces light, such as a lamp, bulb, or traffic signal.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-n-04',partOfSpeech:'noun',definition:'A way of seeing, understanding, or explaining a person, event, or situation.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-n-05',partOfSpeech:'noun',definition:'A source of understanding, knowledge, or guidance.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-v-01',partOfSpeech:'verb',definition:'To provide light to a place or object so that it can be seen.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-v-03',partOfSpeech:'verb',definition:'To become bright or begin to shine.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-a-01',partOfSpeech:'adjective',definition:'Weighing comparatively little; not heavy.',examples:[],verification:'legacy-definition-retained',sources:[{name:'Existing Boku vocabulary definition',sourceSynsetId:null,license:'Existing-data lineage under review'}]},
-      {id:'light-a-02',partOfSpeech:'adjective',definition:'Having a pale colour or a low degree of darkness.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-a-03',partOfSpeech:'adjective',definition:'Filled with or receiving a good amount of light; bright.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-a-04',partOfSpeech:'adjective',definition:'Small in amount, degree, or intensity.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-a-05',partOfSpeech:'adjective',definition:'Not difficult, serious, or demanding; requiring little effort.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-a-06',partOfSpeech:'adjective',definition:'Moving easily and gracefully; not heavy or awkward in movement.',examples:[],verification:'review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]},
-      {id:'light-r-01',partOfSpeech:'adverb',definition:'With little weight or baggage; carrying only a small amount.',examples:[],verification:'usage-and-pos-review-required',sources:[{name:'Open English WordNet 2025',sourceSynsetId:null,license:'CC BY 4.0'}]}
+      {id:'light-n-01',partOfSpeech:'noun',definition:'The natural or artificial energy that makes things visible and allows the eyes to see.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-n-02',partOfSpeech:'noun',definition:'The brightness or illumination that comes from a source such as the sun, a lamp, or a candle.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-n-03',partOfSpeech:'noun',definition:'A device that produces light, such as a lamp, bulb, or traffic signal.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-n-04',partOfSpeech:'noun',definition:'A way of seeing, understanding, or explaining a person, event, or situation.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-n-05',partOfSpeech:'noun',definition:'A source of understanding, knowledge, or guidance.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-v-01',partOfSpeech:'verb',definition:'To provide light to a place or object so that it can be seen.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-v-03',partOfSpeech:'verb',definition:'To become illuminated, especially when a lamp or other device is switched on.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-01',partOfSpeech:'adjective',definition:'of comparatively little physical weight or density',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-02',partOfSpeech:'adjective',definition:'Having a pale colour or a low degree of darkness.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-03',partOfSpeech:'adjective',definition:'Filled with or receiving a good amount of light; bright.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-04',partOfSpeech:'adjective',definition:'Small in amount, degree, or intensity.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-05',partOfSpeech:'adjective',definition:'Not difficult, serious, or demanding; requiring little effort.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-a-06',partOfSpeech:'adjective',definition:'Moving easily and gracefully; not heavy or awkward in movement.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-r-01',partOfSpeech:'adverb',definition:'With little weight or baggage; carrying only a small amount.',examples:[],usageNotes:[],verification:'review-required',sources:[],sourceIds:[]},
+      {id:'light-v-02',partOfSpeech:'verb',definition:'To start a fire or cause something to begin burning.',examples:['He used a match to light the paper.','The logs took several tries to light.'],usageNotes:['Transitive: light a candle, fire, or stove.','Intransitive: something begins to burn.','The past tense and past participle are usually lit; lighted is also used.'],synonyms:['ignite'],verification:'review-required',sources:[],sourceIds:[]}
     ]
   });
 })(window);

@@ -1,0 +1,787 @@
+{
+  "schemaVersion": "2.1-synthetic-reviewed-test",
+  "status": "test_only_no_research_content",
+  "sources": [
+    {
+      "id": "source-synthetic-reviewed-fixture",
+      "sourceType": "manual_research",
+      "title": "Synthetic reviewed WordCard fixture",
+      "license": "Synthetic test data; no external source",
+      "attribution": [
+        "Generated solely for automated regression testing"
+      ],
+      "evidenceScope": "other",
+      "rightsStatus": "test_only",
+      "notes": "All words, meanings, sense keys, and examples are synthetic placeholders. No real dictionary content or licensed sense keys are included."
+    }
+  ],
+  "records": [
+    {
+      "word": "fixture-reviewed-01",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r01-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic effort-and-level meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-01%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-reviewed-01%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-02",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r02-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic figurative meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-02%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r02-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic literal meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-02%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-03",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r03-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic devotion meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-03%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r03-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic dedication meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-03%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-04",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r04-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic physical-shape meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-04%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-reviewed-04%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r04-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic information meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-04%2:00:02::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-05",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r05-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic intensifying meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-05%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-06",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r06-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic rising-and-falling meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-06%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-07",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r07-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic carry-out meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-07%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-reviewed-07%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r07-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic satisfy-need meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-07%2:00:02::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r07-m3",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic ambition meaning with no accepted key.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-08",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r08-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic official-order meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-08%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-reviewed-08%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r08-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic forced-acceptance meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-08%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": [
+        {
+          "senseKey": "fixture-reviewed-08%2:00:01::",
+          "meaningIds": [
+            "r08-m1",
+            "r08-m2"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "note": "Synthetic intentional subdivision."
+        }
+      ]
+    },
+    {
+      "word": "fixture-reviewed-09",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb",
+          "adjective"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r09-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic selection verb meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r09-m2",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic chosen-group adjective meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-09%5:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r09-m3",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic superior-quality adjective meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-09%5:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-10",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r10-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic model-and-appearance meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-10%2:00:00::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            },
+            {
+              "senseKey": "fixture-reviewed-10%2:00:01::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r10-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic feigning meaning.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-10%2:00:02::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": []
+    },
+    {
+      "word": "fixture-reviewed-11",
+      "grammar": {
+        "partsOfSpeech": [
+          "verb"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r11-m1",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic renewal subdivision one.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-11%2:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r11-m2",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic renewal subdivision two.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-11%2:00:01::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r11-m3",
+          "partOfSpeech": "verb",
+          "definition": "Synthetic renewal subdivision three.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-11%2:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": [
+        {
+          "senseKey": "fixture-reviewed-11%2:00:00::",
+          "meaningIds": [
+            "r11-m1",
+            "r11-m3"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "note": "Synthetic intentional subdivision."
+        }
+      ]
+    },
+    {
+      "word": "fixture-reviewed-12",
+      "grammar": {
+        "partsOfSpeech": [
+          "adjective"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "r12-m1",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic relationship subdivision one.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-12%3:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "r12-m2",
+          "partOfSpeech": "adjective",
+          "definition": "Synthetic relationship subdivision two.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "fixture-reviewed-12%3:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-reviewed-fixture"
+              ]
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "senseKeyCollisions": [],
+      "senseKeyReuse": [
+        {
+          "senseKey": "fixture-reviewed-12%3:00:00::",
+          "meaningIds": [
+            "r12-m1",
+            "r12-m2"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-reviewed-fixture"
+          ],
+          "note": "Synthetic intentional subdivision."
+        }
+      ]
+    }
+  ],
+  "senseKeyReuse": [
+    {
+      "senseKey": "fixture-reviewed-08%2:00:01::",
+      "meaningIds": [
+        "r08-m1",
+        "r08-m2"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-reviewed-fixture"
+      ],
+      "note": "Synthetic intentional subdivision."
+    },
+    {
+      "senseKey": "fixture-reviewed-11%2:00:00::",
+      "meaningIds": [
+        "r11-m1",
+        "r11-m3"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-reviewed-fixture"
+      ],
+      "note": "Synthetic intentional subdivision."
+    },
+    {
+      "senseKey": "fixture-reviewed-12%3:00:00::",
+      "meaningIds": [
+        "r12-m1",
+        "r12-m2"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-reviewed-fixture"
+      ],
+      "note": "Synthetic intentional subdivision."
+    }
+  ],
+  "senseKeyCollisions": [],
+  "heldSenseDecisions": [
+    {
+      "word": "fixture-reviewed-02",
+      "status": "held",
+      "note": "Synthetic held sense decision."
+    },
+    {
+      "word": "fixture-reviewed-04",
+      "status": "held",
+      "note": "Synthetic held sense decision."
+    },
+    {
+      "word": "fixture-reviewed-07",
+      "status": "unmapped",
+      "note": "Synthetic unmapped meaning."
+    },
+    {
+      "word": "fixture-reviewed-08",
+      "status": "held",
+      "note": "Synthetic held overlap decision."
+    }
+  ],
+  "fixture_validation": {
+    "recordCount": 12,
+    "meaningCount": 24,
+    "senseMappingCount": 27,
+    "exactMappings": 22,
+    "candidateMappings": 5,
+    "unmappedMeanings": 2,
+    "intentionalReusePairs": 3,
+    "heldSenseDecisions": 4,
+    "productionAdmission": "not_applicable_test_only"
+  }
+}

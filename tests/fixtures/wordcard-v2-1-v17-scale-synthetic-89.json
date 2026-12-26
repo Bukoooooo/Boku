@@ -1,0 +1,5800 @@
+{
+  "schemaVersion": "2.1-v17-synthetic-scale",
+  "status": "test_only_no_research_content",
+  "sources": [
+    {
+      "id": "source-synthetic-v17-scale",
+      "sourceType": "manual_research",
+      "title": "Synthetic v17 scale fixture",
+      "license": "Synthetic test data; no external source",
+      "attribution": [
+        "Generated solely for automated regression testing"
+      ],
+      "evidenceScope": "other",
+      "rightsStatus": "test_only",
+      "notes": "All headwords, meanings, sense keys, and evidence notes are synthetic placeholders."
+    }
+  ],
+  "records": [
+    {
+      "word": "scale-v17-001",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-001-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 1.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-reuse-one%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-001%0:1::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-001-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 2.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-reuse-one%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-001%1:1::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [
+        {
+          "senseKey": "scale-v17-reuse-one%1:00:00::",
+          "meaningIds": [
+            "scale-v17-001-meaning-1",
+            "scale-v17-001-meaning-2"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "note": "Synthetic intentional reuse pair."
+        }
+      ],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-002",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-002-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 3.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-reuse-two%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-002%2:1::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-002-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 4.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-reuse-two%1:00:00::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-002%3:1::",
+              "mappingStatus": "exact",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [
+        {
+          "senseKey": "scale-v17-reuse-two%1:00:00::",
+          "meaningIds": [
+            "scale-v17-002-meaning-1",
+            "scale-v17-002-meaning-2"
+          ],
+          "reuseStatus": "intentional_subdivision",
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "note": "Synthetic intentional reuse pair."
+        }
+      ],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-003",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-003-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 5.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-003%4:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-003%4:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-003-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 6.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-003%5:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-003%5:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-004",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-004-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 7.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-004%6:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-004%6:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-004-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 8.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-004%7:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-004%7:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-005",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-005-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 9.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-005%8:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-005%8:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-005-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 10.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-005%9:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-005%9:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-006",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-006-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 11.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-006%10:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-006%10:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-006-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 12.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-006%11:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-006%11:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-007",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-007-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 13.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-007%12:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-007%12:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-007-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 14.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-007%13:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-007%13:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-008",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-008-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 15.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-008%14:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-008%14:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-008-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 16.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-008%15:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            },
+            {
+              "senseKey": "scale-v17-008%15:1::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-009",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-009-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 17.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-009%16:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-009-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 18.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-009%17:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-010",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-010-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 19.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-010%18:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-010-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 20.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-010%19:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-011",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-011-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 21.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-011%20:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-011-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 22.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-011%21:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-012",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-012-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 23.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-012%22:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-012-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 24.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-012%23:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-013",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-013-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 25.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-013%24:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-013-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 26.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-013%25:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-014",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-014-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 27.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-014%26:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-014-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 28.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-014%27:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-015",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-015-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 29.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-015%28:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-015-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 30.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-015%29:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-016",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-016-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 31.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-016%30:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-016-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 32.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-016%31:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-017",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-017-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 33.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-017%32:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-017-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 34.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-017%33:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-018",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-018-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 35.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-018%34:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-018-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 36.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-018%35:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-019",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-019-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 37.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-019%36:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-019-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 38.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-019%37:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-020",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-020-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 39.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-020%38:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-020-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 40.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-020%39:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-021",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-021-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 41.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-021%40:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-021-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 42.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-021%41:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-022",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-022-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 43.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-022%42:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-022-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 44.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-022%43:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-023",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-023-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 45.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-023%44:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-023-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 46.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-023%45:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-024",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-024-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 47.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-024%46:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-024-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 48.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-024%47:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-025",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-025-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 49.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-025%48:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-025-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 50.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-025%49:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-026",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-026-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 51.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-026%50:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-026-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 52.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-026%51:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-027",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-027-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 53.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-027%52:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-027-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 54.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-027%53:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-028",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-028-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 55.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-028%54:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-028-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 56.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-028%55:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-029",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-029-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 57.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-029%56:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-029-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 58.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-029%57:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-030",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-030-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 59.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-030%58:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-030-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 60.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-030%59:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-031",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-031-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 61.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-031%60:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-031-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 62.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-031%61:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-032",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-032-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 63.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-032%62:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-032-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 64.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-032%63:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-033",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-033-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 65.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-033%64:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-033-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 66.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-033%65:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-034",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-034-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 67.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-034%66:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-034-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 68.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-034%67:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-035",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-035-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 69.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-035%68:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-035-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 70.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-035%69:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-036",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-036-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 71.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-036%70:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-036-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 72.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-036%71:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-037",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-037-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 73.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-037%72:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-037-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 74.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-037%73:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-038",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-038-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 75.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-038%74:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-038-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 76.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-038%75:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-039",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-039-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 77.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-039%76:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-039-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 78.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-039%77:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-040",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-040-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 79.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-040%78:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-040-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 80.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-040%79:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-041",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-041-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 81.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-041%80:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-041-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 82.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-041%81:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-042",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-042-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 83.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-042%82:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-042-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 84.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-042%83:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-043",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-043-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 85.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-043%84:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-043-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 86.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-043%85:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-044",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-044-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 87.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-044%86:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-044-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 88.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-044%87:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-045",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-045-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 89.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-045%88:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-045-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 90.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-045%89:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-046",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-046-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 91.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-046%90:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-046-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 92.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-046%91:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-047",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-047-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 93.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-047%92:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-047-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 94.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-047%93:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-048",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-048-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 95.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-048%94:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-048-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 96.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-048%95:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-049",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-049-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 97.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-049%96:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        },
+        {
+          "id": "scale-v17-049-meaning-2",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 98.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-049%97:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-050",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-050-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 99.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-050%98:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-051",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-051-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 100.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-051%99:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-052",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-052-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 101.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-052%100:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-053",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-053-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 102.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-053%101:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-054",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-054-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 103.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-054%102:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-055",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-055-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 104.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-055%103:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-056",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-056-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 105.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-056%104:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-057",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-057-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 106.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-057%105:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-058",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-058-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 107.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-058%106:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-059",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-059-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 108.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-059%107:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-060",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-060-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 109.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-060%108:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-061",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-061-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 110.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-061%109:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-062",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-062-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 111.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-062%110:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-063",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-063-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 112.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-063%111:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-064",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-064-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 113.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-064%112:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-065",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-065-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 114.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-065%113:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-066",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-066-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 115.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-066%114:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-067",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-067-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 116.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-067%115:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-068",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-068-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 117.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-068%116:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-069",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-069-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 118.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-069%117:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-070",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-070-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 119.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-070%118:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-071",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-071-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 120.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-071%119:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-072",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-072-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 121.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-072%120:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-073",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-073-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 122.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-073%121:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-074",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-074-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 123.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-074%122:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-075",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-075-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 124.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-075%123:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-076",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-076-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 125.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-076%124:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-077",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-077-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 126.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-077%125:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-078",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-078-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 127.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-078%126:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-079",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-079-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 128.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-079%127:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-080",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-080-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 129.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-080%128:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-081",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-081-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 130.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-081%129:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-082",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-082-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 131.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-082%130:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-083",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-083-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 132.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-083%131:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-084",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-084-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 133.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-084%132:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-085",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-085-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 134.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-085%133:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-086",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-086-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 135.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-086%134:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-087",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-087-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 136.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-087%135:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-088",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-088-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 137.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-088%136:0::",
+              "mappingStatus": "candidate",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    },
+    {
+      "word": "scale-v17-089",
+      "grammar": {
+        "partsOfSpeech": [
+          "noun"
+        ],
+        "usages": []
+      },
+      "meanings": [
+        {
+          "id": "scale-v17-089-meaning-1",
+          "partOfSpeech": "noun",
+          "definition": "Synthetic v17-scale meaning 138.",
+          "examples": [],
+          "usageNotes": [],
+          "senseMappings": [
+            {
+              "senseKey": "scale-v17-089%137:0::",
+              "mappingStatus": "partial",
+              "sourceIds": [
+                "source-synthetic-v17-scale"
+              ],
+              "note": "Synthetic v17-scale mapping."
+            }
+          ],
+          "sourceIds": [
+            "source-synthetic-v17-scale"
+          ],
+          "verification": "pending",
+          "researchVerificationStatus": "review-required"
+        }
+      ],
+      "sources": [
+        {
+          "id": "source-synthetic-v17-scale",
+          "sourceType": "manual_research",
+          "title": "Synthetic v17 scale fixture",
+          "license": "Synthetic test data only",
+          "attribution": [
+            "Generated only for regression testing"
+          ],
+          "evidenceScope": "other",
+          "rightsStatus": "test_only"
+        }
+      ],
+      "senseKeyReuse": [],
+      "senseKeyCollisions": []
+    }
+  ],
+  "senseKeyReuse": [
+    {
+      "senseKey": "scale-v17-reuse-one%1:00:00::",
+      "meaningIds": [
+        "scale-v17-001-meaning-1",
+        "scale-v17-001-meaning-2"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-v17-scale"
+      ],
+      "note": "Synthetic intentional reuse pair."
+    },
+    {
+      "senseKey": "scale-v17-reuse-two%1:00:00::",
+      "meaningIds": [
+        "scale-v17-002-meaning-1",
+        "scale-v17-002-meaning-2"
+      ],
+      "reuseStatus": "intentional_subdivision",
+      "sourceIds": [
+        "source-synthetic-v17-scale"
+      ],
+      "note": "Synthetic intentional reuse pair."
+    }
+  ],
+  "senseKeyCollisions": [],
+  "heldSenseDecisions": [
+    {
+      "id": "held-v17-01",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-02",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-03",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-04",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-05",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-06",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-07",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-08",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-09",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-10",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-11",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-12",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-13",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-14",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-15",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-16",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-17",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-18",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-19",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-20",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-21",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-22",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-23",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-24",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-25",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-26",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-27",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-28",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-29",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-30",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-31",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-32",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-33",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-34",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-35",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-36",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-37",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-38",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-39",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-40",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-41",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-42",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-43",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-44",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-45",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    },
+    {
+      "id": "held-v17-46",
+      "status": "held",
+      "note": "Synthetic held sense decision for scale regression only."
+    }
+  ],
+  "fixture_validation": {
+    "recordCount": 89,
+    "meaningCount": 138,
+    "senseMappingCount": 154,
+    "mappingStatusCounts": {
+      "exact": 4,
+      "candidate": 149,
+      "partial": 1
+    },
+    "meaningSourceIdsPresent": 138,
+    "meaningSourceIdsMissing": 0,
+    "mappingSourceIdsPresent": 154,
+    "mappingSourceIdsMissing": 0,
+    "heldSenseDecisions": 46,
+    "intentionalReusePairs": 2,
+    "unresolvedCollisions": 0
+  }
+}

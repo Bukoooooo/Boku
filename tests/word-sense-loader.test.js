@@ -194,3 +194,19 @@ test('rejects invalid payloads safely', () => {
   assert.equal(result.skipped[0].reason, 'invalid_sense_payload');
   assert.equal('meanings' in entry, false);
 });
+
+test('app, offline cache, and CI all include the optional sense loader and data file', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/wordcard-tests.yml'), 'utf8');
+  assert.match(html, /<script src="\\.\\/word-sense-loader\\.js"><\\/script>/);
+  assert.match(html, /BokuWordSenses\\.mergeWords\\(words,sensePayload\\)/);
+  assert.match(sw, /boku-dictionary-v212/);
+  assert.match(sw, /\\.\\/word-sense-loader\\.js/);
+  assert.match(sw, /\\.\\/word-senses\\.json/);
+  assert.match(workflow, /node --check word-sense-loader\\.js/);
+  assert.match(workflow, /word-senses\\.json/);
+});

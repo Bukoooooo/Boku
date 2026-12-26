@@ -46,7 +46,8 @@ function renderAtViewport(width) {
         legacy_definition_action: 'preserve',
         additional_meanings: [
           approvedTestMeaning('office-position-test', 'noun', 'A position of authority in an organisation.'),
-          approvedTestMeaning('office-duty-test', 'noun', 'A duty or role held as part of an organisation.')
+          approvedTestMeaning('office-duty-test', 'noun', 'A duty or role held as part of an organisation.'),
+          approvedTestMeaning('office-appoint-verb-test', 'verb', 'To appoint someone to an official position.')
         ]
       }
     }
@@ -64,16 +65,23 @@ function renderAtViewport(width) {
 
   const card = container.querySelector('.word-card');
   assert.ok(card, 'WordCard should render');
-  assert.equal(card.querySelectorAll('[data-meaning-id]').length, 3, 'legacy meaning plus two fixture meanings should render');
+  assert.equal(card.querySelectorAll('[data-meaning-id]').length, 4, 'legacy meaning plus three fixture meanings should render');
   assert.equal(card.querySelector('[data-meaning-id="office-legacy"] .definition').textContent, legacy.definition);
   assert.equal(card.querySelector('[data-meaning-id="office-position-test"] .definition').textContent, 'A position of authority in an organisation.');
   assert.equal(card.querySelector('[data-pos-group="noun"]').hidden, false);
 
   const posTab = card.querySelector('[data-pos-select="noun"]');
   assert.ok(posTab, 'POS selector should be present');
-  posTab.click();
-  assert.equal(card.querySelector('[data-pos-group="noun"]').hidden, false, 'POS group remains visible after selection');
-  assert.equal(posTab.getAttribute('aria-pressed'), 'true', 'POS selector exposes selected state');
+  const verbTab = card.querySelector('[data-pos-select="verb"]');
+  assert.ok(verbTab, 'second POS selector should be present');
+  verbTab.click();
+  assert.equal(card.querySelector('[data-pos-group="verb"]').hidden, false, 'clicking the verb selector reveals the verb meaning group');
+  assert.equal(card.querySelector('[data-pos-group="noun"]').hidden, true, 'selecting verb hides the noun group');
+  assert.equal(verbTab.getAttribute('aria-pressed'), 'true', 'selected POS exposes its pressed state');
+  posTab.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  assert.equal(card.querySelector('[data-pos-group="noun"]').hidden, false, 'Enter returns to the noun group');
+  assert.equal(card.querySelector('[data-pos-group="verb"]').hidden, true, 'keyboard POS selection hides the other group');
+  assert.equal(posTab.getAttribute('aria-pressed'), 'true', 'keyboard selection updates the accessible state');
 
   const summary = card.querySelector('.word-meanings-more summary');
   assert.ok(summary, 'more-than-two meanings should use the expandable meanings control');
@@ -98,8 +106,8 @@ test('WordSense fixture hydrates and renders through the shared WordCard on desk
   const mobile = renderAtViewport(390);
   for (const result of [desktop, mobile]) {
     assert.equal(result.cardCount, 1);
-    assert.equal(result.meaningCount, 3);
-    assert.equal(result.posTabCount, 1);
+    assert.equal(result.meaningCount, 4);
+    assert.equal(result.posTabCount, 2);
     assert.equal(result.legacyDefinitionPreserved, true);
     assert.equal(result.expandedMeaningAvailable, true);
   }

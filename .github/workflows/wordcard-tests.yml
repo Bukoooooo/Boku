@@ -29,6 +29,8 @@ on:
       - 'index.html'
       - 'desktop-browse.js'
       - 'word-card.js'
+      - 'word-sense-loader.js'
+      - 'word-senses.json'
       - 'novel-library.js'
       - 'novel-glossaries.json'
       - 'vocabulary.json'

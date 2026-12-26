@@ -100,6 +100,24 @@ const fixture = {
         }
       ]
     },
+    Adult: {
+      expected_legacy_definition: vocabulary.find(entry => Array.isArray(entry) && String(entry[0]).toLowerCase() === 'adult')[2],
+      legacy_definition_pos: 'adjective',
+      legacy_definition_action: 'preserve',
+      additional_meanings: [
+        {
+          id: 'office-position-browser-test',
+          partOfSpeech: 'adjective',
+          definition: 'A synthetic meaning that deliberately reuses an ID already accepted for office.',
+          examples: [],
+          usageNotes: [],
+          synonyms: [],
+          antonyms: [],
+          verification: 'verified',
+          sources: ['https://dictionary.example.test/adult-cross-word-duplicate']
+        }
+      ]
+    },
     ZZTestMissing: {
       expected_legacy_definition: 'A deliberately unknown test-only headword.',
       legacy_definition_pos: 'noun',
@@ -174,7 +192,8 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
     const office = words.find(item => item && item.word.toLowerCase() === 'office');
     const affection = words.find(item => item && item.word.toLowerCase() === 'affection');
     const absolute = words.find(item => item && item.word.toLowerCase() === 'absolute');
-    return Boolean(office && Array.isArray(office.meanings) && office.meanings.length === 4 && affection && absolute);
+    const adult = words.find(item => item && item.word.toLowerCase() === 'adult');
+    return Boolean(office && Array.isArray(office.meanings) && office.meanings.length === 4 && affection && absolute && adult);
   }, { timeout: 20000 });
 
   for (const width of [1440, 390]) {
@@ -184,6 +203,7 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
       const office = words.find(item => item && item.word.toLowerCase() === 'office');
       const affection = words.find(item => item && item.word.toLowerCase() === 'affection');
       const absolute = words.find(item => item && item.word.toLowerCase() === 'absolute');
+      const adult = words.find(item => item && item.word.toLowerCase() === 'adult');
       const card = document.querySelector('#featuredWordCard .word-card');
       return {
         viewportWidth: innerWidth,
@@ -192,6 +212,8 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
         affectionMeanings: Array.isArray(affection.meanings) ? affection.meanings.length : 0,
         absoluteDefinition: absolute.definition,
         absoluteMeanings: Array.isArray(absolute.meanings) ? absolute.meanings.length : 0,
+        adultDefinition: adult.definition,
+        adultMeanings: Array.isArray(adult.meanings) ? adult.meanings.length : 0,
         unknownHeadwordCreated: words.some(item => item && item.word.toLowerCase() === 'zztestmissing'),
         meaningCount: office.meanings.length,
         cardMeaningCount: card ? card.querySelectorAll('[data-meaning-id]').length : 0,
@@ -206,7 +228,9 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
     assert.equal(state.affectionDefinition, vocabulary.find(entry => String(entry[0]).toLowerCase() === 'affection')[2], 'second legacy definition must remain unchanged');
     assert.equal(state.affectionMeanings, 0, 'review-required meaning must not become a live WordCard meaning');
     assert.equal(state.absoluteDefinition, vocabulary.find(entry => String(entry[0]).toLowerCase() === 'absolute')[2], 'malformed record must preserve its legacy definition');
-    assert.equal(state.absoluteMeanings, 0, 'duplicate-ID record must be rejected without adding partial meanings');
+    assert.equal(state.absoluteMeanings, 0, 'within-record duplicate-ID record must be rejected without partial meanings');
+    assert.equal(state.adultDefinition, vocabulary.find(entry => String(entry[0]).toLowerCase() === 'adult')[2], 'cross-headword duplicate must preserve the second legacy definition');
+    assert.equal(state.adultMeanings, 0, 'a later headword cannot reuse an ID already accepted for another word');
     assert.equal(state.unknownHeadwordCreated, false, 'unknown headword must not be added to the vocabulary');
     assert.equal(state.meaningCount, 4);
     assert.equal(state.cardMeaningCount, 4, 'real app WordCard should render legacy plus three synthetic meanings');

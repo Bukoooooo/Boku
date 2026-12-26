@@ -369,6 +369,7 @@ body.layout-hybrid.settings-open{overflow:hidden!important}
 </div>
 
 <script src="./word-card.js"></script>
+<script src="./word-sense-loader.js"></script>
 <script>
 const starter = [
 ["Beautiful",1,"Very pleasing to look at or hear.","Bea|Uti|Ful"],["Different",1,"Not the same as another thing; unlike it.","Differ|Ent"],["Because",1,"For the reason that; used to explain why.","Be|Cause"],["Definitely",1,"Without doubt; certainly.","Def|i|nite|ly"],["Separate",1,"Not joined or connected; kept apart.","Sep|a|rate"],["Necessary",1,"Needed or required; essential.","Nec|es|sary"],["Enough",1,"As much or as many as needed.","E|nough"],["Thought",1,"An idea or opinion produced by thinking.","Thought"],["Through",1,"From one side or end to the other.","Through"],["Although",1,"In spite of the fact that.","Al|though"],["Believe",1,"To accept that something is true.","Be|lieve"],["Receive",1,"To get or be given something.","Re|ceive"],["Friend",1,"A person you know and like.","Friend"],["Weird",1,"Very strange or unusual.","Weird"],["Business",1,"The activity of buying, selling, or providing services.","Busi|ness"],["People",1,"Human beings in general or a group of persons.","Peo|ple"],["Always",1,"At all times; on every occasion.","Al|ways"],["Until",1,"Up to the time when something happens.","Un|til"],["Probably",1,"Very likely, but not completely certain.","Prob|a|bly"],["Really",1,"In fact; genuinely or truly.","Real|ly"],
@@ -2737,6 +2738,11 @@ async function loadVocabulary(){
   const response=await fetch('./vocabulary.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Vocabulary file could not be loaded');
   const entries=await response.json();
+  let sensePayload=null;
+  try{
+   const senseResponse=await fetch('./word-senses.json',{cache:'no-store'});
+   if(senseResponse.ok)sensePayload=await senseResponse.json();
+  }catch(senseError){console.warn('Boku word senses unavailable; keeping legacy definitions:',senseError)}
   const known=new Set(words.filter(Boolean).map(w=>w.word.toLowerCase()));
   let added=0;
   entries.forEach((entry,index)=>{
@@ -2753,6 +2759,10 @@ async function loadVocabulary(){
    });
    added++;
   });
+  if(sensePayload&&window.BokuWordSenses){
+   const senseReport=window.BokuWordSenses.mergeWords(words,sensePayload);
+   console.info('Boku approved word senses loaded:',senseReport.applied,'applied,',senseReport.alreadyApplied,'already applied,',senseReport.skipped.length,'skipped.');
+  }
   // Re-run migration after the complete vocabulary is present. Legacy favourites
   // may reference v-index IDs that do not exist until this asynchronous load finishes.
   favorites=BokuWordCard.migrateFavorites([...favorites,...savedFavoriteValues],words);

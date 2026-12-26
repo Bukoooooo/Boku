@@ -227,6 +227,24 @@ test('rejects duplicate normalized headword keys instead of silently overwriting
   assert.equal('meanings' in entry, false);
 });
 
+test('rejects schema 1.1 consolidated research proposals without mutating vocabulary', () => {
+  const entry = word('office', 'a room or building used for work');
+  const result = WordSenses.mergeWords([entry], {
+    schemaVersion: 1.1,
+    words: {
+      office: {
+        expected_legacy_definition: entry.definition,
+        legacy_definition_pos: 'noun',
+        legacy_definition_action: 'preserve',
+        additional_meanings: [sense('office-schema-11', 'a position of authority in an organization')]
+      }
+    }
+  });
+  assert.equal(result.applied, 0);
+  assert.equal(result.skipped[0].reason, 'invalid_sense_payload');
+  assert.equal('meanings' in entry, false);
+});
+
 test('rejects invalid payloads safely', () => {
   const entry = word('office', 'a room or building used for work');
   const result = WordSenses.mergeWords([entry], { schemaVersion: 2, words: {} });

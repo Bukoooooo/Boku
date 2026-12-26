@@ -117,3 +117,9 @@ test('WordSense fixture hydrates and renders through the shared WordCard on desk
     'desktop and mobile viewports must receive the same sense data and shared WordCard markup'
   );
 });
+
+test('production WordSense data remains empty while only synthetic fixtures are exercised', () => {
+  const productionPayload = JSON.parse(fs.readFileSync(path.join(root, 'word-senses.json'), 'utf8'));
+  assert.equal(productionPayload.schemaVersion, 1);
+  assert.deepEqual(productionPayload.words, {});
+});

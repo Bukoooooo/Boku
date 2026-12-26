@@ -28,6 +28,7 @@ function renderAtViewport(width) {
     pretendToBeVisual: true,
     url: 'https://boku.test/'
   });
+  Object.defineProperty(dom.window, 'innerWidth', { configurable: true, value: width });
   dom.window.eval(wordCardSource);
 
   const legacy = {
@@ -90,6 +91,7 @@ function renderAtViewport(width) {
 
   const result = {
     width,
+    viewportWidth: dom.window.innerWidth,
     cardCount: container.querySelectorAll('.word-card').length,
     meaningCount: card.querySelectorAll('[data-meaning-id]').length,
     posTabCount: card.querySelectorAll('[data-pos-select]').length,
@@ -105,6 +107,7 @@ test('WordSense fixture hydrates and renders through the shared WordCard on desk
   const desktop = renderAtViewport(1440);
   const mobile = renderAtViewport(390);
   for (const result of [desktop, mobile]) {
+    assert.equal(result.viewportWidth, result.width, 'test DOM should use the requested viewport width');
     assert.equal(result.cardCount, 1);
     assert.equal(result.meaningCount, 4);
     assert.equal(result.posTabCount, 2);

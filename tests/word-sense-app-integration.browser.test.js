@@ -123,7 +123,8 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
         cardMeaningCount: card ? card.querySelectorAll('[data-meaning-id]').length : 0,
         nounMeaning: card && card.querySelector('[data-meaning-id="office-position-browser-test"] .definition')?.textContent,
         verbTab: Boolean(card && card.querySelector('[data-pos-select="verb"]')),
-        expandable: Boolean(card && card.querySelector('.word-meanings-more summary'))
+        expandable: Boolean(card && card.querySelector('.word-meanings-more summary')),
+        cardBounds: card ? (() => { const rect = card.getBoundingClientRect(); return { left: rect.left, right: rect.right, width: rect.width, height: rect.height }; })() : null
       };
     });
     assert.equal(state.viewportWidth, width);
@@ -133,6 +134,9 @@ test('the full Boku app loads a synthetic WordSense payload and renders it throu
     assert.equal(state.nounMeaning, 'A position of authority in an organisation.');
     assert.equal(state.verbTab, true);
     assert.equal(state.expandable, true);
+    assert.ok(state.cardBounds && state.cardBounds.width > 0 && state.cardBounds.height > 0, 'real WordCard should have a measurable layout box');
+    assert.ok(state.cardBounds.left >= -1, 'WordCard should not overflow the left viewport edge');
+    assert.ok(state.cardBounds.right <= width + 1, 'WordCard should not overflow the right viewport edge');
 
     await page.locator('#featuredWordCard [data-pos-select="verb"]').click();
     assert.equal(await page.locator('#featuredWordCard [data-pos-group="verb"]').isVisible(), true);

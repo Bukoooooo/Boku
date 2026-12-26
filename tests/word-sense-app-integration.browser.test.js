@@ -42,7 +42,7 @@ const fixture = {
         },
         {
           id: 'office-appoint-browser-test',
-          partOfSpeech: 'noun',
+          partOfSpeech: 'verb',
           definition: 'To appoint someone to an official position.',
           examples: ['The committee officered the new board.'],
           usageNotes: [],
